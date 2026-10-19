@@ -104,8 +104,9 @@ cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14
 
 HIP symbols are gated by their ELF ABI node, so calling an API newer than the
 selected `rocm-*` feature is a compile error rather than a runtime `dlopen`
-failure. Libraries that do not version their symbols (hipBLAS, hipBLASLt,
-hipRAND, hipRTC) are emitted against the floor release and are ungated.
+failure. Libraries that do not version their symbols (hipBLAS, hipBLASLt, hipRAND,
+hipRTC) are generated from the newest available header set and are currently
+ungated; their stable APIs are assumed present since the 6.4 floor.
 
 ## License
 

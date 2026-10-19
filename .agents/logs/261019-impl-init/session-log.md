@@ -49,11 +49,19 @@ CI, and README. Work is on `main` by explicit session exception; no push.
 
 ## Verification
 
-- All five `rocm-*` features compile (`hip`, `hiprtc`); clippy `-D warnings`
-  and rustdoc `-D warnings` are clean.
+- All five `rocm-*` features compile with all five modules; clippy
+  `-D warnings` and rustdoc `-D warnings` are clean.
 - GPU tests on gfx1201: allocations/copies, owned streams/events, cross-stream
   event tracking, hipRTC saxpy — all pass.
 - Examples run on device 0 (RX 9070).
+
+## Known limitation
+
+Only the local ROCm 7.14 header set was used. HIP functions are gated exactly
+via the runtime's ELF symbol nodes; hipBLAS/hipBLASLt/hipRAND/hipRTC have no
+symbol versioning and are ungated. Generating per-interval header sets for
+those libraries needs ROCm release tarballs; GitHub was not reachable from
+this environment, so that remains for a follow-up.
 
 ## Module status at end of session
 
