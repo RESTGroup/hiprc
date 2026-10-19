@@ -77,9 +77,9 @@ impl Drop for HipBlasLt {
     fn drop(&mut self) {
         let handle = mem::replace(&mut self.handle, std::ptr::null_mut());
         if !handle.is_null() {
-            self.stream
-                .context()
-                .record_err(unsafe { result::destroy_handle(handle) }.map_err(Into::into));
+            let ctx = self.stream.context();
+            ctx.record_err(ctx.bind_to_thread());
+            ctx.record_err(unsafe { result::destroy_handle(handle) }.map_err(Into::into));
         }
     }
 }

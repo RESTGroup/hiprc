@@ -36,6 +36,22 @@ fn owned_streams_and_events() {
 
 #[test]
 #[ignore = "requires a HIP device"]
+fn all_devices_copy() {
+    let count = hiprc::hip::result::device::get_count().expect("device count");
+    assert!(count > 0);
+    for ordinal in 0..count as usize {
+        let ctx = HipContext::new(ordinal).expect("context");
+        let stream = ctx.default_stream();
+        let host = vec![ordinal as f32; 128];
+        let device = stream.clone_htod(&host).expect("htod");
+        let back = stream.clone_dtoh(&device).expect("dtoh");
+        assert_eq!(back, host);
+        ctx.check_err().expect("deferred errors");
+    }
+}
+
+#[test]
+#[ignore = "requires a HIP device"]
 fn pinned_memory_and_views() {
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
