@@ -1,40 +1,41 @@
-//! Generates the committed `sys` bindings from a local ROCm installation.
+//! Generates the committed `sys` bindings from ROCm header snapshots.
 //!
 //! Usage (from the workspace root):
 //!
 //! ```text
-//! cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14
+//! cargo run -p bindings_generator -- \
+//!     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 //! ```
+//!
+//! The snapshots are produced by `scripts/fetch-rocm-headers.sh`; no ROCm
+//! installation is needed to generate bindings.
 
 use anyhow::{Context, Result};
 use bindgen::{Builder, EnumVariation};
 use clap::Parser;
 use std::path::{Path, PathBuf};
 
-mod abi;
 mod merge;
 mod modules;
+mod snapshots;
 
-use crate::merge::MergeOptions;
 use crate::modules::MODULES;
 
 #[derive(Parser)]
-#[command(version, about = "Generates hiprc sys bindings from ROCm headers")]
+#[command(
+    version,
+    about = "Generates hiprc sys bindings from ROCm header snapshots"
+)]
 struct Args {
-    /// ROCm installation root containing `include/` and `lib/`.
+    /// Directory containing `manifest.tsv` and per-release include trees.
     #[arg(long)]
-    rocm_root: Option<PathBuf>,
+    headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hiprtc, hipblas, hipblaslt, hiprand).
     #[arg(long)]
     only: Option<String>,
 
-    /// Directory with a `manifest.tsv` of historical header sets, used to gate
-    /// functions by the release that introduced them.
-    #[arg(long)]
-    history_dir: Option<PathBuf>,
-
-    /// Print the resolved root and version, then exit.
+    /// Print the resolved snapshot set, then exit.
     #[arg(long)]
     print_env: bool,
 }
@@ -44,24 +45,18 @@ fn main() -> Result<()> {
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("bindings_generator lives in the workspace");
-    let root = resolve_root(args.rocm_root)?;
-    let include_dir = root.join("include");
-    let lib_dir = root.join("lib");
-    anyhow::ensure!(
-        include_dir.join("hip/hip_runtime_api.h").is_file(),
-        "{} does not look like a ROCm installation (missing hip/hip_runtime_api.h)",
-        root.display()
-    );
-    let version = read_hip_version(&include_dir)?;
-    let history_dir = args
-        .history_dir
-        .or_else(|| std::env::var_os("HIPRC_HEADERS_DIR").map(PathBuf::from));
-    let history = match &history_dir {
-        Some(dir) => Some(abi::HeaderHistory::load(dir)?),
-        None => None,
-    };
-    println!("ROCm root: {}", root.display());
-    println!("HIP version: {version}");
+    let headers_dir = args
+        .headers_dir
+        .or_else(|| std::env::var_os("HIPRC_HEADERS_DIR").map(PathBuf::from))
+        .context(
+            "no header snapshots; pass --headers-dir or set HIPRC_HEADERS_DIR \
+             (create them with scripts/fetch-rocm-headers.sh)",
+        )?;
+    let snapshots = snapshots::load(&headers_dir)?;
+    println!("header snapshots: {}", headers_dir.display());
+    for snapshot in &snapshots {
+        println!("  {} ({})", snapshot.label, snapshot.include.display());
+    }
     if args.print_env {
         return Ok(());
     }
@@ -86,41 +81,27 @@ fn main() -> Result<()> {
 
         let raw_dir = repo_root.join("target").join("bindings");
         std::fs::create_dir_all(&raw_dir)?;
-        let raw_file = raw_dir.join(format!("{}.rs", module.name));
-        run_bindgen(module, &wrapper, &include_dir, &raw_file)?;
 
-        let symbol_nodes = match module.elf_gate_lib {
-            Some(soname) => {
-                let lib = lib_dir.join(soname);
-                if lib.exists() {
-                    Some(abi::read_symbol_nodes(&lib)?)
-                } else {
-                    eprintln!(
-                        "warning: {} not found; generating {} bindings without ABI gates",
-                        lib.display(),
-                        module.name
-                    );
-                    None
-                }
-            }
-            None => None,
-        };
+        let mut raw_files = Vec::with_capacity(snapshots.len());
+        for snapshot in &snapshots {
+            let header = snapshot.include.join(module.header);
+            anyhow::ensure!(
+                header.is_file(),
+                "snapshot {} is missing {}",
+                snapshot.label,
+                header.display()
+            );
+            let raw_file = raw_dir.join(format!("{}-{}.rs", module.name, snapshot.label));
+            run_bindgen(module, &wrapper, &snapshot.include, &raw_file)?;
+            raw_files.push(raw_file);
+        }
 
         let output = repo_root
             .join("src")
             .join(module.name)
             .join("sys")
             .join("mod.rs");
-        merge::merge_bindings(
-            &raw_file,
-            &output,
-            &MergeOptions {
-                module,
-                rocm_version: &version,
-                symbol_nodes: symbol_nodes.as_ref(),
-                history: history.as_ref(),
-            },
-        )?;
+        merge::merge_bindings(module, &snapshots, &raw_files, &output)?;
         println!("wrote {}", output.display());
     }
     Ok(())
@@ -169,91 +150,4 @@ fn run_bindgen(
         .write_to_file(output)
         .with_context(|| format!("failed to write {}", output.display()))?;
     Ok(())
-}
-
-fn resolve_root(explicit: Option<PathBuf>) -> Result<PathBuf> {
-    if let Some(root) = explicit {
-        return Ok(root);
-    }
-    for var in ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"] {
-        if let Ok(root) = std::env::var(var)
-            && Path::new(&root)
-                .join("include/hip/hip_runtime_api.h")
-                .is_file()
-        {
-            return Ok(PathBuf::from(root));
-        }
-    }
-
-    let mut best: Option<(u32, u32, u32, PathBuf)> = None;
-    let opt_root = Path::new("/opt/rocm");
-    let mut candidates = vec![opt_root.to_path_buf()];
-    if let Ok(entries) = std::fs::read_dir(opt_root) {
-        for entry in entries.flatten() {
-            let name = entry.file_name();
-            let Some(name) = name.to_str() else { continue };
-            if name.starts_with("core-") && entry.path().is_dir() {
-                candidates.push(entry.path());
-            }
-        }
-    }
-    if let Ok(entries) = std::fs::read_dir("/opt") {
-        for entry in entries.flatten() {
-            let name = entry.file_name();
-            let Some(name) = name.to_str() else { continue };
-            if name.starts_with("rocm-") || name.starts_with("rocm.") {
-                candidates.push(entry.path());
-            }
-        }
-    }
-
-    for candidate in candidates {
-        if !candidate.join("include/hip/hip_runtime_api.h").is_file() {
-            continue;
-        }
-        let Ok(version) = read_hip_version(&candidate.join("include")) else {
-            continue;
-        };
-        let parsed = parse_version(&version).unwrap_or((0, 0, 0));
-        if best
-            .as_ref()
-            .is_none_or(|(major, minor, patch, _)| parsed > (*major, *minor, *patch))
-        {
-            best = Some((parsed.0, parsed.1, parsed.2, candidate));
-        }
-    }
-
-    best.map(|(_, _, _, path)| path).with_context(|| {
-        "no ROCm installation found; pass --rocm-root or set HIPRC_ROCM_ROOT".to_string()
-    })
-}
-
-fn read_hip_version(include_dir: &Path) -> Result<String> {
-    let header = include_dir.join("hip/hip_version.h");
-    let content = std::fs::read_to_string(&header)
-        .with_context(|| format!("failed to read {}", header.display()))?;
-    let major = parse_define(&content, "HIP_VERSION_MAJOR").unwrap_or(0);
-    let minor = parse_define(&content, "HIP_VERSION_MINOR").unwrap_or(0);
-    let patch = parse_define(&content, "HIP_VERSION_PATCH").unwrap_or(0);
-    Ok(format!("{major}.{minor}.{patch}"))
-}
-
-fn parse_define(content: &str, name: &str) -> Option<u32> {
-    for line in content.lines().map(str::trim) {
-        if let Some(value) = line.strip_prefix("#define").map(str::trim)
-            && let Some(value) = value.strip_prefix(name).map(str::trim)
-            && let Ok(value) = value.parse()
-        {
-            return Some(value);
-        }
-    }
-    None
-}
-
-fn parse_version(text: &str) -> Option<(u32, u32, u32)> {
-    let mut parts = text.split('.');
-    let major = parts.next()?.parse().ok()?;
-    let minor = parts.next()?.parse().ok()?;
-    let patch = parts.next().unwrap_or("0").parse().ok()?;
-    Some((major, minor, patch))
 }

@@ -12,9 +12,6 @@ pub struct ModuleConfig {
     pub logical_lib: &'static str,
     /// SONAME candidates, most specific first.
     pub sonames: &'static [&'static str],
-    /// Shared library inspected for ELF symbol versions. `None` means the
-    /// library does not version its symbols, and functions are ungated.
-    pub elf_gate_lib: Option<&'static str>,
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -27,7 +24,6 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &["^hip_impl_.*"],
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
-        elf_gate_lib: Some("libamdhip64.so.7"),
     },
     ModuleConfig {
         name: "hiprtc",
@@ -38,7 +34,6 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
-        elf_gate_lib: None,
     },
     ModuleConfig {
         name: "hipblas",
@@ -49,7 +44,6 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so"],
-        elf_gate_lib: None,
     },
     ModuleConfig {
         name: "hipblaslt",
@@ -60,7 +54,6 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so"],
-        elf_gate_lib: None,
     },
     ModuleConfig {
         name: "hiprand",
@@ -71,6 +64,5 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
-        elf_gate_lib: None,
     },
 ];

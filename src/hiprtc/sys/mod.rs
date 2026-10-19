@@ -2,8 +2,10 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#[doc = r" ROCm version these bindings were generated from."]
+#[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "7.14.60850";
+#[doc = r" ROCm header snapshots these bindings were generated from."]
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.60850";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hip/hiprtc.h";
 #[cfg(feature = "dynamic-loading")]
@@ -120,6 +122,41 @@ pub unsafe fn hiprtcAddNameExpression(
         unsafe { hiprtcAddNameExpression(prog, name_expression) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hiprtcCompileProgram(
+    prog: hiprtcProgram,
+    numOptions: ::std::os::raw::c_int,
+    options: *mut *const ::std::os::raw::c_char,
+) -> hiprtcResult {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hiprtcProgram,
+            ::std::os::raw::c_int,
+            *mut *const ::std::os::raw::c_char,
+        ) -> hiprtcResult;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hiprtcCompileProgram") });
+        unsafe { _f(prog, numOptions, options) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hiprtcCompileProgram(
+                prog: hiprtcProgram,
+                numOptions: ::std::os::raw::c_int,
+                options: *mut *const ::std::os::raw::c_char,
+            ) -> hiprtcResult;
+        }
+        unsafe { hiprtcCompileProgram(prog, numOptions, options) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hiprtcCompileProgram(
     prog: hiprtcProgram,
     numOptions: ::std::os::raw::c_int,
@@ -148,6 +185,50 @@ pub unsafe fn hiprtcCompileProgram(
         unsafe { hiprtcCompileProgram(prog, numOptions, options) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hiprtcCreateProgram(
+    prog: *mut hiprtcProgram,
+    src: *const ::std::os::raw::c_char,
+    name: *const ::std::os::raw::c_char,
+    numHeaders: ::std::os::raw::c_int,
+    headers: *mut *const ::std::os::raw::c_char,
+    includeNames: *mut *const ::std::os::raw::c_char,
+) -> hiprtcResult {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            *mut hiprtcProgram,
+            *const ::std::os::raw::c_char,
+            *const ::std::os::raw::c_char,
+            ::std::os::raw::c_int,
+            *mut *const ::std::os::raw::c_char,
+            *mut *const ::std::os::raw::c_char,
+        ) -> hiprtcResult;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hiprtcCreateProgram") });
+        unsafe { _f(prog, src, name, numHeaders, headers, includeNames) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hiprtcCreateProgram(
+                prog: *mut hiprtcProgram,
+                src: *const ::std::os::raw::c_char,
+                name: *const ::std::os::raw::c_char,
+                numHeaders: ::std::os::raw::c_int,
+                headers: *mut *const ::std::os::raw::c_char,
+                includeNames: *mut *const ::std::os::raw::c_char,
+            ) -> hiprtcResult;
+        }
+        unsafe { hiprtcCreateProgram(prog, src, name, numHeaders, headers, includeNames) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hiprtcCreateProgram(
     prog: *mut hiprtcProgram,
     src: *const ::std::os::raw::c_char,

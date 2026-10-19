@@ -700,6 +700,7 @@ pub mod library {
 pub mod kernel {
     use super::*;
 
+    #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
     pub unsafe fn get_function(kernel: sys::hipKernel_t) -> HipResult<sys::hipFunction_t> {
         let mut function = std::ptr::null_mut();
         unsafe { sys::hipKernelGetFunction(&mut function, kernel) }.result()?;
@@ -717,6 +718,7 @@ pub mod kernel {
             .into_owned())
     }
 
+    #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
     pub unsafe fn get_attribute(
         kernel: sys::hipKernel_t,
         attribute: sys::hipFunction_attribute,
@@ -727,6 +729,7 @@ pub mod kernel {
         Ok(value)
     }
 
+    #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
     pub unsafe fn set_attribute(
         kernel: sys::hipKernel_t,
         attribute: sys::hipFunction_attribute,

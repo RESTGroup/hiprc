@@ -9,6 +9,64 @@ use crate::hip::result::HipError;
 use core::ffi::{CStr, c_int, c_void};
 use core::mem::MaybeUninit;
 
+/// ROCm 6.4 declared `hipblasGemmEx` with the legacy data-type enum.
+#[cfg(feature = "rocm-06040")]
+fn legacy_data_type(value: sys::hipDataType) -> sys::hipblasDatatype_t {
+    use sys::hipDataType as Data;
+    use sys::hipblasDatatype_t as Legacy;
+    match value {
+        Data::HIP_R_16F => Legacy::HIPBLAS_R_16F,
+        Data::HIP_R_32F => Legacy::HIPBLAS_R_32F,
+        Data::HIP_R_64F => Legacy::HIPBLAS_R_64F,
+        Data::HIP_C_16F => Legacy::HIPBLAS_C_16F,
+        Data::HIP_C_32F => Legacy::HIPBLAS_C_32F,
+        Data::HIP_C_64F => Legacy::HIPBLAS_C_64F,
+        Data::HIP_R_8I => Legacy::HIPBLAS_R_8I,
+        Data::HIP_R_8U => Legacy::HIPBLAS_R_8U,
+        Data::HIP_R_32I => Legacy::HIPBLAS_R_32I,
+        Data::HIP_R_32U => Legacy::HIPBLAS_R_32U,
+        Data::HIP_C_8I => Legacy::HIPBLAS_C_8I,
+        Data::HIP_C_8U => Legacy::HIPBLAS_C_8U,
+        Data::HIP_C_32I => Legacy::HIPBLAS_C_32I,
+        Data::HIP_C_32U => Legacy::HIPBLAS_C_32U,
+        Data::HIP_R_16BF => Legacy::HIPBLAS_R_16B,
+        Data::HIP_C_16BF => Legacy::HIPBLAS_C_16B,
+        _ => Legacy::HIPBLAS_DATATYPE_INVALID,
+    }
+}
+
+#[cfg(feature = "rocm-06040")]
+fn legacy_compute_type(value: sys::hipblasComputeType_t) -> sys::hipblasDatatype_t {
+    use sys::hipblasComputeType_t as Compute;
+    use sys::hipblasDatatype_t as Legacy;
+    match value {
+        Compute::HIPBLAS_COMPUTE_16F | Compute::HIPBLAS_COMPUTE_16F_PEDANTIC => {
+            Legacy::HIPBLAS_R_16F
+        }
+        Compute::HIPBLAS_COMPUTE_32F
+        | Compute::HIPBLAS_COMPUTE_32F_PEDANTIC
+        | Compute::HIPBLAS_COMPUTE_32F_FAST_16F
+        | Compute::HIPBLAS_COMPUTE_32F_FAST_16BF
+        | Compute::HIPBLAS_COMPUTE_32F_FAST_TF32 => Legacy::HIPBLAS_R_32F,
+        Compute::HIPBLAS_COMPUTE_64F | Compute::HIPBLAS_COMPUTE_64F_PEDANTIC => {
+            Legacy::HIPBLAS_R_64F
+        }
+        Compute::HIPBLAS_COMPUTE_32I | Compute::HIPBLAS_COMPUTE_32I_PEDANTIC => {
+            Legacy::HIPBLAS_R_32I
+        }
+    }
+}
+
+#[cfg(not(feature = "rocm-06040"))]
+fn legacy_data_type(value: sys::hipDataType) -> sys::hipDataType {
+    value
+}
+
+#[cfg(not(feature = "rocm-06040"))]
+fn legacy_compute_type(value: sys::hipblasComputeType_t) -> sys::hipblasComputeType_t {
+    value
+}
+
 /// Result type for hipBLAS calls.
 pub type HipblasResult<T> = Result<T, HipblasError>;
 
@@ -457,16 +515,16 @@ pub unsafe fn gemm_ex(
             k,
             alpha,
             a,
-            a_type,
+            legacy_data_type(a_type),
             lda,
             b,
-            b_type,
+            legacy_data_type(b_type),
             ldb,
             beta,
             c,
-            c_type,
+            legacy_data_type(c_type),
             ldc,
-            compute_type,
+            legacy_compute_type(compute_type),
             algo,
         )
         .result()
@@ -516,20 +574,20 @@ pub unsafe fn gemm_strided_batched_ex(
             k,
             alpha,
             a,
-            a_type,
+            legacy_data_type(a_type),
             lda,
             stride_a,
             b,
-            b_type,
+            legacy_data_type(b_type),
             ldb,
             stride_b,
             beta,
             c,
-            c_type,
+            legacy_data_type(c_type),
             ldc,
             stride_c,
             batch_size,
-            compute_type,
+            legacy_compute_type(compute_type),
             algo,
         )
         .result()

@@ -247,6 +247,7 @@ impl MatmulDesc {
             }
 
             if let Some(stride_bias) = stride_bias {
+                #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
                 unsafe {
                     result::set_matmul_desc_attribute(
                         self.handle,
@@ -254,6 +255,13 @@ impl MatmulDesc {
                         (&stride_bias as *const i64).cast(),
                         size_of::<i64>(),
                     )?;
+                }
+                #[cfg(not(any(feature = "rocm-07140", feature = "rocm-10000")))]
+                {
+                    let _ = stride_bias;
+                    return Err(HipblasLtError(
+                        sys::hipblasStatus_t::HIPBLAS_STATUS_NOT_SUPPORTED,
+                    ));
                 }
             }
             epilogue

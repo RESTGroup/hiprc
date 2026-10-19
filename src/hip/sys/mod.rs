@@ -2,8 +2,10 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#[doc = r" ROCm version these bindings were generated from."]
+#[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "7.14.60850";
+#[doc = r" ROCm header snapshots these bindings were generated from."]
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.60850";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hip/hip_runtime_api.h";
 #[cfg(feature = "dynamic-loading")]
@@ -34,7 +36,19 @@ pub struct HIP_ARRAY_DESCRIPTOR {
     pub Format: hipArray_Format,
     pub NumChannels: ::std::os::raw::c_uint,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub type HIP_LAUNCH_CONFIG = HIP_LAUNCH_CONFIG_st;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct HIP_LAUNCH_CONFIG_st {
@@ -75,6 +89,17 @@ pub struct HIP_MEMCPY3D {
     pub WidthInBytes: usize,
     pub Height: usize,
     pub Depth: usize,
+}
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct HIP_MEMSET_NODE_PARAMS {
+    pub dst: hipDeviceptr_t,
+    pub pitch: usize,
+    pub value: ::std::os::raw::c_uint,
+    pub elementSize: ::std::os::raw::c_uint,
+    pub width: usize,
+    pub height: usize,
 }
 pub type HIP_RESOURCE_DESC = HIP_RESOURCE_DESC_st;
 #[repr(C)]
@@ -318,6 +343,7 @@ pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_2 {
 pub union hipArrayMapInfo__bindgen_ty_3 {
     pub memHandle: hipMemGenericAllocationHandle_t,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipArrayMemoryRequirements {
@@ -376,6 +402,7 @@ pub enum hipChannelFormatKind {
 pub struct hipChildGraphNodeParams {
     pub graph: hipGraph_t,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipClusterSchedulingPolicy {
@@ -394,8 +421,11 @@ pub enum hipComputeMode {
 pub const hipCooperativeLaunchMultiDeviceNoPostSync: u32 = 2;
 pub const hipCooperativeLaunchMultiDeviceNoPreSync: u32 = 1;
 pub type hipCtx_t = *mut ihipCtx_t;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipDevResource = hipDevResource_st;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipDevResourceDesc_t = *mut ihipDevResourceDesc_t;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevResourceType {
@@ -404,6 +434,7 @@ pub enum hipDevResourceType {
     hipDevResourceTypeWorkqueueConfig = 1000,
     hipDevResourceTypeWorkqueue = 10000,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipDevResource_st {
@@ -412,6 +443,7 @@ pub struct hipDevResource_st {
     pub __bindgen_anon_1: hipDevResource_st__bindgen_ty_1,
     pub nextResource: *mut hipDevResource_st,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipDevResource_st__bindgen_ty_1 {
@@ -420,6 +452,7 @@ pub union hipDevResource_st__bindgen_ty_1 {
     pub wq: hipDevWorkqueueResource,
     pub _oversize: [::std::os::raw::c_uchar; 40usize],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevSmResource {
@@ -428,7 +461,9 @@ pub struct hipDevSmResource {
     pub smCoscheduledAlignment: ::std::os::raw::c_uint,
     pub flags: ::std::os::raw::c_uint,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipDevSmResourceGroupParams = hipDevSmResourceGroupParams_st;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevSmResourceGroupParams_st {
@@ -438,18 +473,21 @@ pub struct hipDevSmResourceGroupParams_st {
     pub flags: ::std::os::raw::c_uint,
     pub reserved: [::std::os::raw::c_uint; 12usize],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevSmResourceGroup_flags {
     hipDevSmResourceGroupDefault = 0,
     hipDevSmResourceGroupBackfill = 1,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevSmResourceSplitByCount_flags {
     hipDevSmResourceSplitIgnoreSmCoscheduling = 1,
     hipDevSmResourceSplitMaxPotentialClusterSize = 2,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevWorkqueueConfigResource {
@@ -457,12 +495,14 @@ pub struct hipDevWorkqueueConfigResource {
     pub wqConcurrencyLimit: ::std::os::raw::c_uint,
     pub sharingScope: hipDevWorkqueueConfigScope,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevWorkqueueConfigScope {
     hipDevWorkqueueConfigScopeDeviceCtx = 0,
     hipDevWorkqueueConfigScopeGreenCtxBalanced = 1,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevWorkqueueResource {
@@ -475,6 +515,367 @@ pub struct hipDeviceArch_t {
     pub _bitfield_1: __BindgenBitfieldUnit<[u8; 3usize]>,
     pub __bindgen_padding_0: u8,
 }
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDeviceAttribute_t {
+    hipDeviceAttributeCudaCompatibleBegin = 0,
+    hipDeviceAttributeAccessPolicyMaxWindowSize = 1,
+    hipDeviceAttributeAsyncEngineCount = 2,
+    hipDeviceAttributeCanMapHostMemory = 3,
+    hipDeviceAttributeCanUseHostPointerForRegisteredMem = 4,
+    hipDeviceAttributeClockRate = 5,
+    hipDeviceAttributeComputeMode = 6,
+    hipDeviceAttributeComputePreemptionSupported = 7,
+    hipDeviceAttributeConcurrentKernels = 8,
+    hipDeviceAttributeConcurrentManagedAccess = 9,
+    hipDeviceAttributeCooperativeLaunch = 10,
+    hipDeviceAttributeCooperativeMultiDeviceLaunch = 11,
+    hipDeviceAttributeDeviceOverlap = 12,
+    hipDeviceAttributeDirectManagedMemAccessFromHost = 13,
+    hipDeviceAttributeGlobalL1CacheSupported = 14,
+    hipDeviceAttributeHostNativeAtomicSupported = 15,
+    hipDeviceAttributeIntegrated = 16,
+    hipDeviceAttributeIsMultiGpuBoard = 17,
+    hipDeviceAttributeKernelExecTimeout = 18,
+    hipDeviceAttributeL2CacheSize = 19,
+    hipDeviceAttributeLocalL1CacheSupported = 20,
+    hipDeviceAttributeLuid = 21,
+    hipDeviceAttributeLuidDeviceNodeMask = 22,
+    hipDeviceAttributeComputeCapabilityMajor = 23,
+    hipDeviceAttributeManagedMemory = 24,
+    hipDeviceAttributeMaxBlocksPerMultiProcessor = 25,
+    hipDeviceAttributeMaxBlockDimX = 26,
+    hipDeviceAttributeMaxBlockDimY = 27,
+    hipDeviceAttributeMaxBlockDimZ = 28,
+    hipDeviceAttributeMaxGridDimX = 29,
+    hipDeviceAttributeMaxGridDimY = 30,
+    hipDeviceAttributeMaxGridDimZ = 31,
+    hipDeviceAttributeMaxSurface1D = 32,
+    hipDeviceAttributeMaxSurface1DLayered = 33,
+    hipDeviceAttributeMaxSurface2D = 34,
+    hipDeviceAttributeMaxSurface2DLayered = 35,
+    hipDeviceAttributeMaxSurface3D = 36,
+    hipDeviceAttributeMaxSurfaceCubemap = 37,
+    hipDeviceAttributeMaxSurfaceCubemapLayered = 38,
+    hipDeviceAttributeMaxTexture1DWidth = 39,
+    hipDeviceAttributeMaxTexture1DLayered = 40,
+    hipDeviceAttributeMaxTexture1DLinear = 41,
+    hipDeviceAttributeMaxTexture1DMipmap = 42,
+    hipDeviceAttributeMaxTexture2DWidth = 43,
+    hipDeviceAttributeMaxTexture2DHeight = 44,
+    hipDeviceAttributeMaxTexture2DGather = 45,
+    hipDeviceAttributeMaxTexture2DLayered = 46,
+    hipDeviceAttributeMaxTexture2DLinear = 47,
+    hipDeviceAttributeMaxTexture2DMipmap = 48,
+    hipDeviceAttributeMaxTexture3DWidth = 49,
+    hipDeviceAttributeMaxTexture3DHeight = 50,
+    hipDeviceAttributeMaxTexture3DDepth = 51,
+    hipDeviceAttributeMaxTexture3DAlt = 52,
+    hipDeviceAttributeMaxTextureCubemap = 53,
+    hipDeviceAttributeMaxTextureCubemapLayered = 54,
+    hipDeviceAttributeMaxThreadsDim = 55,
+    hipDeviceAttributeMaxThreadsPerBlock = 56,
+    hipDeviceAttributeMaxThreadsPerMultiProcessor = 57,
+    hipDeviceAttributeMaxPitch = 58,
+    hipDeviceAttributeMemoryBusWidth = 59,
+    hipDeviceAttributeMemoryClockRate = 60,
+    hipDeviceAttributeComputeCapabilityMinor = 61,
+    hipDeviceAttributeMultiGpuBoardGroupID = 62,
+    hipDeviceAttributeMultiprocessorCount = 63,
+    hipDeviceAttributeUnused1 = 64,
+    hipDeviceAttributePageableMemoryAccess = 65,
+    hipDeviceAttributePageableMemoryAccessUsesHostPageTables = 66,
+    hipDeviceAttributePciBusId = 67,
+    hipDeviceAttributePciDeviceId = 68,
+    hipDeviceAttributePciDomainID = 69,
+    hipDeviceAttributePersistingL2CacheMaxSize = 70,
+    hipDeviceAttributeMaxRegistersPerBlock = 71,
+    hipDeviceAttributeMaxRegistersPerMultiprocessor = 72,
+    hipDeviceAttributeReservedSharedMemPerBlock = 73,
+    hipDeviceAttributeMaxSharedMemoryPerBlock = 74,
+    hipDeviceAttributeSharedMemPerBlockOptin = 75,
+    hipDeviceAttributeSharedMemPerMultiprocessor = 76,
+    hipDeviceAttributeSingleToDoublePrecisionPerfRatio = 77,
+    hipDeviceAttributeStreamPrioritiesSupported = 78,
+    hipDeviceAttributeSurfaceAlignment = 79,
+    hipDeviceAttributeTccDriver = 80,
+    hipDeviceAttributeTextureAlignment = 81,
+    hipDeviceAttributeTexturePitchAlignment = 82,
+    hipDeviceAttributeTotalConstantMemory = 83,
+    hipDeviceAttributeTotalGlobalMem = 84,
+    hipDeviceAttributeUnifiedAddressing = 85,
+    hipDeviceAttributeUnused2 = 86,
+    hipDeviceAttributeWarpSize = 87,
+    hipDeviceAttributeMemoryPoolsSupported = 88,
+    hipDeviceAttributeVirtualMemoryManagementSupported = 89,
+    hipDeviceAttributeHostRegisterSupported = 90,
+    hipDeviceAttributeMemoryPoolSupportedHandleTypes = 91,
+    hipDeviceAttributeCudaCompatibleEnd = 9999,
+    hipDeviceAttributeAmdSpecificBegin = 10000,
+    hipDeviceAttributeUnused3 = 10001,
+    hipDeviceAttributeMaxSharedMemoryPerMultiprocessor = 10002,
+    hipDeviceAttributeUnused4 = 10003,
+    hipDeviceAttributeUnused5 = 10004,
+    hipDeviceAttributeHdpMemFlushCntl = 10005,
+    hipDeviceAttributeHdpRegFlushCntl = 10006,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedFunc = 10007,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedGridDim = 10008,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedBlockDim = 10009,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedSharedMem = 10010,
+    hipDeviceAttributeIsLargeBar = 10011,
+    hipDeviceAttributeAsicRevision = 10012,
+    hipDeviceAttributeCanUseStreamWaitValue = 10013,
+    hipDeviceAttributeImageSupport = 10014,
+    hipDeviceAttributePhysicalMultiProcessorCount = 10015,
+    hipDeviceAttributeFineGrainSupport = 10016,
+    hipDeviceAttributeWallClockRate = 10017,
+    hipDeviceAttributeAmdSpecificEnd = 19999,
+    hipDeviceAttributeVendorSpecificBegin = 20000,
+}
+#[cfg(any(feature = "rocm-07000"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDeviceAttribute_t {
+    hipDeviceAttributeCudaCompatibleBegin = 0,
+    hipDeviceAttributeAccessPolicyMaxWindowSize = 1,
+    hipDeviceAttributeAsyncEngineCount = 2,
+    hipDeviceAttributeCanMapHostMemory = 3,
+    hipDeviceAttributeCanUseHostPointerForRegisteredMem = 4,
+    hipDeviceAttributeClockRate = 5,
+    hipDeviceAttributeComputeMode = 6,
+    hipDeviceAttributeComputePreemptionSupported = 7,
+    hipDeviceAttributeConcurrentKernels = 8,
+    hipDeviceAttributeConcurrentManagedAccess = 9,
+    hipDeviceAttributeCooperativeLaunch = 10,
+    hipDeviceAttributeCooperativeMultiDeviceLaunch = 11,
+    hipDeviceAttributeDeviceOverlap = 12,
+    hipDeviceAttributeDirectManagedMemAccessFromHost = 13,
+    hipDeviceAttributeGlobalL1CacheSupported = 14,
+    hipDeviceAttributeHostNativeAtomicSupported = 15,
+    hipDeviceAttributeIntegrated = 16,
+    hipDeviceAttributeIsMultiGpuBoard = 17,
+    hipDeviceAttributeKernelExecTimeout = 18,
+    hipDeviceAttributeL2CacheSize = 19,
+    hipDeviceAttributeLocalL1CacheSupported = 20,
+    hipDeviceAttributeLuid = 21,
+    hipDeviceAttributeLuidDeviceNodeMask = 22,
+    hipDeviceAttributeComputeCapabilityMajor = 23,
+    hipDeviceAttributeManagedMemory = 24,
+    hipDeviceAttributeMaxBlocksPerMultiProcessor = 25,
+    hipDeviceAttributeMaxBlockDimX = 26,
+    hipDeviceAttributeMaxBlockDimY = 27,
+    hipDeviceAttributeMaxBlockDimZ = 28,
+    hipDeviceAttributeMaxGridDimX = 29,
+    hipDeviceAttributeMaxGridDimY = 30,
+    hipDeviceAttributeMaxGridDimZ = 31,
+    hipDeviceAttributeMaxSurface1D = 32,
+    hipDeviceAttributeMaxSurface1DLayered = 33,
+    hipDeviceAttributeMaxSurface2D = 34,
+    hipDeviceAttributeMaxSurface2DLayered = 35,
+    hipDeviceAttributeMaxSurface3D = 36,
+    hipDeviceAttributeMaxSurfaceCubemap = 37,
+    hipDeviceAttributeMaxSurfaceCubemapLayered = 38,
+    hipDeviceAttributeMaxTexture1DWidth = 39,
+    hipDeviceAttributeMaxTexture1DLayered = 40,
+    hipDeviceAttributeMaxTexture1DLinear = 41,
+    hipDeviceAttributeMaxTexture1DMipmap = 42,
+    hipDeviceAttributeMaxTexture2DWidth = 43,
+    hipDeviceAttributeMaxTexture2DHeight = 44,
+    hipDeviceAttributeMaxTexture2DGather = 45,
+    hipDeviceAttributeMaxTexture2DLayered = 46,
+    hipDeviceAttributeMaxTexture2DLinear = 47,
+    hipDeviceAttributeMaxTexture2DMipmap = 48,
+    hipDeviceAttributeMaxTexture3DWidth = 49,
+    hipDeviceAttributeMaxTexture3DHeight = 50,
+    hipDeviceAttributeMaxTexture3DDepth = 51,
+    hipDeviceAttributeMaxTexture3DAlt = 52,
+    hipDeviceAttributeMaxTextureCubemap = 53,
+    hipDeviceAttributeMaxTextureCubemapLayered = 54,
+    hipDeviceAttributeMaxThreadsDim = 55,
+    hipDeviceAttributeMaxThreadsPerBlock = 56,
+    hipDeviceAttributeMaxThreadsPerMultiProcessor = 57,
+    hipDeviceAttributeMaxPitch = 58,
+    hipDeviceAttributeMemoryBusWidth = 59,
+    hipDeviceAttributeMemoryClockRate = 60,
+    hipDeviceAttributeComputeCapabilityMinor = 61,
+    hipDeviceAttributeMultiGpuBoardGroupID = 62,
+    hipDeviceAttributeMultiprocessorCount = 63,
+    hipDeviceAttributeUnused1 = 64,
+    hipDeviceAttributePageableMemoryAccess = 65,
+    hipDeviceAttributePageableMemoryAccessUsesHostPageTables = 66,
+    hipDeviceAttributePciBusId = 67,
+    hipDeviceAttributePciDeviceId = 68,
+    hipDeviceAttributePciDomainId = 69,
+    hipDeviceAttributePersistingL2CacheMaxSize = 70,
+    hipDeviceAttributeMaxRegistersPerBlock = 71,
+    hipDeviceAttributeMaxRegistersPerMultiprocessor = 72,
+    hipDeviceAttributeReservedSharedMemPerBlock = 73,
+    hipDeviceAttributeMaxSharedMemoryPerBlock = 74,
+    hipDeviceAttributeSharedMemPerBlockOptin = 75,
+    hipDeviceAttributeSharedMemPerMultiprocessor = 76,
+    hipDeviceAttributeSingleToDoublePrecisionPerfRatio = 77,
+    hipDeviceAttributeStreamPrioritiesSupported = 78,
+    hipDeviceAttributeSurfaceAlignment = 79,
+    hipDeviceAttributeTccDriver = 80,
+    hipDeviceAttributeTextureAlignment = 81,
+    hipDeviceAttributeTexturePitchAlignment = 82,
+    hipDeviceAttributeTotalConstantMemory = 83,
+    hipDeviceAttributeTotalGlobalMem = 84,
+    hipDeviceAttributeUnifiedAddressing = 85,
+    hipDeviceAttributeUnused2 = 86,
+    hipDeviceAttributeWarpSize = 87,
+    hipDeviceAttributeMemoryPoolsSupported = 88,
+    hipDeviceAttributeVirtualMemoryManagementSupported = 89,
+    hipDeviceAttributeHostRegisterSupported = 90,
+    hipDeviceAttributeMemoryPoolSupportedHandleTypes = 91,
+    hipDeviceAttributeCudaCompatibleEnd = 9999,
+    hipDeviceAttributeAmdSpecificBegin = 10000,
+    hipDeviceAttributeUnused3 = 10001,
+    hipDeviceAttributeMaxSharedMemoryPerMultiprocessor = 10002,
+    hipDeviceAttributeUnused4 = 10003,
+    hipDeviceAttributeUnused5 = 10004,
+    hipDeviceAttributeHdpMemFlushCntl = 10005,
+    hipDeviceAttributeHdpRegFlushCntl = 10006,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedFunc = 10007,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedGridDim = 10008,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedBlockDim = 10009,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedSharedMem = 10010,
+    hipDeviceAttributeIsLargeBar = 10011,
+    hipDeviceAttributeAsicRevision = 10012,
+    hipDeviceAttributeCanUseStreamWaitValue = 10013,
+    hipDeviceAttributeImageSupport = 10014,
+    hipDeviceAttributePhysicalMultiProcessorCount = 10015,
+    hipDeviceAttributeFineGrainSupport = 10016,
+    hipDeviceAttributeWallClockRate = 10017,
+    hipDeviceAttributeNumberOfXccs = 10018,
+    hipDeviceAttributePciChipId = 10019,
+    hipDeviceAttributeAmdSpecificEnd = 19999,
+    hipDeviceAttributeVendorSpecificBegin = 20000,
+}
+#[cfg(any(feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDeviceAttribute_t {
+    hipDeviceAttributeCudaCompatibleBegin = 0,
+    hipDeviceAttributeAccessPolicyMaxWindowSize = 1,
+    hipDeviceAttributeAsyncEngineCount = 2,
+    hipDeviceAttributeCanMapHostMemory = 3,
+    hipDeviceAttributeCanUseHostPointerForRegisteredMem = 4,
+    hipDeviceAttributeClockRate = 5,
+    hipDeviceAttributeComputeMode = 6,
+    hipDeviceAttributeComputePreemptionSupported = 7,
+    hipDeviceAttributeConcurrentKernels = 8,
+    hipDeviceAttributeConcurrentManagedAccess = 9,
+    hipDeviceAttributeCooperativeLaunch = 10,
+    hipDeviceAttributeCooperativeMultiDeviceLaunch = 11,
+    hipDeviceAttributeDeviceOverlap = 12,
+    hipDeviceAttributeDirectManagedMemAccessFromHost = 13,
+    hipDeviceAttributeGlobalL1CacheSupported = 14,
+    hipDeviceAttributeHostNativeAtomicSupported = 15,
+    hipDeviceAttributeIntegrated = 16,
+    hipDeviceAttributeIsMultiGpuBoard = 17,
+    hipDeviceAttributeKernelExecTimeout = 18,
+    hipDeviceAttributeL2CacheSize = 19,
+    hipDeviceAttributeLocalL1CacheSupported = 20,
+    hipDeviceAttributeLuid = 21,
+    hipDeviceAttributeLuidDeviceNodeMask = 22,
+    hipDeviceAttributeComputeCapabilityMajor = 23,
+    hipDeviceAttributeManagedMemory = 24,
+    hipDeviceAttributeMaxBlocksPerMultiProcessor = 25,
+    hipDeviceAttributeMaxBlockDimX = 26,
+    hipDeviceAttributeMaxBlockDimY = 27,
+    hipDeviceAttributeMaxBlockDimZ = 28,
+    hipDeviceAttributeMaxGridDimX = 29,
+    hipDeviceAttributeMaxGridDimY = 30,
+    hipDeviceAttributeMaxGridDimZ = 31,
+    hipDeviceAttributeMaxSurface1D = 32,
+    hipDeviceAttributeMaxSurface1DLayered = 33,
+    hipDeviceAttributeMaxSurface2D = 34,
+    hipDeviceAttributeMaxSurface2DLayered = 35,
+    hipDeviceAttributeMaxSurface3D = 36,
+    hipDeviceAttributeMaxSurfaceCubemap = 37,
+    hipDeviceAttributeMaxSurfaceCubemapLayered = 38,
+    hipDeviceAttributeMaxTexture1DWidth = 39,
+    hipDeviceAttributeMaxTexture1DLayered = 40,
+    hipDeviceAttributeMaxTexture1DLinear = 41,
+    hipDeviceAttributeMaxTexture1DMipmap = 42,
+    hipDeviceAttributeMaxTexture2DWidth = 43,
+    hipDeviceAttributeMaxTexture2DHeight = 44,
+    hipDeviceAttributeMaxTexture2DGather = 45,
+    hipDeviceAttributeMaxTexture2DLayered = 46,
+    hipDeviceAttributeMaxTexture2DLinear = 47,
+    hipDeviceAttributeMaxTexture2DMipmap = 48,
+    hipDeviceAttributeMaxTexture3DWidth = 49,
+    hipDeviceAttributeMaxTexture3DHeight = 50,
+    hipDeviceAttributeMaxTexture3DDepth = 51,
+    hipDeviceAttributeMaxTexture3DAlt = 52,
+    hipDeviceAttributeMaxTextureCubemap = 53,
+    hipDeviceAttributeMaxTextureCubemapLayered = 54,
+    hipDeviceAttributeMaxThreadsDim = 55,
+    hipDeviceAttributeMaxThreadsPerBlock = 56,
+    hipDeviceAttributeMaxThreadsPerMultiProcessor = 57,
+    hipDeviceAttributeMaxPitch = 58,
+    hipDeviceAttributeMemoryBusWidth = 59,
+    hipDeviceAttributeMemoryClockRate = 60,
+    hipDeviceAttributeComputeCapabilityMinor = 61,
+    hipDeviceAttributeMultiGpuBoardGroupID = 62,
+    hipDeviceAttributeMultiprocessorCount = 63,
+    hipDeviceAttributeUnused1 = 64,
+    hipDeviceAttributePageableMemoryAccess = 65,
+    hipDeviceAttributePageableMemoryAccessUsesHostPageTables = 66,
+    hipDeviceAttributePciBusId = 67,
+    hipDeviceAttributePciDeviceId = 68,
+    hipDeviceAttributePciDomainId = 69,
+    hipDeviceAttributePersistingL2CacheMaxSize = 70,
+    hipDeviceAttributeMaxRegistersPerBlock = 71,
+    hipDeviceAttributeMaxRegistersPerMultiprocessor = 72,
+    hipDeviceAttributeReservedSharedMemPerBlock = 73,
+    hipDeviceAttributeMaxSharedMemoryPerBlock = 74,
+    hipDeviceAttributeSharedMemPerBlockOptin = 75,
+    hipDeviceAttributeSharedMemPerMultiprocessor = 76,
+    hipDeviceAttributeSingleToDoublePrecisionPerfRatio = 77,
+    hipDeviceAttributeStreamPrioritiesSupported = 78,
+    hipDeviceAttributeSurfaceAlignment = 79,
+    hipDeviceAttributeTccDriver = 80,
+    hipDeviceAttributeTextureAlignment = 81,
+    hipDeviceAttributeTexturePitchAlignment = 82,
+    hipDeviceAttributeTotalConstantMemory = 83,
+    hipDeviceAttributeTotalGlobalMem = 84,
+    hipDeviceAttributeUnifiedAddressing = 85,
+    hipDeviceAttributeUnused2 = 86,
+    hipDeviceAttributeWarpSize = 87,
+    hipDeviceAttributeMemoryPoolsSupported = 88,
+    hipDeviceAttributeVirtualMemoryManagementSupported = 89,
+    hipDeviceAttributeHostRegisterSupported = 90,
+    hipDeviceAttributeMemoryPoolSupportedHandleTypes = 91,
+    hipDeviceAttributeHostNumaId = 92,
+    hipDeviceAttributeCudaCompatibleEnd = 9999,
+    hipDeviceAttributeAmdSpecificBegin = 10000,
+    hipDeviceAttributeUnused3 = 10001,
+    hipDeviceAttributeMaxSharedMemoryPerMultiprocessor = 10002,
+    hipDeviceAttributeUnused4 = 10003,
+    hipDeviceAttributeUnused5 = 10004,
+    hipDeviceAttributeHdpMemFlushCntl = 10005,
+    hipDeviceAttributeHdpRegFlushCntl = 10006,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedFunc = 10007,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedGridDim = 10008,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedBlockDim = 10009,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedSharedMem = 10010,
+    hipDeviceAttributeIsLargeBar = 10011,
+    hipDeviceAttributeAsicRevision = 10012,
+    hipDeviceAttributeCanUseStreamWaitValue = 10013,
+    hipDeviceAttributeImageSupport = 10014,
+    hipDeviceAttributePhysicalMultiProcessorCount = 10015,
+    hipDeviceAttributeFineGrainSupport = 10016,
+    hipDeviceAttributeWallClockRate = 10017,
+    hipDeviceAttributeNumberOfXccs = 10018,
+    hipDeviceAttributeMaxAvailableVgprsPerThread = 10019,
+    hipDeviceAttributePciChipId = 10020,
+    hipDeviceAttributeAmdSpecificEnd = 19999,
+    hipDeviceAttributeVendorSpecificBegin = 20000,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDeviceAttribute_t {
@@ -733,6 +1134,7 @@ pub const hipDeviceScheduleSpin: u32 = 1;
 pub const hipDeviceScheduleYield: u32 = 2;
 pub type hipDevice_t = ::std::os::raw::c_int;
 pub type hipDeviceptr_t = *mut ::std::os::raw::c_void;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDriverEntryPointQueryResult {
@@ -747,9 +1149,94 @@ pub enum hipDriverProcAddressQueryResult {
     HIP_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND = 1,
     HIP_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT = 2,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipEnableDefault: u32 = 0;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipEnableLegacyStream: u32 = 1;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipEnablePerThreadDefaultStream: u32 = 2;
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipError_t {
+    hipSuccess = 0,
+    hipErrorInvalidValue = 1,
+    hipErrorOutOfMemory = 2,
+    hipErrorNotInitialized = 3,
+    hipErrorDeinitialized = 4,
+    hipErrorProfilerDisabled = 5,
+    hipErrorProfilerNotInitialized = 6,
+    hipErrorProfilerAlreadyStarted = 7,
+    hipErrorProfilerAlreadyStopped = 8,
+    hipErrorInvalidConfiguration = 9,
+    hipErrorInvalidPitchValue = 12,
+    hipErrorInvalidSymbol = 13,
+    hipErrorInvalidDevicePointer = 17,
+    hipErrorInvalidMemcpyDirection = 21,
+    hipErrorInsufficientDriver = 35,
+    hipErrorMissingConfiguration = 52,
+    hipErrorPriorLaunchFailure = 53,
+    hipErrorInvalidDeviceFunction = 98,
+    hipErrorNoDevice = 100,
+    hipErrorInvalidDevice = 101,
+    hipErrorInvalidImage = 200,
+    hipErrorInvalidContext = 201,
+    hipErrorContextAlreadyCurrent = 202,
+    hipErrorMapFailed = 205,
+    hipErrorUnmapFailed = 206,
+    hipErrorArrayIsMapped = 207,
+    hipErrorAlreadyMapped = 208,
+    hipErrorNoBinaryForGpu = 209,
+    hipErrorAlreadyAcquired = 210,
+    hipErrorNotMapped = 211,
+    hipErrorNotMappedAsArray = 212,
+    hipErrorNotMappedAsPointer = 213,
+    hipErrorECCNotCorrectable = 214,
+    hipErrorUnsupportedLimit = 215,
+    hipErrorContextAlreadyInUse = 216,
+    hipErrorPeerAccessUnsupported = 217,
+    hipErrorInvalidKernelFile = 218,
+    hipErrorInvalidGraphicsContext = 219,
+    hipErrorInvalidSource = 300,
+    hipErrorFileNotFound = 301,
+    hipErrorSharedObjectSymbolNotFound = 302,
+    hipErrorSharedObjectInitFailed = 303,
+    hipErrorOperatingSystem = 304,
+    hipErrorInvalidHandle = 400,
+    hipErrorIllegalState = 401,
+    hipErrorNotFound = 500,
+    hipErrorNotReady = 600,
+    hipErrorIllegalAddress = 700,
+    hipErrorLaunchOutOfResources = 701,
+    hipErrorLaunchTimeOut = 702,
+    hipErrorPeerAccessAlreadyEnabled = 704,
+    hipErrorPeerAccessNotEnabled = 705,
+    hipErrorSetOnActiveProcess = 708,
+    hipErrorContextIsDestroyed = 709,
+    hipErrorAssert = 710,
+    hipErrorHostMemoryAlreadyRegistered = 712,
+    hipErrorHostMemoryNotRegistered = 713,
+    hipErrorLaunchFailure = 719,
+    hipErrorCooperativeLaunchTooLarge = 720,
+    hipErrorNotSupported = 801,
+    hipErrorStreamCaptureUnsupported = 900,
+    hipErrorStreamCaptureInvalidated = 901,
+    hipErrorStreamCaptureMerge = 902,
+    hipErrorStreamCaptureUnmatched = 903,
+    hipErrorStreamCaptureUnjoined = 904,
+    hipErrorStreamCaptureIsolation = 905,
+    hipErrorStreamCaptureImplicit = 906,
+    hipErrorCapturedEvent = 907,
+    hipErrorStreamCaptureWrongThread = 908,
+    hipErrorGraphExecUpdateFailure = 910,
+    hipErrorInvalidChannelDescriptor = 911,
+    hipErrorInvalidTexture = 912,
+    hipErrorUnknown = 999,
+    hipErrorRuntimeMemory = 1052,
+    hipErrorRuntimeOther = 1053,
+    hipErrorTbd = 1054,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipError_t {
@@ -856,8 +1343,10 @@ pub struct hipEventWaitNodeParams {
     pub event: hipEvent_t,
 }
 pub type hipEvent_t = *mut ihipEvent_t;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipExecutionCtx_t = *mut ihipExecutionCtx_t;
 pub const hipExtAnyOrderLaunch: u32 = 1;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipExtDynDataPrefetchConfig {
@@ -865,6 +1354,7 @@ pub struct hipExtDynDataPrefetchConfig {
     pub temporal: hipExtDynDataPrefetchTemporal,
     pub regions: [hipExtDynDataPrefetchRegion; 2usize],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipExtDynDataPrefetchRegion {
@@ -873,6 +1363,7 @@ pub struct hipExtDynDataPrefetchRegion {
     pub width: usize,
     pub height: usize,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipExtDynDataPrefetchTemporal {
@@ -880,8 +1371,16 @@ pub enum hipExtDynDataPrefetchTemporal {
     hipExtDynDataPrefetchTemporalHigh = 1,
 }
 pub const hipExtHostRegisterCoarseGrained: u32 = 8;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub const hipExtHostRegisterUncached: u32 = 2147483648;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipExtStreamWriteValueDecrement: u32 = 4097;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipExtStreamWriteValueIncrement: u32 = 4096;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -1068,6 +1567,15 @@ pub enum hipFlushGPUDirectRDMAWritesOptions {
     hipFlushGPUDirectRDMAWritesOptionHost = 1,
     hipFlushGPUDirectRDMAWritesOptionMemOps = 2,
 }
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipFuncAttribute {
+    hipFuncAttributeMaxDynamicSharedMemorySize = 8,
+    hipFuncAttributePreferredSharedMemoryCarveout = 9,
+    hipFuncAttributeMax = 10,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipFuncAttribute {
@@ -1118,6 +1626,23 @@ pub struct hipFunctionLaunchParams_t {
     pub hStream: hipStream_t,
     pub kernelParams: *mut *mut ::std::os::raw::c_void,
 }
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipFunction_attribute {
+    HIP_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK = 0,
+    HIP_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES = 1,
+    HIP_FUNC_ATTRIBUTE_CONST_SIZE_BYTES = 2,
+    HIP_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES = 3,
+    HIP_FUNC_ATTRIBUTE_NUM_REGS = 4,
+    HIP_FUNC_ATTRIBUTE_PTX_VERSION = 5,
+    HIP_FUNC_ATTRIBUTE_BINARY_VERSION = 6,
+    HIP_FUNC_ATTRIBUTE_CACHE_MODE_CA = 7,
+    HIP_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES = 8,
+    HIP_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT = 9,
+    HIP_FUNC_ATTRIBUTE_MAX = 10,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipFunction_attribute {
@@ -1294,6 +1819,12 @@ pub type hipGraphicsResource_t = *mut hipGraphicsResource;
 pub const hipHostAllocDefault: u32 = 0;
 pub const hipHostAllocMapped: u32 = 2;
 pub const hipHostAllocPortable: u32 = 1;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub const hipHostAllocUncached: u32 = 268435456;
 pub const hipHostAllocWriteCombined: u32 = 4;
 pub type hipHostFn_t =
@@ -1304,6 +1835,12 @@ pub const hipHostMallocMapped: u32 = 2;
 pub const hipHostMallocNonCoherent: u32 = 2147483648;
 pub const hipHostMallocNumaUser: u32 = 536870912;
 pub const hipHostMallocPortable: u32 = 1;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub const hipHostMallocUncached: u32 = 268435456;
 pub const hipHostMallocWriteCombined: u32 = 4;
 #[repr(C)]
@@ -1405,8 +1942,45 @@ pub struct hipKernelNodeParams {
     pub kernelParams: *mut *mut ::std::os::raw::c_void,
     pub sharedMemBytes: ::std::os::raw::c_uint,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipKernel_t = *mut ihipKernel_t;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub type hipLaunchAttribute = hipLaunchAttribute_st;
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipLaunchAttributeID {
+    hipLaunchAttributeAccessPolicyWindow = 1,
+    hipLaunchAttributeCooperative = 2,
+    hipLaunchAttributePriority = 8,
+}
+#[cfg(any(feature = "rocm-07000"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipLaunchAttributeID {
+    hipLaunchAttributeAccessPolicyWindow = 1,
+    hipLaunchAttributeCooperative = 2,
+    hipLaunchAttributePriority = 8,
+    hipLaunchAttributeMax = 9,
+}
+#[cfg(any(feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipLaunchAttributeID {
+    hipLaunchAttributeAccessPolicyWindow = 1,
+    hipLaunchAttributeCooperative = 2,
+    hipLaunchAttributeSynchronizationPolicy = 3,
+    hipLaunchAttributePriority = 8,
+    hipLaunchAttributeMemSyncDomainMap = 9,
+    hipLaunchAttributeMemSyncDomain = 10,
+    hipLaunchAttributeMax = 11,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipLaunchAttributeID {
@@ -1422,6 +1996,36 @@ pub enum hipLaunchAttributeID {
     hipLaunchAttributeExtDynDataPrefetch = 1024,
     hipLaunchAttributeMax = 1025,
 }
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union hipLaunchAttributeValue {
+    pub accessPolicyWindow: hipAccessPolicyWindow,
+    pub cooperative: ::std::os::raw::c_int,
+    pub priority: ::std::os::raw::c_int,
+}
+#[cfg(any(feature = "rocm-07000"))]
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union hipLaunchAttributeValue {
+    pub pad: [::std::os::raw::c_char; 64usize],
+    pub accessPolicyWindow: hipAccessPolicyWindow,
+    pub cooperative: ::std::os::raw::c_int,
+    pub priority: ::std::os::raw::c_int,
+}
+#[cfg(any(feature = "rocm-07200"))]
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union hipLaunchAttributeValue {
+    pub pad: [::std::os::raw::c_char; 64usize],
+    pub accessPolicyWindow: hipAccessPolicyWindow,
+    pub cooperative: ::std::os::raw::c_int,
+    pub priority: ::std::os::raw::c_int,
+    pub syncPolicy: hipSynchronizationPolicy,
+    pub memSyncDomainMap: hipLaunchMemSyncDomainMap,
+    pub memSyncDomain: hipLaunchMemSyncDomain,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipLaunchAttributeValue {
@@ -1436,6 +2040,7 @@ pub union hipLaunchAttributeValue {
     pub clusterSchedulingPolicyPreference: hipClusterSchedulingPolicy,
     pub dynDataPrefetch: *const hipExtDynDataPrefetchConfig,
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipLaunchAttributeValue__bindgen_ty_1 {
@@ -1443,6 +2048,12 @@ pub struct hipLaunchAttributeValue__bindgen_ty_1 {
     pub y: ::std::os::raw::c_uint,
     pub z: ::std::os::raw::c_uint,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipLaunchAttribute_st {
@@ -1450,12 +2061,24 @@ pub struct hipLaunchAttribute_st {
     pub pad: [::std::os::raw::c_char; 4usize],
     pub __bindgen_anon_1: hipLaunchAttribute_st__bindgen_ty_1,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipLaunchAttribute_st__bindgen_ty_1 {
     pub val: hipLaunchAttributeValue,
     pub value: hipLaunchAttributeValue,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipLaunchConfig_st {
@@ -1466,13 +2089,21 @@ pub struct hipLaunchConfig_st {
     pub attrs: *mut hipLaunchAttribute,
     pub numAttrs: ::std::os::raw::c_uint,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub type hipLaunchConfig_t = hipLaunchConfig_st;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipLaunchMemSyncDomain {
     hipLaunchMemSyncDomainDefault = 0,
     hipLaunchMemSyncDomainRemote = 1,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipLaunchMemSyncDomainMap {
@@ -1490,13 +2121,30 @@ pub struct hipLaunchParams_t {
     pub sharedMem: usize,
     pub stream: hipStream_t,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipLibraryOption_e {
     hipLibraryHostUniversalFunctionAndDataTable = 0,
     hipLibraryBinaryIsPreserved = 1,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipLibrary_t = *mut ihipLibrary_t;
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipLimit_t {
+    hipLimitStackSize = 0,
+    hipLimitPrintfFifoSize = 1,
+    hipLimitMallocHeapSize = 2,
+    hipLimitRange = 3,
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipLimit_t {
@@ -1538,6 +2186,16 @@ pub enum hipMemAllocationGranularity_flags {
     hipMemAllocationGranularityMinimum = 0,
     hipMemAllocationGranularityRecommended = 1,
 }
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipMemAllocationHandleType {
+    hipMemHandleTypeNone = 0,
+    hipMemHandleTypePosixFileDescriptor = 1,
+    hipMemHandleTypeWin32 = 2,
+    hipMemHandleTypeWin32Kmt = 4,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemAllocationHandleType {
@@ -1547,6 +2205,22 @@ pub enum hipMemAllocationHandleType {
     hipMemHandleTypeWin32Kmt = 4,
     hipMemHandleTypeFabric = 8,
 }
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct hipMemAllocationProp {
+    pub type_: hipMemAllocationType,
+    pub requestedHandleType: hipMemAllocationHandleType,
+    pub location: hipMemLocation,
+    pub win32HandleMetaData: *mut ::std::os::raw::c_void,
+    pub allocFlags: hipMemAllocationProp__bindgen_ty_1,
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipMemAllocationProp {
@@ -1556,12 +2230,32 @@ pub struct hipMemAllocationProp {
     pub win32HandleMetaData: *mut ::std::os::raw::c_void,
     pub allocFlags: hipMemAllocationProp__bindgen_ty_2,
 }
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct hipMemAllocationProp__bindgen_ty_1 {
+    pub compressionType: ::std::os::raw::c_uchar,
+    pub gpuDirectRDMACapable: ::std::os::raw::c_uchar,
+    pub usage: ::std::os::raw::c_ushort,
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipMemAllocationProp__bindgen_ty_1 {
     pub requestedHandleType: hipMemAllocationHandleType,
     pub requestedHandleTypes: hipMemAllocationHandleType,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemAllocationProp__bindgen_ty_2 {
@@ -1569,6 +2263,24 @@ pub struct hipMemAllocationProp__bindgen_ty_2 {
     pub gpuDirectRDMACapable: ::std::os::raw::c_uchar,
     pub usage: ::std::os::raw::c_ushort,
 }
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipMemAllocationType {
+    hipMemAllocationTypeInvalid = 0,
+    hipMemAllocationTypePinned = 1,
+    hipMemAllocationTypeMax = 2147483647,
+}
+#[cfg(any(feature = "rocm-07000", feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipMemAllocationType {
+    hipMemAllocationTypeInvalid = 0,
+    hipMemAllocationTypePinned = 1,
+    hipMemAllocationTypeUncached = 1073741824,
+    hipMemAllocationTypeMax = 2147483647,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemAllocationType {
@@ -1581,11 +2293,13 @@ pub enum hipMemAllocationType {
 pub const hipMemAttachGlobal: u32 = 1;
 pub const hipMemAttachHost: u32 = 2;
 pub const hipMemAttachSingle: u32 = 4;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemFabricHandle_st {
     pub data: [::std::os::raw::c_uchar; 64usize],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub type hipMemFabricHandle_t = hipMemFabricHandle_st;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -1604,6 +2318,14 @@ pub struct hipMemLocation {
     pub type_: hipMemLocationType,
     pub id: ::std::os::raw::c_int,
 }
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipMemLocationType {
+    hipMemLocationTypeInvalid = 0,
+    hipMemLocationTypeDevice = 1,
+}
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemLocationType {
@@ -1663,18 +2385,31 @@ pub enum hipMemRangeCoherencyMode {
     hipMemRangeCoherencyModeCoarseGrain = 1,
     hipMemRangeCoherencyModeIndeterminate = 2,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemRangeFlags {
     hipMemRangeFlagDmaBufMappingTypePcie = 1,
     hipMemRangeFlagsMax = 2147483647,
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemRangeHandleType {
     hipMemRangeHandleTypeDmaBufFd = 1,
     hipMemRangeHandleTypeMax = 2147483647,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipMemcpy3DBatchOp {
@@ -1684,12 +2419,14 @@ pub struct hipMemcpy3DBatchOp {
     pub srcAccessOrder: hipMemcpySrcAccessOrder,
     pub flags: ::std::os::raw::c_uint,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipMemcpy3DOperand {
     pub type_: hipMemcpy3DOperandType,
     pub op: hipMemcpy3DOperand__bindgen_ty_1,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemcpy3DOperandType {
@@ -1697,12 +2434,14 @@ pub enum hipMemcpy3DOperandType {
     hipMemcpyOperandTypeArray = 2,
     hipMemcpyOperandTypeMax = 2147483647,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipMemcpy3DOperand__bindgen_ty_1 {
     pub ptr: hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1,
     pub array: hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_2,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1 {
@@ -1711,6 +2450,7 @@ pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1 {
     pub layerHeight: usize,
     pub locHint: hipMemLocation,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_2 {
@@ -1729,6 +2469,7 @@ pub struct hipMemcpy3DParms {
     pub extent: hipExtent,
     pub kind: hipMemcpyKind,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemcpy3DPeerParms {
@@ -1742,6 +2483,7 @@ pub struct hipMemcpy3DPeerParms {
     pub dstDevice: ::std::os::raw::c_int,
     pub extent: hipExtent,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemcpyAttributes {
@@ -1750,6 +2492,14 @@ pub struct hipMemcpyAttributes {
     pub dstLocHint: hipMemLocation,
     pub flags: ::std::os::raw::c_uint,
 }
+#[cfg(any(feature = "rocm-07200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipMemcpyFlags {
+    hipMemcpyFlagDefault = 0,
+    hipMemcpyFlagPreferOverlapWithCompute = 1,
+}
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemcpyFlags {
@@ -1777,6 +2527,7 @@ pub struct hipMemcpyNodeParams {
     pub reserved: [::std::os::raw::c_int; 3usize],
     pub copyParams: hipMemcpy3DParms,
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemcpySrcAccessOrder {
@@ -1838,6 +2589,7 @@ pub type hipMipmappedArray_t = *mut hipMipmappedArray;
 pub type hipModule_t = *mut ihipModule_t;
 pub const hipOccupancyDefault: u32 = 0;
 pub const hipOccupancyDisableCachingOverride: u32 = 1;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipOffset3D {
@@ -2095,6 +2847,7 @@ pub const hipStreamWaitValueAnd: u32 = 2;
 pub const hipStreamWaitValueEq: u32 = 1;
 pub const hipStreamWaitValueGte: u32 = 0;
 pub const hipStreamWaitValueNor: u32 = 3;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const hipStreamWriteValueDefault: u32 = 0;
 pub type hipStream_t = *mut ihipStream_t;
 #[repr(u32)]
@@ -2105,6 +2858,7 @@ pub enum hipSurfaceBoundaryMode {
     hipBoundaryModeClamp = 2,
 }
 pub type hipSurfaceObject_t = *mut __hip_surface;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipSynchronizationPolicy {
@@ -2205,6 +2959,7 @@ pub type hipmipmappedArray = hipMipmappedArray_t;
 pub struct ihipCtx_t {
     _unused: [u8; 0],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipDevResourceDesc_t {
@@ -2215,6 +2970,7 @@ pub struct ihipDevResourceDesc_t {
 pub struct ihipEvent_t {
     _unused: [u8; 0],
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipExecutionCtx_t {
@@ -2225,11 +2981,13 @@ pub struct ihipExecutionCtx_t {
 pub struct ihipGraph {
     _unused: [u8; 0],
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipKernel_t {
     _unused: [u8; 0],
 }
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipLibrary_t {
@@ -2282,213 +3040,6 @@ pub struct textureReference {
     pub textureObject: hipTextureObject_t,
     pub numChannels: ::std::os::raw::c_int,
     pub format: hipArray_Format,
-}
-impl<Storage> __BindgenBitfieldUnit<Storage> {
-    #[inline]
-    pub const fn new(storage: Storage) -> Self {
-        Self { storage }
-    }
-}
-impl<Storage> __BindgenBitfieldUnit<Storage>
-where
-    Storage: AsRef<[u8]> + AsMut<[u8]>,
-{
-    #[inline]
-    fn extract_bit(byte: u8, index: usize) -> bool {
-        let bit_index = if cfg!(target_endian = "big") {
-            7 - (index % 8)
-        } else {
-            index % 8
-        };
-        let mask = 1 << bit_index;
-        byte & mask == mask
-    }
-    #[inline]
-    pub fn get_bit(&self, index: usize) -> bool {
-        debug_assert!(index / 8 < self.storage.as_ref().len());
-        let byte_index = index / 8;
-        let byte = self.storage.as_ref()[byte_index];
-        Self::extract_bit(byte, index)
-    }
-    #[inline]
-    pub unsafe fn raw_get_bit(this: *const Self, index: usize) -> bool {
-        debug_assert!(index / 8 < core::mem::size_of::<Storage>());
-        let byte_index = index / 8;
-        let byte = unsafe {
-            *(core::ptr::addr_of!((*this).storage) as *const u8).offset(byte_index as isize)
-        };
-        Self::extract_bit(byte, index)
-    }
-    #[inline]
-    fn change_bit(byte: u8, index: usize, val: bool) -> u8 {
-        let bit_index = if cfg!(target_endian = "big") {
-            7 - (index % 8)
-        } else {
-            index % 8
-        };
-        let mask = 1 << bit_index;
-        if val { byte | mask } else { byte & !mask }
-    }
-    #[inline]
-    pub fn set_bit(&mut self, index: usize, val: bool) {
-        debug_assert!(index / 8 < self.storage.as_ref().len());
-        let byte_index = index / 8;
-        let byte = &mut self.storage.as_mut()[byte_index];
-        *byte = Self::change_bit(*byte, index, val);
-    }
-    #[inline]
-    pub unsafe fn raw_set_bit(this: *mut Self, index: usize, val: bool) {
-        debug_assert!(index / 8 < core::mem::size_of::<Storage>());
-        let byte_index = index / 8;
-        let byte = unsafe {
-            (core::ptr::addr_of_mut!((*this).storage) as *mut u8).offset(byte_index as isize)
-        };
-        unsafe { *byte = Self::change_bit(*byte, index, val) };
-    }
-    #[inline]
-    pub fn get(&self, bit_offset: usize, bit_width: u8) -> u64 {
-        debug_assert!(bit_width <= 64);
-        debug_assert!(bit_offset / 8 < self.storage.as_ref().len());
-        debug_assert!((bit_offset + (bit_width as usize) + 7) / 8 <= self.storage.as_ref().len());
-        if bit_width == 0 {
-            return 0;
-        }
-        let mut val = 0u64;
-        let storage = self.storage.as_ref();
-        let start_byte = bit_offset / 8;
-        let bit_shift = bit_offset % 8;
-        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
-        if cfg!(target_endian = "big") {
-            for i in 0..bytes_needed {
-                val |= (storage[start_byte + i].reverse_bits() as u64) << (i * 8);
-            }
-        } else {
-            for i in 0..bytes_needed {
-                val |= (storage[start_byte + i] as u64) << (i * 8);
-            }
-        }
-        val >>= bit_shift;
-        if bit_width < 64 {
-            val &= (1u64 << bit_width) - 1;
-        }
-        if cfg!(target_endian = "big") {
-            val = val.reverse_bits() >> (64 - bit_width as usize);
-        }
-        val
-    }
-    #[inline]
-    pub unsafe fn raw_get(this: *const Self, bit_offset: usize, bit_width: u8) -> u64 {
-        debug_assert!(bit_width <= 64);
-        debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
-        debug_assert!(
-            (bit_offset + (bit_width as usize) + 7) / 8 <= core::mem::size_of::<Storage>()
-        );
-        if bit_width == 0 {
-            return 0;
-        }
-        let mut val = 0u64;
-        let start_byte = bit_offset / 8;
-        let bit_shift = bit_offset % 8;
-        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
-        let storage_ptr = unsafe { core::ptr::addr_of!((*this).storage) as *const u8 };
-        if cfg!(target_endian = "big") {
-            for i in 0..bytes_needed {
-                let byte = unsafe { *storage_ptr.add(start_byte + i) };
-                val |= (byte.reverse_bits() as u64) << (i * 8);
-            }
-        } else {
-            for i in 0..bytes_needed {
-                let byte = unsafe { *storage_ptr.add(start_byte + i) };
-                val |= (byte as u64) << (i * 8);
-            }
-        }
-        val >>= bit_shift;
-        if bit_width < 64 {
-            val &= (1u64 << bit_width) - 1;
-        }
-        if cfg!(target_endian = "big") {
-            val = val.reverse_bits() >> (64 - bit_width as usize);
-        }
-        val
-    }
-    #[inline]
-    pub fn set(&mut self, bit_offset: usize, bit_width: u8, val: u64) {
-        debug_assert!(bit_width <= 64);
-        debug_assert!(bit_offset / 8 < self.storage.as_ref().len());
-        debug_assert!((bit_offset + (bit_width as usize) + 7) / 8 <= self.storage.as_ref().len());
-        if bit_width == 0 {
-            return;
-        }
-        let mut val = val;
-        if bit_width < 64 {
-            val &= (1u64 << bit_width) - 1;
-        }
-        if cfg!(target_endian = "big") {
-            val = val.reverse_bits() >> (64 - bit_width as usize);
-        }
-        let storage = self.storage.as_mut();
-        let start_byte = bit_offset / 8;
-        let bit_shift = bit_offset % 8;
-        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
-        val <<= bit_shift;
-        let field_mask = if bit_width as usize + bit_shift >= 64 {
-            !0u64 << bit_shift
-        } else {
-            ((1u64 << bit_width) - 1) << bit_shift
-        };
-        for i in 0..bytes_needed {
-            let byte_val = (val >> (i * 8)) as u8;
-            let byte_mask = (field_mask >> (i * 8)) as u8;
-            if cfg!(target_endian = "big") {
-                let byte = storage[start_byte + i].reverse_bits();
-                let new_byte = (byte & !byte_mask) | (byte_val & byte_mask);
-                storage[start_byte + i] = new_byte.reverse_bits();
-            } else {
-                storage[start_byte + i] =
-                    (storage[start_byte + i] & !byte_mask) | (byte_val & byte_mask);
-            }
-        }
-    }
-    #[inline]
-    pub unsafe fn raw_set(this: *mut Self, bit_offset: usize, bit_width: u8, val: u64) {
-        debug_assert!(bit_width <= 64);
-        debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
-        debug_assert!(
-            (bit_offset + (bit_width as usize) + 7) / 8 <= core::mem::size_of::<Storage>()
-        );
-        if bit_width == 0 {
-            return;
-        }
-        let mut val = val;
-        if bit_width < 64 {
-            val &= (1u64 << bit_width) - 1;
-        }
-        if cfg!(target_endian = "big") {
-            val = val.reverse_bits() >> (64 - bit_width as usize);
-        }
-        let start_byte = bit_offset / 8;
-        let bit_shift = bit_offset % 8;
-        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
-        val <<= bit_shift;
-        let field_mask = if bit_width as usize + bit_shift >= 64 {
-            !0u64 << bit_shift
-        } else {
-            ((1u64 << bit_width) - 1) << bit_shift
-        };
-        let storage_ptr = unsafe { core::ptr::addr_of_mut!((*this).storage) as *mut u8 };
-        for i in 0..bytes_needed {
-            let byte_val = (val >> (i * 8)) as u8;
-            let byte_mask = (field_mask >> (i * 8)) as u8;
-            let byte_ptr = unsafe { storage_ptr.add(start_byte + i) };
-            if cfg!(target_endian = "big") {
-                let byte = unsafe { (*byte_ptr).reverse_bits() };
-                let new_byte = (byte & !byte_mask) | (byte_val & byte_mask);
-                unsafe { *byte_ptr = new_byte.reverse_bits() };
-            } else {
-                unsafe { *byte_ptr = (*byte_ptr & !byte_mask) | (byte_val & byte_mask) };
-            }
-        }
-    }
 }
 #[doc = " Const-generic methods for efficient bitfield access when offset and width"]
 #[doc = " are known at compile time."]
@@ -2769,7 +3320,213 @@ impl<const N: usize> __BindgenBitfieldUnit<[u8; N]> {
         }
     }
 }
-pub use self::hipLibraryOption_e as hipLibraryOption;
+impl<Storage> __BindgenBitfieldUnit<Storage>
+where
+    Storage: AsRef<[u8]> + AsMut<[u8]>,
+{
+    #[inline]
+    fn extract_bit(byte: u8, index: usize) -> bool {
+        let bit_index = if cfg!(target_endian = "big") {
+            7 - (index % 8)
+        } else {
+            index % 8
+        };
+        let mask = 1 << bit_index;
+        byte & mask == mask
+    }
+    #[inline]
+    pub fn get_bit(&self, index: usize) -> bool {
+        debug_assert!(index / 8 < self.storage.as_ref().len());
+        let byte_index = index / 8;
+        let byte = self.storage.as_ref()[byte_index];
+        Self::extract_bit(byte, index)
+    }
+    #[inline]
+    pub unsafe fn raw_get_bit(this: *const Self, index: usize) -> bool {
+        debug_assert!(index / 8 < core::mem::size_of::<Storage>());
+        let byte_index = index / 8;
+        let byte = unsafe {
+            *(core::ptr::addr_of!((*this).storage) as *const u8).offset(byte_index as isize)
+        };
+        Self::extract_bit(byte, index)
+    }
+    #[inline]
+    fn change_bit(byte: u8, index: usize, val: bool) -> u8 {
+        let bit_index = if cfg!(target_endian = "big") {
+            7 - (index % 8)
+        } else {
+            index % 8
+        };
+        let mask = 1 << bit_index;
+        if val { byte | mask } else { byte & !mask }
+    }
+    #[inline]
+    pub fn set_bit(&mut self, index: usize, val: bool) {
+        debug_assert!(index / 8 < self.storage.as_ref().len());
+        let byte_index = index / 8;
+        let byte = &mut self.storage.as_mut()[byte_index];
+        *byte = Self::change_bit(*byte, index, val);
+    }
+    #[inline]
+    pub unsafe fn raw_set_bit(this: *mut Self, index: usize, val: bool) {
+        debug_assert!(index / 8 < core::mem::size_of::<Storage>());
+        let byte_index = index / 8;
+        let byte = unsafe {
+            (core::ptr::addr_of_mut!((*this).storage) as *mut u8).offset(byte_index as isize)
+        };
+        unsafe { *byte = Self::change_bit(*byte, index, val) };
+    }
+    #[inline]
+    pub fn get(&self, bit_offset: usize, bit_width: u8) -> u64 {
+        debug_assert!(bit_width <= 64);
+        debug_assert!(bit_offset / 8 < self.storage.as_ref().len());
+        debug_assert!((bit_offset + (bit_width as usize) + 7) / 8 <= self.storage.as_ref().len());
+        if bit_width == 0 {
+            return 0;
+        }
+        let mut val = 0u64;
+        let storage = self.storage.as_ref();
+        let start_byte = bit_offset / 8;
+        let bit_shift = bit_offset % 8;
+        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
+        if cfg!(target_endian = "big") {
+            for i in 0..bytes_needed {
+                val |= (storage[start_byte + i].reverse_bits() as u64) << (i * 8);
+            }
+        } else {
+            for i in 0..bytes_needed {
+                val |= (storage[start_byte + i] as u64) << (i * 8);
+            }
+        }
+        val >>= bit_shift;
+        if bit_width < 64 {
+            val &= (1u64 << bit_width) - 1;
+        }
+        if cfg!(target_endian = "big") {
+            val = val.reverse_bits() >> (64 - bit_width as usize);
+        }
+        val
+    }
+    #[inline]
+    pub unsafe fn raw_get(this: *const Self, bit_offset: usize, bit_width: u8) -> u64 {
+        debug_assert!(bit_width <= 64);
+        debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
+        debug_assert!(
+            (bit_offset + (bit_width as usize) + 7) / 8 <= core::mem::size_of::<Storage>()
+        );
+        if bit_width == 0 {
+            return 0;
+        }
+        let mut val = 0u64;
+        let start_byte = bit_offset / 8;
+        let bit_shift = bit_offset % 8;
+        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
+        let storage_ptr = unsafe { core::ptr::addr_of!((*this).storage) as *const u8 };
+        if cfg!(target_endian = "big") {
+            for i in 0..bytes_needed {
+                let byte = unsafe { *storage_ptr.add(start_byte + i) };
+                val |= (byte.reverse_bits() as u64) << (i * 8);
+            }
+        } else {
+            for i in 0..bytes_needed {
+                let byte = unsafe { *storage_ptr.add(start_byte + i) };
+                val |= (byte as u64) << (i * 8);
+            }
+        }
+        val >>= bit_shift;
+        if bit_width < 64 {
+            val &= (1u64 << bit_width) - 1;
+        }
+        if cfg!(target_endian = "big") {
+            val = val.reverse_bits() >> (64 - bit_width as usize);
+        }
+        val
+    }
+    #[inline]
+    pub fn set(&mut self, bit_offset: usize, bit_width: u8, val: u64) {
+        debug_assert!(bit_width <= 64);
+        debug_assert!(bit_offset / 8 < self.storage.as_ref().len());
+        debug_assert!((bit_offset + (bit_width as usize) + 7) / 8 <= self.storage.as_ref().len());
+        if bit_width == 0 {
+            return;
+        }
+        let mut val = val;
+        if bit_width < 64 {
+            val &= (1u64 << bit_width) - 1;
+        }
+        if cfg!(target_endian = "big") {
+            val = val.reverse_bits() >> (64 - bit_width as usize);
+        }
+        let storage = self.storage.as_mut();
+        let start_byte = bit_offset / 8;
+        let bit_shift = bit_offset % 8;
+        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
+        val <<= bit_shift;
+        let field_mask = if bit_width as usize + bit_shift >= 64 {
+            !0u64 << bit_shift
+        } else {
+            ((1u64 << bit_width) - 1) << bit_shift
+        };
+        for i in 0..bytes_needed {
+            let byte_val = (val >> (i * 8)) as u8;
+            let byte_mask = (field_mask >> (i * 8)) as u8;
+            if cfg!(target_endian = "big") {
+                let byte = storage[start_byte + i].reverse_bits();
+                let new_byte = (byte & !byte_mask) | (byte_val & byte_mask);
+                storage[start_byte + i] = new_byte.reverse_bits();
+            } else {
+                storage[start_byte + i] =
+                    (storage[start_byte + i] & !byte_mask) | (byte_val & byte_mask);
+            }
+        }
+    }
+    #[inline]
+    pub unsafe fn raw_set(this: *mut Self, bit_offset: usize, bit_width: u8, val: u64) {
+        debug_assert!(bit_width <= 64);
+        debug_assert!(bit_offset / 8 < core::mem::size_of::<Storage>());
+        debug_assert!(
+            (bit_offset + (bit_width as usize) + 7) / 8 <= core::mem::size_of::<Storage>()
+        );
+        if bit_width == 0 {
+            return;
+        }
+        let mut val = val;
+        if bit_width < 64 {
+            val &= (1u64 << bit_width) - 1;
+        }
+        if cfg!(target_endian = "big") {
+            val = val.reverse_bits() >> (64 - bit_width as usize);
+        }
+        let start_byte = bit_offset / 8;
+        let bit_shift = bit_offset % 8;
+        let bytes_needed = (bit_width as usize + bit_shift + 7) / 8;
+        val <<= bit_shift;
+        let field_mask = if bit_width as usize + bit_shift >= 64 {
+            !0u64 << bit_shift
+        } else {
+            ((1u64 << bit_width) - 1) << bit_shift
+        };
+        let storage_ptr = unsafe { core::ptr::addr_of_mut!((*this).storage) as *mut u8 };
+        for i in 0..bytes_needed {
+            let byte_val = (val >> (i * 8)) as u8;
+            let byte_mask = (field_mask >> (i * 8)) as u8;
+            let byte_ptr = unsafe { storage_ptr.add(start_byte + i) };
+            if cfg!(target_endian = "big") {
+                let byte = unsafe { (*byte_ptr).reverse_bits() };
+                let new_byte = (byte & !byte_mask) | (byte_val & byte_mask);
+                unsafe { *byte_ptr = new_byte.reverse_bits() };
+            } else {
+                unsafe { *byte_ptr = (*byte_ptr & !byte_mask) | (byte_val & byte_mask) };
+            }
+        }
+    }
+}
+impl<Storage> __BindgenBitfieldUnit<Storage> {
+    #[inline]
+    pub const fn new(storage: Storage) -> Self {
+        Self { storage }
+    }
+}
 impl hipDeviceArch_t {
     #[inline]
     #[allow(unnecessary_transmutes)]
@@ -3466,41 +4223,50 @@ impl hipDeviceArch_t {
         __bindgen_bitfield_unit
     }
 }
-impl hipError_t {
-    pub const hipErrorMemoryAllocation: hipError_t = hipError_t::hipErrorOutOfMemory;
-}
-impl hipError_t {
-    pub const hipErrorInitializationError: hipError_t = hipError_t::hipErrorNotInitialized;
-}
-impl hipError_t {
-    pub const hipErrorMapBufferObjectFailed: hipError_t = hipError_t::hipErrorMapFailed;
-}
-impl hipError_t {
-    pub const hipErrorInvalidResourceHandle: hipError_t = hipError_t::hipErrorInvalidHandle;
+impl hipDeviceAttribute_t {
+    pub const hipDeviceAttributeClockInstructionRate: hipDeviceAttribute_t =
+        hipDeviceAttribute_t::hipDeviceAttributeAmdSpecificBegin;
 }
 impl hipDeviceAttribute_t {
     pub const hipDeviceAttributeEccEnabled: hipDeviceAttribute_t =
         hipDeviceAttribute_t::hipDeviceAttributeCudaCompatibleBegin;
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 impl hipDeviceAttribute_t {
     pub const hipDeviceAttributePciDomainID: hipDeviceAttribute_t =
         hipDeviceAttribute_t::hipDeviceAttributePciDomainId;
 }
-impl hipDeviceAttribute_t {
-    pub const hipDeviceAttributeClockInstructionRate: hipDeviceAttribute_t =
-        hipDeviceAttribute_t::hipDeviceAttributeAmdSpecificBegin;
+impl hipError_t {
+    pub const hipErrorInitializationError: hipError_t = hipError_t::hipErrorNotInitialized;
+}
+impl hipError_t {
+    pub const hipErrorInvalidResourceHandle: hipError_t = hipError_t::hipErrorInvalidHandle;
+}
+impl hipError_t {
+    pub const hipErrorMapBufferObjectFailed: hipError_t = hipError_t::hipErrorMapFailed;
+}
+impl hipError_t {
+    pub const hipErrorMemoryAllocation: hipError_t = hipError_t::hipErrorOutOfMemory;
+}
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+impl hipMemLocationType {
+    pub const hipMemLocationTypeNone: hipMemLocationType =
+        hipMemLocationType::hipMemLocationTypeInvalid;
 }
 pub use self::HIPaddress_mode_enum as HIPaddress_mode;
 pub use self::HIPfilter_mode_enum as HIPfilter_mode;
 pub use self::HIPresourceViewFormat_enum as HIPresourceViewFormat;
 pub use self::HIPresourcetype_enum as HIPresourcetype;
 pub use self::HIPresourcetype_enum as hipResourcetype;
-impl hipMemLocationType {
-    pub const hipMemLocationTypeNone: hipMemLocationType =
-        hipMemLocationType::hipMemLocationTypeInvalid;
-}
 pub use self::hipExternalMemoryHandleType_enum as hipExternalMemoryHandleType;
 pub use self::hipExternalSemaphoreHandleType_enum as hipExternalSemaphoreHandleType;
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+pub use self::hipLibraryOption_e as hipLibraryOption;
 pub unsafe fn hipApiName(id: u32) -> *const ::std::os::raw::c_char {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -4001,6 +4767,35 @@ pub unsafe fn hipCtxEnablePeerAccess(
         unsafe { hipCtxEnablePeerAccess(peerCtx, flags) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipCtxGetApiVersion(
+    ctx: hipCtx_t,
+    apiVersion: *mut ::std::os::raw::c_int,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(hipCtx_t, *mut ::std::os::raw::c_int) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipCtxGetApiVersion") });
+        unsafe { _f(ctx, apiVersion) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipCtxGetApiVersion(
+                ctx: hipCtx_t,
+                apiVersion: *mut ::std::os::raw::c_int,
+            ) -> hipError_t;
+        }
+        unsafe { hipCtxGetApiVersion(ctx, apiVersion) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipCtxGetApiVersion(
     ctx: hipCtx_t,
     apiVersion: *mut ::std::os::raw::c_uint,
@@ -4816,6 +5611,35 @@ pub unsafe fn hipDeviceGetStreamPriorityRange(
         unsafe { hipDeviceGetStreamPriorityRange(leastPriority, greatestPriority) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipDeviceGetTexture1DLinearMaxWidth(
+    mem_pool: *mut hipMemPool_t,
+    device: ::std::os::raw::c_int,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(*mut hipMemPool_t, ::std::os::raw::c_int) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipDeviceGetTexture1DLinearMaxWidth") });
+        unsafe { _f(mem_pool, device) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipDeviceGetTexture1DLinearMaxWidth(
+                mem_pool: *mut hipMemPool_t,
+                device: ::std::os::raw::c_int,
+            ) -> hipError_t;
+        }
+        unsafe { hipDeviceGetTexture1DLinearMaxWidth(mem_pool, device) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipDeviceGetTexture1DLinearMaxWidth(
     max_width: *mut usize,
     desc: *const hipChannelFormatDesc,
@@ -5273,6 +6097,68 @@ pub unsafe fn hipDrvGraphAddMemcpyNode(
         }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipDrvGraphAddMemsetNode(
+    phGraphNode: *mut hipGraphNode_t,
+    hGraph: hipGraph_t,
+    dependencies: *const hipGraphNode_t,
+    numDependencies: usize,
+    memsetParams: *const HIP_MEMSET_NODE_PARAMS,
+    ctx: hipCtx_t,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            *mut hipGraphNode_t,
+            hipGraph_t,
+            *const hipGraphNode_t,
+            usize,
+            *const HIP_MEMSET_NODE_PARAMS,
+            hipCtx_t,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipDrvGraphAddMemsetNode") });
+        unsafe {
+            _f(
+                phGraphNode,
+                hGraph,
+                dependencies,
+                numDependencies,
+                memsetParams,
+                ctx,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipDrvGraphAddMemsetNode(
+                phGraphNode: *mut hipGraphNode_t,
+                hGraph: hipGraph_t,
+                dependencies: *const hipGraphNode_t,
+                numDependencies: usize,
+                memsetParams: *const HIP_MEMSET_NODE_PARAMS,
+                ctx: hipCtx_t,
+            ) -> hipError_t;
+        }
+        unsafe {
+            hipDrvGraphAddMemsetNode(
+                phGraphNode,
+                hGraph,
+                dependencies,
+                numDependencies,
+                memsetParams,
+                ctx,
+            )
+        }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipDrvGraphAddMemsetNode(
     phGraphNode: *mut hipGraphNode_t,
     hGraph: hipGraph_t,
@@ -5359,6 +6245,44 @@ pub unsafe fn hipDrvGraphExecMemcpyNodeSetParams(
         unsafe { hipDrvGraphExecMemcpyNodeSetParams(hGraphExec, hNode, copyParams, ctx) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipDrvGraphExecMemsetNodeSetParams(
+    hGraphExec: hipGraphExec_t,
+    hNode: hipGraphNode_t,
+    memsetParams: *const HIP_MEMSET_NODE_PARAMS,
+    ctx: hipCtx_t,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipGraphExec_t,
+            hipGraphNode_t,
+            *const HIP_MEMSET_NODE_PARAMS,
+            hipCtx_t,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipDrvGraphExecMemsetNodeSetParams") });
+        unsafe { _f(hGraphExec, hNode, memsetParams, ctx) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipDrvGraphExecMemsetNodeSetParams(
+                hGraphExec: hipGraphExec_t,
+                hNode: hipGraphNode_t,
+                memsetParams: *const HIP_MEMSET_NODE_PARAMS,
+                ctx: hipCtx_t,
+            ) -> hipError_t;
+        }
+        unsafe { hipDrvGraphExecMemsetNodeSetParams(hGraphExec, hNode, memsetParams, ctx) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipDrvGraphExecMemsetNodeSetParams(
     hGraphExec: hipGraphExec_t,
     hNode: hipGraphNode_t,
@@ -5471,7 +6395,7 @@ pub unsafe fn hipDrvLaunchKernelEx(
         unsafe { hipDrvLaunchKernelEx(config, f, params, extra) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipDrvMemDiscardAndPrefetchBatchAsync(
     dptrs: *mut hipDeviceptr_t,
     sizes: *mut usize,
@@ -5537,7 +6461,7 @@ pub unsafe fn hipDrvMemDiscardAndPrefetchBatchAsync(
         }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipDrvMemDiscardBatchAsync(
     dptrs: *mut hipDeviceptr_t,
     sizes: *mut usize,
@@ -5987,7 +6911,7 @@ pub unsafe fn hipExecutionCtxWaitEvent(ctx: hipExecutionCtx_t, event: hipEvent_t
         unsafe { hipExecutionCtxWaitEvent(ctx, event) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipExtDisableLogging() -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -6004,7 +6928,7 @@ pub unsafe fn hipExtDisableLogging() -> hipError_t {
         unsafe { hipExtDisableLogging() }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipExtEnableLogging() -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -6194,7 +7118,7 @@ pub unsafe fn hipExtMallocWithFlags(
         unsafe { hipExtMallocWithFlags(ptr, sizeBytes, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipExtSetLoggingParams(
     log_level: usize,
     log_size: usize,
@@ -6826,7 +7750,7 @@ pub unsafe fn hipGetProcAddress(
         unsafe { hipGetProcAddress(symbol, pfn, hipVersion, flags, symbolStatus) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipGetProcAddress_spt(
     symbol: *const ::std::os::raw::c_char,
     pfn: *mut *mut ::std::os::raw::c_void,
@@ -10151,7 +11075,7 @@ pub unsafe fn hipIpcOpenMemHandle(
         unsafe { hipIpcOpenMemHandle(devPtr, handle, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipKernelGetAttribute(
     pi: *mut ::std::os::raw::c_int,
     attrib: hipFunction_attribute,
@@ -10183,7 +11107,7 @@ pub unsafe fn hipKernelGetAttribute(
         unsafe { hipKernelGetAttribute(pi, attrib, kernel, dev) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipKernelGetFunction(pFunc: *mut hipFunction_t, kernel: hipKernel_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -10241,7 +11165,7 @@ pub unsafe fn hipKernelGetName(
         unsafe { hipKernelGetName(name, kernel) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipKernelGetParamInfo(
     kernel: hipKernel_t,
     paramIndex: usize,
@@ -10309,7 +11233,7 @@ pub unsafe fn hipKernelNameRefByPtr(
         unsafe { hipKernelNameRefByPtr(hostFunction, stream) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipKernelSetAttribute(
     attrib: hipFunction_attribute,
     value: ::std::os::raw::c_int,
@@ -10699,7 +11623,7 @@ pub unsafe fn hipLibraryEnumerateKernels(
         unsafe { hipLibraryEnumerateKernels(kernels, numKernels, library) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipLibraryGetGlobal(
     dptr: *mut *mut ::std::os::raw::c_void,
     bytes: *mut usize,
@@ -10783,7 +11707,7 @@ pub unsafe fn hipLibraryGetKernelCount(
         unsafe { hipLibraryGetKernelCount(count, library) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipLibraryGetManaged(
     dptr: *mut *mut ::std::os::raw::c_void,
     bytes: *mut usize,
@@ -11600,7 +12524,7 @@ pub unsafe fn hipMemCreate(
         unsafe { hipMemCreate(handle, size, prop, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMemDiscardAndPrefetchBatchAsync(
     dptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -11666,7 +12590,7 @@ pub unsafe fn hipMemDiscardAndPrefetchBatchAsync(
         }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMemDiscardBatchAsync(
     dev_ptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -11895,7 +12819,7 @@ pub unsafe fn hipMemGetInfo(free: *mut usize, total: *mut usize) -> hipError_t {
         unsafe { hipMemGetInfo(free, total) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMemGetMemPool(
     pool: *mut hipMemPool_t,
     location: *mut hipMemLocation,
@@ -12357,7 +13281,7 @@ pub unsafe fn hipMemPrefetchAsync_v2(
         unsafe { hipMemPrefetchAsync_v2(dev_ptr, count, location, flags, stream) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMemPrefetchBatchAsync(
     dev_ptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -12584,7 +13508,7 @@ pub unsafe fn hipMemSetAccess(
         unsafe { hipMemSetAccess(ptr, size, desc, count) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMemSetMemPool(
     location: *mut hipMemLocation,
     type_: hipMemAllocationType,
@@ -14063,6 +14987,38 @@ pub unsafe fn hipMemcpyHtoAAsync(
         unsafe { hipMemcpyHtoAAsync(dstArray, dstOffset, srcHost, ByteCount, stream) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipMemcpyHtoD(
+    dst: hipDeviceptr_t,
+    src: *mut ::std::os::raw::c_void,
+    sizeBytes: usize,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F =
+            unsafe extern "C" fn(hipDeviceptr_t, *mut ::std::os::raw::c_void, usize) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipMemcpyHtoD") });
+        unsafe { _f(dst, src, sizeBytes) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipMemcpyHtoD(
+                dst: hipDeviceptr_t,
+                src: *mut ::std::os::raw::c_void,
+                sizeBytes: usize,
+            ) -> hipError_t;
+        }
+        unsafe { hipMemcpyHtoD(dst, src, sizeBytes) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipMemcpyHtoD(
     dst: hipDeviceptr_t,
     src: *const ::std::os::raw::c_void,
@@ -14091,6 +15047,44 @@ pub unsafe fn hipMemcpyHtoD(
         unsafe { hipMemcpyHtoD(dst, src, sizeBytes) }
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub unsafe fn hipMemcpyHtoDAsync(
+    dst: hipDeviceptr_t,
+    src: *mut ::std::os::raw::c_void,
+    sizeBytes: usize,
+    stream: hipStream_t,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipDeviceptr_t,
+            *mut ::std::os::raw::c_void,
+            usize,
+            hipStream_t,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipMemcpyHtoDAsync") });
+        unsafe { _f(dst, src, sizeBytes, stream) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipMemcpyHtoDAsync(
+                dst: hipDeviceptr_t,
+                src: *mut ::std::os::raw::c_void,
+                sizeBytes: usize,
+                stream: hipStream_t,
+            ) -> hipError_t;
+        }
+        unsafe { hipMemcpyHtoDAsync(dst, src, sizeBytes, stream) }
+    }
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipMemcpyHtoDAsync(
     dst: hipDeviceptr_t,
     src: *const ::std::os::raw::c_void,
@@ -15300,7 +16294,7 @@ pub unsafe fn hipMipmappedArrayGetLevel(
         unsafe { hipMipmappedArrayGetLevel(pLevelArray, hMipMappedArray, level) }
     }
 }
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipMipmappedArrayGetMemoryRequirements(
     memoryRequirements: *mut hipArrayMemoryRequirements,
     mipmap: hipMipmappedArray_t,
@@ -16045,12 +17039,7 @@ pub unsafe fn hipOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000"
-))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipOccupancyMaxActiveClusters(
     numClusters: *mut ::std::os::raw::c_int,
     f: *const ::std::os::raw::c_void,
@@ -16121,12 +17110,7 @@ pub unsafe fn hipOccupancyMaxPotentialBlockSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000"
-))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipOccupancyMaxPotentialClusterSize(
     clusterSize: *mut ::std::os::raw::c_int,
     f: *const ::std::os::raw::c_void,

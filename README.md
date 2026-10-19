@@ -95,29 +95,30 @@ the other.
 
 ## Bindings
 
-`bindings_generator` regenerates the committed `sys` bindings from a local
-ROCm installation:
+`bindings_generator` regenerates the committed `sys` bindings from ROCm header
+snapshots. No ROCm installation is needed to generate bindings:
 
 ```text
-cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14
-```
-
-To gate functions of libraries that do not version their symbols, fetch the
-historical header sets once and pass the manifest directory:
-
-```text
-scripts/fetch-rocm-headers.sh
+scripts/fetch-rocm-headers.sh                                # 6.4.4, 7.0.2, 7.2.4
+scripts/fetch-rocm-headers.sh --from-install /opt/rocm/core-7.14
 cargo run -p bindings_generator -- \
-    --rocm-root /opt/rocm/core-7.14 \
-    --history-dir ~/rocm/downloads/hiprc-rocm-headers
+    --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 ```
 
-HIP symbols are gated by their ELF ABI node, so calling an API newer than the
-selected `rocm-*` feature is a compile error rather than a runtime `dlopen`
-failure. Libraries that do not version their symbols (hipBLAS, hipBLASLt,
-hipRAND, hipRTC) are gated the same way from the historical header sets: a
-function is enabled from the first ROCm release whose headers declare it.
-Without `--history-dir` those modules are generated ungated.
+The first command sparse-clones upstream ROCm tags; `--from-install` copies
+the include tree of an installed release (needed while a release has no
+upstream tag). Both write a movable `manifest.tsv` next to the snapshots.
+
+For each module the generator runs bindgen once per snapshot, merges the
+results into a union of declarations, and gates every item with
+`cfg(any(feature = "rocm-*"))` for the releases in which it is in effect. A
+declaration that changes between releases is emitted separately per range, so
+calling an API with a newer shape than the selected `rocm-*` feature is a
+compile error rather than a runtime `dlopen` failure.
+
+The ROCm 10 feature inherits the newest snapshot: generation uses only
+releases with available headers, and every gate extends through
+`rocm-10000`.
 
 ## License
 

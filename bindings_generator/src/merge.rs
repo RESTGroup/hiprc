@@ -1,23 +1,25 @@
-//! Turns raw bindgen output into a `sys` module with dynamic-loading
-//! adapters and ABI-node gates.
+//! Merges per-release bindgen output into one gated `sys` module.
+//!
+//! Each item is emitted once per contiguous run of releases that declare it
+//! identically, gated by the `rocm-*` features that expose those releases.
 
 use anyhow::{Context, Result};
 use proc_macro2::TokenStream;
 use quote::{ToTokens, quote};
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use syn::{FnArg, ForeignItemFn, Item, Pat};
 
-use crate::abi::{HeaderHistory, SymbolNodes};
 use crate::modules::ModuleConfig;
+use crate::snapshots::Snapshot;
 
 include!("../../releases.rs");
 
 /// Builds a per-symbol adapter that resolves lazily under dynamic loading and
 /// falls back to a plain `extern "C"` declaration otherwise.
-fn build_adapter(func: &ForeignItemFn, gate: Option<&'static [&'static str]>) -> TokenStream {
+fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> TokenStream {
     let sig = &func.sig;
     let fn_name = &sig.ident;
     let inputs = &sig.inputs;
@@ -37,13 +39,8 @@ fn build_adapter(func: &ForeignItemFn, gate: Option<&'static [&'static str]>) ->
         .unzip();
     let symbol = fn_name.to_string();
 
-    let gate_tokens = match gate {
-        Some(features) => quote! { #[cfg(any(#(feature = #features),*))] },
-        None => quote! {},
-    };
-
     quote! {
-        #gate_tokens
+        #gate
         pub unsafe fn #fn_name(#inputs) #output {
             #[cfg(feature = "dynamic-loading")]
             {
@@ -63,15 +60,52 @@ fn build_adapter(func: &ForeignItemFn, gate: Option<&'static [&'static str]>) ->
     }
 }
 
-/// Returns the cfg gate for a feature, or `None` when every node exposes it.
-fn gate_features(feature: &str) -> Option<&'static [&'static str]> {
-    let features = features_from(feature);
-    (features.len() != ABI_NODES.len()).then_some(features)
+/// Gate covering the releases where one declaration is in effect.
+///
+/// A run that reaches the newest snapshot stays valid for every later
+/// release, so it expands to all features from its first release. A run that
+/// ends earlier was replaced or removed, and is limited to its own features.
+fn gate_for(indices: &[usize], snapshots: &[Snapshot]) -> TokenStream {
+    let (major, minor, _) = snapshots[indices[0]].version;
+    let feature_at = |index: usize| {
+        let (major, minor, _) = snapshots[index].version;
+        feature_for_rocm(major, minor)
+    };
+
+    let reaches_newest = *indices.last().expect("run is not empty") == snapshots.len() - 1;
+    let features: Vec<&'static str> = if reaches_newest {
+        features_from(feature_for_rocm(major, minor)).to_vec()
+    } else {
+        let mut features: Vec<&'static str> = Vec::new();
+        for &index in indices {
+            let feature = feature_at(index);
+            if !features.contains(&feature) {
+                features.push(feature);
+            }
+        }
+        features
+    };
+
+    if features.len() == ABI_NODES.len() {
+        quote! {}
+    } else {
+        quote! { #[cfg(any(#(feature = #features),*))] }
+    }
 }
 
-fn parse_rocm_minor(version: &str) -> Option<(u32, u32)> {
-    let mut parts = version.split('.');
-    Some((parts.next()?.parse().ok()?, parts.next()?.parse().ok()?))
+/// Splits declarations into runs of consecutive snapshots that agree.
+fn runs<T: ToTokens>(items: &BTreeMap<usize, T>) -> Vec<(Vec<usize>, &T)> {
+    let mut runs: Vec<(Vec<usize>, &T, String)> = Vec::new();
+    for (&index, item) in items {
+        let tokens = item.to_token_stream().to_string();
+        match runs.last_mut() {
+            Some((indices, _, previous)) if *previous == tokens => indices.push(index),
+            _ => runs.push((vec![index], item, tokens)),
+        }
+    }
+    runs.into_iter()
+        .map(|(indices, item, _)| (indices, item))
+        .collect()
 }
 
 /// Matches the subset of regex used in module blocklists (`^prefix.*` or exact).
@@ -85,118 +119,170 @@ fn is_blocked(name: &str, patterns: &[&str]) -> bool {
     })
 }
 
-pub struct MergeOptions<'a> {
-    pub module: &'a ModuleConfig,
-    pub rocm_version: &'a str,
-    pub symbol_nodes: Option<&'a SymbolNodes>,
-    pub history: Option<&'a HeaderHistory>,
+type Versioned<T> = BTreeMap<usize, T>;
+
+#[derive(Default)]
+struct Collected {
+    /// Named items: structs, enums, unions, aliases, constants, statics.
+    types: BTreeMap<String, Versioned<TokenStream>>,
+    /// Anonymous items: `impl` blocks and `use` re-exports.
+    misc: BTreeMap<String, Versioned<TokenStream>>,
+    functions: BTreeMap<String, Versioned<ForeignItemFn>>,
+}
+
+impl Collected {
+    fn add_named(&mut self, name: String, index: usize, tokens: TokenStream, module: &str) {
+        let entry = self.types.entry(name).or_default();
+        if entry.insert(index, tokens).is_some() {
+            eprintln!("warning: duplicate type item in {module} for snapshot {index}");
+        }
+    }
+
+    fn add_anonymous(&mut self, tokens: TokenStream, index: usize) {
+        let key = tokens.to_string();
+        self.misc.entry(key).or_default().insert(index, tokens);
+    }
 }
 
 pub fn merge_bindings(
-    bindgen_file: &Path,
+    module: &ModuleConfig,
+    snapshots: &[Snapshot],
+    raw_files: &[PathBuf],
     output_file: &Path,
-    options: &MergeOptions<'_>,
 ) -> Result<()> {
-    let content = fs::read_to_string(bindgen_file)
-        .with_context(|| format!("failed to read {}", bindgen_file.display()))?;
-    let file = syn::parse_file(&content)
-        .with_context(|| format!("failed to parse {}", bindgen_file.display()))?;
+    anyhow::ensure!(
+        snapshots.len() == raw_files.len(),
+        "snapshot and binding counts differ"
+    );
 
-    let mut type_items: BTreeMap<String, TokenStream> = BTreeMap::new();
-    let mut misc_items: Vec<TokenStream> = Vec::new();
-    let mut functions: BTreeMap<String, ForeignItemFn> = BTreeMap::new();
+    let mut collected = Collected::default();
+    for (index, raw_file) in raw_files.iter().enumerate() {
+        let content = fs::read_to_string(raw_file)
+            .with_context(|| format!("failed to read {}", raw_file.display()))?;
+        let file = syn::parse_file(&content)
+            .with_context(|| format!("failed to parse {}", raw_file.display()))?;
 
-    for item in file.items {
-        match item {
-            Item::ForeignMod(foreign_mod) => {
-                for foreign_item in foreign_mod.items {
-                    match foreign_item {
-                        syn::ForeignItem::Fn(func) => {
-                            functions.insert(func.sig.ident.to_string(), func);
+        for item in file.items {
+            match item {
+                Item::ForeignMod(foreign_mod) => {
+                    for foreign_item in foreign_mod.items {
+                        match foreign_item {
+                            syn::ForeignItem::Fn(func) => {
+                                collected
+                                    .functions
+                                    .entry(func.sig.ident.to_string())
+                                    .or_default()
+                                    .insert(index, func);
+                            }
+                            other => eprintln!(
+                                "warning: unhandled foreign item in {}: {}",
+                                module.name,
+                                other.to_token_stream()
+                            ),
                         }
-                        other => eprintln!(
-                            "warning: unhandled foreign item in {}: {}",
-                            options.module.name,
-                            other.to_token_stream()
-                        ),
                     }
                 }
+                Item::Struct(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Enum(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Union(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Type(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Const(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Static(item) => {
+                    collected.add_named(
+                        item.ident.to_string(),
+                        index,
+                        item.into_token_stream(),
+                        module.name,
+                    );
+                }
+                Item::Impl(item) => {
+                    collected.add_anonymous(item.into_token_stream(), index);
+                }
+                Item::Use(item) => {
+                    collected.add_anonymous(item.into_token_stream(), index);
+                }
+                other => eprintln!(
+                    "warning: unhandled item in {}: {}",
+                    module.name,
+                    other.to_token_stream()
+                ),
             }
-            Item::Struct(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            Item::Enum(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            Item::Union(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            Item::Type(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            Item::Const(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            Item::Impl(item) => {
-                misc_items.push(item.into_token_stream());
-            }
-            Item::Use(item) => {
-                misc_items.push(item.into_token_stream());
-            }
-            Item::Static(item) => {
-                type_items.insert(item.ident.to_string(), item.into_token_stream());
-            }
-            other => eprintln!(
-                "warning: unhandled item in {}: {}",
-                options.module.name,
-                other.to_token_stream()
-            ),
         }
     }
 
-    let mut adapters = Vec::with_capacity(functions.len());
-    for (name, func) in &functions {
-        if is_blocked(name, options.module.block_functions) {
+    let mut type_items = Vec::new();
+    for versions in collected.types.values() {
+        for (indices, item) in runs(versions) {
+            let gate = gate_for(&indices, snapshots);
+            type_items.push(quote! { #gate #item });
+        }
+    }
+
+    let mut misc_items = Vec::new();
+    for versions in collected.misc.values() {
+        for (indices, item) in runs(versions) {
+            let gate = gate_for(&indices, snapshots);
+            misc_items.push(quote! { #gate #item });
+        }
+    }
+
+    let mut adapters = Vec::with_capacity(collected.functions.len());
+    for (name, versions) in &collected.functions {
+        if is_blocked(name, module.block_functions) {
             continue;
         }
-        let gate = match options.symbol_nodes {
-            Some(nodes) => {
-                let node = nodes.get(name).copied();
-                let node = match node {
-                    Some(node) => node,
-                    None => {
-                        eprintln!(
-                            "warning: {} symbol `{name}` has no ELF version node; gating at the floor",
-                            options.module.name
-                        );
-                        (4, 2)
-                    }
-                };
-                let feature = feature_for_hip_node(node.0, node.1);
-                gate_features(feature)
-            }
-            None => match options.history {
-                Some(history) if history.has_header(options.module.header) => {
-                    // Unknown introductions (newer than the snapshots) are
-                    // assumed to be present in the local header set.
-                    history
-                        .introduction(options.module.header, name)
-                        .or_else(|| parse_rocm_minor(options.rocm_version))
-                        .map(|(major, minor)| feature_for_rocm(major, minor))
-                        .and_then(gate_features)
-                }
-                _ => None,
-            },
-        };
-        adapters.push(build_adapter(func, gate));
+        for (indices, func) in runs(versions) {
+            let gate = gate_for(&indices, snapshots);
+            adapters.push(build_adapter(func, &gate));
+        }
     }
 
-    let type_items: Vec<_> = type_items.into_values().collect();
+    let newest = snapshots.last().expect("snapshots is not empty");
+    let rocm_version = &newest.label;
+    let rocm_versions = snapshots
+        .iter()
+        .map(|snapshot| snapshot.label.as_str())
+        .collect::<Vec<_>>()
+        .join(", ");
 
-    let logical_lib = options.module.logical_lib;
-    let rocm_version = options.rocm_version;
-    let header = options.module.header;
-    let sonames = options.module.sonames;
+    let logical_lib = module.logical_lib;
+    let header = module.header;
+    let sonames = module.sonames;
 
     let output = quote! {
         // AUTOGENERATED by bindings_generator from ROCm headers. Do not edit.
@@ -205,8 +291,10 @@ pub fn merge_bindings(
         #![allow(dead_code)]
         #![allow(clippy::all)]
 
-        /// ROCm version these bindings were generated from.
+        /// Newest ROCm version these bindings were generated from.
         pub const BINDINGS_ROCM_VERSION: &str = #rocm_version;
+        /// ROCm header snapshots these bindings were generated from.
+        pub const BINDINGS_ROCM_VERSIONS: &str = #rocm_versions;
         /// Header these bindings were generated from.
         pub const BINDINGS_HEADER: &str = #header;
 

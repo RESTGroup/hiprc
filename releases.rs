@@ -8,6 +8,7 @@
 pub struct AbiNode {
     pub feature: &'static str,
     pub rocm: (u32, u32),
+    #[allow(dead_code)]
     pub max_hip_node: (u32, u32),
 }
 
@@ -60,19 +61,6 @@ pub fn feature_for_rocm(major: u32, minor: u32) -> &'static str {
         .find(|node| (node.rocm.0, node.rocm.1) <= (major, minor))
         .map(|node| node.feature)
         .unwrap_or(ABI_NODES[0].feature)
-}
-
-/// Returns the feature that first exposes the given HIP ELF symbol node.
-///
-/// Nodes later than the newest known node map to the newest feature, so a
-/// generator run against a newer runtime still produces compilable output.
-#[allow(dead_code)]
-pub fn feature_for_hip_node(major: u32, minor: u32) -> &'static str {
-    ABI_NODES
-        .iter()
-        .find(|node| (node.max_hip_node.0, node.max_hip_node.1) >= (major, minor))
-        .unwrap_or_else(|| ABI_NODES.last().expect("ABI_NODES is not empty"))
-        .feature
 }
 
 /// Feature suffixes, indexed like [`ABI_NODES`].

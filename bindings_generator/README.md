@@ -1,25 +1,30 @@
 # bindings_generator
 
-Regenerates the committed `sys` bindings in `src/*/sys/mod.rs` from a local
-ROCm installation.
+Regenerates the committed `sys` bindings in `src/*/sys/mod.rs` from ROCm
+header snapshots. No ROCm installation is required.
 
 ```text
-cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14
-cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14 --only hip
+cargo run -p bindings_generator -- \
+    --headers-dir ~/rocm/downloads/hiprc-rocm-headers
+cargo run -p bindings_generator -- \
+    --headers-dir ~/rocm/downloads/hiprc-rocm-headers --only hip
 ```
 
-Historical header sets (used to gate non-versioned libraries) are produced by
-`../scripts/fetch-rocm-headers.sh`, which writes a `manifest.tsv` of
-`<version>\t<include dir>` lines (paths are relative to the manifest). Pass
-the directory with `--history-dir`.
+Snapshots are produced by `../scripts/fetch-rocm-headers.sh`, which sparse-
+clones upstream release tags (or copies an installed tree with
+`--from-install`) and writes a `manifest.tsv` of `<version>\t<include dir>`
+lines, relative to the manifest. The directory can also be set with
+`HIPRC_HEADERS_DIR`.
 
-The generator runs bindgen over each module's `wrapper.h`, then:
+The generator runs bindgen over each module's `wrapper.h` once per snapshot,
+then:
 
-- gates `hip` functions by their ELF symbol-version node in `libamdhip64`;
-- gates other modules by the first historical header set that declares the
-  function (when `--history-dir` is given);
+- merges declarations across releases into a union;
+- gates each item by the `rocm-*` features that expose it: a run of releases
+  reaching the newest snapshot is enabled from its first release onward, while
+  a replaced or removed declaration is limited to its own releases;
 - emits dynamic-loading adapters (one `OnceLock` per symbol) plus an
   `extern "C"` path for `dynamic-linking`;
 - writes a single `mod.rs` per module.
 
-`--rocm-root` must contain `include/hip/hip_runtime_api.h` and `lib/`.
+`--print-env` lists the resolved snapshots and exits.

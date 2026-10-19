@@ -15,8 +15,8 @@ CI, and README. Work is on `main` by explicit session exception; no push.
   emits the `rocm-*` cfg, locates the installation for runtime library
   lookup, and handles dynamic loading/linking selection.
 - `bindings_generator/` — bindgen + syn post-processing. Module configs live
-  in `src/modules.rs`; HIP symbols are gated by ELF symbol-version nodes read
-  with `nm -D --with-symbol-versions`.
+  in `src/modules.rs`; per-release header snapshots are loaded from
+  `manifest.tsv` by `src/snapshots.rs`.
 - `src/hip/{sys,result,safe}` — unified HIP runtime module.
 - `src/hiprtc/{sys,result,safe}` — hipRTC with automatic device architecture.
 - `examples/` — alloc, streams, threading, unified_memory, saxpy.
@@ -55,25 +55,39 @@ CI, and README. Work is on `main` by explicit session exception; no push.
   event tracking, hipRTC saxpy — all pass.
 - Examples run on device 0 (RX 9070).
 
-## Header-history gating (follow-up in the same session)
+## Snapshot-driven generation (restructure in the same session)
 
-HIP functions are gated exactly via the runtime's ELF symbol nodes.
-hipBLAS/hipBLASLt/hipRAND/hipRTC do not version their symbols, so they are
-gated by header history instead:
+The generator was restructured to follow cudarc: bindings are produced from
+header snapshots, not from an installed ROCm, so generation works on a machine
+without ROCm.
 
 - `scripts/fetch-rocm-headers.sh` sparse-clones the `rocm-6.4.4`, `rocm-7.0.2`
-  and `rocm-7.2.4` tags of HIP/hipBLAS/hipBLASLt/hipRAND over SSH into
-  `~/rocm/downloads/hiprc-rocm-headers` and normalizes the include trees.
-  `manifest.tsv` maps each version to a relative include directory, so the
+  and `rocm-7.2.4` tags of HIP/hipBLAS/hipBLAS-common/hipBLASLt/hipRAND/
+  rocRAND over SSH, plus `ROCm/clr` for `hip/amd_detail`, into
+  `~/rocm/downloads/hiprc-rocm-headers`. It normalizes the include trees and
+  synthesizes the CMake-generated headers (`hip_version.h`, `*-version.h`,
+  `hipblas-export.h`, `hipblaslt-export.h`). `--from-install <root>` copies
+  an installed tree; this produced the 7.14.60850 snapshot, which has no
+  upstream tag.
+- `manifest.tsv` maps each release to a relative include directory, so the
   tree can be moved.
-- `HeaderHistory` (in the generator) records the first version that declares
-  each function and emits `#[cfg(any(feature = "rocm-0…"))]` gates.
-- Result: hipBLAS has 8 gated functions (`hipblasSetWorkspace` at 7.0;
-  `Get/SetBatch{Alpha,Beta}Stride`, `GetProperty`, `GetVersion`, `HerkEx`,
-  `SyrkEx` at 7.14), hipBLASLt has 3 (`hipblasLtCheckNumericsDrain`,
-  `Get/SetSmCountTarget` at 7.14), hipRTC and hipRAND have none.
-- 10.0 headers remain unavailable upstream (ROCm tags stop at 7.2.4), so the
-  `rocm-10000` gate stays limited to HIP ELF nodes.
+- The generator runs bindgen once per snapshot per module, then merges
+  declarations into a union. Each run of releases with an identical
+  declaration is emitted separately; a run reaching the newest snapshot is
+  enabled from its first release onward, while replaced or removed
+  declarations are limited to their own releases.
+- The `rocm-10000` feature extends every gate; no 10.0 headers exist yet, so
+  its surface equals 7.14.
+- Safe-layer adjustments for older releases: hipBLAS 6.4 uses
+  `hipblasDatatype_t` in `hipblasGemmEx` (converted from `hipDataType` and
+  `hipblasComputeType_t`); hipRTC 6.4 takes `*mut *const c_char` option
+  arrays; `hipKernelGet*Attribute`/`GetFunction` arrive at 7.14, so those
+  result functions are gated and library kernel lookup returns
+  `hipErrorNotSupported` at 7.2; the hipBLASLt
+  `BIAS_BATCH_STRIDE` attribute returns `HIPBLAS_STATUS_NOT_SUPPORTED` before
+  7.14.
+- The generated hipBLAS union is about 4.5 MB because the 6.4 and 7.x APIs
+  differ for hundreds of functions; still under the 10 MB per-file limit.
 
 ## Build-script and CI fixes found during verification
 

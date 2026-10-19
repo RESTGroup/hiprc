@@ -1339,7 +1339,7 @@ impl HipModule {
                     function,
                 })
             }
-            #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+            #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
             ModuleKind::Library(library) => {
                 let kernel = unsafe { result::library::get_kernel(*library, name) }?;
                 let function = unsafe { result::kernel::get_function(kernel) }?;
@@ -1350,6 +1350,11 @@ impl HipModule {
                     kernel,
                     function,
                 })
+            }
+            #[cfg(feature = "rocm-07200")]
+            ModuleKind::Library(_) => {
+                let _ = name;
+                Err(HipError(sys::hipError_t::hipErrorNotSupported))
             }
         }
     }
