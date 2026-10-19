@@ -34,6 +34,33 @@ fn owned_streams_and_events() {
     ctx.check_err().expect("deferred errors");
 }
 
+#[test]
+#[ignore = "requires a HIP device"]
+fn pinned_memory_and_views() {
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let mut pinned = unsafe { ctx.alloc_pinned::<f32>(8) }.expect("pinned");
+    unsafe {
+        std::ptr::copy_nonoverlapping(
+            [3.0f32; 8].as_ptr(),
+            pinned.as_mut_ptr().expect("pinned pointer"),
+            8,
+        )
+    };
+    let mut device = stream.clone_htod(&pinned).expect("htod");
+    let back = stream.clone_dtoh(&device).expect("dtoh");
+    assert_eq!(back, [3.0f32; 8]);
+
+    let mut tail = device.try_slice_mut(4..).expect("tail view");
+    let zeros = [0.0f32; 4];
+    stream.memcpy_htod(&zeros, &mut tail).expect("copy to view");
+    let result = stream.clone_dtoh(&device).expect("dtoh");
+    assert_eq!(result, [3.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 0.0]);
+
+    assert!(ctx.runtime_version().expect("runtime version") > 0);
+    ctx.check_err().expect("deferred errors");
+}
+
 #[cfg(feature = "hiprtc")]
 #[test]
 #[ignore = "requires a HIP device"]

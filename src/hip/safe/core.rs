@@ -80,6 +80,11 @@ impl HipContext {
         result::device::get_name(self.ordinal as i32)
     }
 
+    /// The HIP runtime version of the installed runtime.
+    pub fn runtime_version(&self) -> Result<i32, HipError> {
+        result::runtime_version()
+    }
+
     /// Device properties (`hipDeviceProp_tR0600`).
     pub fn device_properties(&self) -> Result<sys::hipDeviceProp_tR0600, HipError> {
         self.bind_to_thread()?;
@@ -1362,6 +1367,9 @@ pub struct HipFunction {
     #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
     pub(crate) kernel: sys::hipKernel_t,
 }
+
+unsafe impl Send for HipFunction {}
+unsafe impl Sync for HipFunction {}
 
 impl HipFunction {
     /// The kernel name.

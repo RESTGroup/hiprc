@@ -93,6 +93,20 @@ pub fn init() -> HipResult<()> {
     unsafe { sys::hipInit(0).result() }
 }
 
+/// The HIP runtime version, encoded as `major*10000000 + minor*100000 + patch`.
+pub fn runtime_version() -> HipResult<i32> {
+    let mut version = 0;
+    unsafe { sys::hipRuntimeGetVersion(&mut version) }.result()?;
+    Ok(version)
+}
+
+/// The HIP driver version, encoded like [`runtime_version`].
+pub fn driver_version() -> HipResult<i32> {
+    let mut version = 0;
+    unsafe { sys::hipDriverGetVersion(&mut version) }.result()?;
+    Ok(version)
+}
+
 /// Returns and clears the last error, even when it belongs to a previous call.
 pub fn get_last_error() -> HipResult<()> {
     unsafe { sys::hipGetLastError().result() }
