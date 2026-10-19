@@ -77,7 +77,10 @@ pub const DETECTED_ROOT: Option<&str> = option_env!("HIPRC_DETECTED_ROOT");
 /// then build-time library directories, then `HIPRC_ROCM_LIB_PATH`
 /// directories, then the bare sonames. The first name that loads wins.
 #[cfg(feature = "dynamic-loading")]
-pub fn get_lib_name_candidates(lib_name: &str, sonames: &[&str]) -> std::vec::Vec<std::string::String> {
+pub fn get_lib_name_candidates(
+    lib_name: &str,
+    sonames: &[&str],
+) -> std::vec::Vec<std::string::String> {
     use std::path::PathBuf;
 
     let mut candidates: Vec<String> = Vec::new();
@@ -86,7 +89,11 @@ pub fn get_lib_name_candidates(lib_name: &str, sonames: &[&str]) -> std::vec::Ve
         "HIPRC_LIB_{}",
         lib_name
             .chars()
-            .map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_uppercase() } else { '_' })
+            .map(|c| if c.is_ascii_alphanumeric() {
+                c.to_ascii_uppercase()
+            } else {
+                '_'
+            })
             .collect::<String>()
     );
     if let Ok(path) = std::env::var(&env_key) {
@@ -98,7 +105,12 @@ pub fn get_lib_name_candidates(lib_name: &str, sonames: &[&str]) -> std::vec::Ve
         dirs.push(PathBuf::from(dir));
     }
     if let Ok(paths) = std::env::var("HIPRC_ROCM_LIB_PATH") {
-        dirs.extend(paths.split(':').filter(|p| !p.is_empty()).map(PathBuf::from));
+        dirs.extend(
+            paths
+                .split(':')
+                .filter(|p| !p.is_empty())
+                .map(PathBuf::from),
+        );
     }
     for dir in dirs {
         for soname in sonames {

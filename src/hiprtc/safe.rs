@@ -4,8 +4,8 @@
 //! architecture. There is no forward-compatible JIT as with PTX, so the
 //! target defaults to the current device's `gcnArchName`.
 
-use crate::hip::safe::{CodeObject, HipContext};
 use crate::hip::result::HipError;
+use crate::hip::safe::{CodeObject, HipContext};
 use crate::hiprtc::result::{self, HipRtcError, HipRtcResult};
 use std::fmt;
 use std::str::FromStr;
@@ -142,6 +142,7 @@ pub fn compile_for_device(
     })?;
     let mut options_owned: Vec<String> = options.iter().map(|s| s.to_string()).collect();
     options_owned.push(arch.offload_option());
+    ensure_std_option(&mut options_owned);
     compile_with_options(src, &options_owned, &[])
 }
 
@@ -151,18 +152,15 @@ pub fn compile(src: &str) -> Result<CodeObject, CompileError> {
         error: HipRtcError(crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT),
         log: error.to_string(),
     })?;
-    let props = crate::hip::result::device::get_properties(device).map_err(|error| CompileError {
-        error: HipRtcError(crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT),
-        log: error.to_string(),
-    })?;
+    let props =
+        crate::hip::result::device::get_properties(device).map_err(|error| CompileError {
+            error: HipRtcError(crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT),
+            log: error.to_string(),
+        })?;
     let name = unsafe { std::ffi::CStr::from_ptr(props.gcnArchName.as_ptr()) };
     let name = name.to_string_lossy();
     let arch = GfxArch::new(name.split(':').next().unwrap_or(&name));
-    compile_with_options(
-        src,
-        &[arch.offload_option(), "-std=c++17".to_string()],
-        &[],
-    )
+    compile_with_options(src, &[arch.offload_option(), "-std=c++17".to_string()], &[])
 }
 
 /// Compiles with explicit options and in-memory headers.
@@ -189,11 +187,14 @@ pub fn compile_with(opts: CompileOptions, src: &str) -> Result<CodeObject, Compi
                 error: HipRtcError(crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT),
                 log: error.to_string(),
             })?;
-            let props =
-                crate::hip::result::device::get_properties(device).map_err(|error| CompileError {
-                    error: HipRtcError(crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT),
+            let props = crate::hip::result::device::get_properties(device).map_err(|error| {
+                CompileError {
+                    error: HipRtcError(
+                        crate::hiprtc::sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT,
+                    ),
                     log: error.to_string(),
-                })?;
+                }
+            })?;
             let name = unsafe { std::ffi::CStr::from_ptr(props.gcnArchName.as_ptr()) };
             let name = name.to_string_lossy();
             GfxArch::new(name.split(':').next().unwrap_or(&name))
@@ -201,7 +202,15 @@ pub fn compile_with(opts: CompileOptions, src: &str) -> Result<CodeObject, Compi
     };
     let mut options = opts.options;
     options.push(arch.offload_option());
+    ensure_std_option(&mut options);
     compile_with_options(src, &options, &opts.headers)
+}
+
+/// Adds an explicit C++ standard unless the caller chose one.
+fn ensure_std_option(options: &mut Vec<String>) {
+    if !options.iter().any(|option| option.starts_with("-std=")) {
+        options.push("-std=c++17".to_string());
+    }
 }
 
 /// The hipRTC version.

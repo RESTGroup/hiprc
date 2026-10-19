@@ -80,6 +80,17 @@ impl HipContext {
         result::device::get_name(self.ordinal as i32)
     }
 
+    /// Device properties (`hipDeviceProp_tR0600`).
+    pub fn device_properties(&self) -> Result<sys::hipDeviceProp_tR0600, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_properties(self.ordinal as i32)
+    }
+
+    /// Whether the device supports stream-ordered memory pools.
+    pub fn has_async_alloc(&self) -> bool {
+        self.has_async_alloc
+    }
+
     /// Free and total device memory in bytes.
     pub fn mem_get_info(&self) -> Result<(usize, usize), HipError> {
         self.bind_to_thread()?;
@@ -196,7 +207,10 @@ impl HipContext {
     ///
     /// `stream` must belong to this device and stay alive while the wrapper
     /// or anything retaining it is used.
-    pub unsafe fn wrap_borrowed_stream(self: &Arc<Self>, stream: sys::hipStream_t) -> Arc<HipStream> {
+    pub unsafe fn wrap_borrowed_stream(
+        self: &Arc<Self>,
+        stream: sys::hipStream_t,
+    ) -> Arc<HipStream> {
         Arc::new(HipStream {
             stream,
             ctx: self.clone(),
@@ -254,11 +268,7 @@ impl HipContext {
         self.bind_to_thread()?;
         match code.into() {
             CodeObject::Bytes(bytes) => {
-                #[cfg(any(
-                    feature = "rocm-07200",
-                    feature = "rocm-07140",
-                    feature = "rocm-10000"
-                ))]
+                #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
                 {
                     let library = unsafe { result::library::load_data(bytes.as_ptr().cast()) }?;
                     Ok(Arc::new(HipModule {
@@ -282,12 +292,10 @@ impl HipContext {
                 }
             }
             CodeObject::File(path) => {
-                let path = path.to_str().ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
-                #[cfg(any(
-                    feature = "rocm-07200",
-                    feature = "rocm-07140",
-                    feature = "rocm-10000"
-                ))]
+                let path = path
+                    .to_str()
+                    .ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
+                #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
                 {
                     let library = result::library::load_from_file(path)?;
                     Ok(Arc::new(HipModule {
@@ -392,7 +400,8 @@ impl Drop for HipStream {
         self.ctx.num_streams.fetch_sub(1, Ordering::Relaxed);
         let stream = std::mem::replace(&mut self.stream, std::ptr::null_mut());
         if !stream.is_null() {
-            self.ctx.record_err(unsafe { result::stream::destroy(stream) });
+            self.ctx
+                .record_err(unsafe { result::stream::destroy(stream) });
         }
     }
 }
@@ -524,7 +533,12 @@ impl HipStream {
         let (src, _record_src) = unsafe { src.stream_synced_slice(self) };
         let (dst, _record_dst) = dst.device_ptr_mut(self);
         unsafe {
-            result::memcpy_htod_async(dst, src.as_ptr().cast(), std::mem::size_of_val(src), self.stream)
+            result::memcpy_htod_async(
+                dst,
+                src.as_ptr().cast(),
+                std::mem::size_of_val(src),
+                self.stream,
+            )
         }
     }
 
@@ -536,7 +550,9 @@ impl HipStream {
         let mut dst = Vec::with_capacity(src.len());
         // SAFETY: `memcpy_dtoh` fills every element before the vector is read.
         #[allow(clippy::uninit_vec)]
-        unsafe { dst.set_len(src.len()) };
+        unsafe {
+            dst.set_len(src.len())
+        };
         self.memcpy_dtoh(src, &mut dst)?;
         Ok(dst)
     }
@@ -549,11 +565,10 @@ impl HipStream {
     ) -> Result<(), HipError> {
         assert!(dst.len() >= src.len());
         self.ctx.bind_to_thread()?;
+        let num_bytes = src.num_bytes();
         let (src, _record_src) = src.device_ptr(self);
         let (dst, _record_dst) = unsafe { dst.stream_synced_mut_slice(self) };
-        unsafe {
-            result::memcpy_dtoh_async(dst.as_mut_ptr().cast(), src, std::mem::size_of_val(&*dst), self.stream)
-        }
+        unsafe { result::memcpy_dtoh_async(dst.as_mut_ptr().cast(), src, num_bytes, self.stream) }
     }
 
     /// Copies between device buffers.
@@ -594,7 +609,8 @@ unsafe impl Sync for HipEvent {}
 impl Drop for HipEvent {
     fn drop(&mut self) {
         self.ctx.record_err(self.ctx.bind_to_thread());
-        self.ctx.record_err(unsafe { result::event::destroy(self.event) });
+        self.ctx
+            .record_err(unsafe { result::event::destroy(self.event) });
     }
 }
 
@@ -758,10 +774,7 @@ impl<T> HipSlice<T> {
     }
 
     /// A mutable view into `range`, if it lies within the slice.
-    pub fn try_slice_mut<R: RangeBounds<usize>>(
-        &mut self,
-        range: R,
-    ) -> Option<HipViewMut<'_, T>> {
+    pub fn try_slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<HipViewMut<'_, T>> {
         let (start, end) = bounds_to_range(range, self.len)?;
         Some(HipViewMut {
             ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
@@ -870,10 +883,7 @@ impl<'a, T> HipViewMut<'a, T> {
     }
 
     /// A mutable sub-view into `range`.
-    pub fn try_slice_mut<R: RangeBounds<usize>>(
-        &mut self,
-        range: R,
-    ) -> Option<HipViewMut<'_, T>> {
+    pub fn try_slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<HipViewMut<'_, T>> {
         let (start, end) = bounds_to_range(range, self.len)?;
         Some(HipViewMut {
             ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
@@ -1072,10 +1082,8 @@ pub trait HostSlice<T> {
     /// # Safety
     ///
     /// The returned slice must only be used with `stream`.
-    unsafe fn stream_synced_slice<'a>(
-        &'a self,
-        stream: &'a HipStream,
-    ) -> (&'a [T], SyncOnDrop<'a>);
+    unsafe fn stream_synced_slice<'a>(&'a self, stream: &'a HipStream)
+    -> (&'a [T], SyncOnDrop<'a>);
 
     /// # Safety
     ///
@@ -1269,17 +1277,9 @@ unsafe impl Sync for HipModule {}
 
 #[derive(Debug)]
 pub(crate) enum ModuleKind {
-    #[cfg(not(any(
-        feature = "rocm-07200",
-        feature = "rocm-07140",
-        feature = "rocm-10000"
-    )))]
+    #[cfg(not(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000")))]
     Module(sys::hipModule_t),
-    #[cfg(any(
-        feature = "rocm-07200",
-        feature = "rocm-07140",
-        feature = "rocm-10000"
-    ))]
+    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
     Library(sys::hipLibrary_t),
 }
 
@@ -1293,15 +1293,13 @@ impl Drop for HipModule {
                 feature = "rocm-10000"
             )))]
             ModuleKind::Module(module) => {
-                self.ctx.record_err(unsafe { result::module::unload(*module) });
+                self.ctx
+                    .record_err(unsafe { result::module::unload(*module) });
             }
-            #[cfg(any(
-                feature = "rocm-07200",
-                feature = "rocm-07140",
-                feature = "rocm-10000"
-            ))]
+            #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
             ModuleKind::Library(library) => {
-                self.ctx.record_err(unsafe { result::library::unload(*library) });
+                self.ctx
+                    .record_err(unsafe { result::library::unload(*library) });
             }
         }
     }
@@ -1336,11 +1334,7 @@ impl HipModule {
                     function,
                 })
             }
-            #[cfg(any(
-                feature = "rocm-07200",
-                feature = "rocm-07140",
-                feature = "rocm-10000"
-            ))]
+            #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
             ModuleKind::Library(library) => {
                 let kernel = unsafe { result::library::get_kernel(*library, name) }?;
                 let function = unsafe { result::kernel::get_function(kernel) }?;
@@ -1365,11 +1359,7 @@ pub struct HipFunction {
     /// Present under both routing modes; used for attributes.
     pub(crate) function: sys::hipFunction_t,
     /// Present when the new `hipKernel*` family is compiled in.
-    #[cfg(any(
-        feature = "rocm-07200",
-        feature = "rocm-07140",
-        feature = "rocm-10000"
-    ))]
+    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
     pub(crate) kernel: sys::hipKernel_t,
 }
 

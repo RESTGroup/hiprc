@@ -55,10 +55,10 @@ fn main() -> Result<()> {
     }
 
     for module in MODULES {
-        if let Some(only) = &args.only {
-            if !module.name.contains(only.as_str()) {
-                continue;
-            }
+        if let Some(only) = &args.only
+            && module.name != only.as_str()
+        {
+            continue;
         }
 
         let wrapper = repo_root
@@ -140,6 +140,9 @@ fn run_bindgen(
     for pattern in module.allow_functions {
         builder = builder.allowlist_function(pattern);
     }
+    for pattern in module.block_functions {
+        builder = builder.blocklist_function(pattern);
+    }
     for pattern in module.allow_types {
         builder = builder.allowlist_type(pattern);
     }
@@ -161,7 +164,10 @@ fn resolve_root(explicit: Option<PathBuf>) -> Result<PathBuf> {
     }
     for var in ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"] {
         if let Ok(root) = std::env::var(var) {
-            if Path::new(&root).join("include/hip/hip_runtime_api.h").is_file() {
+            if Path::new(&root)
+                .join("include/hip/hip_runtime_api.h")
+                .is_file()
+            {
                 return Ok(PathBuf::from(root));
             }
         }
@@ -197,9 +203,10 @@ fn resolve_root(explicit: Option<PathBuf>) -> Result<PathBuf> {
             continue;
         };
         let parsed = parse_version(&version).unwrap_or((0, 0, 0));
-        if best.as_ref().is_none_or(|(major, minor, patch, _)| {
-            parsed > (*major, *minor, *patch)
-        }) {
+        if best
+            .as_ref()
+            .is_none_or(|(major, minor, patch, _)| parsed > (*major, *minor, *patch))
+        {
             best = Some((parsed.0, parsed.1, parsed.2, candidate));
         }
     }

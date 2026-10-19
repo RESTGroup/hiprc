@@ -213,7 +213,14 @@ fn main() {
     if let Some((major, minor, patch)) = detected {
         println!("cargo:rustc-env=HIPRC_DETECTED_VERSION={major}.{minor}.{patch}");
     }
-    if let Some(root) = &detected_root {
+    // Even when the ABI node comes from an explicit feature, locate an
+    // installation so runtime library lookup and dynamic linking can use it.
+    let runtime_root = detected_root.clone().or_else(|| {
+        version_from_hipconfig()
+            .map(|(_, root)| root)
+            .or_else(|| detect_installation().map(|(_, root)| root))
+    });
+    if let Some(root) = &runtime_root {
         println!("cargo:rustc-env=HIPRC_DETECTED_ROOT={}", root.display());
         for sub in ["lib", "lib64"] {
             let dir = root.join(sub);
@@ -225,7 +232,7 @@ fn main() {
     }
 
     if cfg!(feature = "dynamic-linking") {
-        dynamic_linking(detected, detected_root.as_deref());
+        dynamic_linking(detected, runtime_root.as_deref());
     }
 }
 

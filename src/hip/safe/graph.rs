@@ -24,10 +24,12 @@ impl Drop for HipGraph {
     fn drop(&mut self) {
         self.ctx.record_err(self.ctx.bind_to_thread());
         if !self.exec.is_null() {
-            self.ctx.record_err(unsafe { result::graph::exec_destroy(self.exec) });
+            self.ctx
+                .record_err(unsafe { result::graph::exec_destroy(self.exec) });
         }
         if !self.graph.is_null() {
-            self.ctx.record_err(unsafe { result::graph::destroy(self.graph) });
+            self.ctx
+                .record_err(unsafe { result::graph::destroy(self.graph) });
         }
     }
 }
@@ -49,7 +51,8 @@ impl HipStream {
         let exec = match unsafe { result::graph::instantiate(graph) } {
             Ok(exec) => exec,
             Err(error) => {
-                self.ctx.record_err(unsafe { result::graph::destroy(graph) });
+                self.ctx
+                    .record_err(unsafe { result::graph::destroy(graph) });
                 return Err(error);
             }
         };

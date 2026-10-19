@@ -1,3 +1,5 @@
+#![cfg(feature = "hip")]
+
 //! GPU tests for the core HIP module. Ignored by default; run with
 //! `cargo test -- --ignored` on a machine with a HIP device.
 
@@ -29,6 +31,42 @@ fn owned_streams_and_events() {
     let end = stream.record_event(Some(0)).expect("event");
     let elapsed = start.elapsed_ms(&end).expect("elapsed");
     assert!(elapsed >= 0.0);
+    ctx.check_err().expect("deferred errors");
+}
+
+#[cfg(feature = "hiprtc")]
+#[test]
+#[ignore = "requires a HIP device"]
+fn cross_stream_kernel() {
+    let source = r#"
+extern "C" __global__ void fill(float value, float* out) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < 1024) {
+        out[i] = value;
+    }
+}
+"#;
+    let ctx = HipContext::new(0).expect("context");
+    let writer = ctx.new_stream().expect("writer");
+    let reader = ctx.new_stream().expect("reader");
+
+    let object = hiprc::hiprtc::compile_for_device(&ctx, source, &[]).expect("compile");
+    let module = ctx.load_module(object).expect("load");
+    let function = module.load_function("fill").expect("function");
+
+    let mut slice = writer.alloc_zeros::<f32>(1024).expect("alloc");
+    let value = 7.0f32;
+    unsafe {
+        writer
+            .launch_builder(&function)
+            .arg(&value)
+            .arg(&mut slice)
+            .launch(LaunchConfig::for_num_elems(1024))
+            .expect("launch")
+    };
+    // Reading on another stream must wait for the recorded write event.
+    let host = reader.clone_dtoh(&slice).expect("dtoh");
+    assert!(host.iter().all(|value| *value == 7.0));
     ctx.check_err().expect("deferred errors");
 }
 

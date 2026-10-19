@@ -35,7 +35,9 @@ impl HipRtcError {
         if raw.is_null() {
             return format!("{:?}", self.0);
         }
-        unsafe { CStr::from_ptr(raw) }.to_string_lossy().into_owned()
+        unsafe { CStr::from_ptr(raw) }
+            .to_string_lossy()
+            .into_owned()
     }
 }
 
@@ -106,13 +108,11 @@ impl Drop for Program {
 
 impl Program {
     /// Creates a program from source and in-memory headers.
-    pub fn create(
-        src: &str,
-        name: &str,
-        headers: &[(String, String)],
-    ) -> HipRtcResult<Self> {
-        let src = CString::new(src).map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT))?;
-        let name = CString::new(name).map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT))?;
+    pub fn create(src: &str, name: &str, headers: &[(String, String)]) -> HipRtcResult<Self> {
+        let src = CString::new(src)
+            .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT))?;
+        let name = CString::new(name)
+            .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT))?;
         let header_data: Vec<CString> = headers
             .iter()
             .map(|(_, content)| CString::new(content.as_str()))
@@ -154,8 +154,10 @@ impl Program {
             .collect::<Result<_, _>>()
             .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_OPTION))?;
         let option_ptrs: Vec<*const i8> = options.iter().map(|option| option.as_ptr()).collect();
-        unsafe { sys::hiprtcCompileProgram(self.program, options.len() as i32, option_ptrs.as_ptr()) }
-            .result()
+        unsafe {
+            sys::hiprtcCompileProgram(self.program, options.len() as i32, option_ptrs.as_ptr())
+        }
+        .result()
     }
 
     /// The compiler log.
@@ -206,7 +208,9 @@ impl Program {
         if lowered.is_null() {
             return Ok(String::new());
         }
-        Ok(unsafe { CStr::from_ptr(lowered) }.to_string_lossy().into_owned())
+        Ok(unsafe { CStr::from_ptr(lowered) }
+            .to_string_lossy()
+            .into_owned())
     }
 }
 

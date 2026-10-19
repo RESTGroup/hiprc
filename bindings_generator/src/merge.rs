@@ -63,6 +63,17 @@ fn build_adapter(func: &ForeignItemFn, gate: Option<&'static [&'static str]>) ->
     }
 }
 
+/// Matches the subset of regex used in module blocklists (`^prefix.*` or exact).
+fn is_blocked(name: &str, patterns: &[&str]) -> bool {
+    patterns.iter().any(|pattern| {
+        if let Some(prefix) = pattern.strip_prefix('^').and_then(|p| p.strip_suffix(".*")) {
+            name.starts_with(prefix)
+        } else {
+            name == *pattern
+        }
+    })
+}
+
 pub struct MergeOptions<'a> {
     pub module: &'a ModuleConfig,
     pub rocm_version: &'a str,
@@ -133,6 +144,9 @@ pub fn merge_bindings(
 
     let mut adapters = Vec::with_capacity(functions.len());
     for (name, func) in &functions {
+        if is_blocked(name, options.module.block_functions) {
+            continue;
+        }
         let gate = match options.symbol_nodes {
             Some(nodes) => {
                 let node = nodes.get(name).copied();
@@ -162,6 +176,8 @@ pub fn merge_bindings(
     let type_items: Vec<_> = type_items.into_values().collect();
 
     let logical_lib = options.module.logical_lib;
+    let rocm_version = options.rocm_version;
+    let header = options.module.header;
     let sonames = options.module.sonames;
 
     let output = quote! {
@@ -170,6 +186,11 @@ pub fn merge_bindings(
         #![allow(non_snake_case)]
         #![allow(dead_code)]
         #![allow(clippy::all)]
+
+        /// ROCm version these bindings were generated from.
+        pub const BINDINGS_ROCM_VERSION: &str = #rocm_version;
+        /// Header these bindings were generated from.
+        pub const BINDINGS_HEADER: &str = #header;
 
         #[cfg(feature = "dynamic-loading")]
         use std::sync::OnceLock;

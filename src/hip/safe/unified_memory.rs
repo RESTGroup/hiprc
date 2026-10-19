@@ -160,9 +160,7 @@ impl<T> UnifiedSlice<T> {
 
     /// Checks that `stream` may access this range under the current attach mode.
     pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
-        if self.attach_mode == sys::hipMemAttachHost
-            && self.stream.context() != stream.context()
-        {
+        if self.attach_mode == sys::hipMemAttachHost && self.stream.context() != stream.context() {
             let concurrent = result::device::get_attribute(
                 stream.ordinal() as i32,
                 sys::hipDeviceAttribute_t::hipDeviceAttributeConcurrentManagedAccess,

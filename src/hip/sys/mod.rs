@@ -2,6 +2,10 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#[doc = r" ROCm version these bindings were generated from."]
+pub const BINDINGS_ROCM_VERSION: &str = "7.14.60850";
+#[doc = r" Header these bindings were generated from."]
+pub const BINDINGS_HEADER: &str = "hip/hip_runtime_api.h";
 #[cfg(feature = "dynamic-loading")]
 use std::sync::OnceLock;
 #[cfg(feature = "dynamic-loading")]
@@ -18316,22 +18320,6 @@ pub unsafe fn hipWaitExternalSemaphoresAsync(
             ) -> hipError_t;
         }
         unsafe { hipWaitExternalSemaphoresAsync(extSemArray, paramsArray, numExtSems, stream) }
-    }
-}
-pub unsafe fn hip_impl_hip_init() -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn() -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hip_impl_hip_init") });
-        unsafe { _f() }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hip_impl_hip_init() -> hipError_t;
-        }
-        unsafe { hip_impl_hip_init() }
     }
 }
 #[cfg(feature = "dynamic-loading")]

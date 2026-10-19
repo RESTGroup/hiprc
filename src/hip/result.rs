@@ -35,7 +35,9 @@ impl HipError {
         if raw.is_null() {
             return format!("{:?}", self.0);
         }
-        let text = unsafe { CStr::from_ptr(raw) }.to_string_lossy().into_owned();
+        let text = unsafe { CStr::from_ptr(raw) }
+            .to_string_lossy()
+            .into_owned();
         if text.is_empty() {
             format!("{:?}", self.0)
         } else {
@@ -49,7 +51,9 @@ impl HipError {
         if raw.is_null() {
             return String::new();
         }
-        unsafe { CStr::from_ptr(raw) }.to_string_lossy().into_owned()
+        unsafe { CStr::from_ptr(raw) }
+            .to_string_lossy()
+            .into_owned()
     }
 }
 
@@ -317,8 +321,16 @@ pub unsafe fn memcpy_htod_async(
     size: usize,
     stream: sys::hipStream_t,
 ) -> HipResult<()> {
-    unsafe { sys::hipMemcpyAsync(dst, src, size, sys::hipMemcpyKind::hipMemcpyHostToDevice, stream) }
-        .result()
+    unsafe {
+        sys::hipMemcpyAsync(
+            dst,
+            src,
+            size,
+            sys::hipMemcpyKind::hipMemcpyHostToDevice,
+            stream,
+        )
+    }
+    .result()
 }
 
 /// Asynchronous device-to-host copy.
@@ -328,8 +340,16 @@ pub unsafe fn memcpy_dtoh_async(
     size: usize,
     stream: sys::hipStream_t,
 ) -> HipResult<()> {
-    unsafe { sys::hipMemcpyAsync(dst, src, size, sys::hipMemcpyKind::hipMemcpyDeviceToHost, stream) }
-        .result()
+    unsafe {
+        sys::hipMemcpyAsync(
+            dst,
+            src,
+            size,
+            sys::hipMemcpyKind::hipMemcpyDeviceToHost,
+            stream,
+        )
+    }
+    .result()
 }
 
 /// Asynchronous device-to-device copy.
@@ -339,8 +359,16 @@ pub unsafe fn memcpy_dtod_async(
     size: usize,
     stream: sys::hipStream_t,
 ) -> HipResult<()> {
-    unsafe { sys::hipMemcpyAsync(dst, src, size, sys::hipMemcpyKind::hipMemcpyDeviceToDevice, stream) }
-        .result()
+    unsafe {
+        sys::hipMemcpyAsync(
+            dst,
+            src,
+            size,
+            sys::hipMemcpyKind::hipMemcpyDeviceToDevice,
+            stream,
+        )
+    }
+    .result()
 }
 
 /// Synchronous memset.
@@ -396,7 +424,7 @@ pub unsafe fn mem_advise(
 }
 
 /// Queries an attribute of a unified-memory range.
-pub unsafe fn mem_range_get_attribute<T>(
+pub unsafe fn mem_range_get_attribute<T: Copy>(
     ptr: *const std::ffi::c_void,
     count: usize,
     attribute: sys::hipMemRangeAttribute,
@@ -444,7 +472,8 @@ pub mod module {
     use super::*;
 
     pub fn load(path: &str) -> HipResult<sys::hipModule_t> {
-        let path = CString::new(path).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+        let path =
+            CString::new(path).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let mut module = std::ptr::null_mut();
         unsafe { sys::hipModuleLoad(&mut module, path.as_ptr()) }.result()?;
         Ok(module)
@@ -456,6 +485,7 @@ pub mod module {
         Ok(module)
     }
 
+    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
     pub unsafe fn load_fatbin(code: *const std::ffi::c_void) -> HipResult<sys::hipModule_t> {
         let mut module = std::ptr::null_mut();
         unsafe { sys::hipModuleLoadFatBinary(&mut module, code) }.result()?;
@@ -466,8 +496,12 @@ pub mod module {
         unsafe { sys::hipModuleUnload(module).result() }
     }
 
-    pub unsafe fn get_function(module: sys::hipModule_t, name: &str) -> HipResult<sys::hipFunction_t> {
-        let name = CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+    pub unsafe fn get_function(
+        module: sys::hipModule_t,
+        name: &str,
+    ) -> HipResult<sys::hipFunction_t> {
+        let name =
+            CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let mut function = std::ptr::null_mut();
         unsafe { sys::hipModuleGetFunction(&mut function, module, name.as_ptr()) }.result()?;
         Ok(function)
@@ -477,7 +511,8 @@ pub mod module {
         module: sys::hipModule_t,
         name: &str,
     ) -> HipResult<(sys::hipDeviceptr_t, usize)> {
-        let name = CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+        let name =
+            CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let mut ptr = std::ptr::null_mut();
         let mut bytes = 0;
         unsafe { sys::hipModuleGetGlobal(&mut ptr, &mut bytes, module, name.as_ptr()) }.result()?;
@@ -506,7 +541,9 @@ pub mod function {
         unsafe { sys::hipFuncSetAttribute(function.cast(), attribute, value).result() }
     }
 
-    pub unsafe fn get_attributes(function: sys::hipFunction_t) -> HipResult<sys::hipFuncAttributes> {
+    pub unsafe fn get_attributes(
+        function: sys::hipFunction_t,
+    ) -> HipResult<sys::hipFuncAttributes> {
         let mut attributes = unsafe { std::mem::zeroed() };
         unsafe { sys::hipFuncGetAttributes(&mut attributes, function as *const _) }.result()?;
         Ok(attributes)
@@ -555,6 +592,12 @@ pub unsafe fn launch_kernel(
 }
 
 /// Launches a kernel by address with a launch configuration.
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn launch_kernel_ex(
     config: &sys::hipLaunchConfig_t,
     function: *const std::ffi::c_void,
@@ -564,11 +607,7 @@ pub unsafe fn launch_kernel_ex(
 }
 
 /// Code-object library management (`hipLibrary*`).
-#[cfg(any(
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000"
-))]
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub mod library {
     use super::*;
 
@@ -591,7 +630,8 @@ pub mod library {
     }
 
     pub fn load_from_file(path: &str) -> HipResult<sys::hipLibrary_t> {
-        let path = CString::new(path).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+        let path =
+            CString::new(path).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let mut library = std::ptr::null_mut();
         unsafe {
             sys::hipLibraryLoadFromFile(
@@ -609,8 +649,12 @@ pub mod library {
         Ok(library)
     }
 
-    pub unsafe fn get_kernel(library: sys::hipLibrary_t, name: &str) -> HipResult<sys::hipKernel_t> {
-        let name = CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+    pub unsafe fn get_kernel(
+        library: sys::hipLibrary_t,
+        name: &str,
+    ) -> HipResult<sys::hipKernel_t> {
+        let name =
+            CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let mut kernel = std::ptr::null_mut();
         unsafe { sys::hipLibraryGetKernel(&mut kernel, library, name.as_ptr()) }.result()?;
         Ok(kernel)
@@ -638,11 +682,7 @@ pub mod library {
 }
 
 /// `hipKernel*` operations.
-#[cfg(any(
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000"
-))]
+#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
 pub mod kernel {
     use super::*;
 
@@ -658,7 +698,9 @@ pub mod kernel {
         if name.is_null() {
             return Ok(String::new());
         }
-        Ok(unsafe { CStr::from_ptr(name) }.to_string_lossy().into_owned())
+        Ok(unsafe { CStr::from_ptr(name) }
+            .to_string_lossy()
+            .into_owned())
     }
 
     pub unsafe fn get_attribute(
@@ -728,11 +770,17 @@ pub mod graph {
         Ok(graph_exec)
     }
 
-    pub unsafe fn launch(graph_exec: sys::hipGraphExec_t, stream: sys::hipStream_t) -> HipResult<()> {
+    pub unsafe fn launch(
+        graph_exec: sys::hipGraphExec_t,
+        stream: sys::hipStream_t,
+    ) -> HipResult<()> {
         unsafe { sys::hipGraphLaunch(graph_exec, stream).result() }
     }
 
-    pub unsafe fn upload(graph_exec: sys::hipGraphExec_t, stream: sys::hipStream_t) -> HipResult<()> {
+    pub unsafe fn upload(
+        graph_exec: sys::hipGraphExec_t,
+        stream: sys::hipStream_t,
+    ) -> HipResult<()> {
         unsafe { sys::hipGraphUpload(graph_exec, stream).result() }
     }
 

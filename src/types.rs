@@ -50,3 +50,4 @@ device_repr!(
 );
 #[cfg(feature = "f16")]
 device_repr!(half::f16, half::bf16);
+unsafe impl<T: DeviceRepr, const N: usize> DeviceRepr for [T; N] {}
