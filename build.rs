@@ -71,10 +71,10 @@ fn version_from_hipconfig() -> Option<((u32, u32, u32), PathBuf)> {
 
 fn version_from_root(root: &Path) -> Option<(u32, u32, u32)> {
     for rel in [".info/version", "share/rocm-core/rocm_version"] {
-        if let Ok(text) = std::fs::read_to_string(root.join(rel)) {
-            if let Some(version) = parse_version(&text) {
-                return Some(version);
-            }
+        if let Ok(text) = std::fs::read_to_string(root.join(rel))
+            && let Some(version) = parse_version(&text)
+        {
+            return Some(version);
         }
     }
     // TheRock layout: /opt/rocm/core-<major>[/<minor>]
@@ -83,12 +83,11 @@ fn version_from_root(root: &Path) -> Option<(u32, u32, u32)> {
         for entry in entries.flatten() {
             let name = entry.file_name();
             let Some(name) = name.to_str() else { continue };
-            if let Some(stripped) = name.strip_prefix("core-") {
-                if let Some(version) = parse_version(stripped) {
-                    if found.is_none_or(|prev| version > prev) {
-                        found = Some(version);
-                    }
-                }
+            if let Some(stripped) = name.strip_prefix("core-")
+                && let Some(version) = parse_version(stripped)
+                && found.is_none_or(|prev| version > prev)
+            {
+                found = Some(version);
             }
         }
         if found.is_some() {
@@ -130,12 +129,12 @@ fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
                         let is_dir = entry.path().is_dir();
                         let name = entry.file_name();
                         let Some(name) = name.to_str() else { continue };
-                        if is_dir && name.starts_with("core-") {
-                            if let Some(v) = version_from_root(&entry.path()) {
-                                if best.as_ref().is_none_or(|(bv, _)| v > *bv) {
-                                    best = Some((v, entry.path()));
-                                }
-                            }
+                        if is_dir
+                            && name.starts_with("core-")
+                            && let Some(v) = version_from_root(&entry.path())
+                            && best.as_ref().is_none_or(|(bv, _)| v > *bv)
+                        {
+                            best = Some((v, entry.path()));
                         }
                     }
                 }
@@ -151,6 +150,15 @@ fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
 
 fn main() {
     require_linking_mode();
+
+    if cfg!(feature = "fallback-dynamic-loading")
+        && !cfg!(any(
+            feature = "dynamic-loading",
+            feature = "dynamic-linking"
+        ))
+    {
+        println!("cargo:rustc-cfg=feature=\"dynamic-loading\"");
+    }
 
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=releases.rs");

@@ -1,0 +1,71 @@
+//! GPU tests for the core HIP module. Ignored by default; run with
+//! `cargo test -- --ignored` on a machine with a HIP device.
+
+use hiprc::hip::{HipContext, LaunchConfig, PushKernelArg};
+
+#[test]
+#[ignore = "requires a HIP device"]
+fn allocations_and_copies() {
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let host = vec![1.0f32, 2.0, 3.0, 4.0];
+    let device = stream.clone_htod(&host).expect("htod");
+    assert_eq!(device.len(), 4);
+    let back = stream.clone_dtoh(&device).expect("dtoh");
+    assert_eq!(back, host);
+    ctx.check_err().expect("deferred errors");
+}
+
+#[test]
+#[ignore = "requires a HIP device"]
+fn owned_streams_and_events() {
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.new_stream().expect("stream");
+    let slice = stream.alloc_zeros::<f32>(1024).expect("alloc");
+    stream.synchronize().expect("sync");
+    let host = stream.clone_dtoh(&slice).expect("dtoh");
+    assert!(host.iter().all(|value| *value == 0.0));
+    let start = stream.record_event(Some(0)).expect("event");
+    let end = stream.record_event(Some(0)).expect("event");
+    let elapsed = start.elapsed_ms(&end).expect("elapsed");
+    assert!(elapsed >= 0.0);
+    ctx.check_err().expect("deferred errors");
+}
+
+#[cfg(feature = "hiprtc")]
+#[test]
+#[ignore = "requires a HIP device"]
+fn hiprtc_saxpy() {
+    let source = r#"
+extern "C" __global__ void saxpy(float a, const float* x, float* y) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < 1024) {
+        y[i] = a * x[i] + y[i];
+    }
+}
+"#;
+    let ctx = HipContext::new(0).expect("context");
+    let object = hiprc::hiprtc::compile(source).expect("compile");
+    let module = ctx.load_module(object).expect("load");
+    let function = module.load_function("saxpy").expect("function");
+
+    let stream = ctx.default_stream();
+    let x_host = vec![1.0f32; 1024];
+    let y_host = vec![2.0f32; 1024];
+    let x = stream.clone_htod(&x_host).expect("x");
+    let mut y = stream.clone_htod(&y_host).expect("y");
+    let a = 3.0f32;
+
+    unsafe {
+        stream
+            .launch_builder(&function)
+            .arg(&a)
+            .arg(&x)
+            .arg(&mut y)
+            .launch(LaunchConfig::for_num_elems(1024))
+            .expect("launch")
+    };
+    let y_back = stream.clone_dtoh(&y).expect("dtoh");
+    assert!(y_back.iter().all(|value| *value == 5.0));
+    ctx.check_err().expect("deferred errors");
+}
