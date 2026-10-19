@@ -329,6 +329,7 @@ pub struct std_complex<_Tp> {
     pub _M_imag: _Tp,
 }
 pub type std_complex_value_type<_Tp> = _Tp;
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasLtCheckNumericsDrain(
     handle: hipblasLtHandle_t,
     first_nan_call_id: *mut u32,
@@ -422,6 +423,7 @@ pub unsafe fn hipblasLtGetGitRevision(
         unsafe { hipblasLtGetGitRevision(handle, rev) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasLtGetSmCountTarget(
     handle: hipblasLtHandle_t,
     smCountTarget: *mut i32,
@@ -1176,6 +1178,7 @@ pub unsafe fn hipblasLtMatrixTransformDescSetAttribute(
         unsafe { hipblasLtMatrixTransformDescSetAttribute(transformDesc, attr, buf, sizeInBytes) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasLtSetSmCountTarget(
     handle: hipblasLtHandle_t,
     smCountTarget: i32,

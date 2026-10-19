@@ -10,7 +10,7 @@ use std::path::Path;
 use std::process::Command;
 use syn::{FnArg, ForeignItemFn, Item, Pat};
 
-use crate::abi::SymbolNodes;
+use crate::abi::{HeaderHistory, SymbolNodes};
 use crate::modules::ModuleConfig;
 
 include!("../../releases.rs");
@@ -63,6 +63,17 @@ fn build_adapter(func: &ForeignItemFn, gate: Option<&'static [&'static str]>) ->
     }
 }
 
+/// Returns the cfg gate for a feature, or `None` when every node exposes it.
+fn gate_features(feature: &str) -> Option<&'static [&'static str]> {
+    let features = features_from(feature);
+    (features.len() != ABI_NODES.len()).then_some(features)
+}
+
+fn parse_rocm_minor(version: &str) -> Option<(u32, u32)> {
+    let mut parts = version.split('.');
+    Some((parts.next()?.parse().ok()?, parts.next()?.parse().ok()?))
+}
+
 /// Matches the subset of regex used in module blocklists (`^prefix.*` or exact).
 fn is_blocked(name: &str, patterns: &[&str]) -> bool {
     patterns.iter().any(|pattern| {
@@ -78,6 +89,7 @@ pub struct MergeOptions<'a> {
     pub module: &'a ModuleConfig,
     pub rocm_version: &'a str,
     pub symbol_nodes: Option<&'a SymbolNodes>,
+    pub history: Option<&'a HeaderHistory>,
 }
 
 pub fn merge_bindings(
@@ -161,14 +173,20 @@ pub fn merge_bindings(
                     }
                 };
                 let feature = feature_for_hip_node(node.0, node.1);
-                let features = features_from(feature);
-                if features.len() == ABI_NODES.len() {
-                    None
-                } else {
-                    Some(features)
-                }
+                gate_features(feature)
             }
-            None => None,
+            None => match options.history {
+                Some(history) if history.has_header(options.module.header) => {
+                    // Unknown introductions (newer than the snapshots) are
+                    // assumed to be present in the local header set.
+                    history
+                        .introduction(options.module.header, name)
+                        .or_else(|| parse_rocm_minor(options.rocm_version))
+                        .map(|(major, minor)| feature_for_rocm(major, minor))
+                        .and_then(gate_features)
+                }
+                _ => None,
+            },
         };
         adapters.push(build_adapter(func, gate));
     }
@@ -241,13 +259,13 @@ pub fn merge_bindings(
         .args(["--edition", "2024"])
         .arg(output_file)
         .status();
-    if let Ok(status) = status {
-        if !status.success() {
-            eprintln!(
-                "warning: rustfmt failed on {} (output is still valid Rust)",
-                output_file.display()
-            );
-        }
+    if let Ok(status) = status
+        && !status.success()
+    {
+        eprintln!(
+            "warning: rustfmt failed on {} (output is still valid Rust)",
+            output_file.display()
+        );
     }
     Ok(())
 }

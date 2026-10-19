@@ -8,6 +8,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   MODULES: hip,hiprtc,hipblas,hipblaslt,hiprand
+  LOADING: fallback-dynamic-loading
 
 jobs:
   check:
@@ -17,12 +18,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - features: rocm-06040
-          - features: rocm-07000
-          - features: rocm-07200
-          - features: rocm-07140
-          - features: rocm-10000
-          - features: rocm-07140,f16
+          - features: rocm-06040,fallback-dynamic-loading
+          - features: rocm-07000,fallback-dynamic-loading
+          - features: rocm-07200,fallback-dynamic-loading
+          - features: rocm-07140,fallback-dynamic-loading
+          - features: rocm-10000,fallback-dynamic-loading
+          - features: rocm-07140,fallback-dynamic-loading,f16
           - features: rocm-07140,dynamic-linking
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +46,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$MODULES" -- -D warnings
+      - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES" -- -D warnings
 
   fmt:
     name: rustfmt
@@ -63,6 +64,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo doc --no-deps --no-default-features --features "rocm-10000,f16,$MODULES"
+      - run: cargo doc --no-deps --no-default-features --features "rocm-10000,$LOADING,f16,$MODULES"
         env:
           RUSTDOCFLAGS: -D warnings

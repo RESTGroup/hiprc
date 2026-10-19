@@ -55,13 +55,33 @@ CI, and README. Work is on `main` by explicit session exception; no push.
   event tracking, hipRTC saxpy — all pass.
 - Examples run on device 0 (RX 9070).
 
-## Known limitation
+## Header-history gating (follow-up in the same session)
 
-Only the local ROCm 7.14 header set was used. HIP functions are gated exactly
-via the runtime's ELF symbol nodes; hipBLAS/hipBLASLt/hipRAND/hipRTC have no
-symbol versioning and are ungated. Generating per-interval header sets for
-those libraries needs ROCm release tarballs; GitHub was not reachable from
-this environment, so that remains for a follow-up.
+HIP functions are gated exactly via the runtime's ELF symbol nodes.
+hipBLAS/hipBLASLt/hipRAND/hipRTC do not version their symbols, so they are
+gated by header history instead:
+
+- `scripts/fetch-rocm-headers.sh` sparse-clones the `rocm-6.4.4`, `rocm-7.0.2`
+  and `rocm-7.2.4` tags of HIP/hipBLAS/hipBLASLt/hipRAND over SSH into
+  `~/rocm/downloads/hiprc-rocm-headers` and normalizes the include trees.
+  `manifest.tsv` maps each version to a relative include directory, so the
+  tree can be moved.
+- `HeaderHistory` (in the generator) records the first version that declares
+  each function and emits `#[cfg(any(feature = "rocm-0…"))]` gates.
+- Result: hipBLAS has 8 gated functions (`hipblasSetWorkspace` at 7.0;
+  `Get/SetBatch{Alpha,Beta}Stride`, `GetProperty`, `GetVersion`, `HerkEx`,
+  `SyrkEx` at 7.14), hipBLASLt has 3 (`hipblasLtCheckNumericsDrain`,
+  `Get/SetSmCountTarget` at 7.14), hipRTC and hipRAND have none.
+- 10.0 headers remain unavailable upstream (ROCm tags stop at 7.2.4), so the
+  `rocm-10000` gate stays limited to HIP ELF nodes.
+
+## Build-script and CI fixes found during verification
+
+- `require_linking_mode` now returns early when no module feature is enabled,
+  so `--no-default-features --features rocm-07140` builds the empty crate.
+- The CI matrix previously omitted a loading mode for every row, which the
+  build script rejects; rows now name `fallback-dynamic-loading` explicitly
+  (except the `dynamic-linking` row).
 
 ## Module status at end of session
 

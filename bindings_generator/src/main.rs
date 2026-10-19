@@ -29,6 +29,11 @@ struct Args {
     #[arg(long)]
     only: Option<String>,
 
+    /// Directory with a `manifest.tsv` of historical header sets, used to gate
+    /// functions by the release that introduced them.
+    #[arg(long)]
+    history_dir: Option<PathBuf>,
+
     /// Print the resolved root and version, then exit.
     #[arg(long)]
     print_env: bool,
@@ -48,6 +53,13 @@ fn main() -> Result<()> {
         root.display()
     );
     let version = read_hip_version(&include_dir)?;
+    let history_dir = args
+        .history_dir
+        .or_else(|| std::env::var_os("HIPRC_HEADERS_DIR").map(PathBuf::from));
+    let history = match &history_dir {
+        Some(dir) => Some(abi::HeaderHistory::load(dir)?),
+        None => None,
+    };
     println!("ROCm root: {}", root.display());
     println!("HIP version: {version}");
     if args.print_env {
@@ -106,6 +118,7 @@ fn main() -> Result<()> {
                 module,
                 rocm_version: &version,
                 symbol_nodes: symbol_nodes.as_ref(),
+                history: history.as_ref(),
             },
         )?;
         println!("wrote {}", output.display());
@@ -163,13 +176,12 @@ fn resolve_root(explicit: Option<PathBuf>) -> Result<PathBuf> {
         return Ok(root);
     }
     for var in ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"] {
-        if let Ok(root) = std::env::var(var) {
-            if Path::new(&root)
+        if let Ok(root) = std::env::var(var)
+            && Path::new(&root)
                 .join("include/hip/hip_runtime_api.h")
                 .is_file()
-            {
-                return Ok(PathBuf::from(root));
-            }
+        {
+            return Ok(PathBuf::from(root));
         }
     }
 
@@ -228,12 +240,11 @@ fn read_hip_version(include_dir: &Path) -> Result<String> {
 
 fn parse_define(content: &str, name: &str) -> Option<u32> {
     for line in content.lines().map(str::trim) {
-        if let Some(value) = line.strip_prefix("#define").map(str::trim) {
-            if let Some(value) = value.strip_prefix(name).map(str::trim) {
-                if let Ok(value) = value.parse() {
-                    return Some(value);
-                }
-            }
+        if let Some(value) = line.strip_prefix("#define").map(str::trim)
+            && let Some(value) = value.strip_prefix(name).map(str::trim)
+            && let Ok(value) = value.parse()
+        {
+            return Some(value);
         }
     }
     None

@@ -51,6 +51,17 @@ pub fn node_for_rocm(major: u32, minor: u32) -> Option<&'static AbiNode> {
         .find(|node| (node.rocm.0, node.rocm.1) <= (major, minor))
 }
 
+/// Returns the ABI node that first contains the given ROCm release.
+#[allow(dead_code)]
+pub fn feature_for_rocm(major: u32, minor: u32) -> &'static str {
+    ABI_NODES
+        .iter()
+        .rev()
+        .find(|node| (node.rocm.0, node.rocm.1) <= (major, minor))
+        .map(|node| node.feature)
+        .unwrap_or(ABI_NODES[0].feature)
+}
+
 /// Returns the feature that first exposes the given HIP ELF symbol node.
 ///
 /// Nodes later than the newest known node map to the newest feature, so a

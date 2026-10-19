@@ -102,11 +102,22 @@ ROCm installation:
 cargo run -p bindings_generator -- --rocm-root /opt/rocm/core-7.14
 ```
 
+To gate functions of libraries that do not version their symbols, fetch the
+historical header sets once and pass the manifest directory:
+
+```text
+scripts/fetch-rocm-headers.sh
+cargo run -p bindings_generator -- \
+    --rocm-root /opt/rocm/core-7.14 \
+    --history-dir ~/rocm/downloads/hiprc-rocm-headers
+```
+
 HIP symbols are gated by their ELF ABI node, so calling an API newer than the
 selected `rocm-*` feature is a compile error rather than a runtime `dlopen`
-failure. Libraries that do not version their symbols (hipBLAS, hipBLASLt, hipRAND,
-hipRTC) are generated from the newest available header set and are currently
-ungated; their stable APIs are assumed present since the 6.4 floor.
+failure. Libraries that do not version their symbols (hipBLAS, hipBLASLt,
+hipRAND, hipRTC) are gated the same way from the historical header sets: a
+function is enabled from the first ROCm release whose headers declare it.
+Without `--history-dir` those modules are generated ungated.
 
 ## License
 

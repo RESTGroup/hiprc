@@ -237,6 +237,14 @@ fn main() {
 }
 
 fn require_linking_mode() {
+    let any_module = cfg!(feature = "hip")
+        || cfg!(feature = "hiprtc")
+        || cfg!(feature = "hipblas")
+        || cfg!(feature = "hipblaslt")
+        || cfg!(feature = "hiprand");
+    if !any_module {
+        return;
+    }
     let modes = [
         cfg!(feature = "dynamic-loading"),
         cfg!(feature = "dynamic-linking"),

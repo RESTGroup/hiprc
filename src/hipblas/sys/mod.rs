@@ -33200,6 +33200,7 @@ pub unsafe fn hipblasGetAtomicsMode(
         unsafe { hipblasGetAtomicsMode(handle, atomics_mode) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasGetBatchAlphaStride(
     handle: hipblasHandle_t,
     alpha_stride: *mut hipblasStride,
@@ -33222,6 +33223,7 @@ pub unsafe fn hipblasGetBatchAlphaStride(
         unsafe { hipblasGetBatchAlphaStride(handle, alpha_stride) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasGetBatchBetaStride(
     handle: hipblasHandle_t,
     beta_stride: *mut hipblasStride,
@@ -33372,6 +33374,7 @@ pub unsafe fn hipblasGetPointerMode(
         unsafe { hipblasGetPointerMode(handle, mode) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasGetProperty(
     type_: hipblasLibraryProperty_t,
     value: *mut ::std::os::raw::c_int,
@@ -33496,6 +33499,7 @@ pub unsafe fn hipblasGetVectorAsync(
         unsafe { hipblasGetVectorAsync(n, elemSize, x, incx, y, incy, stream) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasGetVersion(
     handle: hipblasHandle_t,
     version: *mut ::std::os::raw::c_int,
@@ -34079,6 +34083,7 @@ pub unsafe fn hipblasHdot_64(
         unsafe { hipblasHdot_64(handle, n, x, incx, y, incy, result) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasHerkEx(
     handle: hipblasHandle_t,
     uplo: hipblasFillMode_t,
@@ -39542,6 +39547,7 @@ pub unsafe fn hipblasSetAtomicsMode(
         unsafe { hipblasSetAtomicsMode(handle, atomics_mode) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasSetBatchAlphaStride(
     handle: hipblasHandle_t,
     alpha_stride: hipblasStride,
@@ -39564,6 +39570,7 @@ pub unsafe fn hipblasSetBatchAlphaStride(
         unsafe { hipblasSetBatchAlphaStride(handle, alpha_stride) }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasSetBatchBetaStride(
     handle: hipblasHandle_t,
     beta_stride: hipblasStride,
@@ -39800,6 +39807,12 @@ pub unsafe fn hipblasSetVectorAsync(
         unsafe { hipblasSetVectorAsync(n, elemSize, x, incx, y, incy, stream) }
     }
 }
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub unsafe fn hipblasSetWorkspace(
     handle: hipblasHandle_t,
     workspace: *mut ::std::os::raw::c_void,
@@ -51496,6 +51509,7 @@ pub unsafe fn hipblasStrtriStridedBatched(
         }
     }
 }
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub unsafe fn hipblasSyrkEx(
     handle: hipblasHandle_t,
     uplo: hipblasFillMode_t,
