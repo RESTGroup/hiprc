@@ -1,0 +1,127 @@
+//! Safe HIP/ROCm wrappers, the AMD counterpart to `cudarc`.
+//!
+//! | library | dynamic load | dynamic link |
+//! | --- | --- | --- |
+//! | [HIP runtime](https://rocm.docs.amd.com/projects/HIP/en/latest/) | ✅ | ✅ |
+//! | [hipRTC](https://rocm.docs.amd.com/projects/HIP/en/latest/user_guide/hip_rtc.html) | ✅ | ✅ |
+//! | [hipBLAS](https://rocm.docs.amd.com/projects/hipBLAS/en/latest/) | ✅ | ✅ |
+//! | [hipBLASLt](https://rocm.docs.amd.com/projects/hipBLASLt/en/latest/) | ✅ | ✅ |
+//! | [hipRAND](https://rocm.docs.amd.com/projects/hipRAND/en/latest/) | ✅ | ✅ |
+//!
+//! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
+//! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
+//! introduced them:
+//!
+//! | feature | ROCm release | newest HIP ABI node |
+//! | --- | --- | --- |
+//! | `rocm-06040` | 6.4 | `hip_6.4` |
+//! | `rocm-07000` | 7.0 | `hip_6.5` |
+//! | `rocm-07200` | 7.2 | `hip_7.2` |
+//! | `rocm-07140` | 7.14 | `hip_7.14` |
+//! | `rocm-10000` | 10.0 | `hip_7.15` |
+//!
+//! If no `rocm-*` feature is enabled, the version is detected at build time
+//! (`HIPRC_ROCM_VERSION`, then `hipconfig --version`, then `.info/version`
+//! files under the usual installation roots).
+//!
+//! # Configuring linking
+//!
+//! The default is dynamic loading: no ROCm libraries are needed at build
+//! time, and symbols are resolved on first use. `-F dynamic-linking` links
+//! against the libraries directly.
+//!
+//! # Getting started
+//!
+//! The core is [`hip::safe`], which exposes device-bound ownership types:
+//!
+//! 1. [`hip::HipContext`] is a handle to a device ordinal.
+//! 2. [`hip::HipStream`] is how work is submitted.
+//! 3. [`hip::HipSlice<T>`] is device memory owned by a stream.
+//!
+//! # Crate organization
+//!
+//! Every module has three levels:
+//!
+//! 1. `safe` — RAII wrappers over the result level
+//! 2. `result` — thin `Result` wrappers over `sys`
+//! 3. `sys` — raw FFI bindings, with dynamic-loading adapters
+
+pub mod types;
+
+#[cfg(feature = "hip")]
+pub mod hip;
+#[cfg(feature = "hipblas")]
+pub mod hipblas;
+#[cfg(feature = "hipblaslt")]
+pub mod hipblaslt;
+#[cfg(feature = "hiprand")]
+pub mod hiprand;
+#[cfg(feature = "hiprtc")]
+pub mod hiprtc;
+
+/// The ABI-node feature this crate was compiled against, e.g. `rocm-07140`.
+pub const ABI_NODE: &str = env!("HIPRC_ABI_NODE");
+
+/// The newest HIP ELF symbol node available in the selected ABI node.
+pub const ABI_MAX_HIP_NODE: &str = env!("HIPRC_ABI_MAX_HIP_NODE");
+
+/// ROCm version detected at build time, when one was detected.
+pub const DETECTED_VERSION: Option<&str> = option_env!("HIPRC_DETECTED_VERSION");
+
+/// ROCm installation root detected at build time, when one was detected.
+pub const DETECTED_ROOT: Option<&str> = option_env!("HIPRC_DETECTED_ROOT");
+
+/// Builds the list of candidate library file names for a shared library.
+///
+/// The list contains an explicit override from `HIPRC_LIB_<NAME>` when set,
+/// then build-time library directories, then `HIPRC_ROCM_LIB_PATH`
+/// directories, then the bare sonames. The first name that loads wins.
+#[cfg(feature = "dynamic-loading")]
+pub fn get_lib_name_candidates(lib_name: &str, sonames: &[&str]) -> std::vec::Vec<std::string::String> {
+    use std::path::PathBuf;
+
+    let mut candidates: Vec<String> = Vec::new();
+
+    let env_key = format!(
+        "HIPRC_LIB_{}",
+        lib_name
+            .chars()
+            .map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_uppercase() } else { '_' })
+            .collect::<String>()
+    );
+    if let Ok(path) = std::env::var(&env_key) {
+        candidates.push(path);
+    }
+
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    if let Some(dir) = option_env!("HIPRC_BUILD_LIB_DIR") {
+        dirs.push(PathBuf::from(dir));
+    }
+    if let Ok(paths) = std::env::var("HIPRC_ROCM_LIB_PATH") {
+        dirs.extend(paths.split(':').filter(|p| !p.is_empty()).map(PathBuf::from));
+    }
+    for dir in dirs {
+        for soname in sonames {
+            let path = dir.join(soname);
+            if path.exists() {
+                candidates.push(path.to_string_lossy().into_owned());
+            }
+        }
+    }
+
+    for soname in sonames {
+        candidates.push((*soname).to_string());
+    }
+    candidates
+}
+
+/// Panics with a diagnostic when no candidate library could be loaded.
+#[cfg(feature = "dynamic-loading")]
+pub(crate) fn panic_no_lib_found<S: std::fmt::Debug>(lib_name: &str, choices: &[S]) -> ! {
+    panic!(
+        "Unable to dynamically load the \"{lib_name}\" shared library - searched for library names: {choices:?}. \
+         Ensure that `LD_LIBRARY_PATH` or `HIPRC_ROCM_LIB_PATH` points to the installed ROCm libraries, \
+         or set `HIPRC_LIB_{}` to an explicit path.",
+        lib_name.to_ascii_uppercase()
+    );
+}

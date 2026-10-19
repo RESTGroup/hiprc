@@ -1,0 +1,70 @@
+//! Module definitions: headers, allowlists, and shared-library facts.
+
+pub struct ModuleConfig {
+    pub name: &'static str,
+    /// Header included by `src/<name>/sys/wrapper.h`.
+    pub header: &'static str,
+    pub allow_functions: &'static [&'static str],
+    pub allow_types: &'static [&'static str],
+    pub allow_vars: &'static [&'static str],
+    /// Logical library name used for runtime candidate lookup.
+    pub logical_lib: &'static str,
+    /// SONAME candidates, most specific first.
+    pub sonames: &'static [&'static str],
+    /// Shared library inspected for ELF symbol versions. `None` means the
+    /// library does not version its symbols, and functions are ungated.
+    pub elf_gate_lib: Option<&'static str>,
+}
+
+pub const MODULES: &[ModuleConfig] = &[
+    ModuleConfig {
+        name: "hip",
+        header: "hip/hip_runtime_api.h",
+        allow_functions: &["^hip.*"],
+        allow_types: &["^hip.*", "^ihip.*"],
+        allow_vars: &["^hip.*"],
+        logical_lib: "amdhip64",
+        sonames: &["libamdhip64.so.7", "libamdhip64.so"],
+        elf_gate_lib: Some("libamdhip64.so.7"),
+    },
+    ModuleConfig {
+        name: "hiprtc",
+        header: "hip/hiprtc.h",
+        allow_functions: &["^hiprtc.*"],
+        allow_types: &["^hiprtc.*"],
+        allow_vars: &["^hiprtc.*"],
+        logical_lib: "hiprtc",
+        sonames: &["libhiprtc.so.7", "libhiprtc.so"],
+        elf_gate_lib: None,
+    },
+    ModuleConfig {
+        name: "hipblas",
+        header: "hipblas/hipblas.h",
+        allow_functions: &["^hipblas.*"],
+        allow_types: &["^hipblas.*"],
+        allow_vars: &["^hipblas.*"],
+        logical_lib: "hipblas",
+        sonames: &["libhipblas.so.3", "libhipblas.so"],
+        elf_gate_lib: None,
+    },
+    ModuleConfig {
+        name: "hipblaslt",
+        header: "hipblaslt/hipblaslt.h",
+        allow_functions: &["^hipblasLt.*"],
+        allow_types: &["^hipblasLt.*", "^hipblaslt.*"],
+        allow_vars: &["^hipblasLt.*", "^HIPBLASLT.*"],
+        logical_lib: "hipblaslt",
+        sonames: &["libhipblaslt.so.1", "libhipblaslt.so"],
+        elf_gate_lib: None,
+    },
+    ModuleConfig {
+        name: "hiprand",
+        header: "hiprand/hiprand.h",
+        allow_functions: &["^hiprand.*"],
+        allow_types: &["^hiprand.*"],
+        allow_vars: &["^hiprand.*"],
+        logical_lib: "hiprand",
+        sonames: &["libhiprand.so.1", "libhiprand.so"],
+        elf_gate_lib: None,
+    },
+];

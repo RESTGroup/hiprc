@@ -1,0 +1,71 @@
+[package]
+name = "hiprc"
+version = "0.1.0"
+edition = "2024"
+authors = ["ajz34"]
+license = "MIT OR Apache-2.0"
+description = "Rust HIP/ROCm FFI bindings and safe wrappers"
+homepage = "https://github.com/ajz34/hiprc"
+repository = "https://github.com/ajz34/hiprc"
+documentation = "https://docs.rs/hiprc"
+readme = "README.md"
+keywords = ["hip", "rocm", "amd", "gpu", "bindings"]
+categories = [
+    "api-bindings",
+    "hardware-support",
+    "memory-management",
+    "science",
+]
+
+[workspace]
+members = [".", "bindings_generator"]
+resolver = "2"
+
+[package.metadata.docs.rs]
+features = [
+    "rocm-10000",
+    "f16",
+    "hip",
+    "hiprtc",
+    "hipblas",
+    "hipblaslt",
+    "hiprand",
+]
+
+[features]
+default = [
+    "hip",
+    "hiprtc",
+    "hipblas",
+    "hipblaslt",
+    "hiprand",
+    "fallback-dynamic-loading",
+]
+
+# ABI-node features, named by the ROCm release that introduced the node.
+# Exactly one is active after build.rs resolution (the newest enabled by
+# default, or the one required by the detected installation).
+rocm-06040 = []
+rocm-07000 = []
+rocm-07200 = []
+rocm-07140 = []
+rocm-10000 = []
+
+# Linking modes.
+fallback-dynamic-loading = []
+dynamic-loading = []
+dynamic-linking = []
+
+# API modules. Later-stage modules arrive with later releases.
+hip = []
+hiprtc = []
+hipblas = ["hip"]
+hipblaslt = ["hip"]
+hiprand = ["hip"]
+
+# Scalar type support in safe layers.
+f16 = ["dep:half"]
+
+[dependencies]
+half = { version = "2", optional = true }
+libloading = "0.8"
