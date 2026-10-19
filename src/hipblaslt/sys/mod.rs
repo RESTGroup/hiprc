@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "7.14.60850";
+pub const BINDINGS_ROCM_VERSION: &str = "10.0.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.60850";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hipblaslt/hipblaslt.h";
 #[cfg(feature = "dynamic-loading")]
@@ -19,13 +19,16 @@ fn load<F: Copy>(name: &str) -> F {
     }
 }
 #[cfg(any(feature = "rocm-06040"))]
-pub const HIPBLASLT_VERSION_MAJOR: u32 = 6;
-#[cfg(any(feature = "rocm-07000", feature = "rocm-07200"))]
-pub const HIPBLASLT_VERSION_MAJOR: u32 = 7;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+pub const HIPBLASLT_VERSION_MAJOR: u32 = 0;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000"
+))]
 pub const HIPBLASLT_VERSION_MAJOR: u32 = 1;
 #[cfg(any(feature = "rocm-06040"))]
-pub const HIPBLASLT_VERSION_MINOR: u32 = 4;
+pub const HIPBLASLT_VERSION_MINOR: u32 = 12;
 #[cfg(any(feature = "rocm-07000"))]
 pub const HIPBLASLT_VERSION_MINOR: u32 = 0;
 #[cfg(any(feature = "rocm-07200"))]
@@ -33,15 +36,13 @@ pub const HIPBLASLT_VERSION_MINOR: u32 = 2;
 #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const HIPBLASLT_VERSION_MINOR: u32 = 4;
 #[cfg(any(feature = "rocm-06040"))]
-pub const HIPBLASLT_VERSION_PATCH: u32 = 4;
+pub const HIPBLASLT_VERSION_PATCH: u32 = 1;
 #[cfg(any(feature = "rocm-07000"))]
-pub const HIPBLASLT_VERSION_PATCH: u32 = 2;
+pub const HIPBLASLT_VERSION_PATCH: u32 = 0;
 #[cfg(any(feature = "rocm-07200"))]
-pub const HIPBLASLT_VERSION_PATCH: u32 = 4;
+pub const HIPBLASLT_VERSION_PATCH: u32 = 2;
 #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const HIPBLASLT_VERSION_PATCH: u32 = 1;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
-pub const HIPBLASLT_VERSION_TWEAK: u32 = 0;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct _hipblasLtHalf {
@@ -1545,8 +1546,10 @@ pub unsafe fn hipblasLtSetSmCountTarget(
 }
 #[cfg(feature = "dynamic-loading")]
 pub unsafe fn is_lib_present() -> bool {
-    let choices =
-        crate::get_lib_name_candidates("hipblaslt", &["libhipblaslt.so.1", "libhipblaslt.so"]);
+    let choices = crate::get_lib_name_candidates(
+        "hipblaslt",
+        &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
+    );
     choices
         .iter()
         .any(|choice| ::libloading::Library::new(choice).is_ok())
@@ -1555,8 +1558,10 @@ pub unsafe fn is_lib_present() -> bool {
 pub unsafe fn lib() -> &'static ::libloading::Library {
     static LIB: OnceLock<::libloading::Library> = OnceLock::new();
     LIB.get_or_init(|| {
-        let choices =
-            crate::get_lib_name_candidates("hipblaslt", &["libhipblaslt.so.1", "libhipblaslt.so"]);
+        let choices = crate::get_lib_name_candidates(
+            "hipblaslt",
+            &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
+        );
         for choice in choices.iter() {
             if let Ok(lib) = ::libloading::Library::new(choice) {
                 return lib;

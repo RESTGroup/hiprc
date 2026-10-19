@@ -8,48 +8,240 @@
 #   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
 #
 # Usage:
-#   scripts/fetch-rocm-headers.sh [tag ...]
+#   scripts/fetch-rocm-headers.sh [release ...]
+#   scripts/fetch-rocm-headers.sh --source git [tag ...]
 #   scripts/fetch-rocm-headers.sh --from-install /opt/rocm/core-7.14
 #
-# The first form sparse-clones upstream ROCm repositories. The second copies
-# the include tree of an installed ROCm release; use it for releases that have
-# no upstream tag yet.
+# By default releases are assembled from the official ROCm/Radeon package
+# repositories: the `-dev` component packages are downloaded and their include
+# trees extracted, no root access or installed ROCm is needed. Release names
+# are the ROCm versions (`6.4.4`, `7.0.2`, `7.2.4`, `7.14`, `10.0`); Radeon
+# package channels are discovered automatically. `--source git` sparse-clones
+# upstream release tags instead. `--from-install` copies an installed tree.
 #
 # Environment:
 #   HIPRC_HEADERS_DIR  output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
-#   HIPRC_GIT_BASE     repository base (default: git@github.com:ROCm)
+#   HIPRC_REPO_BASE    package repository base (default: https://repo.radeon.com)
+#   HIPRC_GIT_BASE     repository base (default: https://github.com/ROCm)
 
 set -euo pipefail
 
 output_dir="${HIPRC_HEADERS_DIR:-$HOME/rocm/downloads/hiprc-rocm-headers}"
-git_base="${HIPRC_GIT_BASE:-git@github.com:ROCm}"
+repo_base="${HIPRC_REPO_BASE:-https://repo.radeon.com}"
+git_base="${HIPRC_GIT_BASE:-https://github.com/ROCm}"
+source_kind="packages"
 from_install=""
-tags=()
+releases=()
 
 usage() {
-    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
     case "$1" in
+        --source) source_kind="$2"; shift 2 ;;
+        --source=*) source_kind="${1#*=}"; shift ;;
         --from-install) from_install="$2"; shift 2 ;;
         --from-install=*) from_install="${1#*=}"; shift ;;
         -h|--help) usage; exit 0 ;;
-        *) tags+=("$1"); shift ;;
+        *) releases+=("$1"); shift ;;
     esac
 done
+
+case "$source_kind" in
+    packages|git) ;;
+    *) echo "unknown source: $source_kind (expected packages or git)" >&2; exit 2 ;;
+esac
 
 mkdir -p "$output_dir/sources"
 manifest="$output_dir/manifest.tsv"
 touch "$manifest"
 
 append_manifest() { # <version> <relative include dir>
-    local version="$1" include="$2" tmp="$manifest.tmp"
-    awk -F'\t' -v version="$version" '$1 != version' "$manifest" >"$tmp"
+    local version="$1" include="$2" minor="${1%.*}" tmp="$manifest.tmp"
+    # One snapshot per ROCm minor (the ABI node granularity); this also
+    # replaces older labels from another source, such as 7.14.60850.
+    awk -F'\t' -v version="$version" -v minor="$minor" '
+        $1 != version {
+            split($1, parts, ".")
+            if (parts[1] "." parts[2] != minor) print
+        }' "$manifest" >"$tmp"
     printf '%s\t%s\n' "$version" "$include" >>"$tmp"
     sort -t$'\t' -k1,1V "$tmp" >"$manifest"
     rm -f "$tmp"
 }
+
+# ---------------------------------------------------------------------------
+# Official package repositories
+# ---------------------------------------------------------------------------
+
+url_exists() { # <url>
+    curl -fsS -o /dev/null --max-time 30 "$1" 2>/dev/null
+}
+
+list_debs() { # <listing url> [filename prefix]
+    local listing
+    listing="$(curl -fsS --max-time 30 "$1")" || return 1
+    printf '%s\n' "$listing" |
+        grep -oE 'href="[^"]+\.deb"' |
+        sed 's/^href="//;s/"$//' |
+        grep -E '^[^/]+_amd64\.deb$' |
+        if [ -n "${2:-}" ]; then grep -F "$2"; else cat; fi
+}
+
+pick_deb() { # <listing url> [prefix] -> prefer the newest Ubuntu build
+    local debs deb
+    debs="$(list_debs "$@")" || return 1
+    deb="$(printf '%s\n' "$debs" | grep -m1 -E '24\.04_amd64\.deb$' || true)"
+    [ -n "$deb" ] || deb="$(printf '%s\n' "$debs" | grep -m1 -E '22\.04_amd64\.deb$' || true)"
+    [ -n "$deb" ] || deb="$(printf '%s\n' "$debs" | grep -m1 . || true)"
+    [ -n "$deb" ] || return 1
+    printf '%s\n' "$deb"
+}
+
+extract_deb() { # <deb> <destination root>
+    if command -v dpkg-deb >/dev/null 2>&1; then
+        dpkg-deb -x "$1" "$2"
+        return
+    fi
+    local work
+    work="$(mktemp -d)"
+    (cd "$work" && ar x "$1")
+    local data
+    data="$(find "$work" -maxdepth 1 -name 'data.tar.*' | head -n1)"
+    [ -n "$data" ] || { echo "no data archive in $1" >&2; exit 1; }
+    tar -xf "$data" -C "$2"
+    rm -rf "$work"
+}
+
+find_radeon_channel() { # <major.minor> -> channel
+    local minor="$1" channel
+    for channel in $(curl -fsS --max-time 30 "$repo_base/rocmradeon/apt/" |
+            grep -oE 'href="[0-9]+\.[0-9]+/"' |
+            sed 's/^href="//;s/"$//;s/\/$//' |
+            sort -Vr); do
+        if url_exists "$repo_base/rocmradeon/apt/$channel/pool/main/a/amdrocm-runtime-dev$minor/"; then
+            printf '%s\n' "$channel"
+            return 0
+        fi
+    done
+    return 1
+}
+
+locate_include() { # <extracted root>
+    local candidate
+    while IFS= read -r candidate; do
+        if [ -f "$candidate/hip/hip_version.h" ]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done < <(find "$1" -type d -name include | sort)
+    return 1
+}
+
+copy_include_tree() { # <source include> <target include>
+    local source="$1" target="$2" dir
+    mkdir -p "$target"
+    for dir in hip hipblas hipblas-common hipblaslt hiprand rocrand; do
+        if [ -d "$source/$dir" ]; then
+            cp -a "$source/$dir" "$target/"
+        fi
+    done
+
+    # Older hipBLASLt packages install the headers flat; hipblaslt.h still
+    # includes them as <hipblaslt/...>, so rearrange them.
+    if [ ! -d "$target/hipblaslt" ]; then
+        mkdir -p "$target/hipblaslt"
+        cp -a "$source"/hipblaslt*.h "$target/hipblaslt/" 2>/dev/null || true
+    fi
+    if [ ! -f "$target/hipblas-common/hipblas-common.h" ] &&
+       [ -f "$source/hipblas-common.h" ]; then
+        mkdir -p "$target/hipblas-common"
+        cp -a "$source/hipblas-common.h" "$target/hipblas-common/"
+    fi
+}
+
+download_package() { # <base pool url> <package dir> <cache dir> <prefix>
+    local pool="$1" package="$2" cache="$3" prefix="$4"
+    local url deb
+    url="$pool/$package/"
+    deb="$(pick_deb "$url" "$prefix")" || {
+        echo "no .deb found at $url" >&2
+        exit 1
+    }
+    if [ ! -f "$cache/$deb" ]; then
+        echo "downloading $deb" >&2
+        curl -fsS --max-time 600 -o "$cache/$deb.part" "$url/$deb"
+        mv "$cache/$deb.part" "$cache/$deb"
+    fi
+    printf '%s\n' "$cache/$deb"
+}
+
+snapshot_packages() { # <release>
+    local release="$1" minor work target include label cache deb channel
+    local debs=()
+    minor="$(printf '%s\n' "$release" | cut -d. -f1-2)"
+    cache="$output_dir/debs/$release"
+    mkdir -p "$cache"
+
+    if url_exists "$repo_base/rocm/apt/$release/"; then
+        # Mainline ROCm repository: one versioned package per component.
+        local pool="$repo_base/rocm/apt/$release/pool/main"
+        for spec in \
+            "h/hip-dev$release" \
+            "h/hipblas-dev$release" \
+            "h/hipblas-common-dev$release" \
+            "h/hipblaslt-dev$release" \
+            "h/hiprand-dev$release" \
+            "r/rocrand-dev$release"; do
+            deb="$(download_package "$pool/$(dirname "$spec")" "$(basename "$spec")" "$cache" "$(basename "$spec")_")"
+            debs+=("$deb")
+        done
+        label="$release"
+    else
+        # Radeon Software repository: channels such as 26.13 ship ROCm 7.14.
+        channel="$(find_radeon_channel "$minor")" || {
+            echo "no ROCm $minor headers found in $repo_base/rocmradeon/apt/" >&2
+            exit 1
+        }
+        local pool="$repo_base/rocmradeon/apt/$channel/pool/main/a"
+        for package in \
+            "amdrocm-runtime-dev$minor" \
+            "amdrocm-blas-dev$minor" \
+            "amdrocm-hipblas-common-dev$minor" \
+            "amdrocm-rand-dev$minor"; do
+            deb="$(download_package "$pool" "$package" "$cache" "${package}_")"
+            debs+=("$deb")
+        done
+        # The package version is the ROCm release version (10.x no longer
+        # shares HIP's major), e.g. 10.0.0~pre4-... -> 10.0.0.
+        local first="${debs[0]}"
+        label="$(basename "$first" | sed -E 's/^[^_]+_([^~_]+).*/\1/')"
+        echo "ROCm $release uses Radeon channel $channel (package $label)" >&2
+    fi
+
+    work="$output_dir/sources/package-$release"
+    rm -rf "$work"
+    mkdir -p "$work/root"
+    for deb in "${debs[@]}"; do
+        extract_deb "$deb" "$work/root"
+    done
+    include="$(locate_include "$work/root")" || {
+        echo "no include/hip/hip_version.h in packages for ROCm $release" >&2
+        exit 1
+    }
+
+    target="$output_dir/rocm-$label/include"
+    rm -rf "$target"
+    copy_include_tree "$include" "$target"
+
+    append_manifest "$label" "rocm-$label/include"
+    echo "prepared ROCm $label headers from packages in $target" >&2
+}
+
+# ---------------------------------------------------------------------------
+# Upstream Git tags
+# ---------------------------------------------------------------------------
 
 fetch_repo() { # <repo> <tag> <dest> <sparse path...>
     local repo="$1" tag="$2" dest="$3"
@@ -174,7 +366,7 @@ EOF
     else
         cp -a "$work/library/include/." "$target/hipblaslt/"
     fi
-    template="$target/hipblaslt/hipblaslt-version.h.in"
+    local template="$target/hipblaslt/hipblaslt-version.h.in"
     [ -f "$template" ] || template="$work/library/include/hipblaslt-version.h.in"
     render_version_header "$template" \
         "$target/hipblaslt/hipblaslt-version.h" "$major" "$minor" "$patch"
@@ -219,6 +411,10 @@ EOF
     echo "prepared ROCm $tag headers in $target" >&2
 }
 
+# ---------------------------------------------------------------------------
+# Installed tree
+# ---------------------------------------------------------------------------
+
 snapshot_install() { # <rocm root>
     local root="$1" target version
     version="$(awk '
@@ -235,20 +431,7 @@ snapshot_install() { # <rocm root>
 
     target="$output_dir/rocm-$version/include"
     rm -rf "$target"
-    mkdir -p "$target"
-
-    cp -a "$root/include/hip" "$target/"
-    mkdir -p "$target/hipblas"
-    cp -a "$root/include/hipblas/." "$target/hipblas/"
-    [ -d "$root/include/hipblas-common" ] \
-        && cp -a "$root/include/hipblas-common" "$target/"
-    mkdir -p "$target/hipblaslt"
-    cp -a "$root/include/hipblaslt/." "$target/hipblaslt/"
-    for header in hipblaslt-export.h hipblaslt-version.h; do
-        [ -f "$root/include/$header" ] && cp -a "$root/include/$header" "$target/"
-    done
-    cp -a "$root/include/hiprand" "$target/"
-    cp -a "$root/include/rocrand" "$target/"
+    copy_include_tree "$root/include" "$target"
 
     append_manifest "$version" "rocm-$version/include"
     echo "prepared ROCm $version headers from $root in $target" >&2
@@ -257,11 +440,17 @@ snapshot_install() { # <rocm root>
 if [ -n "$from_install" ]; then
     snapshot_install "$from_install"
 else
-    if [ ${#tags[@]} -eq 0 ]; then
-        tags=(6.4.4 7.0.2 7.2.4)
+    if [ ${#releases[@]} -eq 0 ]; then
+        # One snapshot per ABI node. Do not advance the newest past 10.0
+        # without adding a new rocm-* feature in releases.rs.
+        releases=(6.4.4 7.0.2 7.2.4 7.14 10.0)
     fi
-    for tag in "${tags[@]}"; do
-        snapshot_tag "$tag"
+    for release in "${releases[@]}"; do
+        if [ "$source_kind" = git ]; then
+            snapshot_tag "$release"
+        else
+            snapshot_packages "$release"
+        fi
     done
 fi
 

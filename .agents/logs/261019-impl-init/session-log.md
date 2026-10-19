@@ -61,14 +61,15 @@ The generator was restructured to follow cudarc: bindings are produced from
 header snapshots, not from an installed ROCm, so generation works on a machine
 without ROCm.
 
-- `scripts/fetch-rocm-headers.sh` sparse-clones the `rocm-6.4.4`, `rocm-7.0.2`
+- `scripts/fetch-rocm-headers.sh` sparse-cloned the `rocm-6.4.4`, `rocm-7.0.2`
   and `rocm-7.2.4` tags of HIP/hipBLAS/hipBLAS-common/hipBLASLt/hipRAND/
   rocRAND over SSH, plus `ROCm/clr` for `hip/amd_detail`, into
-  `~/rocm/downloads/hiprc-rocm-headers`. It normalizes the include trees and
-  synthesizes the CMake-generated headers (`hip_version.h`, `*-version.h`,
-  `hipblas-export.h`, `hipblaslt-export.h`). `--from-install <root>` copies
+  `~/rocm/downloads/hiprc-rocm-headers`. It normalized the include trees and
+  synthesized the CMake-generated headers (`hip_version.h`, `*-version.h`,
+  `hipblas-export.h`, `hipblaslt-export.h`). `--from-install <root>` copied
   an installed tree; this produced the 7.14.60850 snapshot, which has no
-  upstream tag.
+  upstream tag. Package-based sourcing replaced this default later in the
+  session (see the last section); the Git path remains as `--source git`.
 - `manifest.tsv` maps each release to a relative include directory, so the
   tree can be moved.
 - The generator runs bindgen once per snapshot per module, then merges
@@ -76,8 +77,9 @@ without ROCm.
   declaration is emitted separately; a run reaching the newest snapshot is
   enabled from its first release onward, while replaced or removed
   declarations are limited to their own releases.
-- The `rocm-10000` feature extends every gate; no 10.0 headers exist yet, so
-  its surface equals 7.14.
+- The `rocm-10000` feature extends every gate. At that point no 10.0
+  snapshot was available, so its surface equaled 7.14; a later section
+  replaces this with a real ROCm 10.0 package snapshot.
 - Safe-layer adjustments for older releases: hipBLAS 6.4 uses
   `hipblasDatatype_t` in `hipblasGemmEx` (converted from `hipDataType` and
   `hipblasComputeType_t`); hipRTC 6.4 takes `*mut *const c_char` option
@@ -112,3 +114,37 @@ surface. Deviations recorded by those tasks:
   documented, while f16 works under the `f16` feature.
 - hipBLAS/hipRAND statuses are mapped to the nearest `hipError_t` when
   deferred through `HipContext::record_err`.
+
+## Header sourcing after ROCm 7.2
+
+Upstream Git tags stop at `rocm-7.2.4`, which is why the previous session
+fell back to `--from-install` for 7.14. That was not a missing download: ROCm
+publishes each release as component packages.
+
+- Releases through 7.2 are in `repo.radeon.com/rocm/apt/<release>` as
+  `hip-dev`, `hipblas-dev`, `hipblas-common-dev`, `hipblaslt-dev`,
+  `hiprand-dev`, and `rocrand-dev`.
+- Later releases are in the Radeon Software channels
+  `repo.radeon.com/rocmradeon/apt/<channel>` as `amdrocm-*-dev` packages:
+  26.12 = 7.13, 26.13 = 7.14, 26.14 = 10.0, 26.16 = 10.1.
+- The `-dev` archives contain complete include trees, including generated
+  version/export headers, so extraction is just `dpkg-deb -x`.
+- `scripts/fetch-rocm-headers.sh` now defaults to this package source,
+  discovers the Radeon channel for a requested release, and keeps the Git and
+  installed-tree paths behind `--source git` and `--from-install`.
+
+Snapshots generated from packages changed two things:
+
+- Manifest labels for channel-sourced releases use the package version
+  (7.14.0, 10.0.0), while mainline tags stay 6.4.4/7.0.2/7.2.4. ROCm 10 is
+  never labeled with HIP's 7.15, since the ABI feature is selected from the
+  ROCm release.
+- Version macros are now the real ones. In particular hipBLAS 6.4 is 2.4.0
+  (not 6.4), hipBLASLt 6.4 is 0.12.1, and 10.0 has hipBLAS 3.6.0. The old
+  synthetic headers had encoded the ROCm tag instead.
+- hipBLAS 6.4 has soname `libhipblas.so.2` and hipBLASLt 6.4
+  `libhipblaslt.so.0`; the runtime candidate lists now include both old and new
+  majors.
+
+Regenerating with 7.14 and 10.0 package snapshots adds
+`hipMemGetDefaultMemPool` at `rocm-10000`; all feature sets compile.

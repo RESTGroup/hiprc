@@ -67,7 +67,8 @@ Prerequisites:
 - Rust 1.85+ (edition 2024).
 - A ROCm installation when building with `dynamic-linking`; none for the
   default dynamic-loading mode.
-- For regenerating bindings: `bindgen` and `rustfmt`.
+- For regenerating bindings: `bindgen`, `rustfmt`, `curl`, and `dpkg-deb`
+  (or `ar` and `tar`).
 
 ## Examples
 
@@ -99,15 +100,28 @@ the other.
 snapshots. No ROCm installation is needed to generate bindings:
 
 ```text
-scripts/fetch-rocm-headers.sh                                # 6.4.4, 7.0.2, 7.2.4
-scripts/fetch-rocm-headers.sh --from-install /opt/rocm/core-7.14
+scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0
+scripts/fetch-rocm-headers.sh 10.0   # one release
 cargo run -p bindings_generator -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 ```
 
-The first command sparse-clones upstream ROCm tags; `--from-install` copies
-the include tree of an installed release (needed while a release has no
-upstream tag). Both write a movable `manifest.tsv` next to the snapshots.
+Headers come from the official package repositories, the same model cudarc
+uses for the CUDA redistributables:
+
+- Releases up to 7.2 are `-dev` packages in
+  `https://repo.radeon.com/rocm/apt/<release>`.
+- Later releases are `amdrocm-*-dev` packages in the Radeon Software
+  channels under `https://repo.radeon.com/rocmradeon/apt/` (26.13 ships ROCm
+  7.14, 26.14 ships 10.0, 26.16 ships 10.1). The script discovers the
+  channel for a requested version.
+- `--source git` sparse-clones upstream tags instead, for releases that have
+  them.
+- `--from-install <root>` copies an installed include tree.
+
+Every source writes a movable `manifest.tsv` next to the snapshots. Package
+archives include the CMake-generated version and export headers, so no header
+synthesis is needed.
 
 For each module the generator runs bindgen once per snapshot, merges the
 results into a union of declarations, and gates every item with
@@ -116,9 +130,8 @@ declaration that changes between releases is emitted separately per range, so
 calling an API with a newer shape than the selected `rocm-*` feature is a
 compile error rather than a runtime `dlopen` failure.
 
-The ROCm 10 feature inherits the newest snapshot: generation uses only
-releases with available headers, and every gate extends through
-`rocm-10000`.
+Every gate extends through `rocm-10000`, whose header snapshot is the ROCm
+10.0 package (HIP 7.15).
 
 ## License
 

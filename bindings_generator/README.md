@@ -10,16 +10,18 @@ cargo run -p bindings_generator -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers --only hip
 ```
 
-Snapshots are produced by `../scripts/fetch-rocm-headers.sh`, which sparse-
-clones upstream release tags (or copies an installed tree with
-`--from-install`) and writes a `manifest.tsv` of `<version>\t<include dir>`
-lines, relative to the manifest. The directory can also be set with
-`HIPRC_HEADERS_DIR`.
+Snapshots are produced by `../scripts/fetch-rocm-headers.sh`. By default it
+downloads the official `-dev` component packages from the ROCm/Radeon
+repositories and extracts their include trees; `--source git` sparse-clones
+upstream release tags, and `--from-install` copies an installed tree. It
+writes a `manifest.tsv` of `<version>\t<include dir>` lines, relative to the
+manifest. The directory can also be set with `HIPRC_HEADERS_DIR`.
 
 The generator runs bindgen over each module's `wrapper.h` once per snapshot,
 then:
 
-- merges declarations across releases into a union;
+- merges declarations across releases into a union; version labels are ROCm
+  releases, not HIP versions, because the two diverge at ROCm 10;
 - gates each item by the `rocm-*` features that expose it: a run of releases
   reaching the newest snapshot is enabled from its first release onward, while
   a replaced or removed declaration is limited to its own releases;

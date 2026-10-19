@@ -43,7 +43,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hipblas.*"],
         block_functions: &[],
         logical_lib: "hipblas",
-        sonames: &["libhipblas.so.3", "libhipblas.so"],
+        sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
     },
     ModuleConfig {
         name: "hipblaslt",
@@ -53,7 +53,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hipblasLt.*", "^HIPBLASLT.*"],
         block_functions: &[],
         logical_lib: "hipblaslt",
-        sonames: &["libhipblaslt.so.1", "libhipblaslt.so"],
+        sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
     },
     ModuleConfig {
         name: "hiprand",

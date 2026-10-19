@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "7.14.60850";
+pub const BINDINGS_ROCM_VERSION: &str = "10.0.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.60850";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hip/hip_runtime_api.h";
 #[cfg(feature = "dynamic-loading")]
@@ -12761,6 +12761,35 @@ pub unsafe fn hipMemGetAllocationPropertiesFromHandle(
             ) -> hipError_t;
         }
         unsafe { hipMemGetAllocationPropertiesFromHandle(prop, handle) }
+    }
+}
+#[cfg(any(feature = "rocm-10000"))]
+pub unsafe fn hipMemGetDefaultMemPool(
+    memPool: *mut hipMemPool_t,
+    location: *mut hipMemLocation,
+    type_: hipMemAllocationType,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            *mut hipMemPool_t,
+            *mut hipMemLocation,
+            hipMemAllocationType,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipMemGetDefaultMemPool") });
+        unsafe { _f(memPool, location, type_) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipMemGetDefaultMemPool(
+                memPool: *mut hipMemPool_t,
+                location: *mut hipMemLocation,
+                type_: hipMemAllocationType,
+            ) -> hipError_t;
+        }
+        unsafe { hipMemGetDefaultMemPool(memPool, location, type_) }
     }
 }
 #[cfg(any(
