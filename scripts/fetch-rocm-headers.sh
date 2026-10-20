@@ -15,8 +15,8 @@
 # By default releases are assembled from the official ROCm/Radeon package
 # repositories: the `-dev` component packages are downloaded and their include
 # trees extracted, no root access or installed ROCm is needed. Release names
-# are the ROCm versions (`6.4.4`, `7.0.2`, `7.2.4`, `7.14`, `10.0`); Radeon
-# package channels are discovered automatically. `--source git` sparse-clones
+# are the ROCm versions (`6.4.4`, `7.0.2`, `7.2.4`, `7.14`, `10.0`, `10.1`);
+# Radeon package channels are discovered automatically. `--source git` sparse-clones
 # upstream release tags instead. `--from-install` copies an installed tree.
 #
 # Environment:
@@ -210,13 +210,23 @@ snapshot_packages() { # <release>
             "amdrocm-blas-dev$minor" \
             "amdrocm-hipblas-common-dev$minor" \
             "amdrocm-rand-dev$minor"; do
+            if ! url_exists "$pool/$package/"; then
+                # Some Radeon channels ship core only (7.13 has no BLAS or
+                # RAND packages); the snapshot then carries HIP headers only.
+                echo "warning: no $package package for ROCm $minor" >&2
+                continue
+            fi
             deb="$(download_package "$pool" "$package" "$cache" "${package}_")"
             debs+=("$deb")
         done
+        [ ${#debs[@]} -gt 0 ] || {
+            echo "no packages found for ROCm $minor in channel $channel" >&2
+            exit 1
+        }
         # The package version is the ROCm release version (10.x no longer
         # shares HIP's major), e.g. 10.0.0~pre4-... -> 10.0.0.
         local first="${debs[0]}"
-        label="$(basename "$first" | sed -E 's/^[^_]+_([^~_]+).*/\1/')"
+        label="$(basename "$first" | sed -E 's/^[^_]+_([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
         echo "ROCm $release uses Radeon channel $channel (package $label)" >&2
     fi
 
@@ -441,9 +451,11 @@ if [ -n "$from_install" ]; then
     snapshot_install "$from_install"
 else
     if [ ${#releases[@]} -eq 0 ]; then
-        # One snapshot per ABI node. Do not advance the newest past 10.0
-        # without adding a new rocm-* feature in releases.rs.
-        releases=(6.4.4 7.0.2 7.2.4 7.14 10.0)
+        # One snapshot per ABI node, using the newest release in each node's
+        # interval. Do not advance the newest past 10.1 without adding a new
+        # rocm-* feature in releases.rs. ROCm 7.13 is skipped because its
+        # channel ships core headers only.
+        releases=(6.4.4 7.0.2 7.2.4 7.14 10.0 10.1)
     fi
     for release in "${releases[@]}"; do
         if [ "$source_kind" = git ]; then

@@ -1,11 +1,15 @@
 //! Historical ROCm header snapshots used as the binding source.
 
 use anyhow::{Context, Result};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+include!("../../releases.rs");
+
 /// One ROCm release's header set.
+#[derive(Clone)]
 pub struct Snapshot {
-    /// Version as recorded in the manifest, e.g. `7.14.60850`.
+    /// Version as recorded in the manifest, e.g. `7.14.0`.
     pub label: String,
     pub version: (u32, u32, u32),
     /// Directory containing the module include trees.
@@ -58,6 +62,27 @@ pub fn load(dir: &Path) -> Result<Vec<Snapshot>> {
         );
     }
     Ok(snapshots)
+}
+
+/// Selects one snapshot per ABI node, preferring the newest release in the
+/// node's interval and skipping releases that do not ship `header`.
+///
+/// The ABI nodes are the version axis, so several releases can map to one
+/// feature (for example 7.13 still exports only `hip_7.2`). Using the newest
+/// headers in the interval keeps one binding set per feature without
+/// pretending that patch releases are separately selectable.
+pub fn select_for_module(snapshots: &[Snapshot], header: &str) -> Vec<Snapshot> {
+    let mut by_feature: BTreeMap<&'static str, Snapshot> = BTreeMap::new();
+    for snapshot in snapshots {
+        if !snapshot.include.join(header).is_file() {
+            continue;
+        }
+        let feature = feature_for_rocm(snapshot.version.0, snapshot.version.1);
+        by_feature.insert(feature, snapshot.clone());
+    }
+    let mut selected: Vec<Snapshot> = by_feature.into_values().collect();
+    selected.sort_by_key(|snapshot| snapshot.version);
+    selected
 }
 
 fn parse_version(text: &str) -> Option<(u32, u32, u32)> {

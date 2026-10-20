@@ -148,3 +148,24 @@ Snapshots generated from packages changed two things:
 
 Regenerating with 7.14 and 10.0 package snapshots adds
 `hipMemGetDefaultMemPool` at `rocm-10000`; all feature sets compile.
+
+### ROCm 10.1 ABI node
+
+Inspecting `libamdhip64` settles the version axis for the newer releases:
+
+- ROCm 7.13 (`libamdhip64.so.7.13`) still defines only up to `hip_7.2`,
+  so it is not a new node. Its Radeon channel (26.12) also ships core
+  headers only — no hipBLAS/hipBLASLt/hipRAND — so it is not in the default
+  snapshot set.
+- ROCm 10.0 defines `hip_7.15`; ROCm 10.1 defines `hip_10.1`. The latter is
+  a new ABI node, added as feature `rocm-10100`.
+
+The generator now selects one snapshot per ABI node, preferring the newest
+release in the node's interval and skipping snapshots missing a module's
+header. With the default set this yields one snapshot per feature:
+6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0.
+
+10.1 additions: `hipDeviceAttributeHostAllocDmaBufSupported`, hipBLAS
+grouped-batched GEMM entry points (`hipblas{S,D}gemmGroupedBatched`,
+`hipblasGemmGroupedBatchedEx`, and `_WithFlags`), and hipBLASLt
+uniform-summation-order setters/getters.

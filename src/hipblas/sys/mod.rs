@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "10.0.0";
+pub const BINDINGS_ROCM_VERSION: &str = "10.1.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hipblas/hipblas.h";
 #[cfg(feature = "dynamic-loading")]
@@ -68,7 +68,8 @@ pub enum hipDataType {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -151,7 +152,8 @@ pub enum hipblasComputeType_t {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -231,7 +233,7 @@ pub enum hipblasGemmFlags_t {
 pub type hipblasHalf = u16;
 pub type hipblasHandle_t = *mut ::std::os::raw::c_void;
 pub type hipblasInt8 = i8;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLibraryProperty_t {
@@ -286,7 +288,7 @@ pub enum hipblasStatus_t {
     HIPBLAS_STATUS_UNKNOWN = 11,
 }
 pub type hipblasStride = i64;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub const hipblasVersionK: u32 = 100;
 #[cfg(any(feature = "rocm-06040"))]
 pub const hipblasVersionMajor: u32 = 2;
@@ -294,7 +296,8 @@ pub const hipblasVersionMajor: u32 = 2;
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub const hipblasVersionMajor: u32 = 3;
 #[cfg(any(feature = "rocm-06040"))]
@@ -307,11 +310,18 @@ pub const hipblasVersionMinor: u32 = 2;
 pub const hipblasVersionMinor: u32 = 5;
 #[cfg(any(feature = "rocm-10000"))]
 pub const hipblasVersionMinor: u32 = 6;
+#[cfg(any(feature = "rocm-10100"))]
+pub const hipblasVersionMinor: u32 = 7;
 #[cfg(any(feature = "rocm-06040"))]
 pub const hipblasVersionPatch: u32 = 0;
 #[cfg(any(feature = "rocm-07000"))]
 pub const hipblasVersionPatch: u32 = 2;
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100"
+))]
 pub const hipblasVersionPatch: u32 = 0;
 #[cfg(any(feature = "rocm-06040"))]
 pub const hipblasVersionTweak: u32 = 2656692;
@@ -325,6 +335,8 @@ pub const hipblaseVersionMinor: u32 = 2;
 pub const hipblaseVersionMinor: u32 = 5;
 #[cfg(any(feature = "rocm-10000"))]
 pub const hipblaseVersionMinor: u32 = 6;
+#[cfg(any(feature = "rocm-10100"))]
+pub const hipblaseVersionMinor: u32 = 7;
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipStream_t {
@@ -430,7 +442,8 @@ pub unsafe fn hipblasAxpyBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyBatchedEx(
     handle: hipblasHandle_t,
@@ -607,7 +620,8 @@ pub unsafe fn hipblasAxpyBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyBatchedEx_64(
     handle: hipblasHandle_t,
@@ -951,7 +965,8 @@ pub unsafe fn hipblasAxpyEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyEx(
     handle: hipblasHandle_t,
@@ -1118,7 +1133,8 @@ pub unsafe fn hipblasAxpyEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyEx_64(
     handle: hipblasHandle_t,
@@ -1462,7 +1478,8 @@ pub unsafe fn hipblasAxpyStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -1659,7 +1676,8 @@ pub unsafe fn hipblasAxpyStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasAxpyStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -2273,7 +2291,8 @@ pub unsafe fn hipblasCaxpy(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpy(
     handle: hipblasHandle_t,
@@ -2363,7 +2382,8 @@ pub unsafe fn hipblasCaxpyBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpyBatched(
     handle: hipblasHandle_t,
@@ -2456,7 +2476,8 @@ pub unsafe fn hipblasCaxpyBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpyBatched_64(
     handle: hipblasHandle_t,
@@ -2651,7 +2672,8 @@ pub unsafe fn hipblasCaxpyStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpyStridedBatched(
     handle: hipblasHandle_t,
@@ -2772,7 +2794,8 @@ pub unsafe fn hipblasCaxpyStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpyStridedBatched_64(
     handle: hipblasHandle_t,
@@ -2992,7 +3015,8 @@ pub unsafe fn hipblasCaxpy_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCaxpy_64(
     handle: hipblasHandle_t,
@@ -3158,7 +3182,8 @@ pub unsafe fn hipblasCcopy(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopy(
     handle: hipblasHandle_t,
@@ -3242,7 +3267,8 @@ pub unsafe fn hipblasCcopyBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopyBatched(
     handle: hipblasHandle_t,
@@ -3329,7 +3355,8 @@ pub unsafe fn hipblasCcopyBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopyBatched_64(
     handle: hipblasHandle_t,
@@ -3506,7 +3533,8 @@ pub unsafe fn hipblasCcopyStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopyStridedBatched(
     handle: hipblasHandle_t,
@@ -3609,7 +3637,8 @@ pub unsafe fn hipblasCcopyStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopyStridedBatched_64(
     handle: hipblasHandle_t,
@@ -3801,7 +3830,8 @@ pub unsafe fn hipblasCcopy_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCcopy_64(
     handle: hipblasHandle_t,
@@ -3970,7 +4000,8 @@ pub unsafe fn hipblasCdgmm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmm(
     handle: hipblasHandle_t,
@@ -4078,7 +4109,8 @@ pub unsafe fn hipblasCdgmmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmmBatched(
     handle: hipblasHandle_t,
@@ -4189,7 +4221,8 @@ pub unsafe fn hipblasCdgmmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmmBatched_64(
     handle: hipblasHandle_t,
@@ -4427,7 +4460,8 @@ pub unsafe fn hipblasCdgmmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmmStridedBatched(
     handle: hipblasHandle_t,
@@ -4576,7 +4610,8 @@ pub unsafe fn hipblasCdgmmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -4847,7 +4882,8 @@ pub unsafe fn hipblasCdgmm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdgmm_64(
     handle: hipblasHandle_t,
@@ -5043,7 +5079,8 @@ pub unsafe fn hipblasCdotc(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotc(
     handle: hipblasHandle_t,
@@ -5133,7 +5170,8 @@ pub unsafe fn hipblasCdotcBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotcBatched(
     handle: hipblasHandle_t,
@@ -5226,7 +5264,8 @@ pub unsafe fn hipblasCdotcBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotcBatched_64(
     handle: hipblasHandle_t,
@@ -5421,7 +5460,8 @@ pub unsafe fn hipblasCdotcStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotcStridedBatched(
     handle: hipblasHandle_t,
@@ -5542,7 +5582,8 @@ pub unsafe fn hipblasCdotcStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotcStridedBatched_64(
     handle: hipblasHandle_t,
@@ -5762,7 +5803,8 @@ pub unsafe fn hipblasCdotc_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotc_64(
     handle: hipblasHandle_t,
@@ -5931,7 +5973,8 @@ pub unsafe fn hipblasCdotu(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotu(
     handle: hipblasHandle_t,
@@ -6021,7 +6064,8 @@ pub unsafe fn hipblasCdotuBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotuBatched(
     handle: hipblasHandle_t,
@@ -6114,7 +6158,8 @@ pub unsafe fn hipblasCdotuBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotuBatched_64(
     handle: hipblasHandle_t,
@@ -6309,7 +6354,8 @@ pub unsafe fn hipblasCdotuStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotuStridedBatched(
     handle: hipblasHandle_t,
@@ -6430,7 +6476,8 @@ pub unsafe fn hipblasCdotuStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotuStridedBatched_64(
     handle: hipblasHandle_t,
@@ -6650,7 +6697,8 @@ pub unsafe fn hipblasCdotu_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCdotu_64(
     handle: hipblasHandle_t,
@@ -6848,7 +6896,8 @@ pub unsafe fn hipblasCgbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmv(
     handle: hipblasHandle_t,
@@ -6996,7 +7045,8 @@ pub unsafe fn hipblasCgbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmvBatched(
     handle: hipblasHandle_t,
@@ -7147,7 +7197,8 @@ pub unsafe fn hipblasCgbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmvBatched_64(
     handle: hipblasHandle_t,
@@ -7455,7 +7506,8 @@ pub unsafe fn hipblasCgbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -7628,7 +7680,8 @@ pub unsafe fn hipblasCgbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -7955,7 +8008,8 @@ pub unsafe fn hipblasCgbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgbmv_64(
     handle: hipblasHandle_t,
@@ -8237,7 +8291,8 @@ pub unsafe fn hipblasCgeam(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeam(
     handle: hipblasHandle_t,
@@ -8379,7 +8434,8 @@ pub unsafe fn hipblasCgeamBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeamBatched(
     handle: hipblasHandle_t,
@@ -8524,7 +8580,8 @@ pub unsafe fn hipblasCgeamBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeamBatched_64(
     handle: hipblasHandle_t,
@@ -8820,7 +8877,8 @@ pub unsafe fn hipblasCgeamStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeamStridedBatched(
     handle: hipblasHandle_t,
@@ -8987,7 +9045,8 @@ pub unsafe fn hipblasCgeamStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeamStridedBatched_64(
     handle: hipblasHandle_t,
@@ -9302,7 +9361,8 @@ pub unsafe fn hipblasCgeam_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeam_64(
     handle: hipblasHandle_t,
@@ -9561,7 +9621,8 @@ pub unsafe fn hipblasCgels(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgels(
     handle: hipblasHandle_t,
@@ -9683,7 +9744,8 @@ pub unsafe fn hipblasCgelsBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgelsBatched(
     handle: hipblasHandle_t,
@@ -9888,7 +9950,8 @@ pub unsafe fn hipblasCgelsStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgelsStridedBatched(
     handle: hipblasHandle_t,
@@ -10160,7 +10223,8 @@ pub unsafe fn hipblasCgemm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemm(
     handle: hipblasHandle_t,
@@ -10308,7 +10372,8 @@ pub unsafe fn hipblasCgemmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemmBatched(
     handle: hipblasHandle_t,
@@ -10459,7 +10524,8 @@ pub unsafe fn hipblasCgemmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemmBatched_64(
     handle: hipblasHandle_t,
@@ -10767,7 +10833,8 @@ pub unsafe fn hipblasCgemmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemmStridedBatched(
     handle: hipblasHandle_t,
@@ -10940,7 +11007,8 @@ pub unsafe fn hipblasCgemmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -11267,7 +11335,8 @@ pub unsafe fn hipblasCgemm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemm_64(
     handle: hipblasHandle_t,
@@ -11538,7 +11607,8 @@ pub unsafe fn hipblasCgemv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemv(
     handle: hipblasHandle_t,
@@ -11666,7 +11736,8 @@ pub unsafe fn hipblasCgemvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemvBatched(
     handle: hipblasHandle_t,
@@ -11805,7 +11876,8 @@ pub unsafe fn hipblasCgemvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemvBatched_64(
     handle: hipblasHandle_t,
@@ -12089,7 +12161,8 @@ pub unsafe fn hipblasCgemvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemvStridedBatched(
     handle: hipblasHandle_t,
@@ -12250,7 +12323,8 @@ pub unsafe fn hipblasCgemvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -12545,7 +12619,8 @@ pub unsafe fn hipblasCgemv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgemv_64(
     handle: hipblasHandle_t,
@@ -12759,7 +12834,8 @@ pub unsafe fn hipblasCgeqrf(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeqrf(
     handle: hipblasHandle_t,
@@ -12849,7 +12925,8 @@ pub unsafe fn hipblasCgeqrfBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeqrfBatched(
     handle: hipblasHandle_t,
@@ -13000,7 +13077,8 @@ pub unsafe fn hipblasCgeqrfStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeqrfStridedBatched(
     handle: hipblasHandle_t,
@@ -13212,7 +13290,8 @@ pub unsafe fn hipblasCgerc(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgerc(
     handle: hipblasHandle_t,
@@ -13320,7 +13399,8 @@ pub unsafe fn hipblasCgercBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgercBatched(
     handle: hipblasHandle_t,
@@ -13433,7 +13513,8 @@ pub unsafe fn hipblasCgercBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgercBatched_64(
     handle: hipblasHandle_t,
@@ -13675,7 +13756,8 @@ pub unsafe fn hipblasCgercStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgercStridedBatched(
     handle: hipblasHandle_t,
@@ -13824,7 +13906,8 @@ pub unsafe fn hipblasCgercStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgercStridedBatched_64(
     handle: hipblasHandle_t,
@@ -14095,7 +14178,8 @@ pub unsafe fn hipblasCgerc_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgerc_64(
     handle: hipblasHandle_t,
@@ -14300,7 +14384,8 @@ pub unsafe fn hipblasCgeru(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeru(
     handle: hipblasHandle_t,
@@ -14408,7 +14493,8 @@ pub unsafe fn hipblasCgeruBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeruBatched(
     handle: hipblasHandle_t,
@@ -14521,7 +14607,8 @@ pub unsafe fn hipblasCgeruBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeruBatched_64(
     handle: hipblasHandle_t,
@@ -14763,7 +14850,8 @@ pub unsafe fn hipblasCgeruStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeruStridedBatched(
     handle: hipblasHandle_t,
@@ -14912,7 +15000,8 @@ pub unsafe fn hipblasCgeruStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeruStridedBatched_64(
     handle: hipblasHandle_t,
@@ -15183,7 +15272,8 @@ pub unsafe fn hipblasCgeru_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgeru_64(
     handle: hipblasHandle_t,
@@ -15376,7 +15466,8 @@ pub unsafe fn hipblasCgetrf(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrf(
     handle: hipblasHandle_t,
@@ -15460,7 +15551,8 @@ pub unsafe fn hipblasCgetrfBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrfBatched(
     handle: hipblasHandle_t,
@@ -15596,7 +15688,8 @@ pub unsafe fn hipblasCgetrfStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrfStridedBatched(
     handle: hipblasHandle_t,
@@ -15786,7 +15879,8 @@ pub unsafe fn hipblasCgetriBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetriBatched(
     handle: hipblasHandle_t,
@@ -15935,7 +16029,8 @@ pub unsafe fn hipblasCgetrs(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrs(
     handle: hipblasHandle_t,
@@ -16051,7 +16146,8 @@ pub unsafe fn hipblasCgetrsBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrsBatched(
     handle: hipblasHandle_t,
@@ -16250,7 +16346,8 @@ pub unsafe fn hipblasCgetrsStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCgetrsStridedBatched(
     handle: hipblasHandle_t,
@@ -16505,7 +16602,8 @@ pub unsafe fn hipblasChbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmv(
     handle: hipblasHandle_t,
@@ -16633,7 +16731,8 @@ pub unsafe fn hipblasChbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmvBatched(
     handle: hipblasHandle_t,
@@ -16772,7 +16871,8 @@ pub unsafe fn hipblasChbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmvBatched_64(
     handle: hipblasHandle_t,
@@ -17056,7 +17156,8 @@ pub unsafe fn hipblasChbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -17217,7 +17318,8 @@ pub unsafe fn hipblasChbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -17512,7 +17614,8 @@ pub unsafe fn hipblasChbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChbmv_64(
     handle: hipblasHandle_t,
@@ -17752,7 +17855,8 @@ pub unsafe fn hipblasChemm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemm(
     handle: hipblasHandle_t,
@@ -17894,7 +17998,8 @@ pub unsafe fn hipblasChemmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemmBatched(
     handle: hipblasHandle_t,
@@ -18039,7 +18144,8 @@ pub unsafe fn hipblasChemmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemmBatched_64(
     handle: hipblasHandle_t,
@@ -18335,7 +18441,8 @@ pub unsafe fn hipblasChemmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemmStridedBatched(
     handle: hipblasHandle_t,
@@ -18502,7 +18609,8 @@ pub unsafe fn hipblasChemmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -18817,7 +18925,8 @@ pub unsafe fn hipblasChemm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemm_64(
     handle: hipblasHandle_t,
@@ -19076,7 +19185,8 @@ pub unsafe fn hipblasChemv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemv(
     handle: hipblasHandle_t,
@@ -19198,7 +19308,8 @@ pub unsafe fn hipblasChemvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemvBatched(
     handle: hipblasHandle_t,
@@ -19331,7 +19442,8 @@ pub unsafe fn hipblasChemvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemvBatched_64(
     handle: hipblasHandle_t,
@@ -19603,7 +19715,8 @@ pub unsafe fn hipblasChemvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemvStridedBatched(
     handle: hipblasHandle_t,
@@ -19758,7 +19871,8 @@ pub unsafe fn hipblasChemvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -20041,7 +20155,8 @@ pub unsafe fn hipblasChemv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChemv_64(
     handle: hipblasHandle_t,
@@ -20249,7 +20364,8 @@ pub unsafe fn hipblasCher(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher(
     handle: hipblasHandle_t,
@@ -20348,7 +20464,8 @@ pub unsafe fn hipblasCher2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2(
     handle: hipblasHandle_t,
@@ -20464,7 +20581,8 @@ pub unsafe fn hipblasCher2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2Batched(
     handle: hipblasHandle_t,
@@ -20591,7 +20709,8 @@ pub unsafe fn hipblasCher2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2Batched_64(
     handle: hipblasHandle_t,
@@ -20851,7 +20970,8 @@ pub unsafe fn hipblasCher2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2StridedBatched(
     handle: hipblasHandle_t,
@@ -21000,7 +21120,8 @@ pub unsafe fn hipblasCher2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -21271,7 +21392,8 @@ pub unsafe fn hipblasCher2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2_64(
     handle: hipblasHandle_t,
@@ -21493,7 +21615,8 @@ pub unsafe fn hipblasCher2k(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2k(
     handle: hipblasHandle_t,
@@ -21635,7 +21758,8 @@ pub unsafe fn hipblasCher2kBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2kBatched(
     handle: hipblasHandle_t,
@@ -21780,7 +21904,8 @@ pub unsafe fn hipblasCher2kBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2kBatched_64(
     handle: hipblasHandle_t,
@@ -22076,7 +22201,8 @@ pub unsafe fn hipblasCher2kStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2kStridedBatched(
     handle: hipblasHandle_t,
@@ -22243,7 +22369,8 @@ pub unsafe fn hipblasCher2kStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2kStridedBatched_64(
     handle: hipblasHandle_t,
@@ -22558,7 +22685,8 @@ pub unsafe fn hipblasCher2k_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher2k_64(
     handle: hipblasHandle_t,
@@ -22811,7 +22939,8 @@ pub unsafe fn hipblasCherBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherBatched(
     handle: hipblasHandle_t,
@@ -22910,7 +23039,8 @@ pub unsafe fn hipblasCherBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherBatched_64(
     handle: hipblasHandle_t,
@@ -23117,7 +23247,8 @@ pub unsafe fn hipblasCherStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherStridedBatched(
     handle: hipblasHandle_t,
@@ -23244,7 +23375,8 @@ pub unsafe fn hipblasCherStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherStridedBatched_64(
     handle: hipblasHandle_t,
@@ -23476,7 +23608,8 @@ pub unsafe fn hipblasCher_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCher_64(
     handle: hipblasHandle_t,
@@ -23666,7 +23799,8 @@ pub unsafe fn hipblasCherk(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherk(
     handle: hipblasHandle_t,
@@ -23788,7 +23922,8 @@ pub unsafe fn hipblasCherkBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkBatched(
     handle: hipblasHandle_t,
@@ -23921,7 +24056,8 @@ pub unsafe fn hipblasCherkBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkBatched_64(
     handle: hipblasHandle_t,
@@ -24190,7 +24326,8 @@ pub unsafe fn hipblasCherkStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkStridedBatched(
     handle: hipblasHandle_t,
@@ -24339,7 +24476,8 @@ pub unsafe fn hipblasCherkStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkStridedBatched_64(
     handle: hipblasHandle_t,
@@ -24613,7 +24751,8 @@ pub unsafe fn hipblasCherk_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherk_64(
     handle: hipblasHandle_t,
@@ -24844,7 +24983,8 @@ pub unsafe fn hipblasCherkx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkx(
     handle: hipblasHandle_t,
@@ -24986,7 +25126,8 @@ pub unsafe fn hipblasCherkxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkxBatched(
     handle: hipblasHandle_t,
@@ -25131,7 +25272,8 @@ pub unsafe fn hipblasCherkxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkxBatched_64(
     handle: hipblasHandle_t,
@@ -25427,7 +25569,8 @@ pub unsafe fn hipblasCherkxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkxStridedBatched(
     handle: hipblasHandle_t,
@@ -25594,7 +25737,8 @@ pub unsafe fn hipblasCherkxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -25909,7 +26053,8 @@ pub unsafe fn hipblasCherkx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCherkx_64(
     handle: hipblasHandle_t,
@@ -26165,7 +26310,8 @@ pub unsafe fn hipblasChpmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmv(
     handle: hipblasHandle_t,
@@ -26281,7 +26427,8 @@ pub unsafe fn hipblasChpmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmvBatched(
     handle: hipblasHandle_t,
@@ -26408,7 +26555,8 @@ pub unsafe fn hipblasChpmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmvBatched_64(
     handle: hipblasHandle_t,
@@ -26668,7 +26816,8 @@ pub unsafe fn hipblasChpmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmvStridedBatched(
     handle: hipblasHandle_t,
@@ -26817,7 +26966,8 @@ pub unsafe fn hipblasChpmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -27088,7 +27238,8 @@ pub unsafe fn hipblasChpmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpmv_64(
     handle: hipblasHandle_t,
@@ -27284,7 +27435,8 @@ pub unsafe fn hipblasChpr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr(
     handle: hipblasHandle_t,
@@ -27377,7 +27529,8 @@ pub unsafe fn hipblasChpr2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2(
     handle: hipblasHandle_t,
@@ -27479,7 +27632,8 @@ pub unsafe fn hipblasChpr2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2Batched(
     handle: hipblasHandle_t,
@@ -27584,7 +27738,8 @@ pub unsafe fn hipblasChpr2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2Batched_64(
     handle: hipblasHandle_t,
@@ -27808,7 +27963,8 @@ pub unsafe fn hipblasChpr2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2StridedBatched(
     handle: hipblasHandle_t,
@@ -27947,7 +28103,8 @@ pub unsafe fn hipblasChpr2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -28200,7 +28357,8 @@ pub unsafe fn hipblasChpr2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr2_64(
     handle: hipblasHandle_t,
@@ -28390,7 +28548,8 @@ pub unsafe fn hipblasChprBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChprBatched(
     handle: hipblasHandle_t,
@@ -28483,7 +28642,8 @@ pub unsafe fn hipblasChprBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChprBatched_64(
     handle: hipblasHandle_t,
@@ -28678,7 +28838,8 @@ pub unsafe fn hipblasChprStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChprStridedBatched(
     handle: hipblasHandle_t,
@@ -28799,7 +28960,8 @@ pub unsafe fn hipblasChprStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChprStridedBatched_64(
     handle: hipblasHandle_t,
@@ -29019,7 +29181,8 @@ pub unsafe fn hipblasChpr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasChpr_64(
     handle: hipblasHandle_t,
@@ -29207,7 +29370,8 @@ pub unsafe fn hipblasCrot(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrot(
     handle: hipblasHandle_t,
@@ -29303,7 +29467,8 @@ pub unsafe fn hipblasCrotBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotBatched(
     handle: hipblasHandle_t,
@@ -29402,7 +29567,8 @@ pub unsafe fn hipblasCrotBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotBatched_64(
     handle: hipblasHandle_t,
@@ -29609,7 +29775,8 @@ pub unsafe fn hipblasCrotStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotStridedBatched(
     handle: hipblasHandle_t,
@@ -29736,7 +29903,8 @@ pub unsafe fn hipblasCrotStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotStridedBatched_64(
     handle: hipblasHandle_t,
@@ -29968,7 +30136,8 @@ pub unsafe fn hipblasCrot_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrot_64(
     handle: hipblasHandle_t,
@@ -30140,7 +30309,8 @@ pub unsafe fn hipblasCrotg(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotg(
     handle: hipblasHandle_t,
@@ -30218,7 +30388,8 @@ pub unsafe fn hipblasCrotgBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotgBatched(
     handle: hipblasHandle_t,
@@ -30299,7 +30470,8 @@ pub unsafe fn hipblasCrotgBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotgBatched_64(
     handle: hipblasHandle_t,
@@ -30476,7 +30648,8 @@ pub unsafe fn hipblasCrotgStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotgStridedBatched(
     handle: hipblasHandle_t,
@@ -30597,7 +30770,8 @@ pub unsafe fn hipblasCrotgStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotgStridedBatched_64(
     handle: hipblasHandle_t,
@@ -30811,7 +30985,8 @@ pub unsafe fn hipblasCrotg_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCrotg_64(
     handle: hipblasHandle_t,
@@ -30956,7 +31131,8 @@ pub unsafe fn hipblasCscal(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscal(
     handle: hipblasHandle_t,
@@ -31034,7 +31210,8 @@ pub unsafe fn hipblasCscalBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscalBatched(
     handle: hipblasHandle_t,
@@ -31115,7 +31292,8 @@ pub unsafe fn hipblasCscalBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscalBatched_64(
     handle: hipblasHandle_t,
@@ -31275,7 +31453,8 @@ pub unsafe fn hipblasCscalStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscalStridedBatched(
     handle: hipblasHandle_t,
@@ -31362,7 +31541,8 @@ pub unsafe fn hipblasCscalStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscalStridedBatched_64(
     handle: hipblasHandle_t,
@@ -31525,7 +31705,8 @@ pub unsafe fn hipblasCscal_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCscal_64(
     handle: hipblasHandle_t,
@@ -31676,7 +31857,8 @@ pub unsafe fn hipblasCspr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCspr(
     handle: hipblasHandle_t,
@@ -31766,7 +31948,8 @@ pub unsafe fn hipblasCsprBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsprBatched(
     handle: hipblasHandle_t,
@@ -31859,7 +32042,8 @@ pub unsafe fn hipblasCsprBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsprBatched_64(
     handle: hipblasHandle_t,
@@ -32054,7 +32238,8 @@ pub unsafe fn hipblasCsprStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsprStridedBatched(
     handle: hipblasHandle_t,
@@ -32175,7 +32360,8 @@ pub unsafe fn hipblasCsprStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsprStridedBatched_64(
     handle: hipblasHandle_t,
@@ -32395,7 +32581,8 @@ pub unsafe fn hipblasCspr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCspr_64(
     handle: hipblasHandle_t,
@@ -32567,7 +32754,8 @@ pub unsafe fn hipblasCsrot(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrot(
     handle: hipblasHandle_t,
@@ -32663,7 +32851,8 @@ pub unsafe fn hipblasCsrotBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrotBatched(
     handle: hipblasHandle_t,
@@ -32762,7 +32951,8 @@ pub unsafe fn hipblasCsrotBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrotBatched_64(
     handle: hipblasHandle_t,
@@ -32969,7 +33159,8 @@ pub unsafe fn hipblasCsrotStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrotStridedBatched(
     handle: hipblasHandle_t,
@@ -33096,7 +33287,8 @@ pub unsafe fn hipblasCsrotStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrotStridedBatched_64(
     handle: hipblasHandle_t,
@@ -33328,7 +33520,8 @@ pub unsafe fn hipblasCsrot_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsrot_64(
     handle: hipblasHandle_t,
@@ -33500,7 +33693,8 @@ pub unsafe fn hipblasCsscal(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscal(
     handle: hipblasHandle_t,
@@ -33578,7 +33772,8 @@ pub unsafe fn hipblasCsscalBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscalBatched(
     handle: hipblasHandle_t,
@@ -33659,7 +33854,8 @@ pub unsafe fn hipblasCsscalBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscalBatched_64(
     handle: hipblasHandle_t,
@@ -33819,7 +34015,8 @@ pub unsafe fn hipblasCsscalStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscalStridedBatched(
     handle: hipblasHandle_t,
@@ -33906,7 +34103,8 @@ pub unsafe fn hipblasCsscalStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscalStridedBatched_64(
     handle: hipblasHandle_t,
@@ -34069,7 +34267,8 @@ pub unsafe fn hipblasCsscal_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsscal_64(
     handle: hipblasHandle_t,
@@ -34217,7 +34416,8 @@ pub unsafe fn hipblasCswap(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswap(
     handle: hipblasHandle_t,
@@ -34301,7 +34501,8 @@ pub unsafe fn hipblasCswapBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswapBatched(
     handle: hipblasHandle_t,
@@ -34388,7 +34589,8 @@ pub unsafe fn hipblasCswapBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswapBatched_64(
     handle: hipblasHandle_t,
@@ -34565,7 +34767,8 @@ pub unsafe fn hipblasCswapStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswapStridedBatched(
     handle: hipblasHandle_t,
@@ -34668,7 +34871,8 @@ pub unsafe fn hipblasCswapStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswapStridedBatched_64(
     handle: hipblasHandle_t,
@@ -34860,7 +35064,8 @@ pub unsafe fn hipblasCswap_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCswap_64(
     handle: hipblasHandle_t,
@@ -35046,7 +35251,8 @@ pub unsafe fn hipblasCsymm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymm(
     handle: hipblasHandle_t,
@@ -35188,7 +35394,8 @@ pub unsafe fn hipblasCsymmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymmBatched(
     handle: hipblasHandle_t,
@@ -35333,7 +35540,8 @@ pub unsafe fn hipblasCsymmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymmBatched_64(
     handle: hipblasHandle_t,
@@ -35629,7 +35837,8 @@ pub unsafe fn hipblasCsymmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymmStridedBatched(
     handle: hipblasHandle_t,
@@ -35796,7 +36005,8 @@ pub unsafe fn hipblasCsymmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -36111,7 +36321,8 @@ pub unsafe fn hipblasCsymm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymm_64(
     handle: hipblasHandle_t,
@@ -36370,7 +36581,8 @@ pub unsafe fn hipblasCsymv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymv(
     handle: hipblasHandle_t,
@@ -36492,7 +36704,8 @@ pub unsafe fn hipblasCsymvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymvBatched(
     handle: hipblasHandle_t,
@@ -36625,7 +36838,8 @@ pub unsafe fn hipblasCsymvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymvBatched_64(
     handle: hipblasHandle_t,
@@ -36897,7 +37111,8 @@ pub unsafe fn hipblasCsymvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymvStridedBatched(
     handle: hipblasHandle_t,
@@ -37052,7 +37267,8 @@ pub unsafe fn hipblasCsymvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -37335,7 +37551,8 @@ pub unsafe fn hipblasCsymv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsymv_64(
     handle: hipblasHandle_t,
@@ -37543,7 +37760,8 @@ pub unsafe fn hipblasCsyr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr(
     handle: hipblasHandle_t,
@@ -37642,7 +37860,8 @@ pub unsafe fn hipblasCsyr2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2(
     handle: hipblasHandle_t,
@@ -37758,7 +37977,8 @@ pub unsafe fn hipblasCsyr2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2Batched(
     handle: hipblasHandle_t,
@@ -37885,7 +38105,8 @@ pub unsafe fn hipblasCsyr2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2Batched_64(
     handle: hipblasHandle_t,
@@ -38145,7 +38366,8 @@ pub unsafe fn hipblasCsyr2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2StridedBatched(
     handle: hipblasHandle_t,
@@ -38294,7 +38516,8 @@ pub unsafe fn hipblasCsyr2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -38565,7 +38788,8 @@ pub unsafe fn hipblasCsyr2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2_64(
     handle: hipblasHandle_t,
@@ -38787,7 +39011,8 @@ pub unsafe fn hipblasCsyr2k(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2k(
     handle: hipblasHandle_t,
@@ -38929,7 +39154,8 @@ pub unsafe fn hipblasCsyr2kBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2kBatched(
     handle: hipblasHandle_t,
@@ -39074,7 +39300,8 @@ pub unsafe fn hipblasCsyr2kBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2kBatched_64(
     handle: hipblasHandle_t,
@@ -39370,7 +39597,8 @@ pub unsafe fn hipblasCsyr2kStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2kStridedBatched(
     handle: hipblasHandle_t,
@@ -39537,7 +39765,8 @@ pub unsafe fn hipblasCsyr2kStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2kStridedBatched_64(
     handle: hipblasHandle_t,
@@ -39852,7 +40081,8 @@ pub unsafe fn hipblasCsyr2k_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr2k_64(
     handle: hipblasHandle_t,
@@ -40105,7 +40335,8 @@ pub unsafe fn hipblasCsyrBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrBatched(
     handle: hipblasHandle_t,
@@ -40204,7 +40435,8 @@ pub unsafe fn hipblasCsyrBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrBatched_64(
     handle: hipblasHandle_t,
@@ -40411,7 +40643,8 @@ pub unsafe fn hipblasCsyrStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrStridedBatched(
     handle: hipblasHandle_t,
@@ -40538,7 +40771,8 @@ pub unsafe fn hipblasCsyrStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrStridedBatched_64(
     handle: hipblasHandle_t,
@@ -40770,7 +41004,8 @@ pub unsafe fn hipblasCsyr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyr_64(
     handle: hipblasHandle_t,
@@ -40960,7 +41195,8 @@ pub unsafe fn hipblasCsyrk(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrk(
     handle: hipblasHandle_t,
@@ -41082,7 +41318,8 @@ pub unsafe fn hipblasCsyrkBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkBatched(
     handle: hipblasHandle_t,
@@ -41215,7 +41452,8 @@ pub unsafe fn hipblasCsyrkBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkBatched_64(
     handle: hipblasHandle_t,
@@ -41484,7 +41722,8 @@ pub unsafe fn hipblasCsyrkStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkStridedBatched(
     handle: hipblasHandle_t,
@@ -41633,7 +41872,8 @@ pub unsafe fn hipblasCsyrkStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkStridedBatched_64(
     handle: hipblasHandle_t,
@@ -41907,7 +42147,8 @@ pub unsafe fn hipblasCsyrk_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrk_64(
     handle: hipblasHandle_t,
@@ -42138,7 +42379,8 @@ pub unsafe fn hipblasCsyrkx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkx(
     handle: hipblasHandle_t,
@@ -42280,7 +42522,8 @@ pub unsafe fn hipblasCsyrkxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkxBatched(
     handle: hipblasHandle_t,
@@ -42425,7 +42668,8 @@ pub unsafe fn hipblasCsyrkxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkxBatched_64(
     handle: hipblasHandle_t,
@@ -42721,7 +42965,8 @@ pub unsafe fn hipblasCsyrkxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkxStridedBatched(
     handle: hipblasHandle_t,
@@ -42888,7 +43133,8 @@ pub unsafe fn hipblasCsyrkxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -43203,7 +43449,8 @@ pub unsafe fn hipblasCsyrkx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCsyrkx_64(
     handle: hipblasHandle_t,
@@ -43459,7 +43706,8 @@ pub unsafe fn hipblasCtbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmv(
     handle: hipblasHandle_t,
@@ -43575,7 +43823,8 @@ pub unsafe fn hipblasCtbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmvBatched(
     handle: hipblasHandle_t,
@@ -43702,7 +43951,8 @@ pub unsafe fn hipblasCtbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmvBatched_64(
     handle: hipblasHandle_t,
@@ -43957,7 +44207,8 @@ pub unsafe fn hipblasCtbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -44096,7 +44347,8 @@ pub unsafe fn hipblasCtbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -44352,7 +44604,8 @@ pub unsafe fn hipblasCtbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbmv_64(
     handle: hipblasHandle_t,
@@ -44557,7 +44810,8 @@ pub unsafe fn hipblasCtbsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsv(
     handle: hipblasHandle_t,
@@ -44673,7 +44927,8 @@ pub unsafe fn hipblasCtbsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsvBatched(
     handle: hipblasHandle_t,
@@ -44800,7 +45055,8 @@ pub unsafe fn hipblasCtbsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsvBatched_64(
     handle: hipblasHandle_t,
@@ -45055,7 +45311,8 @@ pub unsafe fn hipblasCtbsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsvStridedBatched(
     handle: hipblasHandle_t,
@@ -45194,7 +45451,8 @@ pub unsafe fn hipblasCtbsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -45450,7 +45708,8 @@ pub unsafe fn hipblasCtbsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtbsv_64(
     handle: hipblasHandle_t,
@@ -45649,7 +45908,8 @@ pub unsafe fn hipblasCtpmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmv(
     handle: hipblasHandle_t,
@@ -45745,7 +46005,8 @@ pub unsafe fn hipblasCtpmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmvBatched(
     handle: hipblasHandle_t,
@@ -45844,7 +46105,8 @@ pub unsafe fn hipblasCtpmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmvBatched_64(
     handle: hipblasHandle_t,
@@ -46051,7 +46313,8 @@ pub unsafe fn hipblasCtpmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmvStridedBatched(
     handle: hipblasHandle_t,
@@ -46178,7 +46441,8 @@ pub unsafe fn hipblasCtpmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -46410,7 +46674,8 @@ pub unsafe fn hipblasCtpmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpmv_64(
     handle: hipblasHandle_t,
@@ -46591,7 +46856,8 @@ pub unsafe fn hipblasCtpsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsv(
     handle: hipblasHandle_t,
@@ -46687,7 +46953,8 @@ pub unsafe fn hipblasCtpsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsvBatched(
     handle: hipblasHandle_t,
@@ -46786,7 +47053,8 @@ pub unsafe fn hipblasCtpsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsvBatched_64(
     handle: hipblasHandle_t,
@@ -46993,7 +47261,8 @@ pub unsafe fn hipblasCtpsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsvStridedBatched(
     handle: hipblasHandle_t,
@@ -47120,7 +47389,8 @@ pub unsafe fn hipblasCtpsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -47352,7 +47622,8 @@ pub unsafe fn hipblasCtpsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtpsv_64(
     handle: hipblasHandle_t,
@@ -47559,7 +47830,8 @@ pub unsafe fn hipblasCtrmm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmm(
     handle: hipblasHandle_t,
@@ -47707,7 +47979,8 @@ pub unsafe fn hipblasCtrmmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmmBatched(
     handle: hipblasHandle_t,
@@ -47858,7 +48131,8 @@ pub unsafe fn hipblasCtrmmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmmBatched_64(
     handle: hipblasHandle_t,
@@ -48166,7 +48440,8 @@ pub unsafe fn hipblasCtrmmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmmStridedBatched(
     handle: hipblasHandle_t,
@@ -48339,7 +48614,8 @@ pub unsafe fn hipblasCtrmmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -48666,7 +48942,8 @@ pub unsafe fn hipblasCtrmm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmm_64(
     handle: hipblasHandle_t,
@@ -48928,7 +49205,8 @@ pub unsafe fn hipblasCtrmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmv(
     handle: hipblasHandle_t,
@@ -49030,7 +49308,8 @@ pub unsafe fn hipblasCtrmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmvBatched(
     handle: hipblasHandle_t,
@@ -49137,7 +49416,8 @@ pub unsafe fn hipblasCtrmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmvBatched_64(
     handle: hipblasHandle_t,
@@ -49362,7 +49642,8 @@ pub unsafe fn hipblasCtrmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmvStridedBatched(
     handle: hipblasHandle_t,
@@ -49495,7 +49776,8 @@ pub unsafe fn hipblasCtrmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -49739,7 +50021,8 @@ pub unsafe fn hipblasCtrmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrmv_64(
     handle: hipblasHandle_t,
@@ -49949,7 +50232,8 @@ pub unsafe fn hipblasCtrsm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsm(
     handle: hipblasHandle_t,
@@ -50085,7 +50369,8 @@ pub unsafe fn hipblasCtrsmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsmBatched(
     handle: hipblasHandle_t,
@@ -50224,7 +50509,8 @@ pub unsafe fn hipblasCtrsmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsmBatched_64(
     handle: hipblasHandle_t,
@@ -50505,7 +50791,8 @@ pub unsafe fn hipblasCtrsmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsmStridedBatched(
     handle: hipblasHandle_t,
@@ -50660,7 +50947,8 @@ pub unsafe fn hipblasCtrsmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -50954,7 +51242,8 @@ pub unsafe fn hipblasCtrsm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsm_64(
     handle: hipblasHandle_t,
@@ -51198,7 +51487,8 @@ pub unsafe fn hipblasCtrsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsv(
     handle: hipblasHandle_t,
@@ -51300,7 +51590,8 @@ pub unsafe fn hipblasCtrsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsvBatched(
     handle: hipblasHandle_t,
@@ -51407,7 +51698,8 @@ pub unsafe fn hipblasCtrsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsvBatched_64(
     handle: hipblasHandle_t,
@@ -51632,7 +51924,8 @@ pub unsafe fn hipblasCtrsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsvStridedBatched(
     handle: hipblasHandle_t,
@@ -51765,7 +52058,8 @@ pub unsafe fn hipblasCtrsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -52009,7 +52303,8 @@ pub unsafe fn hipblasCtrsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrsv_64(
     handle: hipblasHandle_t,
@@ -52199,7 +52494,8 @@ pub unsafe fn hipblasCtrtri(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrtri(
     handle: hipblasHandle_t,
@@ -52295,7 +52591,8 @@ pub unsafe fn hipblasCtrtriBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrtriBatched(
     handle: hipblasHandle_t,
@@ -52475,7 +52772,8 @@ pub unsafe fn hipblasCtrtriStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasCtrtriStridedBatched(
     handle: hipblasHandle_t,
@@ -55351,6 +55649,218 @@ pub unsafe fn hipblasDgemmBatched_64(
         }
     }
 }
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasDgemmGroupedBatched(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const ::std::os::raw::c_int,
+    n_array: *const ::std::os::raw::c_int,
+    k_array: *const ::std::os::raw::c_int,
+    alpha_array: *const f64,
+    Aarray: *const *const f64,
+    lda_array: *const ::std::os::raw::c_int,
+    Barray: *const *const f64,
+    ldb_array: *const ::std::os::raw::c_int,
+    beta_array: *const f64,
+    Carray: *const *mut f64,
+    ldc_array: *const ::std::os::raw::c_int,
+    group_count: ::std::os::raw::c_int,
+    group_size: *const ::std::os::raw::c_int,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const f64,
+            *const *const f64,
+            *const ::std::os::raw::c_int,
+            *const *const f64,
+            *const ::std::os::raw::c_int,
+            *const f64,
+            *const *mut f64,
+            *const ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasDgemmGroupedBatched") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasDgemmGroupedBatched(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const ::std::os::raw::c_int,
+                n_array: *const ::std::os::raw::c_int,
+                k_array: *const ::std::os::raw::c_int,
+                alpha_array: *const f64,
+                Aarray: *const *const f64,
+                lda_array: *const ::std::os::raw::c_int,
+                Barray: *const *const f64,
+                ldb_array: *const ::std::os::raw::c_int,
+                beta_array: *const f64,
+                Carray: *const *mut f64,
+                ldc_array: *const ::std::os::raw::c_int,
+                group_count: ::std::os::raw::c_int,
+                group_size: *const ::std::os::raw::c_int,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasDgemmGroupedBatched(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasDgemmGroupedBatched_64(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const i64,
+    n_array: *const i64,
+    k_array: *const i64,
+    alpha_array: *const f64,
+    Aarray: *const *const f64,
+    lda_array: *const i64,
+    Barray: *const *const f64,
+    ldb_array: *const i64,
+    beta_array: *const f64,
+    Carray: *const *mut f64,
+    ldc_array: *const i64,
+    group_count: i64,
+    group_size: *const i64,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const i64,
+            *const i64,
+            *const i64,
+            *const f64,
+            *const *const f64,
+            *const i64,
+            *const *const f64,
+            *const i64,
+            *const f64,
+            *const *mut f64,
+            *const i64,
+            i64,
+            *const i64,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasDgemmGroupedBatched_64") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasDgemmGroupedBatched_64(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const i64,
+                n_array: *const i64,
+                k_array: *const i64,
+                alpha_array: *const f64,
+                Aarray: *const *const f64,
+                lda_array: *const i64,
+                Barray: *const *const f64,
+                ldb_array: *const i64,
+                beta_array: *const f64,
+                Carray: *const *mut f64,
+                ldc_array: *const i64,
+                group_count: i64,
+                group_size: *const i64,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasDgemmGroupedBatched_64(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+}
 pub unsafe fn hipblasDgemmStridedBatched(
     handle: hipblasHandle_t,
     transA: hipblasOperation_t,
@@ -57129,7 +57639,8 @@ pub unsafe fn hipblasDotBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotBatchedEx(
     handle: hipblasHandle_t,
@@ -57306,7 +57817,8 @@ pub unsafe fn hipblasDotBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotBatchedEx_64(
     handle: hipblasHandle_t,
@@ -57650,7 +58162,8 @@ pub unsafe fn hipblasDotEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotEx(
     handle: hipblasHandle_t,
@@ -57817,7 +58330,8 @@ pub unsafe fn hipblasDotEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotEx_64(
     handle: hipblasHandle_t,
@@ -58161,7 +58675,8 @@ pub unsafe fn hipblasDotStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -58358,7 +58873,8 @@ pub unsafe fn hipblasDotStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -58737,7 +59253,8 @@ pub unsafe fn hipblasDotcBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcBatchedEx(
     handle: hipblasHandle_t,
@@ -58914,7 +59431,8 @@ pub unsafe fn hipblasDotcBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcBatchedEx_64(
     handle: hipblasHandle_t,
@@ -59258,7 +59776,8 @@ pub unsafe fn hipblasDotcEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcEx(
     handle: hipblasHandle_t,
@@ -59425,7 +59944,8 @@ pub unsafe fn hipblasDotcEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcEx_64(
     handle: hipblasHandle_t,
@@ -59769,7 +60289,8 @@ pub unsafe fn hipblasDotcStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -59966,7 +60487,8 @@ pub unsafe fn hipblasDotcStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDotcStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -68981,7 +69503,8 @@ pub unsafe fn hipblasDzasum(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasum(
     handle: hipblasHandle_t,
@@ -69059,7 +69582,8 @@ pub unsafe fn hipblasDzasumBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasumBatched(
     handle: hipblasHandle_t,
@@ -69140,7 +69664,8 @@ pub unsafe fn hipblasDzasumBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasumBatched_64(
     handle: hipblasHandle_t,
@@ -69300,7 +69825,8 @@ pub unsafe fn hipblasDzasumStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasumStridedBatched(
     handle: hipblasHandle_t,
@@ -69387,7 +69913,8 @@ pub unsafe fn hipblasDzasumStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasumStridedBatched_64(
     handle: hipblasHandle_t,
@@ -69552,7 +70079,8 @@ pub unsafe fn hipblasDzasum_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDzasum_64(
     handle: hipblasHandle_t,
@@ -69697,7 +70225,8 @@ pub unsafe fn hipblasDznrm2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2(
     handle: hipblasHandle_t,
@@ -69775,7 +70304,8 @@ pub unsafe fn hipblasDznrm2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2Batched(
     handle: hipblasHandle_t,
@@ -69856,7 +70386,8 @@ pub unsafe fn hipblasDznrm2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2Batched_64(
     handle: hipblasHandle_t,
@@ -70016,7 +70547,8 @@ pub unsafe fn hipblasDznrm2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2StridedBatched(
     handle: hipblasHandle_t,
@@ -70103,7 +70635,8 @@ pub unsafe fn hipblasDznrm2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -70268,7 +70801,8 @@ pub unsafe fn hipblasDznrm2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasDznrm2_64(
     handle: hipblasHandle_t,
@@ -70504,7 +71038,8 @@ pub unsafe fn hipblasGemmBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmBatchedEx(
     handle: hipblasHandle_t,
@@ -70766,7 +71301,8 @@ pub unsafe fn hipblasGemmBatchedExWithFlags(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmBatchedExWithFlags(
     handle: hipblasHandle_t,
@@ -71033,7 +71569,8 @@ pub unsafe fn hipblasGemmBatchedExWithFlags_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmBatchedExWithFlags_64(
     handle: hipblasHandle_t,
@@ -71557,7 +72094,8 @@ pub unsafe fn hipblasGemmBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmBatchedEx_64(
     handle: hipblasHandle_t,
@@ -72061,7 +72599,8 @@ pub unsafe fn hipblasGemmEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmEx(
     handle: hipblasHandle_t,
@@ -72313,7 +72852,8 @@ pub unsafe fn hipblasGemmExWithFlags(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmExWithFlags(
     handle: hipblasHandle_t,
@@ -72570,7 +73110,8 @@ pub unsafe fn hipblasGemmExWithFlags_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmExWithFlags_64(
     handle: hipblasHandle_t,
@@ -73074,7 +73615,8 @@ pub unsafe fn hipblasGemmEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmEx_64(
     handle: hipblasHandle_t,
@@ -73438,6 +73980,601 @@ pub unsafe fn hipblasGemmEx_v2_64(
         }
     }
 }
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasGemmGroupedBatchedEx(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const ::std::os::raw::c_int,
+    n_array: *const ::std::os::raw::c_int,
+    k_array: *const ::std::os::raw::c_int,
+    alpha_array: *const ::std::os::raw::c_void,
+    Aarray: *const *const ::std::os::raw::c_void,
+    aType: hipDataType,
+    lda_array: *const ::std::os::raw::c_int,
+    Barray: *const *const ::std::os::raw::c_void,
+    bType: hipDataType,
+    ldb_array: *const ::std::os::raw::c_int,
+    beta_array: *const ::std::os::raw::c_void,
+    Carray: *const *const ::std::os::raw::c_void,
+    cType: hipDataType,
+    ldc_array: *const ::std::os::raw::c_int,
+    Darray: *const *mut ::std::os::raw::c_void,
+    dType: hipDataType,
+    ldd_array: *const ::std::os::raw::c_int,
+    group_count: ::std::os::raw::c_int,
+    group_size: *const ::std::os::raw::c_int,
+    computeType: hipblasComputeType_t,
+    algo: hipblasGemmAlgo_t,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const *mut ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            hipblasComputeType_t,
+            hipblasGemmAlgo_t,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasGemmGroupedBatchedEx") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasGemmGroupedBatchedEx(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const ::std::os::raw::c_int,
+                n_array: *const ::std::os::raw::c_int,
+                k_array: *const ::std::os::raw::c_int,
+                alpha_array: *const ::std::os::raw::c_void,
+                Aarray: *const *const ::std::os::raw::c_void,
+                aType: hipDataType,
+                lda_array: *const ::std::os::raw::c_int,
+                Barray: *const *const ::std::os::raw::c_void,
+                bType: hipDataType,
+                ldb_array: *const ::std::os::raw::c_int,
+                beta_array: *const ::std::os::raw::c_void,
+                Carray: *const *const ::std::os::raw::c_void,
+                cType: hipDataType,
+                ldc_array: *const ::std::os::raw::c_int,
+                Darray: *const *mut ::std::os::raw::c_void,
+                dType: hipDataType,
+                ldd_array: *const ::std::os::raw::c_int,
+                group_count: ::std::os::raw::c_int,
+                group_size: *const ::std::os::raw::c_int,
+                computeType: hipblasComputeType_t,
+                algo: hipblasGemmAlgo_t,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasGemmGroupedBatchedEx(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasGemmGroupedBatchedExWithFlags(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const ::std::os::raw::c_int,
+    n_array: *const ::std::os::raw::c_int,
+    k_array: *const ::std::os::raw::c_int,
+    alpha_array: *const ::std::os::raw::c_void,
+    Aarray: *const *const ::std::os::raw::c_void,
+    aType: hipDataType,
+    lda_array: *const ::std::os::raw::c_int,
+    Barray: *const *const ::std::os::raw::c_void,
+    bType: hipDataType,
+    ldb_array: *const ::std::os::raw::c_int,
+    beta_array: *const ::std::os::raw::c_void,
+    Carray: *const *const ::std::os::raw::c_void,
+    cType: hipDataType,
+    ldc_array: *const ::std::os::raw::c_int,
+    Darray: *const *mut ::std::os::raw::c_void,
+    dType: hipDataType,
+    ldd_array: *const ::std::os::raw::c_int,
+    group_count: ::std::os::raw::c_int,
+    group_size: *const ::std::os::raw::c_int,
+    computeType: hipblasComputeType_t,
+    algo: hipblasGemmAlgo_t,
+    flags: hipblasGemmFlags_t,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            *const *mut ::std::os::raw::c_void,
+            hipDataType,
+            *const ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            hipblasComputeType_t,
+            hipblasGemmAlgo_t,
+            hipblasGemmFlags_t,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasGemmGroupedBatchedExWithFlags") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+                flags,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasGemmGroupedBatchedExWithFlags(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const ::std::os::raw::c_int,
+                n_array: *const ::std::os::raw::c_int,
+                k_array: *const ::std::os::raw::c_int,
+                alpha_array: *const ::std::os::raw::c_void,
+                Aarray: *const *const ::std::os::raw::c_void,
+                aType: hipDataType,
+                lda_array: *const ::std::os::raw::c_int,
+                Barray: *const *const ::std::os::raw::c_void,
+                bType: hipDataType,
+                ldb_array: *const ::std::os::raw::c_int,
+                beta_array: *const ::std::os::raw::c_void,
+                Carray: *const *const ::std::os::raw::c_void,
+                cType: hipDataType,
+                ldc_array: *const ::std::os::raw::c_int,
+                Darray: *const *mut ::std::os::raw::c_void,
+                dType: hipDataType,
+                ldd_array: *const ::std::os::raw::c_int,
+                group_count: ::std::os::raw::c_int,
+                group_size: *const ::std::os::raw::c_int,
+                computeType: hipblasComputeType_t,
+                algo: hipblasGemmAlgo_t,
+                flags: hipblasGemmFlags_t,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasGemmGroupedBatchedExWithFlags(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+                flags,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasGemmGroupedBatchedExWithFlags_64(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const i64,
+    n_array: *const i64,
+    k_array: *const i64,
+    alpha_array: *const ::std::os::raw::c_void,
+    Aarray: *const *const ::std::os::raw::c_void,
+    aType: hipDataType,
+    lda_array: *const i64,
+    Barray: *const *const ::std::os::raw::c_void,
+    bType: hipDataType,
+    ldb_array: *const i64,
+    beta_array: *const ::std::os::raw::c_void,
+    Carray: *const *const ::std::os::raw::c_void,
+    cType: hipDataType,
+    ldc_array: *const i64,
+    Darray: *const *mut ::std::os::raw::c_void,
+    dType: hipDataType,
+    ldd_array: *const i64,
+    group_count: i64,
+    group_size: *const i64,
+    computeType: hipblasComputeType_t,
+    algo: hipblasGemmAlgo_t,
+    flags: hipblasGemmFlags_t,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const i64,
+            *const i64,
+            *const i64,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const *mut ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            i64,
+            *const i64,
+            hipblasComputeType_t,
+            hipblasGemmAlgo_t,
+            hipblasGemmFlags_t,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f =
+            _S.get_or_init(|| unsafe { load::<_F>("hipblasGemmGroupedBatchedExWithFlags_64") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+                flags,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasGemmGroupedBatchedExWithFlags_64(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const i64,
+                n_array: *const i64,
+                k_array: *const i64,
+                alpha_array: *const ::std::os::raw::c_void,
+                Aarray: *const *const ::std::os::raw::c_void,
+                aType: hipDataType,
+                lda_array: *const i64,
+                Barray: *const *const ::std::os::raw::c_void,
+                bType: hipDataType,
+                ldb_array: *const i64,
+                beta_array: *const ::std::os::raw::c_void,
+                Carray: *const *const ::std::os::raw::c_void,
+                cType: hipDataType,
+                ldc_array: *const i64,
+                Darray: *const *mut ::std::os::raw::c_void,
+                dType: hipDataType,
+                ldd_array: *const i64,
+                group_count: i64,
+                group_size: *const i64,
+                computeType: hipblasComputeType_t,
+                algo: hipblasGemmAlgo_t,
+                flags: hipblasGemmFlags_t,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasGemmGroupedBatchedExWithFlags_64(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+                flags,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasGemmGroupedBatchedEx_64(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const i64,
+    n_array: *const i64,
+    k_array: *const i64,
+    alpha_array: *const ::std::os::raw::c_void,
+    Aarray: *const *const ::std::os::raw::c_void,
+    aType: hipDataType,
+    lda_array: *const i64,
+    Barray: *const *const ::std::os::raw::c_void,
+    bType: hipDataType,
+    ldb_array: *const i64,
+    beta_array: *const ::std::os::raw::c_void,
+    Carray: *const *const ::std::os::raw::c_void,
+    cType: hipDataType,
+    ldc_array: *const i64,
+    Darray: *const *mut ::std::os::raw::c_void,
+    dType: hipDataType,
+    ldd_array: *const i64,
+    group_count: i64,
+    group_size: *const i64,
+    computeType: hipblasComputeType_t,
+    algo: hipblasGemmAlgo_t,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const i64,
+            *const i64,
+            *const i64,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const ::std::os::raw::c_void,
+            *const *const ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            *const *mut ::std::os::raw::c_void,
+            hipDataType,
+            *const i64,
+            i64,
+            *const i64,
+            hipblasComputeType_t,
+            hipblasGemmAlgo_t,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasGemmGroupedBatchedEx_64") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasGemmGroupedBatchedEx_64(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const i64,
+                n_array: *const i64,
+                k_array: *const i64,
+                alpha_array: *const ::std::os::raw::c_void,
+                Aarray: *const *const ::std::os::raw::c_void,
+                aType: hipDataType,
+                lda_array: *const i64,
+                Barray: *const *const ::std::os::raw::c_void,
+                bType: hipDataType,
+                ldb_array: *const i64,
+                beta_array: *const ::std::os::raw::c_void,
+                Carray: *const *const ::std::os::raw::c_void,
+                cType: hipDataType,
+                ldc_array: *const i64,
+                Darray: *const *mut ::std::os::raw::c_void,
+                dType: hipDataType,
+                ldd_array: *const i64,
+                group_count: i64,
+                group_size: *const i64,
+                computeType: hipblasComputeType_t,
+                algo: hipblasGemmAlgo_t,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasGemmGroupedBatchedEx_64(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                aType,
+                lda_array,
+                Barray,
+                bType,
+                ldb_array,
+                beta_array,
+                Carray,
+                cType,
+                ldc_array,
+                Darray,
+                dType,
+                ldd_array,
+                group_count,
+                group_size,
+                computeType,
+                algo,
+            )
+        }
+    }
+}
 #[cfg(any(feature = "rocm-06040"))]
 pub unsafe fn hipblasGemmStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -73583,7 +74720,8 @@ pub unsafe fn hipblasGemmStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -73875,7 +75013,8 @@ pub unsafe fn hipblasGemmStridedBatchedExWithFlags(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmStridedBatchedExWithFlags(
     handle: hipblasHandle_t,
@@ -74173,7 +75312,8 @@ pub unsafe fn hipblasGemmStridedBatchedExWithFlags_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmStridedBatchedExWithFlags_64(
     handle: hipblasHandle_t,
@@ -74760,7 +75900,8 @@ pub unsafe fn hipblasGemmStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasGemmStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -75207,7 +76348,7 @@ pub unsafe fn hipblasGetAtomicsMode(
         unsafe { hipblasGetAtomicsMode(handle, atomics_mode) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasGetBatchAlphaStride(
     handle: hipblasHandle_t,
     alpha_stride: *mut hipblasStride,
@@ -75230,7 +76371,7 @@ pub unsafe fn hipblasGetBatchAlphaStride(
         unsafe { hipblasGetBatchAlphaStride(handle, alpha_stride) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasGetBatchBetaStride(
     handle: hipblasHandle_t,
     beta_stride: *mut hipblasStride,
@@ -75381,7 +76522,7 @@ pub unsafe fn hipblasGetPointerMode(
         unsafe { hipblasGetPointerMode(handle, mode) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasGetProperty(
     type_: hipblasLibraryProperty_t,
     value: *mut ::std::os::raw::c_int,
@@ -75506,7 +76647,7 @@ pub unsafe fn hipblasGetVectorAsync(
         unsafe { hipblasGetVectorAsync(n, elemSize, x, incx, y, incy, stream) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasGetVersion(
     handle: hipblasHandle_t,
     version: *mut ::std::os::raw::c_int,
@@ -76090,7 +77231,7 @@ pub unsafe fn hipblasHdot_64(
         unsafe { hipblasHdot_64(handle, n, x, incx, y, incy, result) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasHerkEx(
     handle: hipblasHandle_t,
     uplo: hipblasFillMode_t,
@@ -76673,7 +77814,8 @@ pub unsafe fn hipblasIcamax(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamax(
     handle: hipblasHandle_t,
@@ -76751,7 +77893,8 @@ pub unsafe fn hipblasIcamaxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamaxBatched(
     handle: hipblasHandle_t,
@@ -76832,7 +77975,8 @@ pub unsafe fn hipblasIcamaxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamaxBatched_64(
     handle: hipblasHandle_t,
@@ -76992,7 +78136,8 @@ pub unsafe fn hipblasIcamaxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamaxStridedBatched(
     handle: hipblasHandle_t,
@@ -77079,7 +78224,8 @@ pub unsafe fn hipblasIcamaxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamaxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -77244,7 +78390,8 @@ pub unsafe fn hipblasIcamax_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamax_64(
     handle: hipblasHandle_t,
@@ -77389,7 +78536,8 @@ pub unsafe fn hipblasIcamin(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamin(
     handle: hipblasHandle_t,
@@ -77467,7 +78615,8 @@ pub unsafe fn hipblasIcaminBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcaminBatched(
     handle: hipblasHandle_t,
@@ -77548,7 +78697,8 @@ pub unsafe fn hipblasIcaminBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcaminBatched_64(
     handle: hipblasHandle_t,
@@ -77708,7 +78858,8 @@ pub unsafe fn hipblasIcaminStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcaminStridedBatched(
     handle: hipblasHandle_t,
@@ -77795,7 +78946,8 @@ pub unsafe fn hipblasIcaminStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcaminStridedBatched_64(
     handle: hipblasHandle_t,
@@ -77960,7 +79112,8 @@ pub unsafe fn hipblasIcamin_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIcamin_64(
     handle: hipblasHandle_t,
@@ -78993,7 +80146,8 @@ pub unsafe fn hipblasIzamax(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamax(
     handle: hipblasHandle_t,
@@ -79071,7 +80225,8 @@ pub unsafe fn hipblasIzamaxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamaxBatched(
     handle: hipblasHandle_t,
@@ -79152,7 +80307,8 @@ pub unsafe fn hipblasIzamaxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamaxBatched_64(
     handle: hipblasHandle_t,
@@ -79312,7 +80468,8 @@ pub unsafe fn hipblasIzamaxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamaxStridedBatched(
     handle: hipblasHandle_t,
@@ -79399,7 +80556,8 @@ pub unsafe fn hipblasIzamaxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamaxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -79564,7 +80722,8 @@ pub unsafe fn hipblasIzamax_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamax_64(
     handle: hipblasHandle_t,
@@ -79709,7 +80868,8 @@ pub unsafe fn hipblasIzamin(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamin(
     handle: hipblasHandle_t,
@@ -79787,7 +80947,8 @@ pub unsafe fn hipblasIzaminBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzaminBatched(
     handle: hipblasHandle_t,
@@ -79868,7 +81029,8 @@ pub unsafe fn hipblasIzaminBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzaminBatched_64(
     handle: hipblasHandle_t,
@@ -80028,7 +81190,8 @@ pub unsafe fn hipblasIzaminStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzaminStridedBatched(
     handle: hipblasHandle_t,
@@ -80115,7 +81278,8 @@ pub unsafe fn hipblasIzaminStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzaminStridedBatched_64(
     handle: hipblasHandle_t,
@@ -80280,7 +81444,8 @@ pub unsafe fn hipblasIzamin_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasIzamin_64(
     handle: hipblasHandle_t,
@@ -80461,7 +81626,8 @@ pub unsafe fn hipblasNrm2BatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2BatchedEx(
     handle: hipblasHandle_t,
@@ -80608,7 +81774,8 @@ pub unsafe fn hipblasNrm2BatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2BatchedEx_64(
     handle: hipblasHandle_t,
@@ -80870,7 +82037,8 @@ pub unsafe fn hipblasNrm2Ex(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2Ex(
     handle: hipblasHandle_t,
@@ -80963,7 +82131,8 @@ pub unsafe fn hipblasNrm2Ex_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2Ex_64(
     handle: hipblasHandle_t,
@@ -81176,7 +82345,8 @@ pub unsafe fn hipblasNrm2StridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2StridedBatchedEx(
     handle: hipblasHandle_t,
@@ -81333,7 +82503,8 @@ pub unsafe fn hipblasNrm2StridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasNrm2StridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -81657,7 +82828,8 @@ pub unsafe fn hipblasRotBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotBatchedEx(
     handle: hipblasHandle_t,
@@ -81844,7 +83016,8 @@ pub unsafe fn hipblasRotBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotBatchedEx_64(
     handle: hipblasHandle_t,
@@ -82208,7 +83381,8 @@ pub unsafe fn hipblasRotEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotEx(
     handle: hipblasHandle_t,
@@ -82385,7 +83559,8 @@ pub unsafe fn hipblasRotEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotEx_64(
     handle: hipblasHandle_t,
@@ -82749,7 +83924,8 @@ pub unsafe fn hipblasRotStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -82956,7 +84132,8 @@ pub unsafe fn hipblasRotStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasRotStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -83837,7 +85014,8 @@ pub unsafe fn hipblasScalBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalBatchedEx(
     handle: hipblasHandle_t,
@@ -83984,7 +85162,8 @@ pub unsafe fn hipblasScalBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalBatchedEx_64(
     handle: hipblasHandle_t,
@@ -84246,7 +85425,8 @@ pub unsafe fn hipblasScalEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalEx(
     handle: hipblasHandle_t,
@@ -84339,7 +85519,8 @@ pub unsafe fn hipblasScalEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalEx_64(
     handle: hipblasHandle_t,
@@ -84552,7 +85733,8 @@ pub unsafe fn hipblasScalStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -84709,7 +85891,8 @@ pub unsafe fn hipblasScalStridedBatchedEx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScalStridedBatchedEx_64(
     handle: hipblasHandle_t,
@@ -84977,7 +86160,8 @@ pub unsafe fn hipblasScasum(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasum(
     handle: hipblasHandle_t,
@@ -85055,7 +86239,8 @@ pub unsafe fn hipblasScasumBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasumBatched(
     handle: hipblasHandle_t,
@@ -85136,7 +86321,8 @@ pub unsafe fn hipblasScasumBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasumBatched_64(
     handle: hipblasHandle_t,
@@ -85296,7 +86482,8 @@ pub unsafe fn hipblasScasumStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasumStridedBatched(
     handle: hipblasHandle_t,
@@ -85383,7 +86570,8 @@ pub unsafe fn hipblasScasumStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasumStridedBatched_64(
     handle: hipblasHandle_t,
@@ -85548,7 +86736,8 @@ pub unsafe fn hipblasScasum_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScasum_64(
     handle: hipblasHandle_t,
@@ -85693,7 +86882,8 @@ pub unsafe fn hipblasScnrm2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2(
     handle: hipblasHandle_t,
@@ -85771,7 +86961,8 @@ pub unsafe fn hipblasScnrm2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2Batched(
     handle: hipblasHandle_t,
@@ -85852,7 +87043,8 @@ pub unsafe fn hipblasScnrm2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2Batched_64(
     handle: hipblasHandle_t,
@@ -86012,7 +87204,8 @@ pub unsafe fn hipblasScnrm2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2StridedBatched(
     handle: hipblasHandle_t,
@@ -86099,7 +87292,8 @@ pub unsafe fn hipblasScnrm2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -86264,7 +87458,8 @@ pub unsafe fn hipblasScnrm2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasScnrm2_64(
     handle: hipblasHandle_t,
@@ -87266,7 +88461,7 @@ pub unsafe fn hipblasSetAtomicsMode(
         unsafe { hipblasSetAtomicsMode(handle, atomics_mode) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasSetBatchAlphaStride(
     handle: hipblasHandle_t,
     alpha_stride: hipblasStride,
@@ -87289,7 +88484,7 @@ pub unsafe fn hipblasSetBatchAlphaStride(
         unsafe { hipblasSetBatchAlphaStride(handle, alpha_stride) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasSetBatchBetaStride(
     handle: hipblasHandle_t,
     beta_stride: hipblasStride,
@@ -87530,7 +88725,8 @@ pub unsafe fn hipblasSetVectorAsync(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasSetWorkspace(
     handle: hipblasHandle_t,
@@ -88833,6 +90029,218 @@ pub unsafe fn hipblasSgemmBatched_64(
         unsafe {
             hipblasSgemmBatched_64(
                 handle, transA, transB, m, n, k, alpha, AP, lda, BP, ldb, beta, CP, ldc, batchCount,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasSgemmGroupedBatched(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const ::std::os::raw::c_int,
+    n_array: *const ::std::os::raw::c_int,
+    k_array: *const ::std::os::raw::c_int,
+    alpha_array: *const f32,
+    Aarray: *const *const f32,
+    lda_array: *const ::std::os::raw::c_int,
+    Barray: *const *const f32,
+    ldb_array: *const ::std::os::raw::c_int,
+    beta_array: *const f32,
+    Carray: *const *mut f32,
+    ldc_array: *const ::std::os::raw::c_int,
+    group_count: ::std::os::raw::c_int,
+    group_size: *const ::std::os::raw::c_int,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+            *const f32,
+            *const *const f32,
+            *const ::std::os::raw::c_int,
+            *const *const f32,
+            *const ::std::os::raw::c_int,
+            *const f32,
+            *const *mut f32,
+            *const ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *const ::std::os::raw::c_int,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasSgemmGroupedBatched") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasSgemmGroupedBatched(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const ::std::os::raw::c_int,
+                n_array: *const ::std::os::raw::c_int,
+                k_array: *const ::std::os::raw::c_int,
+                alpha_array: *const f32,
+                Aarray: *const *const f32,
+                lda_array: *const ::std::os::raw::c_int,
+                Barray: *const *const f32,
+                ldb_array: *const ::std::os::raw::c_int,
+                beta_array: *const f32,
+                Carray: *const *mut f32,
+                ldc_array: *const ::std::os::raw::c_int,
+                group_count: ::std::os::raw::c_int,
+                group_size: *const ::std::os::raw::c_int,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasSgemmGroupedBatched(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasSgemmGroupedBatched_64(
+    handle: hipblasHandle_t,
+    transA_array: *const hipblasOperation_t,
+    transB_array: *const hipblasOperation_t,
+    m_array: *const i64,
+    n_array: *const i64,
+    k_array: *const i64,
+    alpha_array: *const f32,
+    Aarray: *const *const f32,
+    lda_array: *const i64,
+    Barray: *const *const f32,
+    ldb_array: *const i64,
+    beta_array: *const f32,
+    Carray: *const *mut f32,
+    ldc_array: *const i64,
+    group_count: i64,
+    group_size: *const i64,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipblasHandle_t,
+            *const hipblasOperation_t,
+            *const hipblasOperation_t,
+            *const i64,
+            *const i64,
+            *const i64,
+            *const f32,
+            *const *const f32,
+            *const i64,
+            *const *const f32,
+            *const i64,
+            *const f32,
+            *const *mut f32,
+            *const i64,
+            i64,
+            *const i64,
+        ) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasSgemmGroupedBatched_64") });
+        unsafe {
+            _f(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasSgemmGroupedBatched_64(
+                handle: hipblasHandle_t,
+                transA_array: *const hipblasOperation_t,
+                transB_array: *const hipblasOperation_t,
+                m_array: *const i64,
+                n_array: *const i64,
+                k_array: *const i64,
+                alpha_array: *const f32,
+                Aarray: *const *const f32,
+                lda_array: *const i64,
+                Barray: *const *const f32,
+                ldb_array: *const i64,
+                beta_array: *const f32,
+                Carray: *const *mut f32,
+                ldc_array: *const i64,
+                group_count: i64,
+                group_size: *const i64,
+            ) -> hipblasStatus_t;
+        }
+        unsafe {
+            hipblasSgemmGroupedBatched_64(
+                handle,
+                transA_array,
+                transB_array,
+                m_array,
+                n_array,
+                k_array,
+                alpha_array,
+                Aarray,
+                lda_array,
+                Barray,
+                ldb_array,
+                beta_array,
+                Carray,
+                ldc_array,
+                group_count,
+                group_size,
             )
         }
     }
@@ -99228,7 +100636,7 @@ pub unsafe fn hipblasStrtriStridedBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasSyrkEx(
     handle: hipblasHandle_t,
     uplo: hipblasFillMode_t,
@@ -99434,7 +100842,8 @@ pub unsafe fn hipblasTrsmBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasTrsmBatchedEx(
     handle: hipblasHandle_t,
@@ -99752,7 +101161,8 @@ pub unsafe fn hipblasTrsmEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasTrsmEx(
     handle: hipblasHandle_t,
@@ -100080,7 +101490,8 @@ pub unsafe fn hipblasTrsmStridedBatchedEx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasTrsmStridedBatchedEx(
     handle: hipblasHandle_t,
@@ -100368,7 +101779,8 @@ pub unsafe fn hipblasZaxpy(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpy(
     handle: hipblasHandle_t,
@@ -100458,7 +101870,8 @@ pub unsafe fn hipblasZaxpyBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpyBatched(
     handle: hipblasHandle_t,
@@ -100551,7 +101964,8 @@ pub unsafe fn hipblasZaxpyBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpyBatched_64(
     handle: hipblasHandle_t,
@@ -100746,7 +102160,8 @@ pub unsafe fn hipblasZaxpyStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpyStridedBatched(
     handle: hipblasHandle_t,
@@ -100867,7 +102282,8 @@ pub unsafe fn hipblasZaxpyStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpyStridedBatched_64(
     handle: hipblasHandle_t,
@@ -101087,7 +102503,8 @@ pub unsafe fn hipblasZaxpy_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZaxpy_64(
     handle: hipblasHandle_t,
@@ -101253,7 +102670,8 @@ pub unsafe fn hipblasZcopy(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopy(
     handle: hipblasHandle_t,
@@ -101337,7 +102755,8 @@ pub unsafe fn hipblasZcopyBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopyBatched(
     handle: hipblasHandle_t,
@@ -101424,7 +102843,8 @@ pub unsafe fn hipblasZcopyBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopyBatched_64(
     handle: hipblasHandle_t,
@@ -101601,7 +103021,8 @@ pub unsafe fn hipblasZcopyStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopyStridedBatched(
     handle: hipblasHandle_t,
@@ -101704,7 +103125,8 @@ pub unsafe fn hipblasZcopyStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopyStridedBatched_64(
     handle: hipblasHandle_t,
@@ -101896,7 +103318,8 @@ pub unsafe fn hipblasZcopy_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZcopy_64(
     handle: hipblasHandle_t,
@@ -102065,7 +103488,8 @@ pub unsafe fn hipblasZdgmm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmm(
     handle: hipblasHandle_t,
@@ -102173,7 +103597,8 @@ pub unsafe fn hipblasZdgmmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmmBatched(
     handle: hipblasHandle_t,
@@ -102284,7 +103709,8 @@ pub unsafe fn hipblasZdgmmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmmBatched_64(
     handle: hipblasHandle_t,
@@ -102522,7 +103948,8 @@ pub unsafe fn hipblasZdgmmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmmStridedBatched(
     handle: hipblasHandle_t,
@@ -102671,7 +104098,8 @@ pub unsafe fn hipblasZdgmmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -102942,7 +104370,8 @@ pub unsafe fn hipblasZdgmm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdgmm_64(
     handle: hipblasHandle_t,
@@ -103138,7 +104567,8 @@ pub unsafe fn hipblasZdotc(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotc(
     handle: hipblasHandle_t,
@@ -103228,7 +104658,8 @@ pub unsafe fn hipblasZdotcBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotcBatched(
     handle: hipblasHandle_t,
@@ -103321,7 +104752,8 @@ pub unsafe fn hipblasZdotcBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotcBatched_64(
     handle: hipblasHandle_t,
@@ -103516,7 +104948,8 @@ pub unsafe fn hipblasZdotcStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotcStridedBatched(
     handle: hipblasHandle_t,
@@ -103637,7 +105070,8 @@ pub unsafe fn hipblasZdotcStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotcStridedBatched_64(
     handle: hipblasHandle_t,
@@ -103857,7 +105291,8 @@ pub unsafe fn hipblasZdotc_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotc_64(
     handle: hipblasHandle_t,
@@ -104026,7 +105461,8 @@ pub unsafe fn hipblasZdotu(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotu(
     handle: hipblasHandle_t,
@@ -104116,7 +105552,8 @@ pub unsafe fn hipblasZdotuBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotuBatched(
     handle: hipblasHandle_t,
@@ -104209,7 +105646,8 @@ pub unsafe fn hipblasZdotuBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotuBatched_64(
     handle: hipblasHandle_t,
@@ -104404,7 +105842,8 @@ pub unsafe fn hipblasZdotuStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotuStridedBatched(
     handle: hipblasHandle_t,
@@ -104525,7 +105964,8 @@ pub unsafe fn hipblasZdotuStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotuStridedBatched_64(
     handle: hipblasHandle_t,
@@ -104745,7 +106185,8 @@ pub unsafe fn hipblasZdotu_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdotu_64(
     handle: hipblasHandle_t,
@@ -104917,7 +106358,8 @@ pub unsafe fn hipblasZdrot(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrot(
     handle: hipblasHandle_t,
@@ -105013,7 +106455,8 @@ pub unsafe fn hipblasZdrotBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrotBatched(
     handle: hipblasHandle_t,
@@ -105112,7 +106555,8 @@ pub unsafe fn hipblasZdrotBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrotBatched_64(
     handle: hipblasHandle_t,
@@ -105319,7 +106763,8 @@ pub unsafe fn hipblasZdrotStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrotStridedBatched(
     handle: hipblasHandle_t,
@@ -105446,7 +106891,8 @@ pub unsafe fn hipblasZdrotStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrotStridedBatched_64(
     handle: hipblasHandle_t,
@@ -105678,7 +107124,8 @@ pub unsafe fn hipblasZdrot_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdrot_64(
     handle: hipblasHandle_t,
@@ -105850,7 +107297,8 @@ pub unsafe fn hipblasZdscal(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscal(
     handle: hipblasHandle_t,
@@ -105928,7 +107376,8 @@ pub unsafe fn hipblasZdscalBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscalBatched(
     handle: hipblasHandle_t,
@@ -106009,7 +107458,8 @@ pub unsafe fn hipblasZdscalBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscalBatched_64(
     handle: hipblasHandle_t,
@@ -106169,7 +107619,8 @@ pub unsafe fn hipblasZdscalStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscalStridedBatched(
     handle: hipblasHandle_t,
@@ -106256,7 +107707,8 @@ pub unsafe fn hipblasZdscalStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscalStridedBatched_64(
     handle: hipblasHandle_t,
@@ -106419,7 +107871,8 @@ pub unsafe fn hipblasZdscal_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZdscal_64(
     handle: hipblasHandle_t,
@@ -106599,7 +108052,8 @@ pub unsafe fn hipblasZgbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmv(
     handle: hipblasHandle_t,
@@ -106747,7 +108201,8 @@ pub unsafe fn hipblasZgbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmvBatched(
     handle: hipblasHandle_t,
@@ -106898,7 +108353,8 @@ pub unsafe fn hipblasZgbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmvBatched_64(
     handle: hipblasHandle_t,
@@ -107206,7 +108662,8 @@ pub unsafe fn hipblasZgbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -107379,7 +108836,8 @@ pub unsafe fn hipblasZgbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -107706,7 +109164,8 @@ pub unsafe fn hipblasZgbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgbmv_64(
     handle: hipblasHandle_t,
@@ -107988,7 +109447,8 @@ pub unsafe fn hipblasZgeam(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeam(
     handle: hipblasHandle_t,
@@ -108130,7 +109590,8 @@ pub unsafe fn hipblasZgeamBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeamBatched(
     handle: hipblasHandle_t,
@@ -108275,7 +109736,8 @@ pub unsafe fn hipblasZgeamBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeamBatched_64(
     handle: hipblasHandle_t,
@@ -108571,7 +110033,8 @@ pub unsafe fn hipblasZgeamStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeamStridedBatched(
     handle: hipblasHandle_t,
@@ -108738,7 +110201,8 @@ pub unsafe fn hipblasZgeamStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeamStridedBatched_64(
     handle: hipblasHandle_t,
@@ -109053,7 +110517,8 @@ pub unsafe fn hipblasZgeam_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeam_64(
     handle: hipblasHandle_t,
@@ -109312,7 +110777,8 @@ pub unsafe fn hipblasZgels(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgels(
     handle: hipblasHandle_t,
@@ -109434,7 +110900,8 @@ pub unsafe fn hipblasZgelsBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgelsBatched(
     handle: hipblasHandle_t,
@@ -109639,7 +111106,8 @@ pub unsafe fn hipblasZgelsStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgelsStridedBatched(
     handle: hipblasHandle_t,
@@ -109911,7 +111379,8 @@ pub unsafe fn hipblasZgemm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemm(
     handle: hipblasHandle_t,
@@ -110059,7 +111528,8 @@ pub unsafe fn hipblasZgemmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemmBatched(
     handle: hipblasHandle_t,
@@ -110210,7 +111680,8 @@ pub unsafe fn hipblasZgemmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemmBatched_64(
     handle: hipblasHandle_t,
@@ -110518,7 +111989,8 @@ pub unsafe fn hipblasZgemmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemmStridedBatched(
     handle: hipblasHandle_t,
@@ -110691,7 +112163,8 @@ pub unsafe fn hipblasZgemmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -111018,7 +112491,8 @@ pub unsafe fn hipblasZgemm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemm_64(
     handle: hipblasHandle_t,
@@ -111289,7 +112763,8 @@ pub unsafe fn hipblasZgemv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemv(
     handle: hipblasHandle_t,
@@ -111417,7 +112892,8 @@ pub unsafe fn hipblasZgemvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemvBatched(
     handle: hipblasHandle_t,
@@ -111556,7 +113032,8 @@ pub unsafe fn hipblasZgemvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemvBatched_64(
     handle: hipblasHandle_t,
@@ -111840,7 +113317,8 @@ pub unsafe fn hipblasZgemvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemvStridedBatched(
     handle: hipblasHandle_t,
@@ -112001,7 +113479,8 @@ pub unsafe fn hipblasZgemvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -112296,7 +113775,8 @@ pub unsafe fn hipblasZgemv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgemv_64(
     handle: hipblasHandle_t,
@@ -112510,7 +113990,8 @@ pub unsafe fn hipblasZgeqrf(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeqrf(
     handle: hipblasHandle_t,
@@ -112600,7 +114081,8 @@ pub unsafe fn hipblasZgeqrfBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeqrfBatched(
     handle: hipblasHandle_t,
@@ -112751,7 +114233,8 @@ pub unsafe fn hipblasZgeqrfStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeqrfStridedBatched(
     handle: hipblasHandle_t,
@@ -112963,7 +114446,8 @@ pub unsafe fn hipblasZgerc(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgerc(
     handle: hipblasHandle_t,
@@ -113071,7 +114555,8 @@ pub unsafe fn hipblasZgercBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgercBatched(
     handle: hipblasHandle_t,
@@ -113184,7 +114669,8 @@ pub unsafe fn hipblasZgercBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgercBatched_64(
     handle: hipblasHandle_t,
@@ -113426,7 +114912,8 @@ pub unsafe fn hipblasZgercStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgercStridedBatched(
     handle: hipblasHandle_t,
@@ -113575,7 +115062,8 @@ pub unsafe fn hipblasZgercStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgercStridedBatched_64(
     handle: hipblasHandle_t,
@@ -113846,7 +115334,8 @@ pub unsafe fn hipblasZgerc_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgerc_64(
     handle: hipblasHandle_t,
@@ -114051,7 +115540,8 @@ pub unsafe fn hipblasZgeru(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeru(
     handle: hipblasHandle_t,
@@ -114159,7 +115649,8 @@ pub unsafe fn hipblasZgeruBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeruBatched(
     handle: hipblasHandle_t,
@@ -114272,7 +115763,8 @@ pub unsafe fn hipblasZgeruBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeruBatched_64(
     handle: hipblasHandle_t,
@@ -114514,7 +116006,8 @@ pub unsafe fn hipblasZgeruStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeruStridedBatched(
     handle: hipblasHandle_t,
@@ -114663,7 +116156,8 @@ pub unsafe fn hipblasZgeruStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeruStridedBatched_64(
     handle: hipblasHandle_t,
@@ -114934,7 +116428,8 @@ pub unsafe fn hipblasZgeru_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgeru_64(
     handle: hipblasHandle_t,
@@ -115127,7 +116622,8 @@ pub unsafe fn hipblasZgetrf(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrf(
     handle: hipblasHandle_t,
@@ -115211,7 +116707,8 @@ pub unsafe fn hipblasZgetrfBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrfBatched(
     handle: hipblasHandle_t,
@@ -115347,7 +116844,8 @@ pub unsafe fn hipblasZgetrfStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrfStridedBatched(
     handle: hipblasHandle_t,
@@ -115537,7 +117035,8 @@ pub unsafe fn hipblasZgetriBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetriBatched(
     handle: hipblasHandle_t,
@@ -115686,7 +117185,8 @@ pub unsafe fn hipblasZgetrs(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrs(
     handle: hipblasHandle_t,
@@ -115802,7 +117302,8 @@ pub unsafe fn hipblasZgetrsBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrsBatched(
     handle: hipblasHandle_t,
@@ -116001,7 +117502,8 @@ pub unsafe fn hipblasZgetrsStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZgetrsStridedBatched(
     handle: hipblasHandle_t,
@@ -116256,7 +117758,8 @@ pub unsafe fn hipblasZhbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmv(
     handle: hipblasHandle_t,
@@ -116384,7 +117887,8 @@ pub unsafe fn hipblasZhbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmvBatched(
     handle: hipblasHandle_t,
@@ -116523,7 +118027,8 @@ pub unsafe fn hipblasZhbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmvBatched_64(
     handle: hipblasHandle_t,
@@ -116807,7 +118312,8 @@ pub unsafe fn hipblasZhbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -116968,7 +118474,8 @@ pub unsafe fn hipblasZhbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -117263,7 +118770,8 @@ pub unsafe fn hipblasZhbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhbmv_64(
     handle: hipblasHandle_t,
@@ -117503,7 +119011,8 @@ pub unsafe fn hipblasZhemm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemm(
     handle: hipblasHandle_t,
@@ -117645,7 +119154,8 @@ pub unsafe fn hipblasZhemmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemmBatched(
     handle: hipblasHandle_t,
@@ -117790,7 +119300,8 @@ pub unsafe fn hipblasZhemmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemmBatched_64(
     handle: hipblasHandle_t,
@@ -118086,7 +119597,8 @@ pub unsafe fn hipblasZhemmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemmStridedBatched(
     handle: hipblasHandle_t,
@@ -118253,7 +119765,8 @@ pub unsafe fn hipblasZhemmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -118568,7 +120081,8 @@ pub unsafe fn hipblasZhemm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemm_64(
     handle: hipblasHandle_t,
@@ -118827,7 +120341,8 @@ pub unsafe fn hipblasZhemv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemv(
     handle: hipblasHandle_t,
@@ -118949,7 +120464,8 @@ pub unsafe fn hipblasZhemvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemvBatched(
     handle: hipblasHandle_t,
@@ -119082,7 +120598,8 @@ pub unsafe fn hipblasZhemvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemvBatched_64(
     handle: hipblasHandle_t,
@@ -119354,7 +120871,8 @@ pub unsafe fn hipblasZhemvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemvStridedBatched(
     handle: hipblasHandle_t,
@@ -119509,7 +121027,8 @@ pub unsafe fn hipblasZhemvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -119792,7 +121311,8 @@ pub unsafe fn hipblasZhemv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhemv_64(
     handle: hipblasHandle_t,
@@ -120000,7 +121520,8 @@ pub unsafe fn hipblasZher(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher(
     handle: hipblasHandle_t,
@@ -120099,7 +121620,8 @@ pub unsafe fn hipblasZher2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2(
     handle: hipblasHandle_t,
@@ -120215,7 +121737,8 @@ pub unsafe fn hipblasZher2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2Batched(
     handle: hipblasHandle_t,
@@ -120342,7 +121865,8 @@ pub unsafe fn hipblasZher2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2Batched_64(
     handle: hipblasHandle_t,
@@ -120602,7 +122126,8 @@ pub unsafe fn hipblasZher2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2StridedBatched(
     handle: hipblasHandle_t,
@@ -120751,7 +122276,8 @@ pub unsafe fn hipblasZher2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -121022,7 +122548,8 @@ pub unsafe fn hipblasZher2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2_64(
     handle: hipblasHandle_t,
@@ -121244,7 +122771,8 @@ pub unsafe fn hipblasZher2k(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2k(
     handle: hipblasHandle_t,
@@ -121386,7 +122914,8 @@ pub unsafe fn hipblasZher2kBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2kBatched(
     handle: hipblasHandle_t,
@@ -121531,7 +123060,8 @@ pub unsafe fn hipblasZher2kBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2kBatched_64(
     handle: hipblasHandle_t,
@@ -121827,7 +123357,8 @@ pub unsafe fn hipblasZher2kStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2kStridedBatched(
     handle: hipblasHandle_t,
@@ -121994,7 +123525,8 @@ pub unsafe fn hipblasZher2kStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2kStridedBatched_64(
     handle: hipblasHandle_t,
@@ -122309,7 +123841,8 @@ pub unsafe fn hipblasZher2k_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher2k_64(
     handle: hipblasHandle_t,
@@ -122562,7 +124095,8 @@ pub unsafe fn hipblasZherBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherBatched(
     handle: hipblasHandle_t,
@@ -122661,7 +124195,8 @@ pub unsafe fn hipblasZherBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherBatched_64(
     handle: hipblasHandle_t,
@@ -122868,7 +124403,8 @@ pub unsafe fn hipblasZherStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherStridedBatched(
     handle: hipblasHandle_t,
@@ -122995,7 +124531,8 @@ pub unsafe fn hipblasZherStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherStridedBatched_64(
     handle: hipblasHandle_t,
@@ -123227,7 +124764,8 @@ pub unsafe fn hipblasZher_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZher_64(
     handle: hipblasHandle_t,
@@ -123417,7 +124955,8 @@ pub unsafe fn hipblasZherk(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherk(
     handle: hipblasHandle_t,
@@ -123539,7 +125078,8 @@ pub unsafe fn hipblasZherkBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkBatched(
     handle: hipblasHandle_t,
@@ -123672,7 +125212,8 @@ pub unsafe fn hipblasZherkBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkBatched_64(
     handle: hipblasHandle_t,
@@ -123941,7 +125482,8 @@ pub unsafe fn hipblasZherkStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkStridedBatched(
     handle: hipblasHandle_t,
@@ -124090,7 +125632,8 @@ pub unsafe fn hipblasZherkStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkStridedBatched_64(
     handle: hipblasHandle_t,
@@ -124364,7 +125907,8 @@ pub unsafe fn hipblasZherk_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherk_64(
     handle: hipblasHandle_t,
@@ -124595,7 +126139,8 @@ pub unsafe fn hipblasZherkx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkx(
     handle: hipblasHandle_t,
@@ -124737,7 +126282,8 @@ pub unsafe fn hipblasZherkxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkxBatched(
     handle: hipblasHandle_t,
@@ -124882,7 +126428,8 @@ pub unsafe fn hipblasZherkxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkxBatched_64(
     handle: hipblasHandle_t,
@@ -125178,7 +126725,8 @@ pub unsafe fn hipblasZherkxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkxStridedBatched(
     handle: hipblasHandle_t,
@@ -125345,7 +126893,8 @@ pub unsafe fn hipblasZherkxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -125660,7 +127209,8 @@ pub unsafe fn hipblasZherkx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZherkx_64(
     handle: hipblasHandle_t,
@@ -125916,7 +127466,8 @@ pub unsafe fn hipblasZhpmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmv(
     handle: hipblasHandle_t,
@@ -126032,7 +127583,8 @@ pub unsafe fn hipblasZhpmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmvBatched(
     handle: hipblasHandle_t,
@@ -126159,7 +127711,8 @@ pub unsafe fn hipblasZhpmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmvBatched_64(
     handle: hipblasHandle_t,
@@ -126419,7 +127972,8 @@ pub unsafe fn hipblasZhpmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmvStridedBatched(
     handle: hipblasHandle_t,
@@ -126568,7 +128122,8 @@ pub unsafe fn hipblasZhpmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -126839,7 +128394,8 @@ pub unsafe fn hipblasZhpmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpmv_64(
     handle: hipblasHandle_t,
@@ -127035,7 +128591,8 @@ pub unsafe fn hipblasZhpr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr(
     handle: hipblasHandle_t,
@@ -127128,7 +128685,8 @@ pub unsafe fn hipblasZhpr2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2(
     handle: hipblasHandle_t,
@@ -127230,7 +128788,8 @@ pub unsafe fn hipblasZhpr2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2Batched(
     handle: hipblasHandle_t,
@@ -127335,7 +128894,8 @@ pub unsafe fn hipblasZhpr2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2Batched_64(
     handle: hipblasHandle_t,
@@ -127559,7 +129119,8 @@ pub unsafe fn hipblasZhpr2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2StridedBatched(
     handle: hipblasHandle_t,
@@ -127698,7 +129259,8 @@ pub unsafe fn hipblasZhpr2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -127951,7 +129513,8 @@ pub unsafe fn hipblasZhpr2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr2_64(
     handle: hipblasHandle_t,
@@ -128141,7 +129704,8 @@ pub unsafe fn hipblasZhprBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhprBatched(
     handle: hipblasHandle_t,
@@ -128234,7 +129798,8 @@ pub unsafe fn hipblasZhprBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhprBatched_64(
     handle: hipblasHandle_t,
@@ -128429,7 +129994,8 @@ pub unsafe fn hipblasZhprStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhprStridedBatched(
     handle: hipblasHandle_t,
@@ -128550,7 +130116,8 @@ pub unsafe fn hipblasZhprStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhprStridedBatched_64(
     handle: hipblasHandle_t,
@@ -128770,7 +130337,8 @@ pub unsafe fn hipblasZhpr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZhpr_64(
     handle: hipblasHandle_t,
@@ -128942,7 +130510,8 @@ pub unsafe fn hipblasZrot(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrot(
     handle: hipblasHandle_t,
@@ -129038,7 +130607,8 @@ pub unsafe fn hipblasZrotBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotBatched(
     handle: hipblasHandle_t,
@@ -129137,7 +130707,8 @@ pub unsafe fn hipblasZrotBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotBatched_64(
     handle: hipblasHandle_t,
@@ -129344,7 +130915,8 @@ pub unsafe fn hipblasZrotStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotStridedBatched(
     handle: hipblasHandle_t,
@@ -129471,7 +131043,8 @@ pub unsafe fn hipblasZrotStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotStridedBatched_64(
     handle: hipblasHandle_t,
@@ -129703,7 +131276,8 @@ pub unsafe fn hipblasZrot_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrot_64(
     handle: hipblasHandle_t,
@@ -129875,7 +131449,8 @@ pub unsafe fn hipblasZrotg(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotg(
     handle: hipblasHandle_t,
@@ -129953,7 +131528,8 @@ pub unsafe fn hipblasZrotgBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotgBatched(
     handle: hipblasHandle_t,
@@ -130034,7 +131610,8 @@ pub unsafe fn hipblasZrotgBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotgBatched_64(
     handle: hipblasHandle_t,
@@ -130211,7 +131788,8 @@ pub unsafe fn hipblasZrotgStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotgStridedBatched(
     handle: hipblasHandle_t,
@@ -130332,7 +131910,8 @@ pub unsafe fn hipblasZrotgStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotgStridedBatched_64(
     handle: hipblasHandle_t,
@@ -130546,7 +132125,8 @@ pub unsafe fn hipblasZrotg_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZrotg_64(
     handle: hipblasHandle_t,
@@ -130691,7 +132271,8 @@ pub unsafe fn hipblasZscal(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscal(
     handle: hipblasHandle_t,
@@ -130769,7 +132350,8 @@ pub unsafe fn hipblasZscalBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscalBatched(
     handle: hipblasHandle_t,
@@ -130850,7 +132432,8 @@ pub unsafe fn hipblasZscalBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscalBatched_64(
     handle: hipblasHandle_t,
@@ -131010,7 +132593,8 @@ pub unsafe fn hipblasZscalStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscalStridedBatched(
     handle: hipblasHandle_t,
@@ -131097,7 +132681,8 @@ pub unsafe fn hipblasZscalStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscalStridedBatched_64(
     handle: hipblasHandle_t,
@@ -131260,7 +132845,8 @@ pub unsafe fn hipblasZscal_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZscal_64(
     handle: hipblasHandle_t,
@@ -131411,7 +132997,8 @@ pub unsafe fn hipblasZspr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZspr(
     handle: hipblasHandle_t,
@@ -131501,7 +133088,8 @@ pub unsafe fn hipblasZsprBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsprBatched(
     handle: hipblasHandle_t,
@@ -131594,7 +133182,8 @@ pub unsafe fn hipblasZsprBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsprBatched_64(
     handle: hipblasHandle_t,
@@ -131789,7 +133378,8 @@ pub unsafe fn hipblasZsprStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsprStridedBatched(
     handle: hipblasHandle_t,
@@ -131910,7 +133500,8 @@ pub unsafe fn hipblasZsprStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsprStridedBatched_64(
     handle: hipblasHandle_t,
@@ -132130,7 +133721,8 @@ pub unsafe fn hipblasZspr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZspr_64(
     handle: hipblasHandle_t,
@@ -132296,7 +133888,8 @@ pub unsafe fn hipblasZswap(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswap(
     handle: hipblasHandle_t,
@@ -132380,7 +133973,8 @@ pub unsafe fn hipblasZswapBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswapBatched(
     handle: hipblasHandle_t,
@@ -132467,7 +134061,8 @@ pub unsafe fn hipblasZswapBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswapBatched_64(
     handle: hipblasHandle_t,
@@ -132644,7 +134239,8 @@ pub unsafe fn hipblasZswapStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswapStridedBatched(
     handle: hipblasHandle_t,
@@ -132747,7 +134343,8 @@ pub unsafe fn hipblasZswapStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswapStridedBatched_64(
     handle: hipblasHandle_t,
@@ -132939,7 +134536,8 @@ pub unsafe fn hipblasZswap_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZswap_64(
     handle: hipblasHandle_t,
@@ -133125,7 +134723,8 @@ pub unsafe fn hipblasZsymm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymm(
     handle: hipblasHandle_t,
@@ -133267,7 +134866,8 @@ pub unsafe fn hipblasZsymmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymmBatched(
     handle: hipblasHandle_t,
@@ -133412,7 +135012,8 @@ pub unsafe fn hipblasZsymmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymmBatched_64(
     handle: hipblasHandle_t,
@@ -133708,7 +135309,8 @@ pub unsafe fn hipblasZsymmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymmStridedBatched(
     handle: hipblasHandle_t,
@@ -133875,7 +135477,8 @@ pub unsafe fn hipblasZsymmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -134190,7 +135793,8 @@ pub unsafe fn hipblasZsymm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymm_64(
     handle: hipblasHandle_t,
@@ -134449,7 +136053,8 @@ pub unsafe fn hipblasZsymv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymv(
     handle: hipblasHandle_t,
@@ -134571,7 +136176,8 @@ pub unsafe fn hipblasZsymvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymvBatched(
     handle: hipblasHandle_t,
@@ -134704,7 +136310,8 @@ pub unsafe fn hipblasZsymvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymvBatched_64(
     handle: hipblasHandle_t,
@@ -134976,7 +136583,8 @@ pub unsafe fn hipblasZsymvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymvStridedBatched(
     handle: hipblasHandle_t,
@@ -135131,7 +136739,8 @@ pub unsafe fn hipblasZsymvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -135414,7 +137023,8 @@ pub unsafe fn hipblasZsymv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsymv_64(
     handle: hipblasHandle_t,
@@ -135622,7 +137232,8 @@ pub unsafe fn hipblasZsyr(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr(
     handle: hipblasHandle_t,
@@ -135721,7 +137332,8 @@ pub unsafe fn hipblasZsyr2(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2(
     handle: hipblasHandle_t,
@@ -135837,7 +137449,8 @@ pub unsafe fn hipblasZsyr2Batched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2Batched(
     handle: hipblasHandle_t,
@@ -135964,7 +137577,8 @@ pub unsafe fn hipblasZsyr2Batched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2Batched_64(
     handle: hipblasHandle_t,
@@ -136224,7 +137838,8 @@ pub unsafe fn hipblasZsyr2StridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2StridedBatched(
     handle: hipblasHandle_t,
@@ -136373,7 +137988,8 @@ pub unsafe fn hipblasZsyr2StridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2StridedBatched_64(
     handle: hipblasHandle_t,
@@ -136644,7 +138260,8 @@ pub unsafe fn hipblasZsyr2_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2_64(
     handle: hipblasHandle_t,
@@ -136866,7 +138483,8 @@ pub unsafe fn hipblasZsyr2k(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2k(
     handle: hipblasHandle_t,
@@ -137008,7 +138626,8 @@ pub unsafe fn hipblasZsyr2kBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2kBatched(
     handle: hipblasHandle_t,
@@ -137153,7 +138772,8 @@ pub unsafe fn hipblasZsyr2kBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2kBatched_64(
     handle: hipblasHandle_t,
@@ -137449,7 +139069,8 @@ pub unsafe fn hipblasZsyr2kStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2kStridedBatched(
     handle: hipblasHandle_t,
@@ -137616,7 +139237,8 @@ pub unsafe fn hipblasZsyr2kStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2kStridedBatched_64(
     handle: hipblasHandle_t,
@@ -137931,7 +139553,8 @@ pub unsafe fn hipblasZsyr2k_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr2k_64(
     handle: hipblasHandle_t,
@@ -138184,7 +139807,8 @@ pub unsafe fn hipblasZsyrBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrBatched(
     handle: hipblasHandle_t,
@@ -138283,7 +139907,8 @@ pub unsafe fn hipblasZsyrBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrBatched_64(
     handle: hipblasHandle_t,
@@ -138490,7 +140115,8 @@ pub unsafe fn hipblasZsyrStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrStridedBatched(
     handle: hipblasHandle_t,
@@ -138617,7 +140243,8 @@ pub unsafe fn hipblasZsyrStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrStridedBatched_64(
     handle: hipblasHandle_t,
@@ -138849,7 +140476,8 @@ pub unsafe fn hipblasZsyr_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyr_64(
     handle: hipblasHandle_t,
@@ -139039,7 +140667,8 @@ pub unsafe fn hipblasZsyrk(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrk(
     handle: hipblasHandle_t,
@@ -139161,7 +140790,8 @@ pub unsafe fn hipblasZsyrkBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkBatched(
     handle: hipblasHandle_t,
@@ -139294,7 +140924,8 @@ pub unsafe fn hipblasZsyrkBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkBatched_64(
     handle: hipblasHandle_t,
@@ -139563,7 +141194,8 @@ pub unsafe fn hipblasZsyrkStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkStridedBatched(
     handle: hipblasHandle_t,
@@ -139712,7 +141344,8 @@ pub unsafe fn hipblasZsyrkStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkStridedBatched_64(
     handle: hipblasHandle_t,
@@ -139986,7 +141619,8 @@ pub unsafe fn hipblasZsyrk_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrk_64(
     handle: hipblasHandle_t,
@@ -140217,7 +141851,8 @@ pub unsafe fn hipblasZsyrkx(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkx(
     handle: hipblasHandle_t,
@@ -140359,7 +141994,8 @@ pub unsafe fn hipblasZsyrkxBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkxBatched(
     handle: hipblasHandle_t,
@@ -140504,7 +142140,8 @@ pub unsafe fn hipblasZsyrkxBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkxBatched_64(
     handle: hipblasHandle_t,
@@ -140800,7 +142437,8 @@ pub unsafe fn hipblasZsyrkxStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkxStridedBatched(
     handle: hipblasHandle_t,
@@ -140967,7 +142605,8 @@ pub unsafe fn hipblasZsyrkxStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkxStridedBatched_64(
     handle: hipblasHandle_t,
@@ -141282,7 +142921,8 @@ pub unsafe fn hipblasZsyrkx_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZsyrkx_64(
     handle: hipblasHandle_t,
@@ -141538,7 +143178,8 @@ pub unsafe fn hipblasZtbmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmv(
     handle: hipblasHandle_t,
@@ -141654,7 +143295,8 @@ pub unsafe fn hipblasZtbmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmvBatched(
     handle: hipblasHandle_t,
@@ -141781,7 +143423,8 @@ pub unsafe fn hipblasZtbmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmvBatched_64(
     handle: hipblasHandle_t,
@@ -142036,7 +143679,8 @@ pub unsafe fn hipblasZtbmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmvStridedBatched(
     handle: hipblasHandle_t,
@@ -142175,7 +143819,8 @@ pub unsafe fn hipblasZtbmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -142431,7 +144076,8 @@ pub unsafe fn hipblasZtbmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbmv_64(
     handle: hipblasHandle_t,
@@ -142636,7 +144282,8 @@ pub unsafe fn hipblasZtbsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsv(
     handle: hipblasHandle_t,
@@ -142752,7 +144399,8 @@ pub unsafe fn hipblasZtbsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsvBatched(
     handle: hipblasHandle_t,
@@ -142879,7 +144527,8 @@ pub unsafe fn hipblasZtbsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsvBatched_64(
     handle: hipblasHandle_t,
@@ -143134,7 +144783,8 @@ pub unsafe fn hipblasZtbsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsvStridedBatched(
     handle: hipblasHandle_t,
@@ -143273,7 +144923,8 @@ pub unsafe fn hipblasZtbsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -143529,7 +145180,8 @@ pub unsafe fn hipblasZtbsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtbsv_64(
     handle: hipblasHandle_t,
@@ -143728,7 +145380,8 @@ pub unsafe fn hipblasZtpmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmv(
     handle: hipblasHandle_t,
@@ -143824,7 +145477,8 @@ pub unsafe fn hipblasZtpmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmvBatched(
     handle: hipblasHandle_t,
@@ -143923,7 +145577,8 @@ pub unsafe fn hipblasZtpmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmvBatched_64(
     handle: hipblasHandle_t,
@@ -144130,7 +145785,8 @@ pub unsafe fn hipblasZtpmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmvStridedBatched(
     handle: hipblasHandle_t,
@@ -144257,7 +145913,8 @@ pub unsafe fn hipblasZtpmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -144489,7 +146146,8 @@ pub unsafe fn hipblasZtpmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpmv_64(
     handle: hipblasHandle_t,
@@ -144670,7 +146328,8 @@ pub unsafe fn hipblasZtpsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsv(
     handle: hipblasHandle_t,
@@ -144766,7 +146425,8 @@ pub unsafe fn hipblasZtpsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsvBatched(
     handle: hipblasHandle_t,
@@ -144865,7 +146525,8 @@ pub unsafe fn hipblasZtpsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsvBatched_64(
     handle: hipblasHandle_t,
@@ -145072,7 +146733,8 @@ pub unsafe fn hipblasZtpsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsvStridedBatched(
     handle: hipblasHandle_t,
@@ -145199,7 +146861,8 @@ pub unsafe fn hipblasZtpsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -145431,7 +147094,8 @@ pub unsafe fn hipblasZtpsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtpsv_64(
     handle: hipblasHandle_t,
@@ -145638,7 +147302,8 @@ pub unsafe fn hipblasZtrmm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmm(
     handle: hipblasHandle_t,
@@ -145786,7 +147451,8 @@ pub unsafe fn hipblasZtrmmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmmBatched(
     handle: hipblasHandle_t,
@@ -145937,7 +147603,8 @@ pub unsafe fn hipblasZtrmmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmmBatched_64(
     handle: hipblasHandle_t,
@@ -146245,7 +147912,8 @@ pub unsafe fn hipblasZtrmmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmmStridedBatched(
     handle: hipblasHandle_t,
@@ -146418,7 +148086,8 @@ pub unsafe fn hipblasZtrmmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -146745,7 +148414,8 @@ pub unsafe fn hipblasZtrmm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmm_64(
     handle: hipblasHandle_t,
@@ -147007,7 +148677,8 @@ pub unsafe fn hipblasZtrmv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmv(
     handle: hipblasHandle_t,
@@ -147109,7 +148780,8 @@ pub unsafe fn hipblasZtrmvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmvBatched(
     handle: hipblasHandle_t,
@@ -147216,7 +148888,8 @@ pub unsafe fn hipblasZtrmvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmvBatched_64(
     handle: hipblasHandle_t,
@@ -147441,7 +149114,8 @@ pub unsafe fn hipblasZtrmvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmvStridedBatched(
     handle: hipblasHandle_t,
@@ -147574,7 +149248,8 @@ pub unsafe fn hipblasZtrmvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -147818,7 +149493,8 @@ pub unsafe fn hipblasZtrmv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrmv_64(
     handle: hipblasHandle_t,
@@ -148028,7 +149704,8 @@ pub unsafe fn hipblasZtrsm(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsm(
     handle: hipblasHandle_t,
@@ -148164,7 +149841,8 @@ pub unsafe fn hipblasZtrsmBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsmBatched(
     handle: hipblasHandle_t,
@@ -148303,7 +149981,8 @@ pub unsafe fn hipblasZtrsmBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsmBatched_64(
     handle: hipblasHandle_t,
@@ -148584,7 +150263,8 @@ pub unsafe fn hipblasZtrsmStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsmStridedBatched(
     handle: hipblasHandle_t,
@@ -148739,7 +150419,8 @@ pub unsafe fn hipblasZtrsmStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsmStridedBatched_64(
     handle: hipblasHandle_t,
@@ -149033,7 +150714,8 @@ pub unsafe fn hipblasZtrsm_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsm_64(
     handle: hipblasHandle_t,
@@ -149277,7 +150959,8 @@ pub unsafe fn hipblasZtrsv(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsv(
     handle: hipblasHandle_t,
@@ -149379,7 +151062,8 @@ pub unsafe fn hipblasZtrsvBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsvBatched(
     handle: hipblasHandle_t,
@@ -149486,7 +151170,8 @@ pub unsafe fn hipblasZtrsvBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsvBatched_64(
     handle: hipblasHandle_t,
@@ -149711,7 +151396,8 @@ pub unsafe fn hipblasZtrsvStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsvStridedBatched(
     handle: hipblasHandle_t,
@@ -149844,7 +151530,8 @@ pub unsafe fn hipblasZtrsvStridedBatched_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsvStridedBatched_64(
     handle: hipblasHandle_t,
@@ -150088,7 +151775,8 @@ pub unsafe fn hipblasZtrsv_64(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrsv_64(
     handle: hipblasHandle_t,
@@ -150278,7 +151966,8 @@ pub unsafe fn hipblasZtrtri(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrtri(
     handle: hipblasHandle_t,
@@ -150374,7 +152063,8 @@ pub unsafe fn hipblasZtrtriBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrtriBatched(
     handle: hipblasHandle_t,
@@ -150554,7 +152244,8 @@ pub unsafe fn hipblasZtrtriStridedBatched(
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub unsafe fn hipblasZtrtriStridedBatched(
     handle: hipblasHandle_t,

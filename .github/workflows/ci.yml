@@ -23,6 +23,7 @@ jobs:
           - features: rocm-07200,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading
           - features: rocm-10000,fallback-dynamic-loading
+          - features: rocm-10100,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading,f16
           - features: rocm-07140,dynamic-linking
     steps:
@@ -64,6 +65,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo doc --no-deps --no-default-features --features "rocm-10000,$LOADING,f16,$MODULES"
+      - run: cargo doc --no-deps --no-default-features --features "rocm-10100,$LOADING,f16,$MODULES"
         env:
           RUSTDOCFLAGS: -D warnings

@@ -15,6 +15,7 @@ fn node_enabled(node: &AbiNode) -> bool {
         "rocm-07200" => cfg!(feature = "rocm-07200"),
         "rocm-07140" => cfg!(feature = "rocm-07140"),
         "rocm-10000" => cfg!(feature = "rocm-10000"),
+        "rocm-10100" => cfg!(feature = "rocm-10100"),
         _ => false,
     }
 }
@@ -192,7 +193,7 @@ fn main() {
                 panic!(
                     "hiprc: no ROCm installation found. Set HIPRC_ROCM_VERSION or \
                      HIPRC_ROCM_ROOT, or enable one of: rocm-06040, rocm-07000, \
-                     rocm-07200, rocm-07140, rocm-10000"
+                     rocm-07200, rocm-07140, rocm-10000, rocm-10100"
                 )
             });
         let node = node_for_version(version.0, version.1).unwrap_or_else(|| {

@@ -24,7 +24,7 @@ resolver = "2"
 
 [package.metadata.docs.rs]
 features = [
-    "rocm-10000",
+    "rocm-10100",
     "f16",
     "hip",
     "hiprtc",
@@ -51,6 +51,7 @@ rocm-07000 = []
 rocm-07200 = []
 rocm-07140 = []
 rocm-10000 = []
+rocm-10100 = []
 
 # Linking modes.
 fallback-dynamic-loading = []

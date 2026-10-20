@@ -32,13 +32,14 @@ The version axis follows the HIP ELF ABI nodes exported by `libamdhip64`,
 named after the ROCm release that introduced them. ROCm 8 and 9 were never
 released; ROCm 10.x ships HIP 7.15 and newer.
 
-| feature | ROCm release | newest HIP ABI node |
+| feature | ROCm releases | newest HIP ABI node |
 | --- | --- | --- |
-| `rocm-06040` | 6.4 | `hip_6.4` |
-| `rocm-07000` | 7.0 | `hip_6.5` |
-| `rocm-07200` | 7.2 | `hip_7.2` |
+| `rocm-06040` | 6.4–6.x | `hip_6.4` |
+| `rocm-07000` | 7.0–7.1 | `hip_6.5` |
+| `rocm-07200` | 7.2–7.13 | `hip_7.2` |
 | `rocm-07140` | 7.14 | `hip_7.14` |
 | `rocm-10000` | 10.0 | `hip_7.15` |
+| `rocm-10100` | 10.1 | `hip_10.1` |
 
 With no `rocm-*` feature, the version is detected at build time from
 `HIPRC_ROCM_VERSION`, then `hipconfig --version`, then `.info/version` files
@@ -100,7 +101,7 @@ the other.
 snapshots. No ROCm installation is needed to generate bindings:
 
 ```text
-scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0
+scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0, 10.1
 scripts/fetch-rocm-headers.sh 10.0   # one release
 cargo run -p bindings_generator -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
@@ -114,7 +115,8 @@ uses for the CUDA redistributables:
 - Later releases are `amdrocm-*-dev` packages in the Radeon Software
   channels under `https://repo.radeon.com/rocmradeon/apt/` (26.13 ships ROCm
   7.14, 26.14 ships 10.0, 26.16 ships 10.1). The script discovers the
-  channel for a requested version.
+  channel for a requested version. ROCm 7.13 is not in the default set
+  because its channel publishes core headers only.
 - `--source git` sparse-clones upstream tags instead, for releases that have
   them.
 - `--from-install <root>` copies an installed include tree.
@@ -130,8 +132,10 @@ declaration that changes between releases is emitted separately per range, so
 calling an API with a newer shape than the selected `rocm-*` feature is a
 compile error rather than a runtime `dlopen` failure.
 
-Every gate extends through `rocm-10000`, whose header snapshot is the ROCm
-10.0 package (HIP 7.15).
+Each `rocm-*` feature uses the newest header snapshot in its ABI-node
+interval: `rocm-07200` uses 7.2 (7.13 is core-only), `rocm-10000` uses 10.0
+(HIP 7.15), and `rocm-10100` uses 10.1 (HIP 7.16 / `hip_10.1`). Runs of
+identical declarations extend through `rocm-10100`.
 
 ## License
 

@@ -82,15 +82,24 @@ fn main() -> Result<()> {
         let raw_dir = repo_root.join("target").join("bindings");
         std::fs::create_dir_all(&raw_dir)?;
 
-        let mut raw_files = Vec::with_capacity(snapshots.len());
-        for snapshot in &snapshots {
-            let header = snapshot.include.join(module.header);
-            anyhow::ensure!(
-                header.is_file(),
-                "snapshot {} is missing {}",
-                snapshot.label,
-                header.display()
-            );
+        let selected = snapshots::select_for_module(&snapshots, module.header);
+        anyhow::ensure!(
+            !selected.is_empty(),
+            "no header snapshot provides {}",
+            module.header
+        );
+        println!(
+            "  {}: {}",
+            module.name,
+            selected
+                .iter()
+                .map(|snapshot| snapshot.label.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+
+        let mut raw_files = Vec::with_capacity(selected.len());
+        for snapshot in &selected {
             let raw_file = raw_dir.join(format!("{}-{}.rs", module.name, snapshot.label));
             run_bindgen(module, &wrapper, &snapshot.include, &raw_file)?;
             raw_files.push(raw_file);
@@ -101,7 +110,7 @@ fn main() -> Result<()> {
             .join(module.name)
             .join("sys")
             .join("mod.rs");
-        merge::merge_bindings(module, &snapshots, &raw_files, &output)?;
+        merge::merge_bindings(module, &selected, &raw_files, &output)?;
         println!("wrote {}", output.display());
     }
     Ok(())

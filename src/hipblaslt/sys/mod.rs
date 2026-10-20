@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "10.0.0";
+pub const BINDINGS_ROCM_VERSION: &str = "10.1.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hipblaslt/hipblaslt.h";
 #[cfg(feature = "dynamic-loading")]
@@ -24,7 +24,8 @@ pub const HIPBLASLT_VERSION_MAJOR: u32 = 0;
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 pub const HIPBLASLT_VERSION_MAJOR: u32 = 1;
 #[cfg(any(feature = "rocm-06040"))]
@@ -33,7 +34,7 @@ pub const HIPBLASLT_VERSION_MINOR: u32 = 12;
 pub const HIPBLASLT_VERSION_MINOR: u32 = 0;
 #[cfg(any(feature = "rocm-07200"))]
 pub const HIPBLASLT_VERSION_MINOR: u32 = 2;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub const HIPBLASLT_VERSION_MINOR: u32 = 4;
 #[cfg(any(feature = "rocm-06040"))]
 pub const HIPBLASLT_VERSION_PATCH: u32 = 1;
@@ -41,7 +42,7 @@ pub const HIPBLASLT_VERSION_PATCH: u32 = 1;
 pub const HIPBLASLT_VERSION_PATCH: u32 = 0;
 #[cfg(any(feature = "rocm-07200"))]
 pub const HIPBLASLT_VERSION_PATCH: u32 = 2;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub const HIPBLASLT_VERSION_PATCH: u32 = 1;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -104,7 +105,8 @@ pub enum hipDataType {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -172,7 +174,8 @@ pub enum hipblasComputeType_t {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -193,7 +196,7 @@ pub enum hipblasComputeType_t {
     HIPBLAS_COMPUTE_32F_FAST_8F8BF_FNUZ = 102,
     HIPBLAS_COMPUTE_32F_FAST_8BF8F_FNUZ = 103,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtBatchMode_t {
@@ -264,7 +267,7 @@ pub enum hipblasLtEpilogue_t {
     HIPBLASLT_EPILOGUE_SIGMOID_EXT = 262144,
     HIPBLASLT_EPILOGUE_SIGMOID_BIAS_EXT = 262148,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtEpilogue_t {
@@ -408,6 +411,38 @@ pub enum hipblasLtMatmulDescAttributes_t {
     HIPBLASLT_MATMUL_DESC_STREAMK_TILE_SCHEDULING_EXT = 104,
     HIPBLASLT_MATMUL_DESC_MAX = 105,
 }
+#[cfg(any(feature = "rocm-10100"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipblasLtMatmulDescAttributes_t {
+    HIPBLASLT_MATMUL_DESC_TRANSA = 0,
+    HIPBLASLT_MATMUL_DESC_TRANSB = 1,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE = 2,
+    HIPBLASLT_MATMUL_DESC_BIAS_POINTER = 3,
+    HIPBLASLT_MATMUL_DESC_BIAS_DATA_TYPE = 4,
+    HIPBLASLT_MATMUL_DESC_A_SCALE_POINTER = 5,
+    HIPBLASLT_MATMUL_DESC_B_SCALE_POINTER = 6,
+    HIPBLASLT_MATMUL_DESC_C_SCALE_POINTER = 7,
+    HIPBLASLT_MATMUL_DESC_D_SCALE_POINTER = 8,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_AUX_SCALE_POINTER = 9,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_AUX_POINTER = 10,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_AUX_LD = 11,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_AUX_BATCH_STRIDE = 12,
+    HIPBLASLT_MATMUL_DESC_POINTER_MODE = 13,
+    HIPBLASLT_MATMUL_DESC_AMAX_D_POINTER = 14,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_AUX_DATA_TYPE = 22,
+    HIPBLASLT_MATMUL_DESC_BIAS_BATCH_STRIDE = 23,
+    HIPBLASLT_MATMUL_DESC_A_SCALE_MODE = 31,
+    HIPBLASLT_MATMUL_DESC_B_SCALE_MODE = 32,
+    HIPBLASLT_MATMUL_DESC_SM_COUNT_TARGET = 33,
+    HIPBLASLT_MATMUL_DESC_COMPUTE_INPUT_TYPE_A_EXT = 100,
+    HIPBLASLT_MATMUL_DESC_COMPUTE_INPUT_TYPE_B_EXT = 101,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_ACT_ARG0_EXT = 102,
+    HIPBLASLT_MATMUL_DESC_EPILOGUE_ACT_ARG1_EXT = 103,
+    HIPBLASLT_MATMUL_DESC_STREAMK_TILE_SCHEDULING_EXT = 104,
+    HIPBLASLT_MATMUL_DESC_UNIFORM_SUMMATION_ORDER_EXT = 105,
+    HIPBLASLT_MATMUL_DESC_MAX = 106,
+}
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblasLtMatmulDescOpaque_t {
@@ -427,7 +462,7 @@ pub enum hipblasLtMatmulMatrixScale_t {
     HIPBLASLT_MATMUL_MATRIX_SCALE_BLK128x128_32F = 5,
     HIPBLASLT_MATMUL_MATRIX_SCALE_END = 6,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtMatmulMatrixScale_t {
@@ -452,7 +487,7 @@ pub enum hipblasLtMatmulPreferenceAttributes_t {
     HIPBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES = 1,
     HIPBLASLT_MATMUL_PREF_MAX = 2,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtMatmulPreferenceAttributes_t {
@@ -492,6 +527,20 @@ pub enum hipblasLtMatrixLayoutAttribute_t {
     HIPBLASLT_MATRIX_LAYOUT_LD = 6,
     HIPBLASLT_MATRIX_LAYOUT_BATCH_MODE = 7,
 }
+#[cfg(any(feature = "rocm-10100"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipblasLtMatrixLayoutAttribute_t {
+    HIPBLASLT_MATRIX_LAYOUT_BATCH_COUNT = 0,
+    HIPBLASLT_MATRIX_LAYOUT_STRIDED_BATCH_OFFSET = 1,
+    HIPBLASLT_MATRIX_LAYOUT_TYPE = 2,
+    HIPBLASLT_MATRIX_LAYOUT_ORDER = 3,
+    HIPBLASLT_MATRIX_LAYOUT_ROWS = 4,
+    HIPBLASLT_MATRIX_LAYOUT_COLS = 5,
+    HIPBLASLT_MATRIX_LAYOUT_LD = 6,
+    HIPBLASLT_MATRIX_LAYOUT_BATCH_MODE = 7,
+    HIPBLASLT_MATRIX_LAYOUT_OFFSET = 8,
+}
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblasLtMatrixLayoutOpaque_t {
@@ -530,7 +579,7 @@ pub enum hipblasLtOrder_t {
     HIPBLASLT_ORDER_COL16_4R4 = 102,
     HIPBLASLT_ORDER_COL16_4R2 = 103,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtOrder_t {
@@ -549,7 +598,7 @@ pub enum hipblasLtPointerMode_t {
     HIPBLASLT_POINTER_MODE_DEVICE = 1,
     HIPBLASLT_POINTER_MODE_ALPHA_DEVICE_VECTOR_BETA_HOST = 4,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipblasLtStreamKTileSchedulingMode_t {
@@ -583,7 +632,8 @@ pub struct hipblaslt_bf8 {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -600,24 +650,25 @@ pub struct hipblaslt_bf8_fnuz {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_bf8_fnuz {
     pub __x: u8,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub type hipblaslt_complex_double = std_complex<f64>;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub type hipblaslt_complex_float = std_complex<f32>;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_e5m3 {
     pub data: u8,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_e8 {
@@ -633,7 +684,8 @@ pub struct hipblaslt_f8 {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -650,7 +702,8 @@ pub struct hipblaslt_f8_fnuz {
     feature = "rocm-07000",
     feature = "rocm-07200",
     feature = "rocm-07140",
-    feature = "rocm-10000"
+    feature = "rocm-10000",
+    feature = "rocm-10100"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -662,7 +715,7 @@ pub struct hipblaslt_f8_fnuz {
 pub struct ihipStream_t {
     _unused: [u8; 0],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct std_complex<_Tp> {
@@ -670,9 +723,9 @@ pub struct std_complex<_Tp> {
     pub _M_real: _Tp,
     pub _M_imag: _Tp,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub type std_complex_value_type<_Tp> = _Tp;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasLtCheckNumericsDrain(
     handle: hipblasLtHandle_t,
     first_nan_call_id: *mut u32,
@@ -766,7 +819,7 @@ pub unsafe fn hipblasLtGetGitRevision(
         unsafe { hipblasLtGetGitRevision(handle, rev) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasLtGetSmCountTarget(
     handle: hipblasLtHandle_t,
     smCountTarget: *mut i32,
@@ -787,6 +840,29 @@ pub unsafe fn hipblasLtGetSmCountTarget(
             ) -> hipblasStatus_t;
         }
         unsafe { hipblasLtGetSmCountTarget(handle, smCountTarget) }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasLtGetUniformSummationOrder(
+    handle: hipblasLtHandle_t,
+    uniformSummationOrder: *mut i32,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(hipblasLtHandle_t, *mut i32) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasLtGetUniformSummationOrder") });
+        unsafe { _f(handle, uniformSummationOrder) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasLtGetUniformSummationOrder(
+                handle: hipblasLtHandle_t,
+                uniformSummationOrder: *mut i32,
+            ) -> hipblasStatus_t;
+        }
+        unsafe { hipblasLtGetUniformSummationOrder(handle, uniformSummationOrder) }
     }
 }
 pub unsafe fn hipblasLtGetVersion(
@@ -1521,7 +1597,7 @@ pub unsafe fn hipblasLtMatrixTransformDescSetAttribute(
         unsafe { hipblasLtMatrixTransformDescSetAttribute(transformDesc, attr, buf, sizeInBytes) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
 pub unsafe fn hipblasLtSetSmCountTarget(
     handle: hipblasLtHandle_t,
     smCountTarget: i32,
@@ -1542,6 +1618,29 @@ pub unsafe fn hipblasLtSetSmCountTarget(
             ) -> hipblasStatus_t;
         }
         unsafe { hipblasLtSetSmCountTarget(handle, smCountTarget) }
+    }
+}
+#[cfg(any(feature = "rocm-10100"))]
+pub unsafe fn hipblasLtSetUniformSummationOrder(
+    handle: hipblasLtHandle_t,
+    uniformSummationOrder: i32,
+) -> hipblasStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(hipblasLtHandle_t, i32) -> hipblasStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipblasLtSetUniformSummationOrder") });
+        unsafe { _f(handle, uniformSummationOrder) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipblasLtSetUniformSummationOrder(
+                handle: hipblasLtHandle_t,
+                uniformSummationOrder: i32,
+            ) -> hipblasStatus_t;
+        }
+        unsafe { hipblasLtSetUniformSummationOrder(handle, uniformSummationOrder) }
     }
 }
 #[cfg(feature = "dynamic-loading")]

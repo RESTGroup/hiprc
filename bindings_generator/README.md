@@ -20,8 +20,10 @@ manifest. The directory can also be set with `HIPRC_HEADERS_DIR`.
 The generator runs bindgen over each module's `wrapper.h` once per snapshot,
 then:
 
-- merges declarations across releases into a union; version labels are ROCm
-  releases, not HIP versions, because the two diverge at ROCm 10;
+- uses one snapshot per ABI node, preferring the newest release in the node's
+  interval and skipping releases that do not ship a module's header;
+- merges declarations across those snapshots into a union; version labels are
+  ROCm releases, not HIP versions, because the two diverge at ROCm 10;
 - gates each item by the `rocm-*` features that expose it: a run of releases
   reaching the newest snapshot is enabled from its first release onward, while
   a replaced or removed declaration is limited to its own releases;
