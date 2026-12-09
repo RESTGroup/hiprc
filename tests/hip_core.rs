@@ -113,6 +113,203 @@ extern "C" __global__ void fill(float value, float* out) {
     ctx.check_err().expect("deferred errors");
 }
 
+#[test]
+#[ignore = "requires a HIP device"]
+fn slice_helpers_and_stream_fork() {
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let host = vec![1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+    let mut device = stream.clone_htod(&host).expect("htod");
+
+    let (left, right) = device.split_at(4);
+    assert_eq!(left.len(), 4);
+    assert_eq!(right.len(), 4);
+    assert_eq!(stream.clone_dtoh(&left).expect("left"), host[..4]);
+
+    let roundtrip: Vec<f32> = stream
+        .clone_htod(&host)
+        .expect("htod")
+        .try_into()
+        .expect("vec conversion");
+    assert_eq!(roundtrip, host);
+
+    let mut tail = device.slice_mut(4..);
+    stream.memcpy_htod(&[9.0f32; 4], &mut tail).expect("tail");
+    assert_eq!(
+        stream.clone_dtoh(&device).expect("device"),
+        [1.0, 2.0, 3.0, 4.0, 9.0, 9.0, 9.0, 9.0]
+    );
+
+    let bytes = unsafe { device.transmute::<u8>(32) }.expect("transmute");
+    assert_eq!(bytes.len(), 32);
+
+    let (head, tail) = device.as_view().split_at(4);
+    assert_eq!(head.len(), 4);
+    assert_eq!(tail.len(), 4);
+    assert_eq!(device.as_view().chunks_exact(2).count(), 4);
+    {
+        let mut view = device.as_view_mut();
+        let (mut first, mut second) = view.split_at_mut(4);
+        stream.memcpy_htod(&[5.0f32; 4], &mut first).expect("first");
+        stream
+            .memcpy_htod(&[6.0f32; 4], &mut second)
+            .expect("second");
+    }
+    assert_eq!(
+        stream.clone_dtoh(&device).expect("device"),
+        [5.0, 5.0, 5.0, 5.0, 6.0, 6.0, 6.0, 6.0]
+    );
+
+    let forked = stream.fork().expect("fork");
+    assert_eq!(
+        forked.clone_dtoh(&device).expect("fork read"),
+        [5.0, 5.0, 5.0, 5.0, 6.0, 6.0, 6.0, 6.0]
+    );
+    stream.join(&forked).expect("join");
+
+    #[allow(deprecated)]
+    let alias = stream.memcpy_stod(&host).expect("memcpy_stod");
+    assert_eq!(stream.clone_dtoh(&alias).expect("alias"), host);
+    drop(alias);
+
+    let leaked = device.leak();
+    let restored = unsafe { stream.upgrade_device_ptr::<f32>(leaked, 8) };
+    assert_eq!(
+        stream.clone_dtoh(&restored).expect("restored"),
+        [5.0, 5.0, 5.0, 5.0, 6.0, 6.0, 6.0, 6.0]
+    );
+    #[allow(deprecated)]
+    let via_alias = stream.memcpy_dtov(&restored).expect("memcpy_dtov");
+    assert_eq!(via_alias, [5.0, 5.0, 5.0, 5.0, 6.0, 6.0, 6.0, 6.0]);
+}
+
+#[test]
+#[ignore = "requires a HIP device"]
+fn context_queries() {
+    let ctx = HipContext::new(0).expect("context");
+    assert!(HipContext::device_count().expect("device count") > 0);
+    assert!(!ctx.name().expect("name").is_empty());
+    assert!(ctx.total_mem().expect("total memory") > 0);
+    assert_eq!(ctx.uuid().expect("uuid").bytes.len(), 16);
+    let (major, minor) = ctx.compute_capability().expect("compute capability");
+    assert!(major >= 0 && minor >= 0);
+    assert!(
+        ctx.get_limit(hiprc::hip::sys::hipLimit_t::hipLimitStackSize)
+            .expect("stack limit")
+            > 0
+    );
+    let _ = ctx.get_cache_config().expect("cache config");
+    ctx.set_flags(0).expect("device flags");
+    unsafe { ctx.disable_event_tracking() };
+    assert!(!ctx.is_event_tracking());
+    unsafe { ctx.enable_event_tracking() };
+    assert!(ctx.is_event_tracking());
+    ctx.check_err().expect("deferred errors");
+}
+
+#[test]
+#[ignore = "requires a HIP device"]
+fn unified_memory_views_and_copies() {
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let mut unified = unsafe { ctx.alloc_unified::<f32>(8, true) }.expect("unified");
+    for (index, value) in unified
+        .as_mut_slice()
+        .expect("host write")
+        .iter_mut()
+        .enumerate()
+    {
+        *value = index as f32;
+    }
+
+    {
+        let (left, right) = unified.split_at(4);
+        assert_eq!(left.len(), 4);
+        assert_eq!(right.len(), 4);
+        assert_eq!(
+            stream.clone_dtoh(&left).expect("left copy"),
+            [0.0, 1.0, 2.0, 3.0]
+        );
+    }
+
+    {
+        let mut tail = unified.slice_mut(4..);
+        stream
+            .memcpy_htod(&[9.0f32; 4], &mut tail)
+            .expect("copy to unified view");
+    }
+    assert_eq!(
+        unified.as_slice().expect("host read"),
+        [0.0, 1.0, 2.0, 3.0, 9.0, 9.0, 9.0, 9.0]
+    );
+
+    let (_, mut mutable_tail) = unified.split_at_mut(4);
+    stream
+        .memcpy_htod(&[7.0f32; 4], &mut mutable_tail)
+        .expect("copy to split view");
+    assert_eq!(
+        stream.clone_dtoh(&unified).expect("device read"),
+        [0.0, 1.0, 2.0, 3.0, 7.0, 7.0, 7.0, 7.0]
+    );
+    ctx.check_err().expect("deferred errors");
+}
+
+#[cfg(feature = "hiprtc")]
+#[test]
+#[ignore = "requires a HIP device"]
+fn module_globals_attributes_and_cooperative_launch() {
+    let source = r#"
+__constant__ float coeffs[4] = {1.0f, 2.0f, 3.0f, 4.0f};
+extern "C" __global__ void fill(float* out) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < 1024) {
+        out[i] = coeffs[i % 4];
+    }
+}
+"#;
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let object = hiprc::hiprtc::compile_for_device(&ctx, source, &[]).expect("compile");
+    let module = ctx.load_module(object).expect("load");
+    let function = module.load_function("fill").expect("function");
+
+    let mut global = module.get_global("coeffs", &stream).expect("global");
+    assert_eq!(global.len(), 16);
+    let coeffs = unsafe { global.transmute_mut::<f32>(4) }.expect("coeffs view");
+    assert_eq!(
+        stream.clone_dtoh(&coeffs).expect("coeffs"),
+        [1.0, 2.0, 3.0, 4.0]
+    );
+
+    assert!(function.num_regs().expect("registers") >= 0);
+    assert!(function.max_threads_per_block().expect("max threads") > 0);
+    assert!(
+        function
+            .occupancy_max_active_blocks_per_multiprocessor(64, 0, None)
+            .expect("occupancy")
+            > 0
+    );
+    let (_, block_size) = function
+        .occupancy_max_potential_block_size(0, 1024)
+        .expect("potential block size");
+    assert!(block_size > 0);
+
+    let mut output = stream.alloc_zeros::<f32>(1024).expect("alloc");
+    unsafe {
+        stream
+            .launch_builder(&function)
+            .arg(&mut output)
+            .launch_cooperative(LaunchConfig::for_num_elems(1024))
+            .expect("cooperative launch");
+    }
+    let result = stream.clone_dtoh(&output).expect("dtoh");
+    assert_eq!(result[0], 1.0);
+    assert_eq!(result[1], 2.0);
+    assert_eq!(result[2], 3.0);
+    assert_eq!(result[3], 4.0);
+    ctx.check_err().expect("deferred errors");
+}
+
 #[cfg(feature = "hiprtc")]
 #[test]
 #[ignore = "requires a HIP device"]

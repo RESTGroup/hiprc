@@ -162,6 +162,28 @@ impl LaunchArgs<'_> {
         &mut self,
         cfg: LaunchConfig,
     ) -> Result<Option<(HipEvent, HipEvent)>, HipError> {
+        unsafe { self.launch_inner(cfg, false) }
+    }
+
+    /// Launches a cooperative kernel.
+    ///
+    /// # Safety
+    ///
+    /// See [`LaunchArgs::launch`]. Additionally, the grid size must satisfy the
+    /// kernel's cooperative-launch requirements.
+    #[inline(always)]
+    pub unsafe fn launch_cooperative(
+        &mut self,
+        cfg: LaunchConfig,
+    ) -> Result<Option<(HipEvent, HipEvent)>, HipError> {
+        unsafe { self.launch_inner(cfg, true) }
+    }
+
+    unsafe fn launch_inner(
+        &mut self,
+        cfg: LaunchConfig,
+        cooperative: bool,
+    ) -> Result<Option<(HipEvent, HipEvent)>, HipError> {
         self.stream.ctx.bind_to_thread()?;
         for &event in self.waits.iter() {
             self.stream.wait(event)?;
@@ -171,7 +193,11 @@ impl LaunchArgs<'_> {
             .map(|flags| self.stream.record_event(Some(flags)))
             .transpose()?;
 
-        dispatch_launch(self.func, self.stream, cfg, self.args.as_mut_ptr())?;
+        if cooperative {
+            dispatch_launch_cooperative(self.func, self.stream, cfg, self.args.as_mut_ptr())?;
+        } else {
+            dispatch_launch(self.func, self.stream, cfg, self.args.as_mut_ptr())?;
+        }
 
         let end_event = self
             .flags
@@ -181,6 +207,24 @@ impl LaunchArgs<'_> {
             event.record(self.stream)?;
         }
         Ok(start_event.zip(end_event))
+    }
+}
+
+fn dispatch_launch_cooperative(
+    func: &HipFunction,
+    stream: &HipStream,
+    cfg: LaunchConfig,
+    args: *mut *mut std::ffi::c_void,
+) -> Result<(), HipError> {
+    unsafe {
+        result::launch_cooperative_kernel(
+            func.function,
+            cfg.grid_dim,
+            cfg.block_dim,
+            cfg.shared_mem_bytes,
+            stream.stream,
+            args,
+        )
     }
 }
 

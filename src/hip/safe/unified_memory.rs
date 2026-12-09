@@ -15,7 +15,10 @@ use std::{
     sync::Arc,
 };
 
-use super::{HipContext, HipEvent, HipStream};
+use super::{
+    DevicePtr, DevicePtrMut, DeviceSlice, HipContext, HipEvent, HipStream, HostSlice, LaunchArgs,
+    PushKernelArg, SyncOnDrop,
+};
 
 /// Managed memory accessible from both host and device.
 #[derive(Debug)]
@@ -160,16 +163,7 @@ impl<T> UnifiedSlice<T> {
 
     /// Checks that `stream` may access this range under the current attach mode.
     pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
-        if self.attach_mode == sys::hipMemAttachHost && self.stream.context() != stream.context() {
-            let concurrent = result::device::get_attribute(
-                stream.ordinal() as i32,
-                sys::hipDeviceAttribute_t::hipDeviceAttributeConcurrentManagedAccess,
-            )?;
-            if concurrent == 0 {
-                return Err(HipError(sys::hipError_t::hipErrorNotSupported));
-            }
-        }
-        Ok(())
+        check_device_access(self.attach_mode, self.stream.context(), stream)
     }
 
     /// A view of the whole range.
@@ -179,6 +173,7 @@ impl<T> UnifiedSlice<T> {
             len: self.len,
             event: &self.event,
             stream: &self.stream,
+            attach_mode: self.attach_mode,
             marker: PhantomData,
         }
     }
@@ -190,6 +185,7 @@ impl<T> UnifiedSlice<T> {
             len: self.len,
             event: &self.event,
             stream: &self.stream,
+            attach_mode: self.attach_mode,
             marker: PhantomData,
         }
     }
@@ -202,6 +198,7 @@ impl<T> UnifiedSlice<T> {
             len: end - start,
             event: &self.event,
             stream: &self.stream,
+            attach_mode: self.attach_mode,
             marker: PhantomData,
         })
     }
@@ -217,7 +214,94 @@ impl<T> UnifiedSlice<T> {
             len: end - start,
             event: &self.event,
             stream: &self.stream,
+            attach_mode: self.attach_mode,
             marker: PhantomData,
+        })
+    }
+
+    /// A view of `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> UnifiedView<'_, T> {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// A mutable view of `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> UnifiedViewMut<'_, T> {
+        self.try_slice_mut(range).expect("range out of bounds")
+    }
+
+    /// Splits the range into two read-only views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at(&self, mid: usize) -> (UnifiedView<'_, T>, UnifiedView<'_, T>) {
+        self.try_split_at(mid).expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedSlice::split_at`].
+    pub fn try_split_at(&self, mid: usize) -> Option<(UnifiedView<'_, T>, UnifiedView<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = UnifiedView {
+                ptr: self.ptr,
+                len: mid,
+                event: &self.event,
+                stream: &self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            let b = UnifiedView {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                event: &self.event,
+                stream: &self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+
+    /// Splits the range into two non-overlapping mutable views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at_mut(&mut self, mid: usize) -> (UnifiedViewMut<'_, T>, UnifiedViewMut<'_, T>) {
+        self.try_split_at_mut(mid)
+            .expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedSlice::split_at_mut`].
+    pub fn try_split_at_mut(
+        &mut self,
+        mid: usize,
+    ) -> Option<(UnifiedViewMut<'_, T>, UnifiedViewMut<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = UnifiedViewMut {
+                ptr: self.ptr,
+                len: mid,
+                event: &self.event,
+                stream: &self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            let b = UnifiedViewMut {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                event: &self.event,
+                stream: &self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            (a, b)
         })
     }
 }
@@ -244,10 +328,11 @@ pub struct UnifiedView<'a, T> {
     pub(crate) len: usize,
     pub(crate) event: &'a HipEvent,
     pub(crate) stream: &'a Arc<HipStream>,
+    pub(crate) attach_mode: u32,
     pub(crate) marker: PhantomData<&'a [T]>,
 }
 
-impl<T> UnifiedView<'_, T> {
+impl<'a, T> UnifiedView<'a, T> {
     /// Number of elements.
     pub fn len(&self) -> usize {
         self.len
@@ -261,6 +346,65 @@ impl<T> UnifiedView<'_, T> {
     /// The raw pointer.
     pub fn ptr(&self) -> *mut std::ffi::c_void {
         self.ptr
+    }
+
+    /// Checks that `stream` may access this range under the current attach mode.
+    pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
+        check_device_access(self.attach_mode, self.stream.context(), stream)
+    }
+
+    /// A sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> Self {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedView::slice`].
+    pub fn try_slice<R: RangeBounds<usize>>(&self, range: R) -> Option<Self> {
+        let (start, end) = bounds_to_range(range, self.len)?;
+        Some(UnifiedView {
+            ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
+            len: end - start,
+            event: self.event,
+            stream: self.stream,
+            attach_mode: self.attach_mode,
+            marker: PhantomData,
+        })
+    }
+
+    /// Splits the view into two read-only views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at(&self, mid: usize) -> (Self, Self) {
+        self.try_split_at(mid).expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedView::split_at`].
+    pub fn try_split_at(&self, mid: usize) -> Option<(Self, Self)> {
+        (mid <= self.len).then(|| {
+            let a = UnifiedView {
+                ptr: self.ptr,
+                len: mid,
+                event: self.event,
+                stream: self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            let b = UnifiedView {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                event: self.event,
+                stream: self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
     }
 }
 
@@ -272,10 +416,11 @@ pub struct UnifiedViewMut<'a, T> {
     pub(crate) len: usize,
     pub(crate) event: &'a HipEvent,
     pub(crate) stream: &'a Arc<HipStream>,
+    pub(crate) attach_mode: u32,
     pub(crate) marker: PhantomData<&'a mut [T]>,
 }
 
-impl<T> UnifiedViewMut<'_, T> {
+impl<'a, T> UnifiedViewMut<'a, T> {
     /// Number of elements.
     pub fn len(&self) -> usize {
         self.len
@@ -291,6 +436,11 @@ impl<T> UnifiedViewMut<'_, T> {
         self.ptr
     }
 
+    /// Checks that `stream` may access this range under the current attach mode.
+    pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
+        check_device_access(self.attach_mode, self.stream.context(), stream)
+    }
+
     /// Downgrades to a read-only view.
     pub fn as_view(&self) -> UnifiedView<'_, T> {
         UnifiedView {
@@ -298,9 +448,348 @@ impl<T> UnifiedViewMut<'_, T> {
             len: self.len,
             event: self.event,
             stream: self.stream,
+            attach_mode: self.attach_mode,
             marker: PhantomData,
         }
     }
+
+    /// Downgrades to a read-only view with the original lifetime.
+    pub fn into_view(self) -> UnifiedView<'a, T> {
+        UnifiedView {
+            ptr: self.ptr,
+            len: self.len,
+            event: self.event,
+            stream: self.stream,
+            attach_mode: self.attach_mode,
+            marker: PhantomData,
+        }
+    }
+
+    /// A read-only sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> UnifiedView<'_, T> {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedViewMut::slice`].
+    pub fn try_slice<R: RangeBounds<usize>>(&self, range: R) -> Option<UnifiedView<'_, T>> {
+        let (start, end) = bounds_to_range(range, self.len)?;
+        Some(UnifiedView {
+            ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
+            len: end - start,
+            event: self.event,
+            stream: self.stream,
+            attach_mode: self.attach_mode,
+            marker: PhantomData,
+        })
+    }
+
+    /// A mutable sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> UnifiedViewMut<'_, T> {
+        self.try_slice_mut(range).expect("range out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedViewMut::slice_mut`].
+    pub fn try_slice_mut<R: RangeBounds<usize>>(
+        &mut self,
+        range: R,
+    ) -> Option<UnifiedViewMut<'_, T>> {
+        let (start, end) = bounds_to_range(range, self.len)?;
+        Some(UnifiedViewMut {
+            ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
+            len: end - start,
+            event: self.event,
+            stream: self.stream,
+            attach_mode: self.attach_mode,
+            marker: PhantomData,
+        })
+    }
+
+    /// Splits the view into two non-overlapping mutable views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at_mut(&mut self, mid: usize) -> (UnifiedViewMut<'_, T>, UnifiedViewMut<'_, T>) {
+        self.try_split_at_mut(mid)
+            .expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`UnifiedViewMut::split_at_mut`].
+    pub fn try_split_at_mut(
+        &mut self,
+        mid: usize,
+    ) -> Option<(UnifiedViewMut<'_, T>, UnifiedViewMut<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = UnifiedViewMut {
+                ptr: self.ptr,
+                len: mid,
+                event: self.event,
+                stream: self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            let b = UnifiedViewMut {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                event: self.event,
+                stream: self.stream,
+                attach_mode: self.attach_mode,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+}
+
+impl<T> DeviceSlice<T> for UnifiedSlice<T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn stream(&self) -> &Arc<HipStream> {
+        &self.stream
+    }
+}
+
+impl<T> DevicePtr<T> for UnifiedSlice<T> {
+    fn device_ptr<'a>(&'a self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(&self.event));
+        (self.ptr, SyncOnDrop::Record(Some((&self.event, stream))))
+    }
+}
+
+impl<T> DevicePtrMut<T> for UnifiedSlice<T> {
+    fn device_ptr_mut<'a>(
+        &'a mut self,
+        stream: &'a HipStream,
+    ) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(&self.event));
+        (self.ptr, SyncOnDrop::Record(Some((&self.event, stream))))
+    }
+}
+
+impl<T> HostSlice<T> for UnifiedSlice<T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    unsafe fn stream_synced_slice<'a>(
+        &'a self,
+        stream: &'a HipStream,
+    ) -> (&'a [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(&self.event));
+        (
+            unsafe { std::slice::from_raw_parts(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((&self.event, stream))),
+        )
+    }
+
+    unsafe fn stream_synced_mut_slice<'a>(
+        &'a mut self,
+        stream: &'a HipStream,
+    ) -> (&'a mut [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(&self.event));
+        (
+            unsafe { std::slice::from_raw_parts_mut(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((&self.event, stream))),
+        )
+    }
+}
+
+unsafe impl<'a, 'b: 'a, T> PushKernelArg<&'b UnifiedSlice<T>> for LaunchArgs<'a> {
+    fn arg(&mut self, arg: &'b UnifiedSlice<T>) -> &mut Self {
+        self.stream
+            .ctx
+            .record_err(arg.check_device_access(self.stream));
+        self.waits.push(&arg.event);
+        self.records.push(&arg.event);
+        self.args.push((&arg.ptr) as *const _ as *mut _);
+        self
+    }
+}
+
+unsafe impl<'a, 'b: 'a, T> PushKernelArg<&'b mut UnifiedSlice<T>> for LaunchArgs<'a> {
+    fn arg(&mut self, arg: &'b mut UnifiedSlice<T>) -> &mut Self {
+        self.stream
+            .ctx
+            .record_err(arg.check_device_access(self.stream));
+        self.waits.push(&arg.event);
+        self.records.push(&arg.event);
+        self.args.push((&arg.ptr) as *const _ as *mut _);
+        self
+    }
+}
+
+impl<T> DeviceSlice<T> for UnifiedView<'_, T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn stream(&self) -> &Arc<HipStream> {
+        self.stream
+    }
+}
+
+impl<T> DeviceSlice<T> for UnifiedViewMut<'_, T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn stream(&self) -> &Arc<HipStream> {
+        self.stream
+    }
+}
+
+impl<T> DevicePtr<T> for UnifiedView<'_, T> {
+    fn device_ptr<'a>(&'a self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (self.ptr, SyncOnDrop::Record(Some((self.event, stream))))
+    }
+}
+
+impl<T> DevicePtr<T> for UnifiedViewMut<'_, T> {
+    fn device_ptr<'a>(&'a self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (self.ptr, SyncOnDrop::Record(Some((self.event, stream))))
+    }
+}
+
+impl<T> DevicePtrMut<T> for UnifiedViewMut<'_, T> {
+    fn device_ptr_mut<'a>(
+        &'a mut self,
+        stream: &'a HipStream,
+    ) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (self.ptr, SyncOnDrop::Record(Some((self.event, stream))))
+    }
+}
+
+impl<T> HostSlice<T> for UnifiedView<'_, T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    unsafe fn stream_synced_slice<'a>(
+        &'a self,
+        stream: &'a HipStream,
+    ) -> (&'a [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (
+            unsafe { std::slice::from_raw_parts(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((self.event, stream))),
+        )
+    }
+
+    unsafe fn stream_synced_mut_slice<'a>(
+        &'a mut self,
+        stream: &'a HipStream,
+    ) -> (&'a mut [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (
+            unsafe { std::slice::from_raw_parts_mut(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((self.event, stream))),
+        )
+    }
+}
+
+impl<T> HostSlice<T> for UnifiedViewMut<'_, T> {
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    unsafe fn stream_synced_slice<'a>(
+        &'a self,
+        stream: &'a HipStream,
+    ) -> (&'a [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (
+            unsafe { std::slice::from_raw_parts(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((self.event, stream))),
+        )
+    }
+
+    unsafe fn stream_synced_mut_slice<'a>(
+        &'a mut self,
+        stream: &'a HipStream,
+    ) -> (&'a mut [T], SyncOnDrop<'a>) {
+        stream.ctx.record_err(self.check_device_access(stream));
+        stream.ctx.record_err(stream.wait(self.event));
+        (
+            unsafe { std::slice::from_raw_parts_mut(self.ptr.cast(), self.len) },
+            SyncOnDrop::Record(Some((self.event, stream))),
+        )
+    }
+}
+
+unsafe impl<'a, 'b: 'a, 'c: 'b, T> PushKernelArg<&'b UnifiedView<'c, T>> for LaunchArgs<'a> {
+    fn arg(&mut self, arg: &'b UnifiedView<'c, T>) -> &mut Self {
+        self.stream
+            .ctx
+            .record_err(arg.check_device_access(self.stream));
+        self.waits.push(arg.event);
+        self.records.push(arg.event);
+        self.args.push((&arg.ptr) as *const _ as *mut _);
+        self
+    }
+}
+
+unsafe impl<'a, 'b: 'a, 'c: 'b, T> PushKernelArg<&'b UnifiedViewMut<'c, T>> for LaunchArgs<'a> {
+    fn arg(&mut self, arg: &'b UnifiedViewMut<'c, T>) -> &mut Self {
+        self.stream
+            .ctx
+            .record_err(arg.check_device_access(self.stream));
+        self.waits.push(arg.event);
+        self.records.push(arg.event);
+        self.args.push((&arg.ptr) as *const _ as *mut _);
+        self
+    }
+}
+
+unsafe impl<'a, 'b: 'a, 'c: 'b, T> PushKernelArg<&'b mut UnifiedViewMut<'c, T>> for LaunchArgs<'a> {
+    fn arg(&mut self, arg: &'b mut UnifiedViewMut<'c, T>) -> &mut Self {
+        self.stream
+            .ctx
+            .record_err(arg.check_device_access(self.stream));
+        self.waits.push(arg.event);
+        self.records.push(arg.event);
+        self.args.push((&arg.ptr) as *const _ as *mut _);
+        self
+    }
+}
+
+fn check_device_access(
+    attach_mode: u32,
+    owner: &HipContext,
+    stream: &HipStream,
+) -> Result<(), HipError> {
+    if attach_mode == sys::hipMemAttachHost && owner != stream.context().as_ref() {
+        let concurrent = result::device::get_attribute(
+            stream.ordinal() as i32,
+            sys::hipDeviceAttribute_t::hipDeviceAttributeConcurrentManagedAccess,
+        )?;
+        if concurrent == 0 {
+            return Err(HipError(sys::hipError_t::hipErrorNotSupported));
+        }
+    }
+    Ok(())
 }
 
 fn bounds_to_range<R: RangeBounds<usize>>(range: R, len: usize) -> Option<(usize, usize)> {

@@ -11,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{
         Arc, Mutex, Weak,
-        atomic::{AtomicU32, AtomicUsize, Ordering},
+        atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering},
     },
 };
 
@@ -24,6 +24,7 @@ pub struct HipContext {
     pub(crate) ordinal: usize,
     pub(crate) has_async_alloc: bool,
     pub(crate) num_streams: AtomicUsize,
+    pub(crate) event_tracking: AtomicBool,
     pub(crate) error_state: AtomicU32,
     default_stream: Mutex<Option<Weak<HipStream>>>,
     per_thread_stream: Mutex<Option<Weak<HipStream>>>,
@@ -59,10 +60,17 @@ impl HipContext {
             ordinal,
             has_async_alloc,
             num_streams: AtomicUsize::new(0),
+            event_tracking: AtomicBool::new(true),
             error_state: AtomicU32::new(0),
             default_stream: Mutex::new(None),
             per_thread_stream: Mutex::new(None),
         }))
+    }
+
+    /// The number of HIP devices available.
+    pub fn device_count() -> Result<i32, HipError> {
+        result::init()?;
+        result::device::get_count()
     }
 
     /// The device ordinal.
@@ -78,6 +86,72 @@ impl HipContext {
     /// The device name reported by the runtime.
     pub fn device_name(&self) -> Result<String, HipError> {
         result::device::get_name(self.ordinal as i32)
+    }
+
+    /// The device name reported by the runtime.
+    pub fn name(&self) -> Result<String, HipError> {
+        self.device_name()
+    }
+
+    /// The UUID of this device.
+    pub fn uuid(&self) -> Result<sys::hipUUID_t, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_uuid(self.ordinal as i32)
+    }
+
+    /// The total memory available on this device, in bytes.
+    pub fn total_mem(&self) -> Result<usize, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_total_mem(self.ordinal as i32)
+    }
+
+    /// The compute capability of this device as `(major, minor)`.
+    pub fn compute_capability(&self) -> Result<(i32, i32), HipError> {
+        Ok((
+            self.attribute(sys::hipDeviceAttribute_t::hipDeviceAttributeComputeCapabilityMajor)?,
+            self.attribute(sys::hipDeviceAttribute_t::hipDeviceAttributeComputeCapabilityMinor)?,
+        ))
+    }
+
+    /// Reads a device attribute.
+    pub fn attribute(&self, attribute: sys::hipDeviceAttribute_t) -> Result<i32, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_attribute(self.ordinal as i32, attribute)
+    }
+
+    /// Gets a device limit.
+    pub fn get_limit(&self, limit: sys::hipLimit_t) -> Result<usize, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_limit(limit)
+    }
+
+    /// Sets a device limit.
+    pub fn set_limit(&self, limit: sys::hipLimit_t, value: usize) -> Result<(), HipError> {
+        self.bind_to_thread()?;
+        result::device::set_limit(limit, value)
+    }
+
+    /// Gets the L1/shared-memory cache configuration preference.
+    pub fn get_cache_config(&self) -> Result<sys::hipFuncCache_t, HipError> {
+        self.bind_to_thread()?;
+        result::device::get_cache_config()
+    }
+
+    /// Sets the L1/shared-memory cache configuration preference.
+    pub fn set_cache_config(&self, config: sys::hipFuncCache_t) -> Result<(), HipError> {
+        self.bind_to_thread()?;
+        result::device::set_cache_config(config)
+    }
+
+    /// Sets device scheduling flags.
+    pub fn set_flags(&self, flags: u32) -> Result<(), HipError> {
+        self.bind_to_thread()?;
+        result::device::set_flags(flags)
+    }
+
+    /// Makes host synchronizations block the calling thread.
+    pub fn set_blocking_synchronize(&self) -> Result<(), HipError> {
+        self.set_flags(sys::hipDeviceScheduleBlockingSync)
     }
 
     /// The HIP runtime version of the installed runtime.
@@ -113,9 +187,33 @@ impl HipContext {
         self.num_streams.load(Ordering::Relaxed) > 0
     }
 
+    /// Whether event tracking is enabled for newly allocated slices.
+    pub fn is_event_tracking(&self) -> bool {
+        self.event_tracking.load(Ordering::Relaxed)
+    }
+
     /// Whether slices participate in cross-stream event tracking.
     pub fn is_managing_stream_synchronization(&self) -> bool {
-        self.is_in_multi_stream_mode()
+        self.is_in_multi_stream_mode() && self.is_event_tracking()
+    }
+
+    /// Enables event tracking for slices allocated after this call.
+    ///
+    /// # Safety
+    ///
+    /// Slices allocated while event tracking was disabled remain untracked.
+    pub unsafe fn enable_event_tracking(&self) {
+        self.event_tracking.store(true, Ordering::Relaxed);
+    }
+
+    /// Disables event tracking for slices allocated after this call.
+    ///
+    /// # Safety
+    ///
+    /// The caller must manually order cross-stream uses and frees of slices
+    /// allocated while event tracking is disabled.
+    pub unsafe fn disable_event_tracking(&self) {
+        self.event_tracking.store(false, Ordering::Relaxed);
     }
 
     /// Returns and clears any error deferred from a `Drop` implementation.
@@ -177,10 +275,10 @@ impl HipContext {
     /// Creates a stream with the given `hipStreamCreateWithFlags` flags.
     pub fn new_stream_with_flags(self: &Arc<Self>, flags: u32) -> Result<Arc<HipStream>, HipError> {
         self.bind_to_thread()?;
-        let stream = result::stream::create_with_flags(flags)?;
-        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 {
+        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 && self.is_event_tracking() {
             result::device::synchronize()?;
         }
+        let stream = result::stream::create_with_flags(flags)?;
         Ok(Arc::new(HipStream {
             stream,
             ctx: self.clone(),
@@ -195,10 +293,10 @@ impl HipContext {
         priority: i32,
     ) -> Result<Arc<HipStream>, HipError> {
         self.bind_to_thread()?;
-        let stream = result::stream::create_with_priority(flags, priority)?;
-        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 {
+        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 && self.is_event_tracking() {
             result::device::synchronize()?;
         }
+        let stream = result::stream::create_with_priority(flags, priority)?;
         Ok(Arc::new(HipStream {
             stream,
             ctx: self.clone(),
@@ -471,6 +569,73 @@ impl HipStream {
         Ok(event)
     }
 
+    /// Creates a new stream and makes it wait for work already queued on `self`.
+    pub fn fork(&self) -> Result<Arc<Self>, HipError> {
+        self.ctx.bind_to_thread()?;
+        self.ctx.num_streams.fetch_add(1, Ordering::Relaxed);
+        let stream = result::stream::create_with_flags(sys::hipStreamNonBlocking)?;
+        let stream = Arc::new(HipStream {
+            stream,
+            ctx: self.ctx.clone(),
+            owned: true,
+        });
+        stream.join(self)?;
+        Ok(stream)
+    }
+
+    /// Makes this stream wait for work already queued on `other`.
+    pub fn join(&self, other: &HipStream) -> Result<(), HipError> {
+        self.wait(&other.record_event(None)?)
+    }
+
+    /// Copies host data into a newly allocated device slice.
+    #[deprecated = "Use clone_htod"]
+    pub fn memcpy_stod<T: DeviceRepr, Src: HostSlice<T> + ?Sized>(
+        self: &Arc<Self>,
+        src: &Src,
+    ) -> Result<HipSlice<T>, HipError> {
+        self.clone_htod(src)
+    }
+
+    /// Copies a device slice into a new host vector.
+    #[deprecated = "Use clone_dtoh"]
+    pub fn memcpy_dtov<T: DeviceRepr, Src: DevicePtr<T>>(
+        self: &Arc<Self>,
+        src: &Src,
+    ) -> Result<Vec<T>, HipError> {
+        self.clone_dtoh(src)
+    }
+
+    /// Creates a [`HipSlice`] from an existing device pointer.
+    ///
+    /// # Safety
+    ///
+    /// `ptr` must point to an allocation of at least
+    /// `len * std::mem::size_of::<T>()` bytes that remains valid until the
+    /// returned slice is dropped or [`HipSlice::leak`] is called.
+    pub unsafe fn upgrade_device_ptr<T>(
+        self: &Arc<Self>,
+        ptr: *mut std::ffi::c_void,
+        len: usize,
+    ) -> HipSlice<T> {
+        let (read, write) = if self.ctx.is_event_tracking() {
+            (
+                Some(self.ctx.new_event(None).expect("event creation failed")),
+                Some(self.ctx.new_event(None).expect("event creation failed")),
+            )
+        } else {
+            (None, None)
+        };
+        HipSlice {
+            ptr,
+            len,
+            read,
+            write,
+            stream: self.clone(),
+            marker: PhantomData,
+        }
+    }
+
     /// Allocates `len` uninitialized elements of `T`.
     ///
     /// # Safety
@@ -489,7 +654,7 @@ impl HipStream {
         } else {
             unsafe { result::malloc(bytes) }?
         };
-        let (read, write) = if self.ctx.is_managing_stream_synchronization() {
+        let (read, write) = if self.ctx.is_event_tracking() {
             (
                 Some(self.ctx.new_event(None)?),
                 Some(self.ctx.new_event(None)?),
@@ -806,6 +971,139 @@ impl<T> HipSlice<T> {
             marker: PhantomData,
         })
     }
+
+    /// A read-only view of `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> HipView<'_, T> {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// A mutable view of `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> HipViewMut<'_, T> {
+        self.try_slice_mut(range).expect("range out of bounds")
+    }
+
+    /// Reinterprets the memory as `len` elements of `S`.
+    ///
+    /// # Safety
+    ///
+    /// The memory must contain a valid `S` representation.
+    pub unsafe fn transmute<S>(&self, len: usize) -> Option<HipView<'_, S>> {
+        unsafe { self.as_view().transmute(len) }
+    }
+
+    /// Reinterprets the memory as `len` mutable elements of `S`.
+    ///
+    /// # Safety
+    ///
+    /// The memory must contain a valid `S` representation.
+    pub unsafe fn transmute_mut<S>(&mut self, len: usize) -> Option<HipViewMut<'_, S>> {
+        (len * std::mem::size_of::<S>() <= self.num_bytes()).then_some(HipViewMut {
+            ptr: self.ptr,
+            len,
+            read: &self.read,
+            write: &self.write,
+            stream: &self.stream,
+            marker: PhantomData,
+        })
+    }
+
+    /// Splits the slice into two read-only views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at(&self, mid: usize) -> (HipView<'_, T>, HipView<'_, T>) {
+        self.try_split_at(mid).expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`HipSlice::split_at`].
+    pub fn try_split_at(&self, mid: usize) -> Option<(HipView<'_, T>, HipView<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = HipView {
+                ptr: self.ptr,
+                len: mid,
+                read: &self.read,
+                write: &self.write,
+                stream: &self.stream,
+                marker: PhantomData,
+            };
+            let b = HipView {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                read: &self.read,
+                write: &self.write,
+                stream: &self.stream,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+
+    /// Splits the slice into two non-overlapping mutable views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at_mut(&mut self, mid: usize) -> (HipViewMut<'_, T>, HipViewMut<'_, T>) {
+        self.try_split_at_mut(mid)
+            .expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`HipSlice::split_at_mut`].
+    pub fn try_split_at_mut(
+        &mut self,
+        mid: usize,
+    ) -> Option<(HipViewMut<'_, T>, HipViewMut<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = HipViewMut {
+                ptr: self.ptr,
+                len: mid,
+                read: &self.read,
+                write: &self.write,
+                stream: &self.stream,
+                marker: PhantomData,
+            };
+            let b = HipViewMut {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                read: &self.read,
+                write: &self.write,
+                stream: &self.stream,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+
+    /// Releases ownership of the device allocation and returns its pointer.
+    ///
+    /// The caller must free the allocation.
+    pub fn leak(self) -> *mut std::ffi::c_void {
+        let mut this = std::mem::ManuallyDrop::new(self);
+        let ptr = this.ptr;
+        if this.stream.ctx.is_managing_stream_synchronization() {
+            if let Some(read) = this.read.as_ref() {
+                this.stream.ctx.record_err(this.stream.wait(read));
+            }
+            if let Some(write) = this.write.as_ref() {
+                this.stream.ctx.record_err(this.stream.wait(write));
+            }
+        }
+        unsafe {
+            std::ptr::drop_in_place(&mut this.read);
+            std::ptr::drop_in_place(&mut this.write);
+            std::ptr::drop_in_place(&mut this.stream);
+        }
+        ptr
+    }
 }
 
 impl<T: DeviceRepr> HipSlice<T> {
@@ -818,6 +1116,14 @@ impl<T: DeviceRepr> HipSlice<T> {
 impl<T: DeviceRepr> Clone for HipSlice<T> {
     fn clone(&self) -> Self {
         self.try_clone().expect("device-to-device clone failed")
+    }
+}
+
+impl<T: Clone + Default + DeviceRepr> TryFrom<HipSlice<T>> for Vec<T> {
+    type Error = HipError;
+
+    fn try_from(value: HipSlice<T>) -> Result<Self, Self::Error> {
+        value.stream.clone_dtoh(&value)
     }
 }
 
@@ -844,7 +1150,7 @@ impl<'a, T> HipView<'a, T> {
     }
 
     /// A sub-view into `range`.
-    pub fn try_slice<R: RangeBounds<usize>>(&self, range: R) -> Option<HipView<'_, T>> {
+    pub fn try_slice<R: RangeBounds<usize>>(&self, range: R) -> Option<HipView<'a, T>> {
         let (start, end) = bounds_to_range(range, self.len)?;
         Some(HipView {
             ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
@@ -854,6 +1160,96 @@ impl<'a, T> HipView<'a, T> {
             stream: self.stream,
             marker: PhantomData,
         })
+    }
+
+    /// A sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> Self {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// Reinterprets the view as `len` elements of `S`.
+    ///
+    /// # Safety
+    ///
+    /// The memory must contain a valid `S` representation.
+    pub unsafe fn transmute<S>(&self, len: usize) -> Option<HipView<'a, S>> {
+        (len * std::mem::size_of::<S>() <= self.len * std::mem::size_of::<T>()).then_some(HipView {
+            ptr: self.ptr,
+            len,
+            read: self.read,
+            write: self.write,
+            stream: self.stream,
+            marker: PhantomData,
+        })
+    }
+
+    /// Splits the view into two read-only views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at(&self, mid: usize) -> (Self, Self) {
+        self.try_split_at(mid).expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`HipView::split_at`].
+    pub fn try_split_at(&self, mid: usize) -> Option<(Self, Self)> {
+        (mid <= self.len).then(|| {
+            let a = HipView {
+                ptr: self.ptr,
+                len: mid,
+                read: self.read,
+                write: self.write,
+                stream: self.stream,
+                marker: PhantomData,
+            };
+            let b = HipView {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                read: self.read,
+                write: self.write,
+                stream: self.stream,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+
+    /// Iterates over exact chunks of `chunk_size` elements.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `chunk_size` does not divide [`HipView::len`].
+    pub fn chunks_exact(&self, chunk_size: usize) -> impl Iterator<Item = HipView<'a, T>> + '_ {
+        assert!(chunk_size > 0 && self.len % chunk_size == 0);
+        let num_chunks = self.len / chunk_size;
+        (0..num_chunks).map(move |index| HipView {
+            ptr: unsafe {
+                self.ptr
+                    .cast::<u8>()
+                    .add(index * chunk_size * std::mem::size_of::<T>())
+            }
+            .cast(),
+            len: chunk_size,
+            read: self.read,
+            write: self.write,
+            stream: self.stream,
+            marker: PhantomData,
+        })
+    }
+
+    /// Consumes the view and returns its pointer with a synchronization guard.
+    pub fn view_ptr(self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        if self.stream.context().is_managing_stream_synchronization()
+            && let Some(write) = self.write.as_ref()
+        {
+            stream.ctx.record_err(stream.wait(write));
+        }
+        (self.ptr, SyncOnDrop::record_event(self.read, stream))
     }
 }
 
@@ -903,6 +1299,37 @@ impl<'a, T> HipViewMut<'a, T> {
         }
     }
 
+    /// A read-only sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice<R: RangeBounds<usize>>(&self, range: R) -> HipView<'_, T> {
+        self.try_slice(range).expect("range out of bounds")
+    }
+
+    /// A read-only sub-view into `range`.
+    pub fn try_slice<R: RangeBounds<usize>>(&self, range: R) -> Option<HipView<'_, T>> {
+        let (start, end) = bounds_to_range(range, self.len)?;
+        Some(HipView {
+            ptr: unsafe { self.ptr.cast::<u8>().add(start * std::mem::size_of::<T>()) }.cast(),
+            len: end - start,
+            read: self.read,
+            write: self.write,
+            stream: self.stream,
+            marker: PhantomData,
+        })
+    }
+
+    /// A mutable sub-view into `range`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `range` is out of bounds.
+    pub fn slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> HipViewMut<'_, T> {
+        self.try_slice_mut(range).expect("range out of bounds")
+    }
+
     /// A mutable sub-view into `range`.
     pub fn try_slice_mut<R: RangeBounds<usize>>(&mut self, range: R) -> Option<HipViewMut<'_, T>> {
         let (start, end) = bounds_to_range(range, self.len)?;
@@ -914,6 +1341,115 @@ impl<'a, T> HipViewMut<'a, T> {
             stream: self.stream,
             marker: PhantomData,
         })
+    }
+
+    /// Reinterprets the view as `len` elements of `S`.
+    ///
+    /// # Safety
+    ///
+    /// The memory must contain a valid `S` representation.
+    pub unsafe fn transmute<S>(&self, len: usize) -> Option<HipView<'_, S>> {
+        unsafe { self.as_view().transmute(len) }
+    }
+
+    /// Reinterprets the view as `len` mutable elements of `S`.
+    ///
+    /// # Safety
+    ///
+    /// The memory must contain a valid `S` representation.
+    pub unsafe fn transmute_mut<S>(&mut self, len: usize) -> Option<HipViewMut<'_, S>> {
+        (len * std::mem::size_of::<S>() <= self.len * std::mem::size_of::<T>()).then_some(
+            HipViewMut {
+                ptr: self.ptr,
+                len,
+                read: self.read,
+                write: self.write,
+                stream: self.stream,
+                marker: PhantomData,
+            },
+        )
+    }
+
+    /// Splits the view into two non-overlapping mutable views.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `mid > self.len`.
+    pub fn split_at_mut(&mut self, mid: usize) -> (HipViewMut<'_, T>, HipViewMut<'_, T>) {
+        self.try_split_at_mut(mid)
+            .expect("split index out of bounds")
+    }
+
+    /// Fallible version of [`HipViewMut::split_at_mut`].
+    pub fn try_split_at_mut(
+        &mut self,
+        mid: usize,
+    ) -> Option<(HipViewMut<'_, T>, HipViewMut<'_, T>)> {
+        (mid <= self.len).then(|| {
+            let a = HipViewMut {
+                ptr: self.ptr,
+                len: mid,
+                read: self.read,
+                write: self.write,
+                stream: self.stream,
+                marker: PhantomData,
+            };
+            let b = HipViewMut {
+                ptr: unsafe { self.ptr.cast::<u8>().add(mid * std::mem::size_of::<T>()) }.cast(),
+                len: self.len - mid,
+                read: self.read,
+                write: self.write,
+                stream: self.stream,
+                marker: PhantomData,
+            };
+            (a, b)
+        })
+    }
+
+    /// Iterates over exact mutable chunks of `chunk_size` elements.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `chunk_size` does not divide [`HipViewMut::len`].
+    pub fn chunks_exact_mut(self, chunk_size: usize) -> impl Iterator<Item = HipViewMut<'a, T>> {
+        assert!(chunk_size > 0 && self.len % chunk_size == 0);
+        let num_chunks = self.len / chunk_size;
+        (0..num_chunks).map(move |index| HipViewMut {
+            ptr: unsafe {
+                self.ptr
+                    .cast::<u8>()
+                    .add(index * chunk_size * std::mem::size_of::<T>())
+            }
+            .cast(),
+            len: chunk_size,
+            read: self.read,
+            write: self.write,
+            stream: self.stream,
+            marker: PhantomData,
+        })
+    }
+
+    /// Consumes the view and returns its pointer with a synchronization guard.
+    pub fn view_ptr(self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        if self.stream.context().is_managing_stream_synchronization()
+            && let Some(write) = self.write.as_ref()
+        {
+            stream.ctx.record_err(stream.wait(write));
+        }
+        (self.ptr, SyncOnDrop::record_event(self.read, stream))
+    }
+
+    /// Consumes the view and returns its mutable pointer with a synchronization guard.
+    pub fn view_ptr_mut(self, stream: &'a HipStream) -> (*mut std::ffi::c_void, SyncOnDrop<'a>) {
+        if self.stream.context().is_managing_stream_synchronization() {
+            if let Some(read) = self.read.as_ref() {
+                stream.ctx.record_err(stream.wait(read));
+            }
+            if let Some(write) = self.write.as_ref() {
+                stream.ctx.record_err(stream.wait(write));
+            }
+        }
+        (self.ptr, SyncOnDrop::record_event(self.write, stream))
     }
 }
 
@@ -1401,6 +1937,56 @@ impl HipModule {
             }
         }
     }
+
+    /// Gets a global or constant symbol from the module as a byte view.
+    ///
+    /// The returned view is tied to `stream` and can be transmuted to the
+    /// symbol's type. Returns `hipErrorNotSupported` for libraries under the
+    /// `rocm-07200` ABI, which has no `hipLibraryGetGlobal`.
+    pub fn get_global<'a>(
+        self: &'a Arc<Self>,
+        name: &str,
+        stream: &'a Arc<HipStream>,
+    ) -> Result<HipViewMut<'a, u8>, HipError> {
+        if stream.context() != &self.ctx {
+            return Err(HipError(sys::hipError_t::hipErrorInvalidHandle));
+        }
+        self.ctx.bind_to_thread()?;
+        #[cfg(feature = "rocm-07200")]
+        {
+            let _ = name;
+            return Err(HipError(sys::hipError_t::hipErrorNotSupported));
+        }
+        #[cfg(not(feature = "rocm-07200"))]
+        {
+            let (ptr, bytes) = match &self.kind {
+                #[cfg(not(any(
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                )))]
+                ModuleKind::Module(module) => unsafe { result::module::get_global(*module, name)? },
+                #[cfg(any(
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                ))]
+                ModuleKind::Library(library) => unsafe {
+                    result::library::get_global(*library, name)?
+                },
+            };
+            Ok(HipViewMut {
+                ptr,
+                len: bytes,
+                read: &None,
+                write: &None,
+                stream,
+                marker: PhantomData,
+            })
+        }
+    }
 }
 
 /// A kernel loaded from a module.
@@ -1466,6 +2052,80 @@ impl HipFunction {
     pub fn get_attributes(&self) -> Result<sys::hipFuncAttributes, HipError> {
         self.ctx.bind_to_thread()?;
         unsafe { result::function::get_attributes(self.function) }
+    }
+
+    /// Number of registers used by each thread.
+    pub fn num_regs(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_NUM_REGS)
+    }
+
+    /// Statically allocated shared memory in bytes.
+    pub fn shared_size_bytes(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES)
+    }
+
+    /// Constant memory used by the function in bytes.
+    pub fn const_size_bytes(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_CONST_SIZE_BYTES)
+    }
+
+    /// Local memory used by each thread in bytes.
+    pub fn local_size_bytes(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES)
+    }
+
+    /// Maximum threads per block for this function.
+    pub fn max_threads_per_block(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK)
+    }
+
+    /// PTX virtual architecture version.
+    pub fn ptx_version(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_PTX_VERSION)
+    }
+
+    /// Binary architecture version.
+    pub fn binary_version(&self) -> Result<i32, HipError> {
+        self.get_attribute(sys::hipFunction_attribute::HIP_FUNC_ATTRIBUTE_BINARY_VERSION)
+    }
+
+    /// Maximum active blocks per multiprocessor.
+    pub fn occupancy_max_active_blocks_per_multiprocessor(
+        &self,
+        block_size: u32,
+        dynamic_smem_size: usize,
+        flags: Option<u32>,
+    ) -> Result<u32, HipError> {
+        self.ctx.bind_to_thread()?;
+        unsafe {
+            result::function::occupancy_max_active_blocks_per_multiprocessor(
+                self.function,
+                block_size,
+                dynamic_smem_size,
+                flags,
+            )
+        }
+    }
+
+    /// Minimum grid size and recommended block size for the function.
+    pub fn occupancy_max_potential_block_size(
+        &self,
+        dynamic_smem_size: usize,
+        block_size_limit: u32,
+    ) -> Result<(u32, u32), HipError> {
+        self.ctx.bind_to_thread()?;
+        unsafe {
+            result::function::occupancy_max_potential_block_size(
+                self.function,
+                dynamic_smem_size,
+                block_size_limit,
+            )
+        }
+    }
+
+    /// Alias for [`HipFunction::set_cache_config`].
+    pub fn set_function_cache_config(&self, config: sys::hipFuncCache_t) -> Result<(), HipError> {
+        self.set_cache_config(config)
     }
 
     /// Set the preferred cache configuration.

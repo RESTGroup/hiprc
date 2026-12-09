@@ -158,6 +158,42 @@ pub mod device {
         Ok(value)
     }
 
+    pub fn get_uuid(device: i32) -> HipResult<sys::hipUUID_t> {
+        let mut uuid = unsafe { std::mem::zeroed() };
+        unsafe { sys::hipDeviceGetUuid(&mut uuid, device) }.result()?;
+        Ok(uuid)
+    }
+
+    pub fn get_total_mem(device: i32) -> HipResult<usize> {
+        let mut bytes = 0;
+        unsafe { sys::hipDeviceTotalMem(&mut bytes, device) }.result()?;
+        Ok(bytes)
+    }
+
+    pub fn get_limit(limit: sys::hipLimit_t) -> HipResult<usize> {
+        let mut value = 0;
+        unsafe { sys::hipDeviceGetLimit(&mut value, limit) }.result()?;
+        Ok(value)
+    }
+
+    pub fn set_limit(limit: sys::hipLimit_t, value: usize) -> HipResult<()> {
+        unsafe { sys::hipDeviceSetLimit(limit, value).result() }
+    }
+
+    pub fn get_cache_config() -> HipResult<sys::hipFuncCache_t> {
+        let mut config = sys::hipFuncCache_t::hipFuncCachePreferNone;
+        unsafe { sys::hipDeviceGetCacheConfig(&mut config) }.result()?;
+        Ok(config)
+    }
+
+    pub fn set_cache_config(config: sys::hipFuncCache_t) -> HipResult<()> {
+        unsafe { sys::hipDeviceSetCacheConfig(config).result() }
+    }
+
+    pub fn set_flags(flags: u32) -> HipResult<()> {
+        unsafe { sys::hipSetDeviceFlags(flags).result() }
+    }
+
     pub fn get_properties(device: i32) -> HipResult<sys::hipDeviceProp_tR0600> {
         let mut props = unsafe { std::mem::zeroed() };
         unsafe { sys::hipGetDevicePropertiesR0600(&mut props, device) }.result()?;
@@ -582,6 +618,56 @@ pub mod function {
     ) -> HipResult<()> {
         unsafe { sys::hipFuncSetSharedMemConfig(function as *const _, config).result() }
     }
+
+    pub unsafe fn occupancy_max_active_blocks_per_multiprocessor(
+        function: sys::hipFunction_t,
+        block_size: u32,
+        dynamic_smem_size: usize,
+        flags: Option<u32>,
+    ) -> HipResult<u32> {
+        let mut blocks = 0;
+        match flags {
+            Some(flags) => unsafe {
+                sys::hipModuleOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
+                    &mut blocks,
+                    function,
+                    block_size as std::ffi::c_int,
+                    dynamic_smem_size,
+                    flags,
+                )
+            },
+            None => unsafe {
+                sys::hipModuleOccupancyMaxActiveBlocksPerMultiprocessor(
+                    &mut blocks,
+                    function,
+                    block_size as std::ffi::c_int,
+                    dynamic_smem_size,
+                )
+            },
+        }
+        .result()?;
+        Ok(blocks as u32)
+    }
+
+    pub unsafe fn occupancy_max_potential_block_size(
+        function: sys::hipFunction_t,
+        dynamic_smem_size: usize,
+        block_size_limit: u32,
+    ) -> HipResult<(u32, u32)> {
+        let mut min_grid_size = 0;
+        let mut block_size = 0;
+        unsafe {
+            sys::hipModuleOccupancyMaxPotentialBlockSize(
+                &mut min_grid_size,
+                &mut block_size,
+                function,
+                dynamic_smem_size,
+                block_size_limit as std::ffi::c_int,
+            )
+        }
+        .result()?;
+        Ok((min_grid_size as u32, block_size as u32))
+    }
 }
 
 /// Launches a kernel from a `hipModule*` function handle.
@@ -606,6 +692,23 @@ pub unsafe fn launch_kernel(
             stream,
             args,
             std::ptr::null_mut(),
+        )
+    }
+    .result()
+}
+
+/// Launches a cooperative kernel from a `hipModule*` function handle.
+pub unsafe fn launch_cooperative_kernel(
+    function: sys::hipFunction_t,
+    grid: (u32, u32, u32),
+    block: (u32, u32, u32),
+    shared_mem: u32,
+    stream: sys::hipStream_t,
+    args: *mut *mut std::ffi::c_void,
+) -> HipResult<()> {
+    unsafe {
+        sys::hipModuleLaunchCooperativeKernel(
+            function, grid.0, grid.1, grid.2, block.0, block.1, block.2, shared_mem, stream, args,
         )
     }
     .result()
@@ -686,6 +789,25 @@ pub mod library {
         let mut kernel = std::ptr::null_mut();
         unsafe { sys::hipLibraryGetKernel(&mut kernel, library, name.as_ptr()) }.result()?;
         Ok(kernel)
+    }
+
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    ))]
+    pub unsafe fn get_global(
+        library: sys::hipLibrary_t,
+        name: &str,
+    ) -> HipResult<(*mut std::ffi::c_void, usize)> {
+        let name =
+            CString::new(name).map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+        let mut ptr = std::ptr::null_mut();
+        let mut bytes = 0;
+        unsafe { sys::hipLibraryGetGlobal(&mut ptr, &mut bytes, library, name.as_ptr()) }
+            .result()?;
+        Ok((ptr, bytes))
     }
 
     pub unsafe fn get_kernel_count(library: sys::hipLibrary_t) -> HipResult<u32> {

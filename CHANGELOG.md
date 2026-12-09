@@ -11,6 +11,11 @@ Initial v0.1 development; the crate is not published yet.
 
 - HIP runtime safe wrappers (`hip`): contexts, streams, events, slices and
   views, modules and functions, graphs, and unified memory.
+- `hip` safe-wrapper parity with cudarc for portable APIs: slice/view
+  splitting, transmute and leak helpers, stream fork/join, cooperative
+  launches, module globals, device limits/cache/UUID queries, event-tracking
+  toggles, occupancy queries, unified-memory device/host trait
+  implementations, and profiler control.
 - hipRTC compilation with automatic device architecture selection (`hiprtc`).
 - Safe wrappers for hipBLAS (`hipblas`), hipBLASLt (`hipblaslt`), and
   hipRAND (`hiprand`).
