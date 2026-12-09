@@ -194,9 +194,9 @@ impl LaunchArgs<'_> {
             .transpose()?;
 
         if cooperative {
-            dispatch_launch_cooperative(self.func, self.stream, cfg, self.args.as_mut_ptr())?;
+            dispatch_launch_cooperative(self.func, self.stream, cfg, &mut self.args)?;
         } else {
-            dispatch_launch(self.func, self.stream, cfg, self.args.as_mut_ptr())?;
+            dispatch_launch(self.func, self.stream, cfg, &mut self.args)?;
         }
 
         let end_event = self
@@ -214,7 +214,7 @@ fn dispatch_launch_cooperative(
     func: &HipFunction,
     stream: &HipStream,
     cfg: LaunchConfig,
-    args: *mut *mut std::ffi::c_void,
+    args: &mut [*mut std::ffi::c_void],
 ) -> Result<(), HipError> {
     unsafe {
         result::launch_cooperative_kernel(
@@ -232,7 +232,7 @@ fn dispatch_launch(
     func: &HipFunction,
     stream: &HipStream,
     cfg: LaunchConfig,
-    args: *mut *mut std::ffi::c_void,
+    args: &mut [*mut std::ffi::c_void],
 ) -> Result<(), HipError> {
     #[cfg(any(
         feature = "rocm-07200",

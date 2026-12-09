@@ -677,7 +677,7 @@ pub unsafe fn launch_kernel(
     block: (u32, u32, u32),
     shared_mem: u32,
     stream: sys::hipStream_t,
-    args: *mut *mut std::ffi::c_void,
+    args: &mut [*mut std::ffi::c_void],
 ) -> HipResult<()> {
     unsafe {
         sys::hipModuleLaunchKernel(
@@ -690,7 +690,7 @@ pub unsafe fn launch_kernel(
             block.2,
             shared_mem,
             stream,
-            args,
+            args.as_mut_ptr(),
             std::ptr::null_mut(),
         )
     }
@@ -704,11 +704,20 @@ pub unsafe fn launch_cooperative_kernel(
     block: (u32, u32, u32),
     shared_mem: u32,
     stream: sys::hipStream_t,
-    args: *mut *mut std::ffi::c_void,
+    args: &mut [*mut std::ffi::c_void],
 ) -> HipResult<()> {
     unsafe {
         sys::hipModuleLaunchCooperativeKernel(
-            function, grid.0, grid.1, grid.2, block.0, block.1, block.2, shared_mem, stream, args,
+            function,
+            grid.0,
+            grid.1,
+            grid.2,
+            block.0,
+            block.1,
+            block.2,
+            shared_mem,
+            stream,
+            args.as_mut_ptr(),
         )
     }
     .result()
@@ -726,9 +735,9 @@ pub unsafe fn launch_cooperative_kernel(
 pub unsafe fn launch_kernel_ex(
     config: &sys::hipLaunchConfig_t,
     function: *const std::ffi::c_void,
-    args: *mut *mut std::ffi::c_void,
+    args: &mut [*mut std::ffi::c_void],
 ) -> HipResult<()> {
-    unsafe { sys::hipLaunchKernelExC(config, function, args) }.result()
+    unsafe { sys::hipLaunchKernelExC(config, function, args.as_mut_ptr()) }.result()
 }
 
 /// Code-object library management (`hipLibrary*`).
