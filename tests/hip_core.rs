@@ -56,6 +56,13 @@ fn pinned_memory_and_views() {
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let mut pinned = unsafe { ctx.alloc_pinned::<f32>(8) }.expect("pinned");
+    assert_eq!(pinned.event().context().ordinal(), 0);
+    assert_eq!(pinned.byte_len(), 32);
+    assert_eq!(pinned.uninit_bytes().len(), 32);
+    assert_eq!(pinned.uninit_bytes_mut().len(), 32);
+    pinned.record(&stream).expect("record pinned event");
+    pinned.wait(&stream).expect("wait pinned event");
+    pinned.synchronize().expect("sync pinned event");
     unsafe {
         std::ptr::copy_nonoverlapping(
             [3.0f32; 8].as_ptr(),
@@ -63,6 +70,10 @@ fn pinned_memory_and_views() {
             8,
         )
     };
+    assert_eq!(
+        pinned.raw_ptr(),
+        pinned.as_mut_ptr().expect("pinned pointer")
+    );
     let mut device = stream.clone_htod(&pinned).expect("htod");
     let back = stream.clone_dtoh(&device).expect("dtoh");
     assert_eq!(back, [3.0f32; 8]);
@@ -72,6 +83,18 @@ fn pinned_memory_and_views() {
     stream.memcpy_htod(&zeros, &mut tail).expect("copy to view");
     let result = stream.clone_dtoh(&device).expect("dtoh");
     assert_eq!(result, [3.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 0.0]);
+
+    #[repr(C)]
+    #[allow(dead_code)]
+    struct HostOnly {
+        value: u32,
+    }
+    let host_only = unsafe { ctx.alloc_pinned::<HostOnly>(2) }.expect("host-only pinned");
+    assert_eq!(host_only.uninit_bytes().len(), 8);
+
+    let empty = unsafe { ctx.alloc_pinned::<f32>(0) }.expect("empty pinned");
+    assert!(empty.is_empty());
+    assert!(empty.uninit_bytes().is_empty());
 
     assert!(ctx.runtime_version().expect("runtime version") > 0);
     ctx.check_err().expect("deferred errors");

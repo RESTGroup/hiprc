@@ -337,7 +337,7 @@ impl HipContext {
     /// # Safety
     ///
     /// The returned memory is uninitialized.
-    pub unsafe fn alloc_pinned<T: DeviceRepr>(
+    pub unsafe fn alloc_pinned<T>(
         self: &Arc<Self>,
         len: usize,
     ) -> Result<PinnedHostSlice<T>, HipError> {
@@ -346,10 +346,13 @@ impl HipContext {
 
     /// Allocates page-locked host memory with explicit `hipHostMalloc` flags.
     ///
+    /// Unlike device allocations, the element type does not need a device-side
+    /// representation.
+    ///
     /// # Safety
     ///
     /// The returned memory is uninitialized.
-    pub unsafe fn alloc_pinned_with_flags<T: DeviceRepr>(
+    pub unsafe fn alloc_pinned_with_flags<T>(
         self: &Arc<Self>,
         len: usize,
         flags: u32,
@@ -359,7 +362,11 @@ impl HipContext {
             .checked_mul(std::mem::size_of::<T>())
             .ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
         let event = self.new_event(Some(sys::hipEventBlockingSync))?;
-        let ptr = unsafe { result::malloc_host(bytes, flags) }? as *mut T;
+        let ptr = if bytes == 0 {
+            std::ptr::NonNull::<T>::dangling().as_ptr()
+        } else {
+            unsafe { result::malloc_host(bytes, flags) }? as *mut T
+        };
         Ok(PinnedHostSlice { ptr, len, event })
     }
 
@@ -1720,7 +1727,9 @@ impl<T> Drop for PinnedHostSlice<T> {
     fn drop(&mut self) {
         let ctx = &self.event.ctx;
         ctx.record_err(self.event.synchronize());
-        ctx.record_err(unsafe { result::free_host(self.ptr.cast()) });
+        if self.num_bytes() > 0 {
+            ctx.record_err(unsafe { result::free_host(self.ptr.cast()) });
+        }
     }
 }
 
@@ -1740,9 +1749,68 @@ impl<T> PinnedHostSlice<T> {
         self.len * std::mem::size_of::<T>()
     }
 
+    /// Number of bytes.
+    pub fn byte_len(&self) -> usize {
+        self.num_bytes()
+    }
+
     /// Whether the slice is empty.
     pub fn is_empty(&self) -> bool {
         self.len == 0
+    }
+
+    /// The event ordering asynchronous copies against host accesses.
+    pub fn event(&self) -> &HipEvent {
+        &self.event
+    }
+
+    /// Makes `stream` wait for work previously recorded on this buffer.
+    pub fn wait(&self, stream: &HipStream) -> Result<(), HipError> {
+        stream.wait(&self.event)
+    }
+
+    /// Records this buffer's event on `stream`.
+    pub fn record(&self, stream: &HipStream) -> Result<(), HipError> {
+        self.event.record(stream)
+    }
+
+    /// Blocks until work recorded on this buffer has completed.
+    pub fn synchronize(&self) -> Result<(), HipError> {
+        self.event.synchronize()
+    }
+
+    /// The base host pointer, without synchronizing the event.
+    ///
+    /// An empty allocation returns a dangling, aligned address. Do not
+    /// dereference the pointer while an asynchronous copy may be in flight,
+    /// and initialize every element before reading it as `T`.
+    pub fn raw_ptr(&self) -> *mut T {
+        self.ptr
+    }
+
+    /// The storage as uninitialized bytes.
+    ///
+    /// No reference to initialized data is formed, so this is valid for a
+    /// fresh allocation. Does not synchronize; call [`Self::wait`] before a
+    /// host access that follows an asynchronous copy.
+    pub fn uninit_bytes(&self) -> &[std::mem::MaybeUninit<u8>] {
+        let len = self.num_bytes();
+        if len == 0 {
+            return &[];
+        }
+        unsafe { std::slice::from_raw_parts(self.ptr.cast::<std::mem::MaybeUninit<u8>>(), len) }
+    }
+
+    /// The storage as mutable uninitialized bytes.
+    ///
+    /// Does not synchronize; call [`Self::wait`] before a host access that
+    /// follows an asynchronous copy.
+    pub fn uninit_bytes_mut(&mut self) -> &mut [std::mem::MaybeUninit<u8>] {
+        let len = self.num_bytes();
+        if len == 0 {
+            return &mut [];
+        }
+        unsafe { std::slice::from_raw_parts_mut(self.ptr.cast::<std::mem::MaybeUninit<u8>>(), len) }
     }
 }
 
