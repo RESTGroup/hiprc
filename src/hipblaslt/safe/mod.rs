@@ -247,7 +247,12 @@ impl MatmulDesc {
             }
 
             if let Some(stride_bias) = stride_bias {
-                #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+                #[cfg(any(
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                ))]
                 unsafe {
                     result::set_matmul_desc_attribute(
                         self.handle,
@@ -256,7 +261,12 @@ impl MatmulDesc {
                         size_of::<i64>(),
                     )?;
                 }
-                #[cfg(not(any(feature = "rocm-07140", feature = "rocm-10000")))]
+                #[cfg(not(any(
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                )))]
                 {
                     let _ = stride_bias;
                     return Err(HipblasLtError(

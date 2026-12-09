@@ -43,6 +43,11 @@ pub const ABI_NODES: &[AbiNode] = &[
         rocm: (10, 1),
         max_hip_node: (10, 1),
     },
+    AbiNode {
+        feature: "rocm-10200",
+        rocm: (10, 2),
+        max_hip_node: (7, 18),
+    },
 ];
 
 /// Returns the ABI node for a ROCm release version.
@@ -77,6 +82,7 @@ const FEATURES_FROM: &[&[&str]] = &[
         "rocm-07140",
         "rocm-10000",
         "rocm-10100",
+        "rocm-10200",
     ],
     &[
         "rocm-07000",
@@ -84,11 +90,24 @@ const FEATURES_FROM: &[&[&str]] = &[
         "rocm-07140",
         "rocm-10000",
         "rocm-10100",
+        "rocm-10200",
     ],
-    &["rocm-07200", "rocm-07140", "rocm-10000", "rocm-10100"],
-    &["rocm-07140", "rocm-10000", "rocm-10100"],
-    &["rocm-10000", "rocm-10100"],
-    &["rocm-10100"],
+    &[
+        "rocm-07200",
+        "rocm-07140",
+        "rocm-10000",
+        "rocm-10100",
+        "rocm-10200",
+    ],
+    &[
+        "rocm-07140",
+        "rocm-10000",
+        "rocm-10100",
+        "rocm-10200",
+    ],
+    &["rocm-10000", "rocm-10100", "rocm-10200"],
+    &["rocm-10100", "rocm-10200"],
+    &["rocm-10200"],
 ];
 
 /// Returns the features that expose a symbol introduced at `feature`:

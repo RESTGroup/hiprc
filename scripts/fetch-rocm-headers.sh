@@ -15,8 +15,8 @@
 # By default releases are assembled from the official ROCm/Radeon package
 # repositories: the `-dev` component packages are downloaded and their include
 # trees extracted, no root access or installed ROCm is needed. Release names
-# are the ROCm versions (`6.4.4`, `7.0.2`, `7.2.4`, `7.14`, `10.0`, `10.1`);
-# Radeon package channels are discovered automatically. `--source git` sparse-clones
+# are the ROCm versions (`6.4.4`, `7.0.2`, `7.2.4`, `7.14`, `10.0`, `10.1`,
+# `10.2`); Radeon package channels are discovered automatically. `--source git` sparse-clones
 # upstream release tags instead. `--from-install` copies an installed tree.
 #
 # Environment:
@@ -452,10 +452,10 @@ if [ -n "$from_install" ]; then
 else
     if [ ${#releases[@]} -eq 0 ]; then
         # One snapshot per ABI node, using the newest release in each node's
-        # interval. Do not advance the newest past 10.1 without adding a new
+        # interval. Do not advance the newest past 10.2 without adding a new
         # rocm-* feature in releases.rs. ROCm 7.13 is skipped because its
         # channel ships core headers only.
-        releases=(6.4.4 7.0.2 7.2.4 7.14 10.0 10.1)
+        releases=(6.4.4 7.0.2 7.2.4 7.14 10.0 10.1 10.2)
     fi
     for release in "${releases[@]}"; do
         if [ "$source_kind" = git ]; then

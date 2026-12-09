@@ -19,6 +19,11 @@
 //! | `rocm-07200` | 7.2 | `hip_7.2` |
 //! | `rocm-07140` | 7.14 | `hip_7.14` |
 //! | `rocm-10000` | 10.0 | `hip_7.15` |
+//! | `rocm-10100` | 10.1 | `hip_10.1` |
+//! | `rocm-10200` | 10.2 | `hip_7.18` |
+//!
+//! ROCm 10.2 exports HIP-versioned nodes (`hip_7.16` through `hip_7.18`);
+//! 10.1's `hip_10.1` was a one-off.
 //!
 //! If no `rocm-*` feature is enabled, the version is detected at build time
 //! (`HIPRC_ROCM_VERSION`, then `hipconfig --version`, then `.info/version`

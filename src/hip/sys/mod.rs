@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "10.1.0";
+pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0, 10.2.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hip/hip_runtime_api.h";
 #[cfg(feature = "dynamic-loading")]
@@ -41,7 +41,8 @@ pub struct HIP_ARRAY_DESCRIPTOR {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub type HIP_LAUNCH_CONFIG = HIP_LAUNCH_CONFIG_st;
 #[cfg(any(
@@ -49,7 +50,8 @@ pub type HIP_LAUNCH_CONFIG = HIP_LAUNCH_CONFIG_st;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -345,7 +347,12 @@ pub struct hipArrayMapInfo__bindgen_ty_2__bindgen_ty_2 {
 pub union hipArrayMapInfo__bindgen_ty_3 {
     pub memHandle: hipMemGenericAllocationHandle_t,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipArrayMemoryRequirements {
@@ -404,7 +411,12 @@ pub enum hipChannelFormatKind {
 pub struct hipChildGraphNodeParams {
     pub graph: hipGraph_t,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipClusterSchedulingPolicy {
@@ -423,11 +435,26 @@ pub enum hipComputeMode {
 pub const hipCooperativeLaunchMultiDeviceNoPostSync: u32 = 2;
 pub const hipCooperativeLaunchMultiDeviceNoPreSync: u32 = 1;
 pub type hipCtx_t = *mut ihipCtx_t;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub type hipDevResource = hipDevResource_st;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub type hipDevResourceDesc_t = *mut ihipDevResourceDesc_t;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevResourceType {
@@ -436,7 +463,12 @@ pub enum hipDevResourceType {
     hipDevResourceTypeWorkqueueConfig = 1000,
     hipDevResourceTypeWorkqueue = 10000,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct hipDevResource_st {
@@ -445,7 +477,12 @@ pub struct hipDevResource_st {
     pub __bindgen_anon_1: hipDevResource_st__bindgen_ty_1,
     pub nextResource: *mut hipDevResource_st,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipDevResource_st__bindgen_ty_1 {
@@ -454,7 +491,12 @@ pub union hipDevResource_st__bindgen_ty_1 {
     pub wq: hipDevWorkqueueResource,
     pub _oversize: [::std::os::raw::c_uchar; 40usize],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevSmResource {
@@ -463,9 +505,19 @@ pub struct hipDevSmResource {
     pub smCoscheduledAlignment: ::std::os::raw::c_uint,
     pub flags: ::std::os::raw::c_uint,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub type hipDevSmResourceGroupParams = hipDevSmResourceGroupParams_st;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevSmResourceGroupParams_st {
@@ -475,21 +527,36 @@ pub struct hipDevSmResourceGroupParams_st {
     pub flags: ::std::os::raw::c_uint,
     pub reserved: [::std::os::raw::c_uint; 12usize],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevSmResourceGroup_flags {
     hipDevSmResourceGroupDefault = 0,
     hipDevSmResourceGroupBackfill = 1,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevSmResourceSplitByCount_flags {
     hipDevSmResourceSplitIgnoreSmCoscheduling = 1,
     hipDevSmResourceSplitMaxPotentialClusterSize = 2,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevWorkqueueConfigResource {
@@ -497,14 +564,24 @@ pub struct hipDevWorkqueueConfigResource {
     pub wqConcurrencyLimit: ::std::os::raw::c_uint,
     pub sharingScope: hipDevWorkqueueConfigScope,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipDevWorkqueueConfigScope {
     hipDevWorkqueueConfigScopeDeviceCtx = 0,
     hipDevWorkqueueConfigScopeGreenCtxBalanced = 1,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDevWorkqueueResource {
@@ -1132,6 +1209,137 @@ pub enum hipDeviceAttribute_t {
     hipDeviceAttributeAmdSpecificEnd = 19999,
     hipDeviceAttributeVendorSpecificBegin = 20000,
 }
+#[cfg(any(feature = "rocm-10200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDeviceAttribute_t {
+    hipDeviceAttributeCudaCompatibleBegin = 0,
+    hipDeviceAttributeAccessPolicyMaxWindowSize = 1,
+    hipDeviceAttributeAsyncEngineCount = 2,
+    hipDeviceAttributeCanMapHostMemory = 3,
+    hipDeviceAttributeCanUseHostPointerForRegisteredMem = 4,
+    hipDeviceAttributeClockRate = 5,
+    hipDeviceAttributeComputeMode = 6,
+    hipDeviceAttributeComputePreemptionSupported = 7,
+    hipDeviceAttributeConcurrentKernels = 8,
+    hipDeviceAttributeConcurrentManagedAccess = 9,
+    hipDeviceAttributeCooperativeLaunch = 10,
+    hipDeviceAttributeCooperativeMultiDeviceLaunch = 11,
+    hipDeviceAttributeDeviceOverlap = 12,
+    hipDeviceAttributeDirectManagedMemAccessFromHost = 13,
+    hipDeviceAttributeGlobalL1CacheSupported = 14,
+    hipDeviceAttributeHostNativeAtomicSupported = 15,
+    hipDeviceAttributeIntegrated = 16,
+    hipDeviceAttributeIsMultiGpuBoard = 17,
+    hipDeviceAttributeKernelExecTimeout = 18,
+    hipDeviceAttributeL2CacheSize = 19,
+    hipDeviceAttributeLocalL1CacheSupported = 20,
+    hipDeviceAttributeLuid = 21,
+    hipDeviceAttributeLuidDeviceNodeMask = 22,
+    hipDeviceAttributeComputeCapabilityMajor = 23,
+    hipDeviceAttributeManagedMemory = 24,
+    hipDeviceAttributeMaxBlocksPerMultiProcessor = 25,
+    hipDeviceAttributeMaxBlockDimX = 26,
+    hipDeviceAttributeMaxBlockDimY = 27,
+    hipDeviceAttributeMaxBlockDimZ = 28,
+    hipDeviceAttributeMaxGridDimX = 29,
+    hipDeviceAttributeMaxGridDimY = 30,
+    hipDeviceAttributeMaxGridDimZ = 31,
+    hipDeviceAttributeMaxSurface1D = 32,
+    hipDeviceAttributeMaxSurface1DLayered = 33,
+    hipDeviceAttributeMaxSurface2D = 34,
+    hipDeviceAttributeMaxSurface2DLayered = 35,
+    hipDeviceAttributeMaxSurface3D = 36,
+    hipDeviceAttributeMaxSurfaceCubemap = 37,
+    hipDeviceAttributeMaxSurfaceCubemapLayered = 38,
+    hipDeviceAttributeMaxTexture1DWidth = 39,
+    hipDeviceAttributeMaxTexture1DLayered = 40,
+    hipDeviceAttributeMaxTexture1DLinear = 41,
+    hipDeviceAttributeMaxTexture1DMipmap = 42,
+    hipDeviceAttributeMaxTexture2DWidth = 43,
+    hipDeviceAttributeMaxTexture2DHeight = 44,
+    hipDeviceAttributeMaxTexture2DGather = 45,
+    hipDeviceAttributeMaxTexture2DLayered = 46,
+    hipDeviceAttributeMaxTexture2DLinear = 47,
+    hipDeviceAttributeMaxTexture2DMipmap = 48,
+    hipDeviceAttributeMaxTexture3DWidth = 49,
+    hipDeviceAttributeMaxTexture3DHeight = 50,
+    hipDeviceAttributeMaxTexture3DDepth = 51,
+    hipDeviceAttributeMaxTexture3DAlt = 52,
+    hipDeviceAttributeMaxTextureCubemap = 53,
+    hipDeviceAttributeMaxTextureCubemapLayered = 54,
+    hipDeviceAttributeMaxThreadsDim = 55,
+    hipDeviceAttributeMaxThreadsPerBlock = 56,
+    hipDeviceAttributeMaxThreadsPerMultiProcessor = 57,
+    hipDeviceAttributeMaxPitch = 58,
+    hipDeviceAttributeMemoryBusWidth = 59,
+    hipDeviceAttributeMemoryClockRate = 60,
+    hipDeviceAttributeComputeCapabilityMinor = 61,
+    hipDeviceAttributeMultiGpuBoardGroupID = 62,
+    hipDeviceAttributeMultiprocessorCount = 63,
+    hipDeviceAttributeUnused1 = 64,
+    hipDeviceAttributePageableMemoryAccess = 65,
+    hipDeviceAttributePageableMemoryAccessUsesHostPageTables = 66,
+    hipDeviceAttributePciBusId = 67,
+    hipDeviceAttributePciDeviceId = 68,
+    hipDeviceAttributePciDomainId = 69,
+    hipDeviceAttributePersistingL2CacheMaxSize = 70,
+    hipDeviceAttributeMaxRegistersPerBlock = 71,
+    hipDeviceAttributeMaxRegistersPerMultiprocessor = 72,
+    hipDeviceAttributeReservedSharedMemPerBlock = 73,
+    hipDeviceAttributeMaxSharedMemoryPerBlock = 74,
+    hipDeviceAttributeSharedMemPerBlockOptin = 75,
+    hipDeviceAttributeSharedMemPerMultiprocessor = 76,
+    hipDeviceAttributeSingleToDoublePrecisionPerfRatio = 77,
+    hipDeviceAttributeStreamPrioritiesSupported = 78,
+    hipDeviceAttributeSurfaceAlignment = 79,
+    hipDeviceAttributeTccDriver = 80,
+    hipDeviceAttributeTextureAlignment = 81,
+    hipDeviceAttributeTexturePitchAlignment = 82,
+    hipDeviceAttributeTotalConstantMemory = 83,
+    hipDeviceAttributeTotalGlobalMem = 84,
+    hipDeviceAttributeUnifiedAddressing = 85,
+    hipDeviceAttributeUnused2 = 86,
+    hipDeviceAttributeWarpSize = 87,
+    hipDeviceAttributeMemoryPoolsSupported = 88,
+    hipDeviceAttributeVirtualMemoryManagementSupported = 89,
+    hipDeviceAttributeHostRegisterSupported = 90,
+    hipDeviceAttributeMemoryPoolSupportedHandleTypes = 91,
+    hipDeviceAttributeHostNumaId = 92,
+    hipDeviceAttributeDmaBufSupported = 93,
+    hipDeviceAttributeGPUDirectRDMAWithHipVMMSupported = 94,
+    hipDeviceAttributeHandleTypeFabricSupported = 95,
+    hipDeviceAttributeHostAllocDmaBufSupported = 96,
+    hipDeviceAttributeGPUDirectRDMASupported = 97,
+    hipDeviceAttributeGPUDirectRDMAFlushWritesOptions = 98,
+    hipDeviceAttributeGPUDirectRDMAWritesOrdering = 99,
+    hipDeviceAttributeCudaCompatibleEnd = 9999,
+    hipDeviceAttributeAmdSpecificBegin = 10000,
+    hipDeviceAttributeUnused3 = 10001,
+    hipDeviceAttributeMaxSharedMemoryPerMultiprocessor = 10002,
+    hipDeviceAttributeUnused4 = 10003,
+    hipDeviceAttributeUnused5 = 10004,
+    hipDeviceAttributeHdpMemFlushCntl = 10005,
+    hipDeviceAttributeHdpRegFlushCntl = 10006,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedFunc = 10007,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedGridDim = 10008,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedBlockDim = 10009,
+    hipDeviceAttributeCooperativeMultiDeviceUnmatchedSharedMem = 10010,
+    hipDeviceAttributeIsLargeBar = 10011,
+    hipDeviceAttributeAsicRevision = 10012,
+    hipDeviceAttributeCanUseStreamWaitValue = 10013,
+    hipDeviceAttributeImageSupport = 10014,
+    hipDeviceAttributePhysicalMultiProcessorCount = 10015,
+    hipDeviceAttributeFineGrainSupport = 10016,
+    hipDeviceAttributeWallClockRate = 10017,
+    hipDeviceAttributeNumberOfXccs = 10018,
+    hipDeviceAttributeMaxAvailableVgprsPerThread = 10019,
+    hipDeviceAttributePciChipId = 10020,
+    hipDeviceAttributeExpertSchedMode = 10021,
+    hipDeviceAttributeMaxDynDataPrefetchRegions = 10022,
+    hipDeviceAttributeAmdSpecificEnd = 19999,
+    hipDeviceAttributeVendorSpecificBegin = 20000,
+}
 pub const hipDeviceLmemResizeToMax: u32 = 16;
 pub const hipDeviceMallocContiguous: u32 = 4;
 pub const hipDeviceMallocDefault: u32 = 0;
@@ -1146,6 +1354,126 @@ pub enum hipDeviceP2PAttr {
     hipDevP2PAttrNativeAtomicSupported = 2,
     hipDevP2PAttrHipArrayAccessSupported = 3,
 }
+#[cfg(any(feature = "rocm-10200"))]
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct hipDeviceProp_t {
+    pub name: [::std::os::raw::c_char; 256usize],
+    pub uuid: hipUUID,
+    pub luid: [::std::os::raw::c_char; 8usize],
+    pub luidDeviceNodeMask: ::std::os::raw::c_uint,
+    pub totalGlobalMem: usize,
+    pub sharedMemPerBlock: usize,
+    pub regsPerBlock: ::std::os::raw::c_int,
+    pub warpSize: ::std::os::raw::c_int,
+    pub memPitch: usize,
+    pub maxThreadsPerBlock: ::std::os::raw::c_int,
+    pub maxThreadsDim: [::std::os::raw::c_int; 3usize],
+    pub maxGridSize: [::std::os::raw::c_int; 3usize],
+    pub clockRate: ::std::os::raw::c_int,
+    pub totalConstMem: usize,
+    pub major: ::std::os::raw::c_int,
+    pub minor: ::std::os::raw::c_int,
+    pub textureAlignment: usize,
+    pub texturePitchAlignment: usize,
+    pub deviceOverlap: ::std::os::raw::c_int,
+    pub multiProcessorCount: ::std::os::raw::c_int,
+    pub kernelExecTimeoutEnabled: ::std::os::raw::c_int,
+    pub integrated: ::std::os::raw::c_int,
+    pub canMapHostMemory: ::std::os::raw::c_int,
+    pub computeMode: ::std::os::raw::c_int,
+    pub maxTexture1D: ::std::os::raw::c_int,
+    pub maxTexture1DMipmap: ::std::os::raw::c_int,
+    pub maxTexture1DLinear: ::std::os::raw::c_int,
+    pub maxTexture2D: [::std::os::raw::c_int; 2usize],
+    pub maxTexture2DMipmap: [::std::os::raw::c_int; 2usize],
+    pub maxTexture2DLinear: [::std::os::raw::c_int; 3usize],
+    pub maxTexture2DGather: [::std::os::raw::c_int; 2usize],
+    pub maxTexture3D: [::std::os::raw::c_int; 3usize],
+    pub maxTexture3DAlt: [::std::os::raw::c_int; 3usize],
+    pub maxTextureCubemap: ::std::os::raw::c_int,
+    pub maxTexture1DLayered: [::std::os::raw::c_int; 2usize],
+    pub maxTexture2DLayered: [::std::os::raw::c_int; 3usize],
+    pub maxTextureCubemapLayered: [::std::os::raw::c_int; 2usize],
+    pub maxSurface1D: ::std::os::raw::c_int,
+    pub maxSurface2D: [::std::os::raw::c_int; 2usize],
+    pub maxSurface3D: [::std::os::raw::c_int; 3usize],
+    pub maxSurface1DLayered: [::std::os::raw::c_int; 2usize],
+    pub maxSurface2DLayered: [::std::os::raw::c_int; 3usize],
+    pub maxSurfaceCubemap: ::std::os::raw::c_int,
+    pub maxSurfaceCubemapLayered: [::std::os::raw::c_int; 2usize],
+    pub surfaceAlignment: usize,
+    pub concurrentKernels: ::std::os::raw::c_int,
+    pub ECCEnabled: ::std::os::raw::c_int,
+    pub pciBusID: ::std::os::raw::c_int,
+    pub pciDeviceID: ::std::os::raw::c_int,
+    pub pciDomainID: ::std::os::raw::c_int,
+    pub tccDriver: ::std::os::raw::c_int,
+    pub asyncEngineCount: ::std::os::raw::c_int,
+    pub unifiedAddressing: ::std::os::raw::c_int,
+    pub memoryClockRate: ::std::os::raw::c_int,
+    pub memoryBusWidth: ::std::os::raw::c_int,
+    pub l2CacheSize: ::std::os::raw::c_int,
+    pub persistingL2CacheMaxSize: ::std::os::raw::c_int,
+    pub maxThreadsPerMultiProcessor: ::std::os::raw::c_int,
+    pub streamPrioritiesSupported: ::std::os::raw::c_int,
+    pub globalL1CacheSupported: ::std::os::raw::c_int,
+    pub localL1CacheSupported: ::std::os::raw::c_int,
+    pub sharedMemPerMultiprocessor: usize,
+    pub regsPerMultiprocessor: ::std::os::raw::c_int,
+    pub managedMemory: ::std::os::raw::c_int,
+    pub isMultiGpuBoard: ::std::os::raw::c_int,
+    pub multiGpuBoardGroupID: ::std::os::raw::c_int,
+    pub hostNativeAtomicSupported: ::std::os::raw::c_int,
+    pub singleToDoublePrecisionPerfRatio: ::std::os::raw::c_int,
+    pub pageableMemoryAccess: ::std::os::raw::c_int,
+    pub concurrentManagedAccess: ::std::os::raw::c_int,
+    pub computePreemptionSupported: ::std::os::raw::c_int,
+    pub canUseHostPointerForRegisteredMem: ::std::os::raw::c_int,
+    pub cooperativeLaunch: ::std::os::raw::c_int,
+    pub cooperativeMultiDeviceLaunch: ::std::os::raw::c_int,
+    pub sharedMemPerBlockOptin: usize,
+    pub pageableMemoryAccessUsesHostPageTables: ::std::os::raw::c_int,
+    pub directManagedMemAccessFromHost: ::std::os::raw::c_int,
+    pub maxBlocksPerMultiProcessor: ::std::os::raw::c_int,
+    pub accessPolicyMaxWindowSize: ::std::os::raw::c_int,
+    pub reservedSharedMemPerBlock: usize,
+    pub hostRegisterSupported: ::std::os::raw::c_int,
+    pub sparseHipArraySupported: ::std::os::raw::c_int,
+    pub hostRegisterReadOnlySupported: ::std::os::raw::c_int,
+    pub timelineSemaphoreInteropSupported: ::std::os::raw::c_int,
+    pub memoryPoolsSupported: ::std::os::raw::c_int,
+    pub gpuDirectRDMASupported: ::std::os::raw::c_int,
+    pub gpuDirectRDMAFlushWritesOptions: ::std::os::raw::c_uint,
+    pub gpuDirectRDMAWritesOrdering: ::std::os::raw::c_int,
+    pub memoryPoolSupportedHandleTypes: ::std::os::raw::c_uint,
+    pub deferredMappingHipArraySupported: ::std::os::raw::c_int,
+    pub ipcEventSupported: ::std::os::raw::c_int,
+    pub clusterLaunch: ::std::os::raw::c_int,
+    pub unifiedFunctionPointers: ::std::os::raw::c_int,
+    pub reserved: [::std::os::raw::c_int; 63usize],
+    pub hipReserved: [::std::os::raw::c_int; 32usize],
+    pub gcnArchName: [::std::os::raw::c_char; 256usize],
+    pub maxSharedMemoryPerMultiProcessor: usize,
+    pub clockInstructionRate: ::std::os::raw::c_int,
+    pub arch: hipDeviceArch_t,
+    pub hdpMemFlushCntl: *mut ::std::os::raw::c_uint,
+    pub hdpRegFlushCntl: *mut ::std::os::raw::c_uint,
+    pub cooperativeMultiDeviceUnmatchedFunc: ::std::os::raw::c_int,
+    pub cooperativeMultiDeviceUnmatchedGridDim: ::std::os::raw::c_int,
+    pub cooperativeMultiDeviceUnmatchedBlockDim: ::std::os::raw::c_int,
+    pub cooperativeMultiDeviceUnmatchedSharedMem: ::std::os::raw::c_int,
+    pub isLargeBar: ::std::os::raw::c_int,
+    pub asicRevision: ::std::os::raw::c_int,
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDeviceProp_tR0600 {
@@ -1257,6 +1585,8 @@ pub struct hipDeviceProp_tR0600 {
     pub isLargeBar: ::std::os::raw::c_int,
     pub asicRevision: ::std::os::raw::c_int,
 }
+#[cfg(any(feature = "rocm-10200"))]
+pub type hipDeviceProp_tR0600 = hipDeviceProp_t;
 pub const hipDeviceScheduleAuto: u32 = 0;
 pub const hipDeviceScheduleBlockingSync: u32 = 4;
 pub const hipDeviceScheduleMask: u32 = 7;
@@ -1268,7 +1598,8 @@ pub type hipDeviceptr_t = *mut ::std::os::raw::c_void;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -1288,21 +1619,24 @@ pub enum hipDriverProcAddressQueryResult {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipEnableDefault: u32 = 0;
 #[cfg(any(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipEnableLegacyStream: u32 = 1;
 #[cfg(any(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipEnablePerThreadDefaultStream: u32 = 2;
 #[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
@@ -1471,6 +1805,92 @@ pub enum hipError_t {
     hipErrorInvalidClusterSize = 1054,
     hipErrorTbd = 1055,
 }
+#[cfg(any(feature = "rocm-10200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipError_t {
+    hipSuccess = 0,
+    hipErrorInvalidValue = 1,
+    hipErrorOutOfMemory = 2,
+    hipErrorNotInitialized = 3,
+    hipErrorDeinitialized = 4,
+    hipErrorProfilerDisabled = 5,
+    hipErrorProfilerNotInitialized = 6,
+    hipErrorProfilerAlreadyStarted = 7,
+    hipErrorProfilerAlreadyStopped = 8,
+    hipErrorInvalidConfiguration = 9,
+    hipErrorInvalidPitchValue = 12,
+    hipErrorInvalidSymbol = 13,
+    hipErrorInvalidDevicePointer = 17,
+    hipErrorInvalidMemcpyDirection = 21,
+    hipErrorInsufficientDriver = 35,
+    hipErrorMissingConfiguration = 52,
+    hipErrorPriorLaunchFailure = 53,
+    hipErrorInvalidDeviceFunction = 98,
+    hipErrorNoDevice = 100,
+    hipErrorInvalidDevice = 101,
+    hipErrorInvalidImage = 200,
+    hipErrorInvalidContext = 201,
+    hipErrorContextAlreadyCurrent = 202,
+    hipErrorMapFailed = 205,
+    hipErrorUnmapFailed = 206,
+    hipErrorArrayIsMapped = 207,
+    hipErrorAlreadyMapped = 208,
+    hipErrorNoBinaryForGpu = 209,
+    hipErrorAlreadyAcquired = 210,
+    hipErrorNotMapped = 211,
+    hipErrorNotMappedAsArray = 212,
+    hipErrorNotMappedAsPointer = 213,
+    hipErrorECCNotCorrectable = 214,
+    hipErrorUnsupportedLimit = 215,
+    hipErrorContextAlreadyInUse = 216,
+    hipErrorPeerAccessUnsupported = 217,
+    hipErrorInvalidKernelFile = 218,
+    hipErrorInvalidGraphicsContext = 219,
+    hipErrorInvalidSource = 300,
+    hipErrorFileNotFound = 301,
+    hipErrorSharedObjectSymbolNotFound = 302,
+    hipErrorSharedObjectInitFailed = 303,
+    hipErrorOperatingSystem = 304,
+    hipErrorInvalidHandle = 400,
+    hipErrorIllegalState = 401,
+    hipErrorNotFound = 500,
+    hipErrorNotReady = 600,
+    hipErrorIllegalAddress = 700,
+    hipErrorLaunchOutOfResources = 701,
+    hipErrorLaunchTimeOut = 702,
+    hipErrorPeerAccessAlreadyEnabled = 704,
+    hipErrorPeerAccessNotEnabled = 705,
+    hipErrorSetOnActiveProcess = 708,
+    hipErrorContextIsDestroyed = 709,
+    hipErrorAssert = 710,
+    hipErrorHostMemoryAlreadyRegistered = 712,
+    hipErrorHostMemoryNotRegistered = 713,
+    hipErrorLaunchFailure = 719,
+    hipErrorCooperativeLaunchTooLarge = 720,
+    hipErrorNotPermitted = 800,
+    hipErrorNotSupported = 801,
+    hipErrorStreamCaptureUnsupported = 900,
+    hipErrorStreamCaptureInvalidated = 901,
+    hipErrorStreamCaptureMerge = 902,
+    hipErrorStreamCaptureUnmatched = 903,
+    hipErrorStreamCaptureUnjoined = 904,
+    hipErrorStreamCaptureIsolation = 905,
+    hipErrorStreamCaptureImplicit = 906,
+    hipErrorCapturedEvent = 907,
+    hipErrorStreamCaptureWrongThread = 908,
+    hipErrorGraphExecUpdateFailure = 910,
+    hipErrorInvalidChannelDescriptor = 911,
+    hipErrorInvalidTexture = 912,
+    hipErrorInvalidResourceType = 914,
+    hipErrorInvalidResourceConfiguration = 915,
+    hipErrorStreamDetached = 916,
+    hipErrorUnknown = 999,
+    hipErrorRuntimeMemory = 1052,
+    hipErrorRuntimeOther = 1053,
+    hipErrorInvalidClusterSize = 1054,
+    hipErrorTbd = 1055,
+}
 pub const hipEventBlockingSync: u32 = 1;
 pub const hipEventDefault: u32 = 0;
 pub const hipEventDisableSystemFence: u32 = 536870912;
@@ -1493,10 +1913,20 @@ pub struct hipEventWaitNodeParams {
     pub event: hipEvent_t,
 }
 pub type hipEvent_t = *mut ihipEvent_t;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub type hipExecutionCtx_t = *mut ihipExecutionCtx_t;
 pub const hipExtAnyOrderLaunch: u32 = 1;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipExtDynDataPrefetchConfig {
@@ -1504,7 +1934,12 @@ pub struct hipExtDynDataPrefetchConfig {
     pub temporal: hipExtDynDataPrefetchTemporal,
     pub regions: [hipExtDynDataPrefetchRegion; 2usize],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipExtDynDataPrefetchRegion {
@@ -1513,7 +1948,12 @@ pub struct hipExtDynDataPrefetchRegion {
     pub width: usize,
     pub height: usize,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipExtDynDataPrefetchTemporal {
@@ -1526,12 +1966,23 @@ pub const hipExtHostRegisterCoarseGrained: u32 = 8;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipExtHostRegisterUncached: u32 = 2147483648;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub const hipExtStreamWriteValueDecrement: u32 = 4097;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub const hipExtStreamWriteValueIncrement: u32 = 4096;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -1718,6 +2169,19 @@ pub enum hipFlushGPUDirectRDMAWritesOptions {
     hipFlushGPUDirectRDMAWritesOptionHost = 1,
     hipFlushGPUDirectRDMAWritesOptionMemOps = 2,
 }
+#[cfg(any(feature = "rocm-10200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipFlushGPUDirectRDMAWritesScope {
+    hipFlushGPUDirectRDMAWritesToOwner = 100,
+    hipFlushGPUDirectRDMAWritesToAllDevices = 200,
+}
+#[cfg(any(feature = "rocm-10200"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipFlushGPUDirectRDMAWritesTarget {
+    hipFlushGPUDirectRDMAWritesTargetCurrentDevice = 0,
+}
 #[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -1726,7 +2190,12 @@ pub enum hipFuncAttribute {
     hipFuncAttributePreferredSharedMemoryCarveout = 9,
     hipFuncAttributeMax = 10,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipFuncAttribute {
@@ -1793,7 +2262,12 @@ pub enum hipFunction_attribute {
     HIP_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT = 9,
     HIP_FUNC_ATTRIBUTE_MAX = 10,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipFunction_attribute {
@@ -1975,7 +2449,8 @@ pub const hipHostAllocPortable: u32 = 1;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipHostAllocUncached: u32 = 268435456;
 pub const hipHostAllocWriteCombined: u32 = 4;
@@ -1992,7 +2467,8 @@ pub const hipHostMallocPortable: u32 = 1;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub const hipHostMallocUncached: u32 = 268435456;
 pub const hipHostMallocWriteCombined: u32 = 4;
@@ -2007,7 +2483,7 @@ pub const hipHostRegisterIoMemory: u32 = 4;
 pub const hipHostRegisterMapped: u32 = 2;
 pub const hipHostRegisterPortable: u32 = 1;
 pub const hipHostRegisterReadOnly: u32 = 8;
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
 pub const hipInitDeviceFlagsAreValid: u32 = 1;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2101,7 +2577,8 @@ pub struct hipKernelNodeParams {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub type hipKernel_t = *mut ihipKernel_t;
 #[cfg(any(
@@ -2109,7 +2586,8 @@ pub type hipKernel_t = *mut ihipKernel_t;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub type hipLaunchAttribute = hipLaunchAttribute_st;
 #[cfg(any(feature = "rocm-06040"))]
@@ -2141,7 +2619,12 @@ pub enum hipLaunchAttributeID {
     hipLaunchAttributeMemSyncDomain = 10,
     hipLaunchAttributeMax = 11,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipLaunchAttributeID {
@@ -2186,7 +2669,12 @@ pub union hipLaunchAttributeValue {
     pub memSyncDomainMap: hipLaunchMemSyncDomainMap,
     pub memSyncDomain: hipLaunchMemSyncDomain,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union hipLaunchAttributeValue {
@@ -2201,7 +2689,12 @@ pub union hipLaunchAttributeValue {
     pub clusterSchedulingPolicyPreference: hipClusterSchedulingPolicy,
     pub dynDataPrefetch: *const hipExtDynDataPrefetchConfig,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipLaunchAttributeValue__bindgen_ty_1 {
@@ -2214,7 +2707,8 @@ pub struct hipLaunchAttributeValue__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2228,7 +2722,8 @@ pub struct hipLaunchAttribute_st {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2241,7 +2736,8 @@ pub union hipLaunchAttribute_st__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2258,14 +2754,16 @@ pub struct hipLaunchConfig_st {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub type hipLaunchConfig_t = hipLaunchConfig_st;
 #[cfg(any(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2277,7 +2775,8 @@ pub enum hipLaunchMemSyncDomain {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2300,7 +2799,8 @@ pub struct hipLaunchParams_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2312,7 +2812,8 @@ pub enum hipLibraryOption_e {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub type hipLibrary_t = *mut ihipLibrary_t;
 #[cfg(any(feature = "rocm-06040"))]
@@ -2329,7 +2830,8 @@ pub enum hipLimit_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2381,7 +2883,12 @@ pub enum hipMemAllocationHandleType {
     hipMemHandleTypeWin32 = 2,
     hipMemHandleTypeWin32Kmt = 4,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemAllocationHandleType {
@@ -2406,7 +2913,8 @@ pub struct hipMemAllocationProp {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2430,7 +2938,8 @@ pub struct hipMemAllocationProp__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2443,7 +2952,8 @@ pub union hipMemAllocationProp__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2469,7 +2979,12 @@ pub enum hipMemAllocationType {
     hipMemAllocationTypeUncached = 1073741824,
     hipMemAllocationTypeMax = 2147483647,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemAllocationType {
@@ -2482,13 +2997,23 @@ pub enum hipMemAllocationType {
 pub const hipMemAttachGlobal: u32 = 1;
 pub const hipMemAttachHost: u32 = 2;
 pub const hipMemAttachSingle: u32 = 4;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipMemFabricHandle_st {
     pub data: [::std::os::raw::c_uchar; 64usize],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub type hipMemFabricHandle_t = hipMemFabricHandle_st;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2518,7 +3043,8 @@ pub enum hipMemLocationType {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2584,7 +3110,8 @@ pub enum hipMemRangeCoherencyMode {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2597,7 +3124,8 @@ pub enum hipMemRangeFlags {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2609,7 +3137,8 @@ pub enum hipMemRangeHandleType {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2624,7 +3153,8 @@ pub struct hipMemcpy3DBatchOp {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2636,7 +3166,8 @@ pub struct hipMemcpy3DOperand {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2649,7 +3180,8 @@ pub enum hipMemcpy3DOperandType {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -2661,7 +3193,8 @@ pub union hipMemcpy3DOperand__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2675,7 +3208,8 @@ pub struct hipMemcpy3DOperand__bindgen_ty_1__bindgen_ty_1 {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2699,7 +3233,8 @@ pub struct hipMemcpy3DParms {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2718,7 +3253,8 @@ pub struct hipMemcpy3DPeerParms {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2735,7 +3271,12 @@ pub enum hipMemcpyFlags {
     hipMemcpyFlagDefault = 0,
     hipMemcpyFlagPreferOverlapWithCompute = 1,
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipMemcpyFlags {
@@ -2767,7 +3308,8 @@ pub struct hipMemcpyNodeParams {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -2834,7 +3376,8 @@ pub const hipOccupancyDisableCachingOverride: u32 = 1;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -3093,7 +3636,12 @@ pub const hipStreamWaitValueAnd: u32 = 2;
 pub const hipStreamWaitValueEq: u32 = 1;
 pub const hipStreamWaitValueGte: u32 = 0;
 pub const hipStreamWaitValueNor: u32 = 3;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub const hipStreamWriteValueDefault: u32 = 0;
 pub type hipStream_t = *mut ihipStream_t;
 #[repr(u32)]
@@ -3108,7 +3656,8 @@ pub type hipSurfaceObject_t = *mut __hip_surface;
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -3210,7 +3759,12 @@ pub type hipmipmappedArray = hipMipmappedArray_t;
 pub struct ihipCtx_t {
     _unused: [u8; 0],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipDevResourceDesc_t {
@@ -3221,7 +3775,12 @@ pub struct ihipDevResourceDesc_t {
 pub struct ihipEvent_t {
     _unused: [u8; 0],
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct ihipExecutionCtx_t {
@@ -3236,7 +3795,8 @@ pub struct ihipGraph {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -3247,7 +3807,8 @@ pub struct ihipKernel_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -4497,7 +5058,8 @@ impl hipDeviceAttribute_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 impl hipDeviceAttribute_t {
     pub const hipDeviceAttributePciDomainID: hipDeviceAttribute_t =
@@ -4519,7 +5081,8 @@ impl hipError_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 impl hipMemLocationType {
     pub const hipMemLocationTypeNone: hipMemLocationType =
@@ -4536,7 +5099,8 @@ pub use self::hipExternalSemaphoreHandleType_enum as hipExternalSemaphoreHandleT
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub use self::hipLibraryOption_e as hipLibraryOption;
 pub unsafe fn hipApiName(id: u32) -> *const ::std::os::raw::c_char {
@@ -5067,7 +5631,8 @@ pub unsafe fn hipCtxGetApiVersion(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipCtxGetApiVersion(
     ctx: hipCtx_t,
@@ -5331,7 +5896,12 @@ pub unsafe fn hipDestroyTextureObject(textureObject: hipTextureObject_t) -> hipE
         unsafe { hipDestroyTextureObject(textureObject) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDevResourceGenerateDesc(
     phDesc: *mut hipDevResourceDesc_t,
     resources: *mut hipDevResource,
@@ -5360,7 +5930,12 @@ pub unsafe fn hipDevResourceGenerateDesc(
         unsafe { hipDevResourceGenerateDesc(phDesc, resources, nbResources) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDevSmResourceSplit(
     result: *mut hipDevResource,
     nbGroups: ::std::os::raw::c_uint,
@@ -5398,7 +5973,12 @@ pub unsafe fn hipDevSmResourceSplit(
         unsafe { hipDevSmResourceSplit(result, nbGroups, input, remainder, flags, groupParams) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDevSmResourceSplitByCount(
     result: *mut hipDevResource,
     nbGroups: *mut ::std::os::raw::c_uint,
@@ -5530,6 +6110,32 @@ pub unsafe fn hipDeviceEnablePeerAccess(
         unsafe { hipDeviceEnablePeerAccess(peerDeviceId, flags) }
     }
 }
+#[cfg(any(feature = "rocm-10200"))]
+pub unsafe fn hipDeviceFlushGPUDirectRDMAWrites(
+    target: hipFlushGPUDirectRDMAWritesTarget,
+    scope: hipFlushGPUDirectRDMAWritesScope,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipFlushGPUDirectRDMAWritesTarget,
+            hipFlushGPUDirectRDMAWritesScope,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipDeviceFlushGPUDirectRDMAWrites") });
+        unsafe { _f(target, scope) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipDeviceFlushGPUDirectRDMAWrites(
+                target: hipFlushGPUDirectRDMAWritesTarget,
+                scope: hipFlushGPUDirectRDMAWritesScope,
+            ) -> hipError_t;
+        }
+        unsafe { hipDeviceFlushGPUDirectRDMAWrites(target, scope) }
+    }
+}
 pub unsafe fn hipDeviceGet(device: *mut hipDevice_t, ordinal: ::std::os::raw::c_int) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -5638,7 +6244,12 @@ pub unsafe fn hipDeviceGetDefaultMemPool(
         unsafe { hipDeviceGetDefaultMemPool(mem_pool, device) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDeviceGetDevResource(
     device: hipDevice_t,
     resource: *mut hipDevResource,
@@ -5667,7 +6278,12 @@ pub unsafe fn hipDeviceGetDevResource(
         unsafe { hipDeviceGetDevResource(device, resource, type_) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDeviceGetExecutionCtx(
     ctx: *mut hipExecutionCtx_t,
     device: ::std::os::raw::c_int,
@@ -5734,7 +6350,7 @@ pub unsafe fn hipDeviceGetLimit(pValue: *mut usize, limit: hipLimit_t) -> hipErr
         unsafe { hipDeviceGetLimit(pValue, limit) }
     }
 }
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
 pub unsafe fn hipDeviceGetLuid(
     luid: *mut ::std::os::raw::c_char,
     deviceNodeMask: *mut ::std::os::raw::c_uint,
@@ -5941,7 +6557,8 @@ pub unsafe fn hipDeviceGetTexture1DLinearMaxWidth(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipDeviceGetTexture1DLinearMaxWidth(
     max_width: *mut usize,
@@ -6461,7 +7078,8 @@ pub unsafe fn hipDrvGraphAddMemsetNode(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipDrvGraphAddMemsetNode(
     phGraphNode: *mut hipGraphNode_t,
@@ -6586,7 +7204,8 @@ pub unsafe fn hipDrvGraphExecMemsetNodeSetParams(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipDrvGraphExecMemsetNodeSetParams(
     hGraphExec: hipGraphExec_t,
@@ -6668,7 +7287,8 @@ pub unsafe fn hipDrvGraphMemcpyNodeSetParams(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipDrvLaunchKernelEx(
     config: *const HIP_LAUNCH_CONFIG,
@@ -6701,7 +7321,12 @@ pub unsafe fn hipDrvLaunchKernelEx(
         unsafe { hipDrvLaunchKernelEx(config, f, params, extra) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDrvMemDiscardAndPrefetchBatchAsync(
     dptrs: *mut hipDeviceptr_t,
     sizes: *mut usize,
@@ -6767,7 +7392,12 @@ pub unsafe fn hipDrvMemDiscardAndPrefetchBatchAsync(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipDrvMemDiscardBatchAsync(
     dptrs: *mut hipDeviceptr_t,
     sizes: *mut usize,
@@ -7041,7 +7671,12 @@ pub unsafe fn hipEventSynchronize(event: hipEvent_t) -> hipError_t {
         unsafe { hipEventSynchronize(event) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxDestroy(ctx: hipExecutionCtx_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7058,7 +7693,12 @@ pub unsafe fn hipExecutionCtxDestroy(ctx: hipExecutionCtx_t) -> hipError_t {
         unsafe { hipExecutionCtxDestroy(ctx) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxGetDevResource(
     ctx: hipExecutionCtx_t,
     resource: *mut hipDevResource,
@@ -7087,7 +7727,12 @@ pub unsafe fn hipExecutionCtxGetDevResource(
         unsafe { hipExecutionCtxGetDevResource(ctx, resource, type_) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxGetDevice(
     device: *mut ::std::os::raw::c_int,
     ctx: hipExecutionCtx_t,
@@ -7110,7 +7755,12 @@ pub unsafe fn hipExecutionCtxGetDevice(
         unsafe { hipExecutionCtxGetDevice(device, ctx) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxGetId(
     ctx: hipExecutionCtx_t,
     ctxId: *mut ::std::os::raw::c_ulonglong,
@@ -7134,7 +7784,12 @@ pub unsafe fn hipExecutionCtxGetId(
         unsafe { hipExecutionCtxGetId(ctx, ctxId) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxRecordEvent(ctx: hipExecutionCtx_t, event: hipEvent_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7151,7 +7806,12 @@ pub unsafe fn hipExecutionCtxRecordEvent(ctx: hipExecutionCtx_t, event: hipEvent
         unsafe { hipExecutionCtxRecordEvent(ctx, event) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxStreamCreate(
     stream: *mut hipStream_t,
     greenctx: hipExecutionCtx_t,
@@ -7183,7 +7843,12 @@ pub unsafe fn hipExecutionCtxStreamCreate(
         unsafe { hipExecutionCtxStreamCreate(stream, greenctx, flags, priority) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxSynchronize(ctx: hipExecutionCtx_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7200,7 +7865,12 @@ pub unsafe fn hipExecutionCtxSynchronize(ctx: hipExecutionCtx_t) -> hipError_t {
         unsafe { hipExecutionCtxSynchronize(ctx) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExecutionCtxWaitEvent(ctx: hipExecutionCtx_t, event: hipEvent_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7217,7 +7887,12 @@ pub unsafe fn hipExecutionCtxWaitEvent(ctx: hipExecutionCtx_t, event: hipEvent_t
         unsafe { hipExecutionCtxWaitEvent(ctx, event) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExtDisableLogging() -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7234,7 +7909,12 @@ pub unsafe fn hipExtDisableLogging() -> hipError_t {
         unsafe { hipExtDisableLogging() }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExtEnableLogging() -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -7424,7 +8104,12 @@ pub unsafe fn hipExtMallocWithFlags(
         unsafe { hipExtMallocWithFlags(ptr, sizeBytes, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipExtSetLoggingParams(
     log_level: usize,
     log_size: usize,
@@ -7863,7 +8548,8 @@ pub unsafe fn hipGetDevicePropertiesR0600(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipGetDriverEntryPoint(
     symbol: *const ::std::os::raw::c_char,
@@ -7900,7 +8586,8 @@ pub unsafe fn hipGetDriverEntryPoint(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipGetDriverEntryPoint_spt(
     symbol: *const ::std::os::raw::c_char,
@@ -8066,7 +8753,12 @@ pub unsafe fn hipGetProcAddress(
         unsafe { hipGetProcAddress(symbol, pfn, hipVersion, flags, symbolStatus) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipGetProcAddress_spt(
     symbol: *const ::std::os::raw::c_char,
     pfn: *mut *mut ::std::os::raw::c_void,
@@ -11013,7 +11705,12 @@ pub unsafe fn hipGraphicsUnregisterResource(resource: hipGraphicsResource_t) -> 
         unsafe { hipGraphicsUnregisterResource(resource) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipGreenCtxCreate(
     ctx: *mut hipExecutionCtx_t,
     desc: hipDevResourceDesc_t,
@@ -11280,7 +11977,7 @@ pub unsafe fn hipInit(flags: ::std::os::raw::c_uint) -> hipError_t {
         unsafe { hipInit(flags) }
     }
 }
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
 pub unsafe fn hipInitDevice(
     device: ::std::os::raw::c_int,
     deviceFlags: ::std::os::raw::c_uint,
@@ -11420,7 +12117,12 @@ pub unsafe fn hipIpcOpenMemHandle(
         unsafe { hipIpcOpenMemHandle(devPtr, handle, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipKernelGetAttribute(
     pi: *mut ::std::os::raw::c_int,
     attrib: hipFunction_attribute,
@@ -11452,7 +12154,12 @@ pub unsafe fn hipKernelGetAttribute(
         unsafe { hipKernelGetAttribute(pi, attrib, kernel, dev) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipKernelGetFunction(pFunc: *mut hipFunction_t, kernel: hipKernel_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -11473,7 +12180,8 @@ pub unsafe fn hipKernelGetFunction(pFunc: *mut hipFunction_t, kernel: hipKernel_
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipKernelGetLibrary(library: *mut hipLibrary_t, kernel: hipKernel_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
@@ -11495,7 +12203,8 @@ pub unsafe fn hipKernelGetLibrary(library: *mut hipLibrary_t, kernel: hipKernel_
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipKernelGetName(
     name: *mut *const ::std::os::raw::c_char,
@@ -11520,7 +12229,12 @@ pub unsafe fn hipKernelGetName(
         unsafe { hipKernelGetName(name, kernel) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipKernelGetParamInfo(
     kernel: hipKernel_t,
     paramIndex: usize,
@@ -11588,7 +12302,12 @@ pub unsafe fn hipKernelNameRefByPtr(
         unsafe { hipKernelNameRefByPtr(hostFunction, stream) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipKernelSetAttribute(
     attrib: hipFunction_attribute,
     value: ::std::os::raw::c_int,
@@ -11618,6 +12337,38 @@ pub unsafe fn hipKernelSetAttribute(
             ) -> hipError_t;
         }
         unsafe { hipKernelSetAttribute(attrib, value, kernel, dev) }
+    }
+}
+#[cfg(any(feature = "rocm-10200"))]
+pub unsafe fn hipKernelSetAttributeForDevice(
+    kernel: hipKernel_t,
+    attr: hipFuncAttribute,
+    value: ::std::os::raw::c_int,
+    device: ::std::os::raw::c_int,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipKernel_t,
+            hipFuncAttribute,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipKernelSetAttributeForDevice") });
+        unsafe { _f(kernel, attr, value, device) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipKernelSetAttributeForDevice(
+                kernel: hipKernel_t,
+                attr: hipFuncAttribute,
+                value: ::std::os::raw::c_int,
+                device: ::std::os::raw::c_int,
+            ) -> hipError_t;
+        }
+        unsafe { hipKernelSetAttributeForDevice(kernel, attr, value, device) }
     }
 }
 pub unsafe fn hipLaunchByPtr(func: *const ::std::os::raw::c_void) -> hipError_t {
@@ -11865,7 +12616,8 @@ pub unsafe fn hipLaunchKernel(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLaunchKernelExC(
     config: *const hipLaunchConfig_t,
@@ -11954,7 +12706,8 @@ pub unsafe fn hipLaunchKernel_spt(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryEnumerateKernels(
     kernels: *mut hipKernel_t,
@@ -11984,7 +12737,12 @@ pub unsafe fn hipLibraryEnumerateKernels(
         unsafe { hipLibraryEnumerateKernels(kernels, numKernels, library) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipLibraryGetGlobal(
     dptr: *mut *mut ::std::os::raw::c_void,
     bytes: *mut usize,
@@ -12020,7 +12778,8 @@ pub unsafe fn hipLibraryGetGlobal(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryGetKernel(
     pKernel: *mut hipKernel_t,
@@ -12054,7 +12813,8 @@ pub unsafe fn hipLibraryGetKernel(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryGetKernelCount(
     count: *mut ::std::os::raw::c_uint,
@@ -12078,7 +12838,12 @@ pub unsafe fn hipLibraryGetKernelCount(
         unsafe { hipLibraryGetKernelCount(count, library) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipLibraryGetManaged(
     dptr: *mut *mut ::std::os::raw::c_void,
     bytes: *mut usize,
@@ -12110,11 +12875,29 @@ pub unsafe fn hipLibraryGetManaged(
         unsafe { hipLibraryGetManaged(dptr, bytes, library, name) }
     }
 }
+#[cfg(any(feature = "rocm-10200"))]
+pub unsafe fn hipLibraryGetModule(pMod: *mut hipModule_t, library: hipLibrary_t) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(*mut hipModule_t, hipLibrary_t) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipLibraryGetModule") });
+        unsafe { _f(pMod, library) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipLibraryGetModule(pMod: *mut hipModule_t, library: hipLibrary_t) -> hipError_t;
+        }
+        unsafe { hipLibraryGetModule(pMod, library) }
+    }
+}
 #[cfg(any(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryLoadData(
     library: *mut hipLibrary_t,
@@ -12185,7 +12968,8 @@ pub unsafe fn hipLibraryLoadData(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryLoadFromFile(
     library: *mut hipLibrary_t,
@@ -12256,7 +13040,8 @@ pub unsafe fn hipLibraryLoadFromFile(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipLibraryUnload(library: hipLibrary_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
@@ -12801,7 +13586,8 @@ pub unsafe fn hipMemAdvise(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemAdvise_v2(
     dev_ptr: *const ::std::os::raw::c_void,
@@ -12915,7 +13701,12 @@ pub unsafe fn hipMemCreate(
         unsafe { hipMemCreate(handle, size, prop, flags) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMemDiscardAndPrefetchBatchAsync(
     dptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -12981,7 +13772,12 @@ pub unsafe fn hipMemDiscardAndPrefetchBatchAsync(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMemDiscardBatchAsync(
     dev_ptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -13154,7 +13950,7 @@ pub unsafe fn hipMemGetAllocationPropertiesFromHandle(
         unsafe { hipMemGetAllocationPropertiesFromHandle(prop, handle) }
     }
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
 pub unsafe fn hipMemGetDefaultMemPool(
     memPool: *mut hipMemPool_t,
     location: *mut hipMemLocation,
@@ -13188,7 +13984,8 @@ pub unsafe fn hipMemGetDefaultMemPool(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemGetHandleForAddressRange(
     handle: *mut ::std::os::raw::c_void,
@@ -13240,7 +14037,12 @@ pub unsafe fn hipMemGetInfo(free: *mut usize, total: *mut usize) -> hipError_t {
         unsafe { hipMemGetInfo(free, total) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMemGetMemPool(
     pool: *mut hipMemPool_t,
     location: *mut hipMemLocation,
@@ -13671,7 +14473,8 @@ pub unsafe fn hipMemPrefetchAsync(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemPrefetchAsync_v2(
     dev_ptr: *const ::std::os::raw::c_void,
@@ -13707,7 +14510,12 @@ pub unsafe fn hipMemPrefetchAsync_v2(
         unsafe { hipMemPrefetchAsync_v2(dev_ptr, count, location, flags, stream) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMemPrefetchBatchAsync(
     dev_ptrs: *mut *mut ::std::os::raw::c_void,
     sizes: *mut usize,
@@ -13934,7 +14742,12 @@ pub unsafe fn hipMemSetAccess(
         unsafe { hipMemSetAccess(ptr, size, desc, count) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMemSetMemPool(
     location: *mut hipMemLocation,
     type_: hipMemAllocationType,
@@ -14670,7 +15483,8 @@ pub unsafe fn hipMemcpy3DAsync_spt(p: *const hipMemcpy3DParms, stream: hipStream
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpy3DBatchAsync(
     numOps: usize,
@@ -14710,7 +15524,8 @@ pub unsafe fn hipMemcpy3DBatchAsync(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpy3DPeer(p: *mut hipMemcpy3DPeerParms) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
@@ -14732,7 +15547,8 @@ pub unsafe fn hipMemcpy3DPeer(p: *mut hipMemcpy3DPeerParms) -> hipError_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpy3DPeerAsync(
     p: *mut hipMemcpy3DPeerParms,
@@ -14963,7 +15779,8 @@ pub unsafe fn hipMemcpyAtoHAsync(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpyBatchAsync(
     dsts: *mut *mut ::std::os::raw::c_void,
@@ -15464,7 +16281,8 @@ pub unsafe fn hipMemcpyHtoD(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpyHtoD(
     dst: hipDeviceptr_t,
@@ -15531,7 +16349,8 @@ pub unsafe fn hipMemcpyHtoDAsync(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemcpyHtoDAsync(
     dst: hipDeviceptr_t,
@@ -16316,7 +17135,8 @@ pub unsafe fn hipMemsetD16Async(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D16(
     dst: hipDeviceptr_t,
@@ -16356,7 +17176,8 @@ pub unsafe fn hipMemsetD2D16(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D16Async(
     dst: hipDeviceptr_t,
@@ -16399,7 +17220,8 @@ pub unsafe fn hipMemsetD2D16Async(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D32(
     dst: hipDeviceptr_t,
@@ -16439,7 +17261,8 @@ pub unsafe fn hipMemsetD2D32(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D32Async(
     dst: hipDeviceptr_t,
@@ -16482,7 +17305,8 @@ pub unsafe fn hipMemsetD2D32Async(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D8(
     dst: hipDeviceptr_t,
@@ -16522,7 +17346,8 @@ pub unsafe fn hipMemsetD2D8(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipMemsetD2D8Async(
     dst: hipDeviceptr_t,
@@ -16772,7 +17597,12 @@ pub unsafe fn hipMipmappedArrayGetLevel(
         unsafe { hipMipmappedArrayGetLevel(pLevelArray, hMipMappedArray, level) }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipMipmappedArrayGetMemoryRequirements(
     memoryRequirements: *mut hipArrayMemoryRequirements,
     mipmap: hipMipmappedArray_t,
@@ -16799,6 +17629,35 @@ pub unsafe fn hipMipmappedArrayGetMemoryRequirements(
             ) -> hipError_t;
         }
         unsafe { hipMipmappedArrayGetMemoryRequirements(memoryRequirements, mipmap, device) }
+    }
+}
+#[cfg(any(feature = "rocm-10200"))]
+pub unsafe fn hipModuleEnumerateFunctions(
+    functions: *mut hipFunction_t,
+    numFunctions: ::std::os::raw::c_uint,
+    mod_: hipModule_t,
+) -> hipError_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            *mut hipFunction_t,
+            ::std::os::raw::c_uint,
+            hipModule_t,
+        ) -> hipError_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipModuleEnumerateFunctions") });
+        unsafe { _f(functions, numFunctions, mod_) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipModuleEnumerateFunctions(
+                functions: *mut hipFunction_t,
+                numFunctions: ::std::os::raw::c_uint,
+                mod_: hipModule_t,
+            ) -> hipError_t;
+        }
+        unsafe { hipModuleEnumerateFunctions(functions, numFunctions, mod_) }
     }
 }
 pub unsafe fn hipModuleGetFunction(
@@ -16833,7 +17692,8 @@ pub unsafe fn hipModuleGetFunction(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipModuleGetFunctionCount(
     count: *mut ::std::os::raw::c_uint,
@@ -17184,7 +18044,8 @@ pub unsafe fn hipModuleLoadDataEx(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipModuleLoadFatBinary(
     module: *mut hipModule_t,
@@ -17413,7 +18274,8 @@ pub unsafe fn hipModuleUnload(module: hipModule_t) -> hipError_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipOccupancyAvailableDynamicSMemPerBlock(
     dynamicSmemSize: *mut usize,
@@ -17532,7 +18394,12 @@ pub unsafe fn hipOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipOccupancyMaxActiveClusters(
     numClusters: *mut ::std::os::raw::c_int,
     f: *const ::std::os::raw::c_void,
@@ -17603,7 +18470,12 @@ pub unsafe fn hipOccupancyMaxPotentialBlockSize(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipOccupancyMaxPotentialClusterSize(
     clusterSize: *mut ::std::os::raw::c_int,
     f: *const ::std::os::raw::c_void,
@@ -18109,7 +18981,8 @@ pub unsafe fn hipStreamBeginCapture_spt(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipStreamCopyAttributes(dst: hipStream_t, src: hipStream_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
@@ -18245,7 +19118,8 @@ pub unsafe fn hipStreamEndCapture_spt(stream: hipStream_t, pGraph: *mut hipGraph
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipStreamGetAttribute(
     stream: hipStream_t,
@@ -18441,7 +19315,12 @@ pub unsafe fn hipStreamGetCaptureInfo_v2_spt(
         }
     }
 }
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 pub unsafe fn hipStreamGetDevResource(
     hStream: hipStream_t,
     resource: *mut hipDevResource,
@@ -18534,7 +19413,8 @@ pub unsafe fn hipStreamGetFlags_spt(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipStreamGetId(
     stream: hipStream_t,
@@ -18682,7 +19562,8 @@ pub unsafe fn hipStreamQuery_spt(stream: hipStream_t) -> hipError_t {
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hipStreamSetAttribute(
     stream: hipStream_t,

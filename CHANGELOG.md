@@ -14,6 +14,9 @@ Initial v0.1 development; the crate is not published yet.
 - hipRTC compilation with automatic device architecture selection (`hiprtc`).
 - Safe wrappers for hipBLAS (`hipblas`), hipBLASLt (`hipblaslt`), and
   hipRAND (`hiprand`).
-- ABI-node features `rocm-06040` through `rocm-10100`, with bindings
+- ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
+- ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device
+  kernel attributes, library-to-module lookup, and module function
+  enumeration.
 - Dynamic loading (default) and dynamic linking modes.

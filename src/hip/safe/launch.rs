@@ -1,7 +1,13 @@
 //! Kernel launch configuration and argument building.
 
 use crate::hip::result::{self, HipError};
-#[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+#[cfg(any(
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
 use crate::hip::sys;
 use crate::types::DeviceRepr;
 
@@ -184,7 +190,13 @@ fn dispatch_launch(
     cfg: LaunchConfig,
     args: *mut *mut std::ffi::c_void,
 ) -> Result<(), HipError> {
-    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+    #[cfg(any(
+        feature = "rocm-07200",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    ))]
     {
         let config = sys::hipLaunchConfig_t {
             gridDim: sys::dim3 {
@@ -204,7 +216,13 @@ fn dispatch_launch(
         };
         unsafe { result::launch_kernel_ex(&config, func.kernel.cast(), args) }
     }
-    #[cfg(not(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000")))]
+    #[cfg(not(any(
+        feature = "rocm-07200",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    )))]
     {
         unsafe {
             result::launch_kernel(

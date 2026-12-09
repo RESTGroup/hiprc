@@ -273,7 +273,13 @@ impl HipContext {
         self.bind_to_thread()?;
         match code.into() {
             CodeObject::Bytes(bytes) => {
-                #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+                #[cfg(any(
+                    feature = "rocm-07200",
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                ))]
                 {
                     let library = unsafe { result::library::load_data(bytes.as_ptr().cast()) }?;
                     Ok(Arc::new(HipModule {
@@ -285,7 +291,9 @@ impl HipContext {
                 #[cfg(not(any(
                     feature = "rocm-07200",
                     feature = "rocm-07140",
-                    feature = "rocm-10000"
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
                 )))]
                 {
                     let module = unsafe { result::module::load_data(bytes.as_ptr().cast()) }?;
@@ -300,7 +308,13 @@ impl HipContext {
                 let path = path
                     .to_str()
                     .ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
-                #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+                #[cfg(any(
+                    feature = "rocm-07200",
+                    feature = "rocm-07140",
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
+                ))]
                 {
                     let library = result::library::load_from_file(path)?;
                     Ok(Arc::new(HipModule {
@@ -312,7 +326,9 @@ impl HipContext {
                 #[cfg(not(any(
                     feature = "rocm-07200",
                     feature = "rocm-07140",
-                    feature = "rocm-10000"
+                    feature = "rocm-10000",
+                    feature = "rocm-10100",
+                    feature = "rocm-10200"
                 )))]
                 {
                     let module = result::module::load(path)?;
@@ -1282,9 +1298,21 @@ unsafe impl Sync for HipModule {}
 
 #[derive(Debug)]
 pub(crate) enum ModuleKind {
-    #[cfg(not(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000")))]
+    #[cfg(not(any(
+        feature = "rocm-07200",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    )))]
     Module(sys::hipModule_t),
-    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+    #[cfg(any(
+        feature = "rocm-07200",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    ))]
     Library(sys::hipLibrary_t),
 }
 
@@ -1295,13 +1323,21 @@ impl Drop for HipModule {
             #[cfg(not(any(
                 feature = "rocm-07200",
                 feature = "rocm-07140",
-                feature = "rocm-10000"
+                feature = "rocm-10000",
+                feature = "rocm-10100",
+                feature = "rocm-10200"
             )))]
             ModuleKind::Module(module) => {
                 self.ctx
                     .record_err(unsafe { result::module::unload(*module) });
             }
-            #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+            #[cfg(any(
+                feature = "rocm-07200",
+                feature = "rocm-07140",
+                feature = "rocm-10000",
+                feature = "rocm-10100",
+                feature = "rocm-10200"
+            ))]
             ModuleKind::Library(library) => {
                 self.ctx
                     .record_err(unsafe { result::library::unload(*library) });
@@ -1328,7 +1364,9 @@ impl HipModule {
             #[cfg(not(any(
                 feature = "rocm-07200",
                 feature = "rocm-07140",
-                feature = "rocm-10000"
+                feature = "rocm-10000",
+                feature = "rocm-10100",
+                feature = "rocm-10200"
             )))]
             ModuleKind::Module(module) => {
                 let function = unsafe { result::module::get_function(*module, name) }?;
@@ -1339,7 +1377,12 @@ impl HipModule {
                     function,
                 })
             }
-            #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
+            #[cfg(any(
+                feature = "rocm-07140",
+                feature = "rocm-10000",
+                feature = "rocm-10100",
+                feature = "rocm-10200"
+            ))]
             ModuleKind::Library(library) => {
                 let kernel = unsafe { result::library::get_kernel(*library, name) }?;
                 let function = unsafe { result::kernel::get_function(kernel) }?;
@@ -1369,7 +1412,13 @@ pub struct HipFunction {
     /// Present under both routing modes; used for attributes.
     pub(crate) function: sys::hipFunction_t,
     /// Present when the new `hipKernel*` family is compiled in.
-    #[cfg(any(feature = "rocm-07200", feature = "rocm-07140", feature = "rocm-10000"))]
+    #[cfg(any(
+        feature = "rocm-07200",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10100",
+        feature = "rocm-10200"
+    ))]
     pub(crate) kernel: sys::hipKernel_t,
 }
 

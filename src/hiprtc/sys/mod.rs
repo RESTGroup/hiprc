@@ -3,9 +3,9 @@
 #![allow(dead_code)]
 #![allow(clippy::all)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSION: &str = "10.1.0";
+pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
-pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0";
+pub const BINDINGS_ROCM_VERSIONS: &str = "6.4.4, 7.0.2, 7.2.4, 7.14.0, 10.0.0, 10.1.0, 10.2.0";
 #[doc = r" Header these bindings were generated from."]
 pub const BINDINGS_HEADER: &str = "hip/hiprtc.h";
 #[cfg(feature = "dynamic-loading")]
@@ -156,7 +156,8 @@ pub unsafe fn hiprtcCompileProgram(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hiprtcCompileProgram(
     prog: hiprtcProgram,
@@ -229,7 +230,8 @@ pub unsafe fn hiprtcCreateProgram(
     feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100"
+    feature = "rocm-10100",
+    feature = "rocm-10200"
 ))]
 pub unsafe fn hiprtcCreateProgram(
     prog: *mut hiprtcProgram,
