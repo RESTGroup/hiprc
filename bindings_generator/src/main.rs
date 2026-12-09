@@ -19,7 +19,7 @@ mod merge;
 mod modules;
 mod snapshots;
 
-use crate::modules::MODULES;
+use crate::modules::{MODULES, PreV7Rewrite};
 
 #[derive(Parser)]
 #[command(
@@ -140,7 +140,7 @@ fn run_bindgen(
         .layout_tests(false)
         .allowlist_recursively(true);
 
-    if module.pre_v7_hip_complex && snapshot.version.0 < 7 {
+    if module.pre_v7_rewrite == PreV7Rewrite::HipComplex && snapshot.version.0 < 7 {
         builder = builder.clang_arg("-DROCM_MATHLIBS_API_USE_HIP_COMPLEX=1");
     }
 
@@ -163,11 +163,22 @@ fn run_bindgen(
         .write_to_file(output)
         .with_context(|| format!("failed to write {}", output.display()))?;
 
-    if module.pre_v7_hip_complex && snapshot.version.0 < 7 {
-        normalize_pre_v7_hip_complex(output)?;
+    if snapshot.version.0 < 7 {
+        normalize_pre_v7(module.pre_v7_rewrite, output)?;
     }
 
     Ok(())
+}
+
+/// Applies the ABI-equivalent pre-7.0 shape rewrite for a module.
+fn normalize_pre_v7(rewrite: PreV7Rewrite, output: &Path) -> Result<()> {
+    match rewrite {
+        PreV7Rewrite::None => Ok(()),
+        PreV7Rewrite::HipComplex => normalize_pre_v7_hip_complex(output),
+        PreV7Rewrite::HipRuntime => normalize_pre_v7_hip_runtime(output),
+        PreV7Rewrite::HipRtc => normalize_pre_v7_hiprtc(output),
+        PreV7Rewrite::HipBlasLtFp8 => normalize_pre_v7_hipblaslt_fp8(output),
+    }
 }
 
 /// Rewrites the pre-7.0 hipBLAS complex typedefs to the 7.0+ names.
@@ -195,4 +206,179 @@ fn normalize_pre_v7_hip_complex(output: &Path) -> Result<()> {
     std::fs::write(output, normalized)
         .with_context(|| format!("failed to write {}", output.display()))?;
     Ok(())
+}
+
+/// Rewrites pre-7.0 hip runtime pointer and signedness differences to the
+/// 7.0+ shape.
+fn normalize_pre_v7_hip_runtime(output: &Path) -> Result<()> {
+    rewrite_function(
+        output,
+        "hipMemcpyHtoD",
+        &[(
+            "src: *mut ::std::os::raw::c_void",
+            "src: *const ::std::os::raw::c_void",
+        )],
+    )?;
+    rewrite_function(
+        output,
+        "hipMemcpyHtoDAsync",
+        &[(
+            "src: *mut ::std::os::raw::c_void",
+            "src: *const ::std::os::raw::c_void",
+        )],
+    )?;
+    // The trailing comma matches the 7.0+ declaration's token stream.
+    rewrite_function(
+        output,
+        "hipCtxGetApiVersion",
+        &[
+            (
+                "apiVersion: *mut ::std::os::raw::c_int,",
+                "apiVersion: *mut ::std::os::raw::c_uint,",
+            ),
+            (
+                "apiVersion: *mut ::std::os::raw::c_int",
+                "apiVersion: *mut ::std::os::raw::c_uint,",
+            ),
+        ],
+    )
+}
+
+/// Rewrites pre-7.0 hipRTC `const`-qualified pointer differences to the
+/// 7.0+ shape.
+fn normalize_pre_v7_hiprtc(output: &Path) -> Result<()> {
+    rewrite_function(
+        output,
+        "hiprtcCompileProgram",
+        &[(
+            "options: *mut *const ::std::os::raw::c_char",
+            "options: *const *const ::std::os::raw::c_char",
+        )],
+    )?;
+    rewrite_function(
+        output,
+        "hiprtcCreateProgram",
+        &[
+            (
+                "headers: *mut *const ::std::os::raw::c_char",
+                "headers: *const *const ::std::os::raw::c_char",
+            ),
+            (
+                "includeNames: *mut *const ::std::os::raw::c_char",
+                "includeNames: *const *const ::std::os::raw::c_char",
+            ),
+        ],
+    )
+}
+
+/// Renames the pre-7.0 hipBLASLt FP8 scalar field to the 7.0+ name.
+fn normalize_pre_v7_hipblaslt_fp8(output: &Path) -> Result<()> {
+    for name in [
+        "hipblaslt_f8",
+        "hipblaslt_f8_fnuz",
+        "hipblaslt_bf8",
+        "hipblaslt_bf8_fnuz",
+    ] {
+        rewrite_struct_field(output, name, "pub data: u8", "pub __x: u8")?;
+    }
+    Ok(())
+}
+
+/// Replaces one or more exact substrings inside a generated function
+/// declaration.
+fn rewrite_function(output: &Path, function: &str, replacements: &[(&str, &str)]) -> Result<()> {
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    let needle = format!("pub fn {function}(");
+    let mut normalized = String::with_capacity(text.len());
+    let mut rest = text.as_str();
+    let mut found = false;
+    while let Some(offset) = rest.find(&needle) {
+        let (prefix, tail) = rest.split_at(offset);
+        normalized.push_str(prefix);
+        let end = declaration_end(tail)?;
+        let mut declaration = tail[..end].to_string();
+        let mut changed = false;
+        for (old, new) in replacements {
+            if declaration.contains(old) {
+                declaration = declaration.replace(old, new);
+                changed = true;
+            }
+        }
+        anyhow::ensure!(
+            changed,
+            "pre-7.0 normalization did not match {function} in {}",
+            output.display()
+        );
+        normalized.push_str(&declaration);
+        found = true;
+        rest = &tail[end..];
+    }
+    anyhow::ensure!(
+        found,
+        "pre-7.0 normalization could not find {function} in {}",
+        output.display()
+    );
+    normalized.push_str(rest);
+    std::fs::write(output, normalized)
+        .with_context(|| format!("failed to write {}", output.display()))?;
+    Ok(())
+}
+
+/// Replaces one exact field declaration inside a generated struct.
+fn rewrite_struct_field(output: &Path, name: &str, old: &str, new: &str) -> Result<()> {
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    let needle = format!("pub struct {name} {{");
+    let offset = text
+        .find(&needle)
+        .with_context(|| format!("could not find struct {name} in {}", output.display()))?;
+    let start = offset + needle.len();
+    let end = struct_end(&text[start..])? + start;
+    let mut body = text[start..end].to_string();
+    anyhow::ensure!(
+        body.contains(old),
+        "pre-7.0 normalization did not match {name} in {}",
+        output.display()
+    );
+    body = body.replace(old, new);
+    let normalized = format!("{}{}{}", &text[..start], body, &text[end..]);
+    std::fs::write(output, normalized)
+        .with_context(|| format!("failed to write {}", output.display()))?;
+    Ok(())
+}
+
+/// Returns the byte offset just past the declaration's terminating semicolon.
+fn declaration_end(text: &str) -> Result<usize> {
+    let mut depth = 0usize;
+    for (index, ch) in text.char_indices() {
+        match ch {
+            '(' | '[' | '{' => depth += 1,
+            ')' | ']' | '}' => {
+                anyhow::ensure!(depth > 0, "unbalanced delimiters in generated declaration");
+                depth -= 1;
+            }
+            ';' if depth == 0 => return Ok(index + 1),
+            _ => {}
+        }
+    }
+    anyhow::bail!("unterminated generated declaration")
+}
+
+/// Returns the byte offset of the closing brace of a generated struct body.
+fn struct_end(text: &str) -> Result<usize> {
+    let mut depth = 1usize;
+    for (index, ch) in text.char_indices() {
+        match ch {
+            '{' => depth += 1,
+            '}' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Ok(index);
+                }
+            }
+            _ => {}
+        }
+    }
+    anyhow::bail!("unterminated generated struct")
 }

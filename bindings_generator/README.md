@@ -26,6 +26,9 @@ then:
 - for pre-7.0 hipBLAS, defines `ROCM_MATHLIBS_API_USE_HIP_COMPLEX=1`, drops
   the resulting legacy complex typedefs, and rewrites their uses to
   `hipComplex`/`hipDoubleComplex` so declarations merge with 7.0+;
+- normalizes ABI-equivalent pre-7.0 shapes to their 7.0+ form: `const` source
+  and option pointers in hip/hipRTC, `c_uint` for `hipCtxGetApiVersion`, and
+  the `__x` field in the hipBLASLt FP8 scalar structs;
 - merges declarations across those snapshots into a union; version labels are
   ROCm releases, not HIP versions, because the two diverge at ROCm 10;
 - gates each item by the `rocm-*` features that expose it: a run of releases

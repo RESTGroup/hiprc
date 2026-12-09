@@ -1,5 +1,15 @@
 //! Module definitions: headers, allowlists, and shared-library facts.
 
+/// ABI-equivalent shape differences to rewrite in pre-7.0 bindings.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PreV7Rewrite {
+    None,
+    HipComplex,
+    HipRuntime,
+    HipRtc,
+    HipBlasLtFp8,
+}
+
 pub struct ModuleConfig {
     pub name: &'static str,
     /// Header included by `src/<name>/sys/wrapper.h`.
@@ -12,8 +22,8 @@ pub struct ModuleConfig {
     pub logical_lib: &'static str,
     /// SONAME candidates, most specific first.
     pub sonames: &'static [&'static str],
-    /// Use the 7.0+ HIP complex types when binding pre-7.0 hipBLAS.
-    pub pre_v7_hip_complex: bool,
+    /// ABI-equivalent pre-7.0 shape rewrite.
+    pub pre_v7_rewrite: PreV7Rewrite,
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -26,7 +36,7 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &["^hip_impl_.*"],
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
-        pre_v7_hip_complex: false,
+        pre_v7_rewrite: PreV7Rewrite::HipRuntime,
     },
     ModuleConfig {
         name: "hiprtc",
@@ -37,7 +47,7 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
-        pre_v7_hip_complex: false,
+        pre_v7_rewrite: PreV7Rewrite::HipRtc,
     },
     ModuleConfig {
         name: "hipblas",
@@ -48,7 +58,7 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
-        pre_v7_hip_complex: true,
+        pre_v7_rewrite: PreV7Rewrite::HipComplex,
     },
     ModuleConfig {
         name: "hipblaslt",
@@ -59,7 +69,7 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
-        pre_v7_hip_complex: false,
+        pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
     },
     ModuleConfig {
         name: "hiprand",
@@ -70,6 +80,6 @@ pub const MODULES: &[ModuleConfig] = &[
         block_functions: &[],
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
-        pre_v7_hip_complex: false,
+        pre_v7_rewrite: PreV7Rewrite::None,
     },
 ];

@@ -133,8 +133,8 @@ impl Program {
                 src.as_ptr(),
                 name.as_ptr(),
                 headers.len() as i32,
-                header_ptrs.as_ptr() as *mut *const i8,
-                name_ptrs.as_ptr() as *mut *const i8,
+                header_ptrs.as_ptr(),
+                name_ptrs.as_ptr(),
             )
         }
         .result()?;
@@ -155,11 +155,7 @@ impl Program {
             .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_OPTION))?;
         let option_ptrs: Vec<*const i8> = options.iter().map(|option| option.as_ptr()).collect();
         unsafe {
-            sys::hiprtcCompileProgram(
-                self.program,
-                options.len() as i32,
-                option_ptrs.as_ptr() as *mut *const i8,
-            )
+            sys::hiprtcCompileProgram(self.program, options.len() as i32, option_ptrs.as_ptr())
         }
         .result()
     }

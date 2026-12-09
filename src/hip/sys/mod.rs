@@ -5603,37 +5603,6 @@ pub unsafe fn hipCtxEnablePeerAccess(
         unsafe { hipCtxEnablePeerAccess(peerCtx, flags) }
     }
 }
-#[cfg(any(feature = "rocm-06040"))]
-pub unsafe fn hipCtxGetApiVersion(
-    ctx: hipCtx_t,
-    apiVersion: *mut ::std::os::raw::c_int,
-) -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(hipCtx_t, *mut ::std::os::raw::c_int) -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipCtxGetApiVersion") });
-        unsafe { _f(ctx, apiVersion) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipCtxGetApiVersion(
-                ctx: hipCtx_t,
-                apiVersion: *mut ::std::os::raw::c_int,
-            ) -> hipError_t;
-        }
-        unsafe { hipCtxGetApiVersion(ctx, apiVersion) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 pub unsafe fn hipCtxGetApiVersion(
     ctx: hipCtx_t,
     apiVersion: *mut ::std::os::raw::c_uint,
@@ -16250,40 +16219,6 @@ pub unsafe fn hipMemcpyHtoAAsync(
         unsafe { hipMemcpyHtoAAsync(dstArray, dstOffset, srcHost, ByteCount, stream) }
     }
 }
-#[cfg(any(feature = "rocm-06040"))]
-pub unsafe fn hipMemcpyHtoD(
-    dst: hipDeviceptr_t,
-    src: *mut ::std::os::raw::c_void,
-    sizeBytes: usize,
-) -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F =
-            unsafe extern "C" fn(hipDeviceptr_t, *mut ::std::os::raw::c_void, usize) -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipMemcpyHtoD") });
-        unsafe { _f(dst, src, sizeBytes) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipMemcpyHtoD(
-                dst: hipDeviceptr_t,
-                src: *mut ::std::os::raw::c_void,
-                sizeBytes: usize,
-            ) -> hipError_t;
-        }
-        unsafe { hipMemcpyHtoD(dst, src, sizeBytes) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 pub unsafe fn hipMemcpyHtoD(
     dst: hipDeviceptr_t,
     src: *const ::std::os::raw::c_void,
@@ -16312,46 +16247,6 @@ pub unsafe fn hipMemcpyHtoD(
         unsafe { hipMemcpyHtoD(dst, src, sizeBytes) }
     }
 }
-#[cfg(any(feature = "rocm-06040"))]
-pub unsafe fn hipMemcpyHtoDAsync(
-    dst: hipDeviceptr_t,
-    src: *mut ::std::os::raw::c_void,
-    sizeBytes: usize,
-    stream: hipStream_t,
-) -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipDeviceptr_t,
-            *mut ::std::os::raw::c_void,
-            usize,
-            hipStream_t,
-        ) -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipMemcpyHtoDAsync") });
-        unsafe { _f(dst, src, sizeBytes, stream) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipMemcpyHtoDAsync(
-                dst: hipDeviceptr_t,
-                src: *mut ::std::os::raw::c_void,
-                sizeBytes: usize,
-                stream: hipStream_t,
-            ) -> hipError_t;
-        }
-        unsafe { hipMemcpyHtoDAsync(dst, src, sizeBytes, stream) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 pub unsafe fn hipMemcpyHtoDAsync(
     dst: hipDeviceptr_t,
     src: *const ::std::os::raw::c_void,

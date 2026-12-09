@@ -661,39 +661,11 @@ pub enum hipblasStatus_t {
     HIPBLAS_STATUS_INVALID_ENUM = 10,
     HIPBLAS_STATUS_UNKNOWN = 11,
 }
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(C)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub struct hipblaslt_bf8 {
-    pub data: u8,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_bf8 {
     pub __x: u8,
 }
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(C)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub struct hipblaslt_bf8_fnuz {
-    pub data: u8,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_bf8_fnuz {
@@ -735,39 +707,11 @@ pub struct hipblaslt_e5m3 {
 pub struct hipblaslt_e8 {
     pub data: u8,
 }
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(C)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub struct hipblaslt_f8 {
-    pub data: u8,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_f8 {
     pub __x: u8,
 }
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(C)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub struct hipblaslt_f8_fnuz {
-    pub data: u8,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_f8_fnuz {
