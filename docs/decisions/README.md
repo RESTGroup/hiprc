@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [Shared ROCm base types across sys modules](2026-12-09-shared-sys-base-types.md) | accepted |
 | 2026-12-09 | [hipFFT module: classic safe layer, result-level Xt](2026-12-09-hipfft-module.md) | accepted |
 | 2026-12-09 | [Module inventory amendment: hipTensor](2026-12-09-module-inventory.md) | accepted |
 | 2026-12-09 | [Pre-7.0 FFI shape normalization](2026-12-09-pre-v7-ffi-shape-normalization.md) | accepted |

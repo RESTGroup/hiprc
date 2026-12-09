@@ -18,62 +18,12 @@ fn load<F: Copy>(name: &str) -> F {
             .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
     }
 }
+pub use crate::hip::sys::hipJitInputType;
+pub use crate::hip::sys::hipJitOption;
 #[repr(C)]
 #[derive(Debug)]
 pub struct _hiprtcProgram {
     _unused: [u8; 0],
-}
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipJitInputType {
-    hipJitInputCubin = 0,
-    hipJitInputPtx = 1,
-    hipJitInputFatBinary = 2,
-    hipJitInputObject = 3,
-    hipJitInputLibrary = 4,
-    hipJitInputNvvm = 5,
-    hipJitNumLegacyInputTypes = 6,
-    hipJitInputLLVMBitcode = 100,
-    hipJitInputLLVMBundledBitcode = 101,
-    hipJitInputLLVMArchivesOfBundledBitcode = 102,
-    hipJitInputSpirv = 103,
-    hipJitNumInputTypes = 10,
-}
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipJitOption {
-    hipJitOptionMaxRegisters = 0,
-    hipJitOptionThreadsPerBlock = 1,
-    hipJitOptionWallTime = 2,
-    hipJitOptionInfoLogBuffer = 3,
-    hipJitOptionInfoLogBufferSizeBytes = 4,
-    hipJitOptionErrorLogBuffer = 5,
-    hipJitOptionErrorLogBufferSizeBytes = 6,
-    hipJitOptionOptimizationLevel = 7,
-    hipJitOptionTargetFromContext = 8,
-    hipJitOptionTarget = 9,
-    hipJitOptionFallbackStrategy = 10,
-    hipJitOptionGenerateDebugInfo = 11,
-    hipJitOptionLogVerbose = 12,
-    hipJitOptionGenerateLineInfo = 13,
-    hipJitOptionCacheMode = 14,
-    hipJitOptionSm3xOpt = 15,
-    hipJitOptionFastCompile = 16,
-    hipJitOptionGlobalSymbolNames = 17,
-    hipJitOptionGlobalSymbolAddresses = 18,
-    hipJitOptionGlobalSymbolCount = 19,
-    hipJitOptionLto = 20,
-    hipJitOptionFtz = 21,
-    hipJitOptionPrecDiv = 22,
-    hipJitOptionPrecSqrt = 23,
-    hipJitOptionFma = 24,
-    hipJitOptionPositionIndependentCode = 25,
-    hipJitOptionMinCTAPerSM = 26,
-    hipJitOptionMaxThreadsPerBlock = 27,
-    hipJitOptionOverrideDirectiveValues = 28,
-    hipJitOptionNumOptions = 29,
-    hipJitOptionIRtoISAOptExt = 10000,
-    hipJitOptionIRtoISAOptCountExt = 10001,
 }
 pub type hiprtcLinkState = *mut ihiprtcLinkState;
 pub type hiprtcProgram = *mut _hiprtcProgram;

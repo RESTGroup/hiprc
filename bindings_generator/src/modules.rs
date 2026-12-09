@@ -10,6 +10,14 @@ pub enum PreV7Rewrite {
     HipBlasLtFp8,
 }
 
+/// Shared declarations re-exported from an owner module's `sys`.
+pub struct Reuse {
+    /// Module whose generated `sys` owns the declarations.
+    pub owner: &'static str,
+    /// Type names to strip from this module and re-export.
+    pub types: &'static [&'static str],
+}
+
 pub struct ModuleConfig {
     pub name: &'static str,
     /// Header included by `src/<name>/sys/wrapper.h`.
@@ -24,6 +32,8 @@ pub struct ModuleConfig {
     pub sonames: &'static [&'static str],
     /// ABI-equivalent pre-7.0 shape rewrite.
     pub pre_v7_rewrite: PreV7Rewrite,
+    /// Declarations owned by another module.
+    pub reuse: &'static [Reuse],
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -37,6 +47,20 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRuntime,
+        reuse: &[],
+    },
+    ModuleConfig {
+        // `hipblas-common` has no functions, so the generator emits types only.
+        name: "hipblas_common",
+        header: "hipblas-common/hipblas-common.h",
+        allow_functions: &[],
+        allow_types: &["^hipblas.*"],
+        allow_vars: &[],
+        block_functions: &[],
+        logical_lib: "hipblas_common",
+        sonames: &[],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[],
     },
     ModuleConfig {
         name: "hiprtc",
@@ -48,6 +72,10 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRtc,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipJitOption", "hipJitInputType"],
+        }],
     },
     ModuleConfig {
         name: "hipblas",
@@ -59,6 +87,31 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
         pre_v7_rewrite: PreV7Rewrite::HipComplex,
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &[
+                    "hipStream_t",
+                    "ihipStream_t",
+                    "hipDataType",
+                    "hipComplex",
+                    "hipFloatComplex",
+                    "hipDoubleComplex",
+                    "float2",
+                    "double2",
+                    "__BindgenOpaqueArray8",
+                    "__BindgenOpaqueArray16",
+                ],
+            },
+            Reuse {
+                owner: "hipblas_common",
+                types: &[
+                    "hipblasStatus_t",
+                    "hipblasOperation_t",
+                    "hipblasComputeType_t",
+                ],
+            },
+        ],
     },
     ModuleConfig {
         name: "hipblaslt",
@@ -70,6 +123,16 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &["hipStream_t", "ihipStream_t", "hipDataType"],
+            },
+            Reuse {
+                owner: "hipblas_common",
+                types: &["hipblasStatus_t", "hipblasComputeType_t"],
+            },
+        ],
     },
     ModuleConfig {
         name: "hipfft",
@@ -81,6 +144,25 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipfft",
         sonames: &["libhipfft.so.0", "libhipfft.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &[
+                "hipStream_t",
+                "ihipStream_t",
+                "hipDataType",
+                "hipLibraryPropertyType",
+                "hipComplex",
+                "hipFloatComplex",
+                "hipDoubleComplex",
+                "float2",
+                "double2",
+                "hipLibrary_t",
+                "ihipLibrary_t",
+                "hipLibraryOption_e",
+                "__BindgenOpaqueArray8",
+                "__BindgenOpaqueArray16",
+            ],
+        }],
     },
     ModuleConfig {
         name: "hiprand",
@@ -92,5 +174,9 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t"],
+        }],
     },
 ];

@@ -18,13 +18,14 @@ fn load<F: Copy>(name: &str) -> F {
             .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
     }
 }
+pub use crate::hip::sys::hipStream_t;
+pub use crate::hip::sys::ihipStream_t;
 #[repr(C)]
 #[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct __half {
     pub __x: ::std::os::raw::c_ushort,
 }
 pub type half = __half;
-pub type hipStream_t = *mut ihipStream_t;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hiprandDirectionVectorSet {
@@ -82,11 +83,6 @@ pub enum hiprandStatus {
     HIPRAND_STATUS_ARCH_MISMATCH = 204,
     HIPRAND_STATUS_INTERNAL_ERROR = 999,
     HIPRAND_STATUS_NOT_IMPLEMENTED = 1000,
-}
-#[repr(C)]
-#[derive(Debug)]
-pub struct ihipStream_t {
-    _unused: [u8; 0],
 }
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]

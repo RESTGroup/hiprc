@@ -48,9 +48,7 @@ impl HipBlas {
         let ctx = stream.context();
         ctx.record_err(ctx.bind_to_thread());
         let handle = result::create_handle()?;
-        if let Err(error) =
-            unsafe { result::set_stream(handle, stream.hip_stream() as sys::hipStream_t) }
-        {
+        if let Err(error) = unsafe { result::set_stream(handle, stream.hip_stream()) } {
             let _ = unsafe { result::destroy_handle(handle) };
             return Err(error);
         }
@@ -74,7 +72,7 @@ impl HipBlas {
     /// Concurrent work on the old and new streams may write the same memory.
     pub unsafe fn set_stream(&mut self, stream: Arc<HipStream>) -> Result<(), HipblasError> {
         self.stream = stream;
-        unsafe { result::set_stream(self.handle, self.stream.hip_stream() as sys::hipStream_t) }
+        unsafe { result::set_stream(self.handle, self.stream.hip_stream()) }
     }
 
     /// Sets the handle's pointer mode.

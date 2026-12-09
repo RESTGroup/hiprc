@@ -29,3 +29,15 @@ Initial v0.1 development; the crate is not published yet.
   kernel attributes, library-to-module lookup, and module function
   enumeration.
 - Dynamic loading (default) and dynamic linking modes.
+
+### Changed
+
+- Shared ROCm base types are generated once and re-exported from the owning
+  module: `hip::sys` owns the stream and library handles, `hipDataType`, the
+  complex/vector types, and the JIT enums; the new `hipblas_common` module
+  owns `hipblasStatus_t`, `hipblasOperation_t`, and `hipblasComputeType_t`.
+  Library `sys` paths remain valid, and cross-module handles no longer need
+  casts.
+- `hiprtc` now enables `hip`, matching its existing use of the HIP runtime.
+- `sys::hipblasStatus_t::result()` is no longer inherent; use
+  `HipblasError(status).result()` or `HipblasLtError(status).result()`.

@@ -5,12 +5,12 @@
 
 use anyhow::{Context, Result};
 use proc_macro2::TokenStream;
-use quote::{ToTokens, quote};
-use std::collections::BTreeMap;
+use quote::{ToTokens, format_ident, quote};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use syn::{FnArg, ForeignItemFn, Item, Pat};
+use syn::{Attribute, FnArg, ForeignItemFn, Item, Pat};
 
 use crate::modules::ModuleConfig;
 use crate::snapshots::Snapshot;
@@ -119,12 +119,112 @@ fn is_blocked(name: &str, patterns: &[&str]) -> bool {
     })
 }
 
+/// Type declarations of a generated `sys` module, keyed by name.
+///
+/// Each entry holds one `(cfg gate, declaration)` pair per versioned run; the
+/// gate is empty when the declaration is ungated.
+pub type ModuleItems = BTreeMap<String, Vec<(String, String)>>;
+
+/// Parses a generated `sys` module into its type declarations.
+pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
+    let content =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
+    let file =
+        syn::parse_file(&content).with_context(|| format!("failed to parse {}", path.display()))?;
+
+    let mut items = ModuleItems::new();
+    for item in file.items {
+        let Some((name, attrs, declaration)) = split_type_item(item) else {
+            continue;
+        };
+        let (gates, others): (Vec<_>, Vec<_>) = attrs
+            .into_iter()
+            .partition(|attr| attr.path().is_ident("cfg"));
+        let gate = quote!(#(#gates)*).to_string();
+        let body = quote!(#(#others)* #declaration).to_string();
+        items.entry(name).or_default().push((gate, body));
+    }
+    Ok(items)
+}
+
+/// Splits a type declaration into its name, attributes, and body tokens.
+fn split_type_item(item: Item) -> Option<(String, Vec<Attribute>, TokenStream)> {
+    match item {
+        Item::Struct(mut item) => {
+            let name = item.ident.to_string();
+            let attrs = std::mem::take(&mut item.attrs);
+            Some((name, attrs, item.into_token_stream()))
+        }
+        Item::Enum(mut item) => {
+            let name = item.ident.to_string();
+            let attrs = std::mem::take(&mut item.attrs);
+            Some((name, attrs, item.into_token_stream()))
+        }
+        Item::Union(mut item) => {
+            let name = item.ident.to_string();
+            let attrs = std::mem::take(&mut item.attrs);
+            Some((name, attrs, item.into_token_stream()))
+        }
+        Item::Type(mut item) => {
+            let name = item.ident.to_string();
+            let attrs = std::mem::take(&mut item.attrs);
+            Some((name, attrs, item.into_token_stream()))
+        }
+        _ => None,
+    }
+}
+
+/// Whether an impl block targets a type owned by another module.
+fn targets_reused_type(item: &syn::ItemImpl, reuse: &BTreeMap<&str, &str>) -> bool {
+    let syn::Type::Path(path) = item.self_ty.as_ref() else {
+        return false;
+    };
+    path.path
+        .segments
+        .last()
+        .is_some_and(|segment| reuse.contains_key(segment.ident.to_string().as_str()))
+}
+
+/// Verifies that a reused declaration matches the owner's generated item.
+fn check_reused(
+    module: &ModuleConfig,
+    owner: &str,
+    name: &str,
+    current: &mut Vec<(String, String)>,
+    owners: &BTreeMap<&'static str, ModuleItems>,
+) -> Result<()> {
+    let owner_items = owners.get(owner).with_context(|| {
+        format!(
+            "{}: reuse owner `{owner}` has no generated bindings; generate `{owner}` first",
+            module.name
+        )
+    })?;
+    let owner_runs = owner_items.get(name).with_context(|| {
+        format!(
+            "{}: reused type `{name}` is not declared by `{owner}`",
+            module.name
+        )
+    })?;
+    current.sort();
+    let mut expected = owner_runs.clone();
+    expected.sort();
+    anyhow::ensure!(
+        *current == expected,
+        "{}: reused type `{name}` differs from `{owner}`'s declaration; \
+         regenerate `{owner}` or stop reusing it",
+        module.name
+    );
+    Ok(())
+}
+
 type Versioned<T> = BTreeMap<usize, T>;
 
 #[derive(Default)]
 struct Collected {
     /// Named items: structs, enums, unions, aliases, constants, statics.
     types: BTreeMap<String, Versioned<TokenStream>>,
+    /// Names of the declared types (not constants or statics).
+    type_names: BTreeSet<String>,
     /// Anonymous items: `impl` blocks and `use` re-exports.
     misc: BTreeMap<String, Versioned<TokenStream>>,
     functions: BTreeMap<String, Versioned<ForeignItemFn>>,
@@ -138,6 +238,11 @@ impl Collected {
         }
     }
 
+    fn add_type(&mut self, name: String, index: usize, tokens: TokenStream, module: &str) {
+        self.type_names.insert(name.clone());
+        self.add_named(name, index, tokens, module);
+    }
+
     fn add_anonymous(&mut self, tokens: TokenStream, index: usize) {
         let key = tokens.to_string();
         self.misc.entry(key).or_default().insert(index, tokens);
@@ -149,11 +254,18 @@ pub fn merge_bindings(
     snapshots: &[Snapshot],
     raw_files: &[PathBuf],
     output_file: &Path,
+    owners: &BTreeMap<&'static str, ModuleItems>,
 ) -> Result<()> {
     anyhow::ensure!(
         snapshots.len() == raw_files.len(),
         "snapshot and binding counts differ"
     );
+
+    let reuse: BTreeMap<&str, &str> = module
+        .reuse
+        .iter()
+        .flat_map(|reuse| reuse.types.iter().map(move |name| (*name, reuse.owner)))
+        .collect();
 
     let mut collected = Collected::default();
     for (index, raw_file) in raw_files.iter().enumerate() {
@@ -183,7 +295,7 @@ pub fn merge_bindings(
                     }
                 }
                 Item::Struct(item) => {
-                    collected.add_named(
+                    collected.add_type(
                         item.ident.to_string(),
                         index,
                         item.into_token_stream(),
@@ -191,7 +303,7 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Enum(item) => {
-                    collected.add_named(
+                    collected.add_type(
                         item.ident.to_string(),
                         index,
                         item.into_token_stream(),
@@ -199,7 +311,7 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Union(item) => {
-                    collected.add_named(
+                    collected.add_type(
                         item.ident.to_string(),
                         index,
                         item.into_token_stream(),
@@ -207,7 +319,7 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Type(item) => {
-                    collected.add_named(
+                    collected.add_type(
                         item.ident.to_string(),
                         index,
                         item.into_token_stream(),
@@ -231,7 +343,9 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Impl(item) => {
-                    collected.add_anonymous(item.into_token_stream(), index);
+                    if !targets_reused_type(&item, &reuse) {
+                        collected.add_anonymous(item.into_token_stream(), index);
+                    }
                 }
                 Item::Use(item) => {
                     collected.add_anonymous(item.into_token_stream(), index);
@@ -245,11 +359,49 @@ pub fn merge_bindings(
         }
     }
 
+    for name in reuse.keys() {
+        anyhow::ensure!(
+            collected.types.contains_key(*name),
+            "{}: reuse table lists `{name}` but the module does not declare it",
+            module.name
+        );
+    }
+
+    for name in &collected.type_names {
+        if reuse.contains_key(name.as_str()) {
+            continue;
+        }
+        for (owner, items) in owners {
+            anyhow::ensure!(
+                !items.contains_key(name),
+                "{}: `{name}` duplicates a type owned by `{owner}`; \
+                 add it to the reuse table or exclude it from the bindings",
+                module.name
+            );
+        }
+    }
+
+    let mut reuse_items = Vec::new();
     let mut type_items = Vec::new();
-    for versions in collected.types.values() {
-        for (indices, item) in runs(versions) {
-            let gate = gate_for(&indices, snapshots);
-            type_items.push(quote! { #gate #item });
+    for (name, versions) in &collected.types {
+        let runs = runs(versions);
+        if let Some(owner) = reuse.get(name.as_str()) {
+            let mut current = Vec::new();
+            let owner_ident = format_ident!("{}", owner);
+            let name_ident = format_ident!("{}", name);
+            for (indices, item) in &runs {
+                let gate = gate_for(indices, snapshots);
+                current.push((gate.to_string(), item.to_string()));
+                reuse_items.push(quote! {
+                    #gate pub use crate::#owner_ident::sys::#name_ident;
+                });
+            }
+            check_reused(module, owner, name, &mut current, owners)?;
+        } else {
+            for (indices, item) in runs {
+                let gate = gate_for(&indices, snapshots);
+                type_items.push(quote! { #gate #item });
+            }
         }
     }
 
@@ -284,6 +436,51 @@ pub fn merge_bindings(
     let header = module.header;
     let sonames = module.sonames;
 
+    // Type-only modules (such as hipblas-common) declare no functions and
+    // must not claim a library.
+    let (load_harness, lib_harness) = if collected.functions.is_empty() {
+        (quote! {}, quote! {})
+    } else {
+        (
+            quote! {
+                #[cfg(feature = "dynamic-loading")]
+                use std::sync::OnceLock;
+
+                #[cfg(feature = "dynamic-loading")]
+                fn load<F: Copy>(name: &str) -> F {
+                    unsafe {
+                        *lib()
+                            .get::<F>(name.as_bytes())
+                            .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
+                    }
+                }
+            },
+            quote! {
+                #[cfg(feature = "dynamic-loading")]
+                pub unsafe fn is_lib_present() -> bool {
+                    let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
+                    choices
+                        .iter()
+                        .any(|choice| ::libloading::Library::new(choice).is_ok())
+                }
+
+                #[cfg(feature = "dynamic-loading")]
+                pub unsafe fn lib() -> &'static ::libloading::Library {
+                    static LIB: OnceLock<::libloading::Library> = OnceLock::new();
+                    LIB.get_or_init(|| {
+                        let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
+                        for choice in choices.iter() {
+                            if let Ok(lib) = ::libloading::Library::new(choice) {
+                                return lib;
+                            }
+                        }
+                        crate::panic_no_lib_found(#logical_lib, &choices);
+                    })
+                }
+            },
+        )
+    };
+
     let output = quote! {
         // AUTOGENERATED by bindings_generator from ROCm headers. Do not edit.
         #![allow(non_camel_case_types)]
@@ -298,17 +495,9 @@ pub fn merge_bindings(
         /// Header these bindings were generated from.
         pub const BINDINGS_HEADER: &str = #header;
 
-        #[cfg(feature = "dynamic-loading")]
-        use std::sync::OnceLock;
+        #load_harness
 
-        #[cfg(feature = "dynamic-loading")]
-        fn load<F: Copy>(name: &str) -> F {
-            unsafe {
-                *lib()
-                    .get::<F>(name.as_bytes())
-                    .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
-            }
-        }
+        #(#reuse_items)*
 
         #(#type_items)*
 
@@ -316,27 +505,7 @@ pub fn merge_bindings(
 
         #(#adapters)*
 
-        #[cfg(feature = "dynamic-loading")]
-        pub unsafe fn is_lib_present() -> bool {
-            let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
-            choices
-                .iter()
-                .any(|choice| ::libloading::Library::new(choice).is_ok())
-        }
-
-        #[cfg(feature = "dynamic-loading")]
-        pub unsafe fn lib() -> &'static ::libloading::Library {
-            static LIB: OnceLock<::libloading::Library> = OnceLock::new();
-            LIB.get_or_init(|| {
-                let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
-                for choice in choices.iter() {
-                    if let Ok(lib) = ::libloading::Library::new(choice) {
-                        return lib;
-                    }
-                }
-                crate::panic_no_lib_found(#logical_lib, &choices);
-            })
-        }
+        #lib_harness
     };
 
     if let Some(parent) = output_file.parent() {

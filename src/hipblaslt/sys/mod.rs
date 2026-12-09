@@ -18,6 +18,31 @@ fn load<F: Copy>(name: &str) -> F {
             .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
     }
 }
+#[cfg(any(feature = "rocm-06040"))]
+pub use crate::hip::sys::hipDataType;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
+pub use crate::hip::sys::hipDataType;
+pub use crate::hip::sys::hipStream_t;
+pub use crate::hip::sys::ihipStream_t;
+#[cfg(any(feature = "rocm-06040"))]
+pub use crate::hipblas_common::sys::hipblasComputeType_t;
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
+pub use crate::hipblas_common::sys::hipblasComputeType_t;
+pub use crate::hipblas_common::sys::hipblasStatus_t;
 #[cfg(any(feature = "rocm-10200"))]
 pub const HIPBLASLT_HAS_GEMM_A2A_FUSION: u32 = 0;
 #[cfg(any(feature = "rocm-06040"))]
@@ -71,139 +96,10 @@ pub struct _hipblasLtMatmulHeuristicResult_t {
     pub wavesCount: f32,
     pub reserved: [::std::os::raw::c_int; 4usize],
 }
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipDataType {
-    HIP_R_32F = 0,
-    HIP_R_64F = 1,
-    HIP_R_16F = 2,
-    HIP_R_8I = 3,
-    HIP_C_32F = 4,
-    HIP_C_64F = 5,
-    HIP_C_16F = 6,
-    HIP_C_8I = 7,
-    HIP_R_8U = 8,
-    HIP_C_8U = 9,
-    HIP_R_32I = 10,
-    HIP_C_32I = 11,
-    HIP_R_32U = 12,
-    HIP_C_32U = 13,
-    HIP_R_16BF = 14,
-    HIP_C_16BF = 15,
-    HIP_R_4I = 16,
-    HIP_C_4I = 17,
-    HIP_R_4U = 18,
-    HIP_C_4U = 19,
-    HIP_R_16I = 20,
-    HIP_C_16I = 21,
-    HIP_R_16U = 22,
-    HIP_C_16U = 23,
-    HIP_R_64I = 24,
-    HIP_C_64I = 25,
-    HIP_R_64U = 26,
-    HIP_C_64U = 27,
-    HIP_R_8F_E4M3 = 28,
-    HIP_R_8F_E5M2 = 29,
-    HIP_R_8F_E4M3_FNUZ = 1000,
-    HIP_R_8F_E5M2_FNUZ = 1001,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipDataType {
-    HIP_R_32F = 0,
-    HIP_R_64F = 1,
-    HIP_R_16F = 2,
-    HIP_R_8I = 3,
-    HIP_C_32F = 4,
-    HIP_C_64F = 5,
-    HIP_C_16F = 6,
-    HIP_C_8I = 7,
-    HIP_R_8U = 8,
-    HIP_C_8U = 9,
-    HIP_R_32I = 10,
-    HIP_C_32I = 11,
-    HIP_R_32U = 12,
-    HIP_C_32U = 13,
-    HIP_R_16BF = 14,
-    HIP_C_16BF = 15,
-    HIP_R_4I = 16,
-    HIP_C_4I = 17,
-    HIP_R_4U = 18,
-    HIP_C_4U = 19,
-    HIP_R_16I = 20,
-    HIP_C_16I = 21,
-    HIP_R_16U = 22,
-    HIP_C_16U = 23,
-    HIP_R_64I = 24,
-    HIP_C_64I = 25,
-    HIP_R_64U = 26,
-    HIP_C_64U = 27,
-    HIP_R_8F_E4M3 = 28,
-    HIP_R_8F_E5M2 = 29,
-    HIP_R_8F_UE8M0 = 30,
-    HIP_R_6F_E2M3 = 31,
-    HIP_R_6F_E3M2 = 32,
-    HIP_R_4F_E2M1 = 33,
-    HIP_R_8F_E4M3_FNUZ = 1000,
-    HIP_R_8F_E5M2_FNUZ = 1001,
-}
-pub type hipStream_t = *mut ihipStream_t;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hip_bfloat16 {
     pub data: u16,
-}
-#[cfg(any(feature = "rocm-06040"))]
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipblasComputeType_t {
-    HIPBLAS_COMPUTE_16F = 0,
-    HIPBLAS_COMPUTE_16F_PEDANTIC = 1,
-    HIPBLAS_COMPUTE_32F = 2,
-    HIPBLAS_COMPUTE_32F_PEDANTIC = 3,
-    HIPBLAS_COMPUTE_32F_FAST_16F = 4,
-    HIPBLAS_COMPUTE_32F_FAST_16BF = 5,
-    HIPBLAS_COMPUTE_32F_FAST_TF32 = 6,
-    HIPBLAS_COMPUTE_64F = 7,
-    HIPBLAS_COMPUTE_64F_PEDANTIC = 8,
-    HIPBLAS_COMPUTE_32I = 9,
-    HIPBLAS_COMPUTE_32I_PEDANTIC = 10,
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipblasComputeType_t {
-    HIPBLAS_COMPUTE_16F = 0,
-    HIPBLAS_COMPUTE_16F_PEDANTIC = 1,
-    HIPBLAS_COMPUTE_32F = 2,
-    HIPBLAS_COMPUTE_32F_PEDANTIC = 3,
-    HIPBLAS_COMPUTE_32F_FAST_16F = 4,
-    HIPBLAS_COMPUTE_32F_FAST_16BF = 5,
-    HIPBLAS_COMPUTE_32F_FAST_TF32 = 6,
-    HIPBLAS_COMPUTE_64F = 7,
-    HIPBLAS_COMPUTE_64F_PEDANTIC = 8,
-    HIPBLAS_COMPUTE_32I = 9,
-    HIPBLAS_COMPUTE_32I_PEDANTIC = 10,
-    HIPBLAS_COMPUTE_32F_FAST_8F_FNUZ = 100,
-    HIPBLAS_COMPUTE_32F_FAST_8BF_FNUZ = 101,
-    HIPBLAS_COMPUTE_32F_FAST_8F8BF_FNUZ = 102,
-    HIPBLAS_COMPUTE_32F_FAST_8BF8F_FNUZ = 103,
 }
 #[cfg(any(
     feature = "rocm-07140",
@@ -645,22 +541,6 @@ pub enum hipblasLtStreamKTileSchedulingMode_t {
     HIPBLASLT_STREAMK_TILE_SCHEDULING_ON = 1,
     HIPBLASLT_STREAMK_TILE_SCHEDULING_AUTO = 2,
 }
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipblasStatus_t {
-    HIPBLAS_STATUS_SUCCESS = 0,
-    HIPBLAS_STATUS_NOT_INITIALIZED = 1,
-    HIPBLAS_STATUS_ALLOC_FAILED = 2,
-    HIPBLAS_STATUS_INVALID_VALUE = 3,
-    HIPBLAS_STATUS_MAPPING_ERROR = 4,
-    HIPBLAS_STATUS_EXECUTION_FAILED = 5,
-    HIPBLAS_STATUS_INTERNAL_ERROR = 6,
-    HIPBLAS_STATUS_NOT_SUPPORTED = 7,
-    HIPBLAS_STATUS_ARCH_MISMATCH = 8,
-    HIPBLAS_STATUS_HANDLE_IS_NULLPTR = 9,
-    HIPBLAS_STATUS_INVALID_ENUM = 10,
-    HIPBLAS_STATUS_UNKNOWN = 11,
-}
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_bf8 {
@@ -716,11 +596,6 @@ pub struct hipblaslt_f8 {
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipblaslt_f8_fnuz {
     pub __x: u8,
-}
-#[repr(C)]
-#[derive(Debug)]
-pub struct ihipStream_t {
-    _unused: [u8; 0],
 }
 #[cfg(any(
     feature = "rocm-07140",

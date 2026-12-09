@@ -58,6 +58,8 @@ pub mod types;
 pub mod hip;
 #[cfg(feature = "hipblas")]
 pub mod hipblas;
+#[cfg(any(feature = "hipblas", feature = "hipblaslt"))]
+pub mod hipblas_common;
 #[cfg(feature = "hipblaslt")]
 pub mod hipblaslt;
 #[cfg(feature = "hipfft")]

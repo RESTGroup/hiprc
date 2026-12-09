@@ -132,9 +132,14 @@ impl From<HipblasError> for HipError {
     }
 }
 
-impl sys::hipblasStatus_t {
+/// Converts a raw `hipblasStatus_t` into a hipBLAS result.
+pub(crate) trait HipblasStatusExt {
     /// Converts a raw status code into a result, treating success as `Ok(())`.
-    pub fn result(self) -> HipblasResult<()> {
+    fn result(self) -> HipblasResult<()>;
+}
+
+impl HipblasStatusExt for sys::hipblasStatus_t {
+    fn result(self) -> HipblasResult<()> {
         HipblasError(self).result()
     }
 }

@@ -250,6 +250,12 @@ pub enum HIPresourcetype_enum {
 pub struct __BindgenBitfieldUnit<Storage> {
     storage: Storage,
 }
+#[derive(PartialEq, Eq, Copy, Clone, Debug, Hash)]
+#[repr(C, align(16))]
+pub struct __BindgenOpaqueArray16<T>(pub T);
+#[derive(PartialEq, Eq, Copy, Clone, Debug, Hash)]
+#[repr(C, align(8))]
+pub struct __BindgenOpaqueArray8<T>(pub T);
 #[repr(C)]
 #[derive(Debug)]
 pub struct __hip_surface {
@@ -272,6 +278,8 @@ pub struct dim3 {
     pub y: u32,
     pub z: u32,
 }
+pub type double2 = __BindgenOpaqueArray16<[u8; 16usize]>;
+pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;
 #[repr(C)]
 #[derive(Debug, Copy, Clone, PartialOrd, PartialEq)]
 pub struct hipAccessPolicyWindow {
@@ -424,6 +432,7 @@ pub enum hipClusterSchedulingPolicy {
     hipClusterSchedulingPolicySpread = 1,
     hipClusterSchedulingPolicyLoadBalancing = 2,
 }
+pub type hipComplex = hipFloatComplex;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipComputeMode {
@@ -435,6 +444,91 @@ pub enum hipComputeMode {
 pub const hipCooperativeLaunchMultiDeviceNoPostSync: u32 = 2;
 pub const hipCooperativeLaunchMultiDeviceNoPreSync: u32 = 1;
 pub type hipCtx_t = *mut ihipCtx_t;
+#[cfg(any(feature = "rocm-06040"))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDataType {
+    HIP_R_32F = 0,
+    HIP_R_64F = 1,
+    HIP_R_16F = 2,
+    HIP_R_8I = 3,
+    HIP_C_32F = 4,
+    HIP_C_64F = 5,
+    HIP_C_16F = 6,
+    HIP_C_8I = 7,
+    HIP_R_8U = 8,
+    HIP_C_8U = 9,
+    HIP_R_32I = 10,
+    HIP_C_32I = 11,
+    HIP_R_32U = 12,
+    HIP_C_32U = 13,
+    HIP_R_16BF = 14,
+    HIP_C_16BF = 15,
+    HIP_R_4I = 16,
+    HIP_C_4I = 17,
+    HIP_R_4U = 18,
+    HIP_C_4U = 19,
+    HIP_R_16I = 20,
+    HIP_C_16I = 21,
+    HIP_R_16U = 22,
+    HIP_C_16U = 23,
+    HIP_R_64I = 24,
+    HIP_C_64I = 25,
+    HIP_R_64U = 26,
+    HIP_C_64U = 27,
+    HIP_R_8F_E4M3 = 28,
+    HIP_R_8F_E5M2 = 29,
+    HIP_R_8F_E4M3_FNUZ = 1000,
+    HIP_R_8F_E5M2_FNUZ = 1001,
+}
+#[cfg(any(
+    feature = "rocm-07000",
+    feature = "rocm-07200",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10100",
+    feature = "rocm-10200"
+))]
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipDataType {
+    HIP_R_32F = 0,
+    HIP_R_64F = 1,
+    HIP_R_16F = 2,
+    HIP_R_8I = 3,
+    HIP_C_32F = 4,
+    HIP_C_64F = 5,
+    HIP_C_16F = 6,
+    HIP_C_8I = 7,
+    HIP_R_8U = 8,
+    HIP_C_8U = 9,
+    HIP_R_32I = 10,
+    HIP_C_32I = 11,
+    HIP_R_32U = 12,
+    HIP_C_32U = 13,
+    HIP_R_16BF = 14,
+    HIP_C_16BF = 15,
+    HIP_R_4I = 16,
+    HIP_C_4I = 17,
+    HIP_R_4U = 18,
+    HIP_C_4U = 19,
+    HIP_R_16I = 20,
+    HIP_C_16I = 21,
+    HIP_R_16U = 22,
+    HIP_C_16U = 23,
+    HIP_R_64I = 24,
+    HIP_C_64I = 25,
+    HIP_R_64U = 26,
+    HIP_C_64U = 27,
+    HIP_R_8F_E4M3 = 28,
+    HIP_R_8F_E5M2 = 29,
+    HIP_R_8F_UE8M0 = 30,
+    HIP_R_6F_E2M3 = 31,
+    HIP_R_6F_E3M2 = 32,
+    HIP_R_4F_E2M1 = 33,
+    HIP_R_8F_E4M3_FNUZ = 1000,
+    HIP_R_8F_E5M2_FNUZ = 1001,
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -1594,6 +1688,7 @@ pub const hipDeviceScheduleSpin: u32 = 1;
 pub const hipDeviceScheduleYield: u32 = 2;
 pub type hipDevice_t = ::std::os::raw::c_int;
 pub type hipDeviceptr_t = *mut ::std::os::raw::c_void;
+pub type hipDoubleComplex = double2;
 #[cfg(any(
     feature = "rocm-07200",
     feature = "rocm-07140",
@@ -2163,6 +2258,7 @@ pub struct hipExternalSemaphoreWaitParams_st__bindgen_ty_1__bindgen_ty_3 {
     pub timeoutMs: ::std::os::raw::c_uint,
 }
 pub type hipExternalSemaphore_t = *mut ::std::os::raw::c_void;
+pub type hipFloatComplex = float2;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipFlushGPUDirectRDMAWritesOptions {
@@ -2807,6 +2903,13 @@ pub struct hipLaunchParams_t {
 pub enum hipLibraryOption_e {
     hipLibraryHostUniversalFunctionAndDataTable = 0,
     hipLibraryBinaryIsPreserved = 1,
+}
+#[repr(u32)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub enum hipLibraryPropertyType {
+    HIP_LIBRARY_MAJOR_VERSION = 0,
+    HIP_LIBRARY_MINOR_VERSION = 1,
+    HIP_LIBRARY_PATCH_LEVEL = 2,
 }
 #[cfg(any(
     feature = "rocm-07200",
@@ -4347,6 +4450,16 @@ impl<Storage> __BindgenBitfieldUnit<Storage> {
     #[inline]
     pub const fn new(storage: Storage) -> Self {
         Self { storage }
+    }
+}
+impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray16<[T; N]> {
+    fn default() -> Self {
+        Self([<T as Default>::default(); N])
+    }
+}
+impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray8<[T; N]> {
+    fn default() -> Self {
+        Self([<T as Default>::default(); N])
     }
 }
 impl hipDeviceArch_t {

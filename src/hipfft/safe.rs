@@ -54,9 +54,8 @@ impl HipFft {
         ctx.record_err(ctx.bind_to_thread());
 
         let handle = result::create()?;
-        let setup = make_plan(handle).and_then(|_| unsafe {
-            result::set_stream(handle, stream.hip_stream() as sys::hipStream_t)
-        });
+        let setup = make_plan(handle)
+            .and_then(|_| unsafe { result::set_stream(handle, stream.hip_stream()) });
         if let Err(error) = setup {
             if let Err(destroy_error) = unsafe { result::destroy(handle) } {
                 defer_error(ctx, Err(destroy_error));
@@ -165,7 +164,7 @@ impl HipFft {
         let ctx = stream.context();
         ctx.record_err(ctx.bind_to_thread());
         unsafe {
-            result::set_stream(self.handle, stream.hip_stream() as sys::hipStream_t)?;
+            result::set_stream(self.handle, stream.hip_stream())?;
         }
         self.stream = stream;
         Ok(())

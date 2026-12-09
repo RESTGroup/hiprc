@@ -61,7 +61,7 @@ dynamic-linking = []
 
 # API modules. Later-stage modules arrive with later releases.
 hip = []
-hiprtc = []
+hiprtc = ["hip"]
 hipblas = ["hip"]
 hipblaslt = ["hip"]
 hipfft = ["hip"]

@@ -31,7 +31,8 @@ struct Args {
     #[arg(long)]
     headers_dir: Option<PathBuf>,
 
-    /// Generate only the named module (hip, hiprtc, hipblas, hipblaslt, hipfft, hiprand).
+    /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
+    /// hipblaslt, hipfft, hiprand).
     #[arg(long)]
     only: Option<String>,
 
@@ -61,11 +62,31 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
+    let mut owners: std::collections::BTreeMap<&'static str, merge::ModuleItems> =
+        std::collections::BTreeMap::new();
+
     for module in MODULES {
         if let Some(only) = &args.only
             && module.name != only.as_str()
         {
             continue;
+        }
+
+        for reuse in module.reuse {
+            if !owners.contains_key(reuse.owner) {
+                let path = repo_root
+                    .join("src")
+                    .join(reuse.owner)
+                    .join("sys")
+                    .join("mod.rs");
+                let items = merge::collect_module_items(&path).with_context(|| {
+                    format!(
+                        "cannot validate `{}` reuse against `{}`; generate it first",
+                        module.name, reuse.owner
+                    )
+                })?;
+                owners.insert(reuse.owner, items);
+            }
         }
 
         let wrapper = repo_root
@@ -110,7 +131,8 @@ fn main() -> Result<()> {
             .join(module.name)
             .join("sys")
             .join("mod.rs");
-        merge::merge_bindings(module, &selected, &raw_files, &output)?;
+        merge::merge_bindings(module, &selected, &raw_files, &output, &owners)?;
+        owners.insert(module.name, merge::collect_module_items(&output)?);
         println!("wrote {}", output.display());
     }
     Ok(())
