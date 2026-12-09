@@ -43,6 +43,11 @@ Initial v0.1 development; the crate is not published yet.
   synchronous and asynchronous reads/writes, batch IO queues, configuration
   parameters, and statistics. Enabling the feature with `rocm-07200` or
   older is a build error.
+- hipSPARSELt (`hipsparselt`, opt-in): result-level wrappers over handle,
+  dense and structured-sparse descriptors, matmul descriptor, algorithm
+  selection, plan, workspace, execution, compression, and pruning. The
+  SpMMA pipeline is CDNA-only upstream; unsupported GPUs report
+  `HIPSPARSE_STATUS_NOT_SUPPORTED`.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

@@ -272,4 +272,28 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t", "hipError_t"],
         }],
     },
+    ModuleConfig {
+        // hipSPARSELt has no cudarc counterpart; the result tier covers the
+        // structured-sparse matmul pipeline. The header pulls a handful of
+        // hipsparse enums; they stay here until a hipsparse module exists.
+        name: "hipsparselt",
+        header: "hipsparselt/hipsparselt.h",
+        allow_functions: &["^hipsparseLt[A-Z].*"],
+        allow_types: &["^hipsparseLt.*"],
+        allow_vars: &["^HIPSPARSELT_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "hipsparselt",
+        sonames: &["libhipsparselt.so.0", "libhipsparselt.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &[
+                "hipStream_t",
+                "ihipStream_t",
+                "hipDataType",
+                "hipLibraryPropertyType",
+            ],
+        }],
+    },
 ];

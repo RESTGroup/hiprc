@@ -12,6 +12,7 @@
 //! | ROCTX annotations | ✅ | ✅ |
 //! | [RCCL](https://rocm.docs.amd.com/projects/rccl/en/latest/) collectives | ✅ | ✅ |
 //! | hipFile (ROCm 7.14+) | ✅ | ✅ |
+//! | [hipSPARSELt](https://rocm.docs.amd.com/projects/hipSPARSELt/en/latest/) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
 //! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
@@ -74,6 +75,8 @@ pub mod hipfile;
 pub mod hiprand;
 #[cfg(feature = "hiprtc")]
 pub mod hiprtc;
+#[cfg(feature = "hipsparselt")]
+pub mod hipsparselt;
 #[cfg(feature = "hiptensor")]
 pub mod hiptensor;
 #[cfg(feature = "rccl")]

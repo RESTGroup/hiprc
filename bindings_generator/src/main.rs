@@ -32,7 +32,7 @@ struct Args {
     headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
-    /// hipblaslt, hipfft, hiprand, hiptensor, rccl, roctx).
+    /// hipblaslt, hipfft, hiprand, hiptensor, hipsparselt, rccl, roctx).
     #[arg(long)]
     only: Option<String>,
 
@@ -148,6 +148,12 @@ fn run_bindgen(
         .header(wrapper.to_string_lossy())
         .clang_arg(format!("-I{}", snapshot.include.display()))
         .clang_arg("-D__HIP_PLATFORM_AMD__=1")
+        // The 7.0-era hip fp8/bf16 headers carry device-only warp-sync
+        // builtins and `_Float16` narrowing that C++ cannot parse; bindgen
+        // needs only the type declarations, so the fp8 conversion header is
+        // skipped outright and the device builtin blocks are disabled.
+        .clang_arg("-DHIP_DISABLE_WARP_SYNC_BUILTINS=1")
+        .clang_arg("-D_HIP_INCLUDE_HIP_AMD_DETAIL_HIP_FP8_H_")
         .clang_arg("-x")
         .clang_arg("c++")
         .clang_arg("-std=c++17")

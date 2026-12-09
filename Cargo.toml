@@ -35,6 +35,7 @@ features = [
     "roctx",
     "rccl",
     "hipfile",
+    "hipsparselt",
 ]
 
 [features]
@@ -78,6 +79,7 @@ roctx = []
 rccl = ["hip"]
 # hipFile ships from ROCm 7.14 only; older ABI nodes are rejected by build.rs.
 hipfile = ["hip"]
+hipsparselt = ["hip"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]
