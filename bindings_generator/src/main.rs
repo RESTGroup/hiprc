@@ -33,7 +33,7 @@ struct Args {
     headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
-    /// hipblaslt, hipfft, hiprand, hiptensor, hipsolver, hipsparse, hipsparselt, rocblas, rocsolver, rccl, roctx).
+    /// hipblaslt, hipfft, hiprand, hiptensor, hipsolver, hipsparse, hipsparselt, rocblas, rocsolver, miopen, rccl, roctx).
     #[arg(long)]
     only: Option<String>,
 

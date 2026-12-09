@@ -364,4 +364,7 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     if cfg!(feature = "rocsolver") {
         println!("cargo:rustc-link-lib=dylib=rocsolver");
     }
+    if cfg!(feature = "miopen") {
+        println!("cargo:rustc-link-lib=dylib=MIOpen");
+    }
 }

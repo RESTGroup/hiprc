@@ -60,6 +60,10 @@ Initial v0.1 development; the crate is not published yet.
   `rocblas`): generated result wrappers over the native backend surfaces
   (~1180 and ~1050 entry points); rocSOLVER reuses the rocBLAS handle and
   status types via the reuse table's prefix patterns.
+- MIOpen (`miopen`, opt-in): generated result wrappers over the deep-learning
+  primitive surface (~226 entry points: handles, tensor/convolution
+  descriptors, operators, fusion). MIOpen diverges from cuDNN, so a safe
+  layer is deferred; the generated surface lands first.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

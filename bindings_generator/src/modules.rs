@@ -434,4 +434,23 @@ pub const MODULES: &[ModuleConfig] = &[
         ],
         result_status_type: Some("rocsolver_status"),
     },
+    ModuleConfig {
+        // MIOpen diverges from cuDNN: sys + generated result only for now;
+        // a safe layer needs its own design (recorded in the ADR).
+        name: "miopen",
+        header: "miopen/miopen.h",
+        allow_functions: &["^miopen[A-Z].*"],
+        allow_types: &["^miopen.*"],
+        allow_vars: &["^MIOPEN_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "MIOpen",
+        sonames: &["libMIOpen.so.1", "libMIOpen.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t"],
+        }],
+        result_status_type: Some("miopenStatus_t"),
+    },
 ];
