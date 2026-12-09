@@ -3,6 +3,10 @@
 Status: accepted. This is a dated decision record; later changes get their own
 record in this directory (see `README.md`).
 
+Amended by [2026-12-09 Module inventory](2026-12-09-module-inventory.md):
+hipTensor is a planned module from ROCm 7.2 onward; the statements below that
+give it no HIP counterpart are superseded.
+
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 
 ## Positioning

@@ -24,6 +24,7 @@ rename; it is not a compatibility layer.
 | `hipblas` | handle + gemm/gemv/asum/grouped-gemm traits | implemented |
 | `hipblaslt` | matmul descriptors, epilogues, heuristics | implemented |
 | `hiprand` | generator + fill traits | implemented |
+| `hiptensor` | contraction, reduction, permutation, elementwise; result level (ROCm 7.2+) | planned |
 | `hipfft`, `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rccl`, `roctx`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
 
 ## Supported ROCm versions
