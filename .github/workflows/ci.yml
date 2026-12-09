@@ -7,7 +7,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  MODULES: hip,hiprtc,hipblas,hipblaslt,hiprand
+  MODULES: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand
   LOADING: fallback-dynamic-loading
 
 jobs:

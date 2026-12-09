@@ -72,6 +72,17 @@ pub const MODULES: &[ModuleConfig] = &[
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
     },
     ModuleConfig {
+        name: "hipfft",
+        header: "hipfft/hipfft.h",
+        allow_functions: &["^hipfft.*"],
+        allow_types: &["^hipfft.*", "^hipLib.*", "^hipXt.*", "^hiplib.*"],
+        allow_vars: &["^hipfft.*", "^HIPFFT.*", "^MAX_HIP.*"],
+        block_functions: &[],
+        logical_lib: "hipfft",
+        sonames: &["libhipfft.so.0", "libhipfft.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+    },
+    ModuleConfig {
         name: "hiprand",
         header: "hiprand/hiprand.h",
         allow_functions: &["^hiprand.*"],

@@ -31,7 +31,7 @@ struct Args {
     #[arg(long)]
     headers_dir: Option<PathBuf>,
 
-    /// Generate only the named module (hip, hiprtc, hipblas, hipblaslt, hiprand).
+    /// Generate only the named module (hip, hiprtc, hipblas, hipblaslt, hipfft, hiprand).
     #[arg(long)]
     only: Option<String>,
 

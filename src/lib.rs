@@ -59,6 +59,8 @@ pub mod hip;
 pub mod hipblas;
 #[cfg(feature = "hipblaslt")]
 pub mod hipblaslt;
+#[cfg(feature = "hipfft")]
+pub mod hipfft;
 #[cfg(feature = "hiprand")]
 pub mod hiprand;
 #[cfg(feature = "hiprtc")]

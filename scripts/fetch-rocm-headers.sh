@@ -4,7 +4,7 @@
 # Each snapshot is a normalized include tree:
 #
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
-#       hipblaslt,hiprand,rocrand}
+#       hipblaslt,hipfft,hiprand,rocrand}
 #   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
 #
 # Usage:
@@ -142,7 +142,7 @@ locate_include() { # <extracted root>
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hiprand rocrand; do
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand rocrand; do
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -192,6 +192,7 @@ snapshot_packages() { # <release>
             "h/hipblas-dev$release" \
             "h/hipblas-common-dev$release" \
             "h/hipblaslt-dev$release" \
+            "h/hipfft-dev$release" \
             "h/hiprand-dev$release" \
             "r/rocrand-dev$release"; do
             deb="$(download_package "$pool/$(dirname "$spec")" "$(basename "$spec")" "$cache" "$(basename "$spec")_")"
@@ -208,6 +209,7 @@ snapshot_packages() { # <release>
         for package in \
             "amdrocm-runtime-dev$minor" \
             "amdrocm-blas-dev$minor" \
+            "amdrocm-fft-dev$minor" \
             "amdrocm-hipblas-common-dev$minor" \
             "amdrocm-rand-dev$minor"; do
             if ! url_exists "$pool/$package/"; then
@@ -403,6 +405,40 @@ EOF
 #endif
 
 #endif /* HIPBLASLT_EXPORT_H */
+EOF
+
+    work="$output_dir/sources/hipFFT-$tag"
+    fetch_repo hipFFT "$tag" "$work" library/include
+    cp -a "$work/library/include/hipfft" "$target/"
+    render_version_header "$target/hipfft/hipfft-version.h.in" \
+        "$target/hipfft/hipfft-version.h" "$major" "$minor" "$patch"
+    cat >"$target/hipfft/hipfft-export.h" <<'EOF'
+#ifndef HIPFFT_EXPORT_H
+#define HIPFFT_EXPORT_H
+
+#ifdef HIPFFT_STATIC_DEFINE
+#  define HIPFFT_EXPORT
+#  define HIPFFT_NO_EXPORT
+#else
+#  ifndef HIPFFT_EXPORT
+#    define HIPFFT_EXPORT __attribute__((visibility("default")))
+#  endif
+#  ifndef HIPFFT_NO_EXPORT
+#    define HIPFFT_NO_EXPORT __attribute__((visibility("hidden")))
+#  endif
+#endif
+
+#ifndef HIPFFT_DEPRECATED
+#  define HIPFFT_DEPRECATED __attribute__((__deprecated__))
+#endif
+#ifndef HIPFFT_DEPRECATED_EXPORT
+#  define HIPFFT_DEPRECATED_EXPORT HIPFFT_EXPORT HIPFFT_DEPRECATED
+#endif
+#ifndef HIPFFT_DEPRECATED_NO_EXPORT
+#  define HIPFFT_DEPRECATED_NO_EXPORT HIPFFT_NO_EXPORT HIPFFT_DEPRECATED
+#endif
+
+#endif /* HIPFFT_EXPORT_H */
 EOF
 
     work="$output_dir/sources/hipRAND-$tag"
