@@ -28,7 +28,8 @@ rename; it is not a compatibility layer.
 | `hiptensor` | contraction, reduction, permutation, elementwise; result level (opt-in, ROCm 7.2+) | implemented |
 | `roctx` | marks, pushed ranges, RAII ranges (opt-in, standalone) | implemented |
 | `rccl` | communicator id, rank communicators, collectives, groups (opt-in) | implemented |
-| `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
+| `hipfile` | GPU file IO driver, handles, buffers, sync/async and batch IO; result level (opt-in, ROCm 7.14+) | implemented |
+| `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rocprofiler`, `rocblas`, `rocsolver` | later stages | planned |
 
 ## Supported ROCm versions
 
@@ -72,8 +73,9 @@ hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10200"] 
 ```
 
 Choose the `rocm-*` feature matching your installed ROCm release. The
-The `hipfft`, `hiptensor`, `roctx`, and `rccl` modules are opt-in; add them
-to the feature list to enable them. `hiptensor` needs ROCm 7.2 or newer.
+The `hipfft`, `hiptensor`, `roctx`, `rccl`, and `hipfile` modules are opt-in;
+add them to the feature list to enable them. `hiptensor` needs ROCm 7.2 or
+newer, `hipfile` needs ROCm 7.14 or newer.
 
 Prerequisites:
 

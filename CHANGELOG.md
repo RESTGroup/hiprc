@@ -38,6 +38,11 @@ Initial v0.1 development; the crate is not published yet.
   sequential-init deadlock), broadcast/reduce/reduce-scatter/all-gather/
   all-reduce/send/recv, custom reduction operators, and group batching,
   matching cudarc's `nccl` tier.
+- hipFile (`hipfile`, opt-in, ROCm 7.14+): result-level wrappers over the
+  GPU IO driver, file-handle and buffer registration, stream registration,
+  synchronous and asynchronous reads/writes, batch IO queues, configuration
+  parameters, and statistics. Enabling the feature with `rocm-07200` or
+  older is a build error.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

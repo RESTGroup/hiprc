@@ -6,6 +6,9 @@
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
 #       hipblaslt,hiprand,hiptensor,rccl,rocrand,roctracer}
 #
+# hipfile: amdrocm-hipfile-dev (Radeon channels) and hipfile-dev (mainline,
+# when present) carry include/hipfile.h at the include root.
+#
 # rccl: mainline rccl-dev packages ship include/rccl for 6.4-7.2 only; the
 # Radeon channels carry no rccl headers, so later snapshots bind RCCL from
 # the 7.2-era union (RCCL keeps the NCCL 2.x ABI).
@@ -147,6 +150,10 @@ copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
     for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand; do
+    # hipfile.h installs flat at the include root.
+    if [ -f "$source/hipfile.h" ]; then
+        cp -a "$source/hipfile.h" "$target/"
+    fi
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -202,10 +209,11 @@ snapshot_packages() { # <release>
             "?h/hiptensor-dev$release" \
             "?r/roctracer-dev$release" \
             "?r/rccl-dev$release" \
+            "?h/hipfile-dev$release" \
             "r/rocrand-dev$release"; do
             if [ "${spec#\?}" != "$spec" ]; then
                 spec="${spec#\?}"
-                if ! url_exists "$pool/$(dirname "$spec")/"; then
+                if ! url_exists "$pool/$spec/"; then
                     echo "warning: optional package $(basename "$spec") not present for ROCm $release" >&2
                     continue
                 fi
@@ -228,7 +236,8 @@ snapshot_packages() { # <release>
             "amdrocm-hipblas-common-dev$minor" \
             "amdrocm-rand-dev$minor" \
             "amdrocm-hiptensor-dev$minor" \
-            "amdrocm-profiler-base$minor"; do
+            "amdrocm-profiler-base$minor" \
+            "amdrocm-hipfile-dev$minor"; do
             if ! url_exists "$pool/$package/"; then
                 # Some Radeon channels ship core only (7.13 has no BLAS or
                 # RAND packages); the snapshot then carries HIP headers only.

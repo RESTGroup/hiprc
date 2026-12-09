@@ -63,30 +63,6 @@ pub const HIPTENSOR_PATCH_VERSION: u32 = 0;
     feature = "rocm-10100",
     feature = "rocm-10200"
 ))]
-pub type __off64_t = ::std::os::raw::c_long;
-#[cfg(any(
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
-pub type __off_t = ::std::os::raw::c_long;
-#[cfg(any(
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
-pub type __uint64_t = ::std::os::raw::c_ulong;
-#[cfg(any(
-    feature = "rocm-07200",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
-))]
 #[repr(i32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hiptensorAlgo_t {

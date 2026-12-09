@@ -208,6 +208,9 @@ pub const MODULES: &[ModuleConfig] = &[
             "_IO_codecvt",
             "_IO_wide_data",
             "_IO_lock_t",
+            "__off_t",
+            "__off64_t",
+            "__uint64_t",
         ],
         logical_lib: "hiptensor",
         sonames: &["libhiptensor.so.0", "libhiptensor.so"],
@@ -249,6 +252,24 @@ pub const MODULES: &[ModuleConfig] = &[
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
+        }],
+    },
+    ModuleConfig {
+        // hipFile ships from ROCm 7.14 only; the header installs flat at the
+        // include root and the snapshot fetch copies it in.
+        name: "hipfile",
+        header: "hipfile.h",
+        allow_functions: &["^hipFile[A-Z].*"],
+        allow_types: &["^hipFile.*", "^hoff_t$"],
+        allow_vars: &["^HIPFILE_[A-Z_]*$", "^HIP_FILE_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "hipfile",
+        sonames: &["libhipfile.so.0", "libhipfile.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t", "hipError_t"],
         }],
     },
 ];

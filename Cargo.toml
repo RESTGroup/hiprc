@@ -34,6 +34,7 @@ features = [
     "hiprand",
     "roctx",
     "rccl",
+    "hipfile",
 ]
 
 [features]
@@ -75,6 +76,8 @@ hiptensor = ["hip"]
 # ROCTX annotations are standalone: no HIP runtime dependency.
 roctx = []
 rccl = ["hip"]
+# hipFile ships from ROCm 7.14 only; older ABI nodes are rejected by build.rs.
+hipfile = ["hip"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]

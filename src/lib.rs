@@ -11,6 +11,7 @@
 //! | [hipTensor](https://rocm.docs.amd.com/projects/hipTensor/en/latest/) (ROCm 7.2+) | ✅ | ✅ |
 //! | ROCTX annotations | ✅ | ✅ |
 //! | [RCCL](https://rocm.docs.amd.com/projects/rccl/en/latest/) collectives | ✅ | ✅ |
+//! | hipFile (ROCm 7.14+) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
 //! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
@@ -67,6 +68,8 @@ pub mod hipblas_common;
 pub mod hipblaslt;
 #[cfg(feature = "hipfft")]
 pub mod hipfft;
+#[cfg(feature = "hipfile")]
+pub mod hipfile;
 #[cfg(feature = "hiprand")]
 pub mod hiprand;
 #[cfg(feature = "hiprtc")]

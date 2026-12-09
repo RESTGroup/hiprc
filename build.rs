@@ -218,6 +218,16 @@ fn main() {
             node.feature
         );
     }
+    // hipFile ships from ROCm 7.14 only (Radeon channels).
+    if cfg!(feature = "hipfile")
+        && matches!(node.feature, "rocm-06040" | "rocm-07000" | "rocm-07200")
+    {
+        panic!(
+            "hiprc: the `hipfile` feature requires rocm-07140 or newer \
+             (hipFile ships from ROCm 7.14); selected node is {}",
+            node.feature
+        );
+    }
 
     println!(
         "cargo:rustc-env=HIPRC_ABI_MAX_HIP_NODE={}.{}",
@@ -335,5 +345,8 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     }
     if cfg!(feature = "rccl") {
         println!("cargo:rustc-link-lib=dylib=rccl");
+    }
+    if cfg!(feature = "hipfile") {
+        println!("cargo:rustc-link-lib=dylib=hipfile");
     }
 }
