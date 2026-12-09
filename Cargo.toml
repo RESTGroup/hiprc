@@ -30,6 +30,7 @@ features = [
     "hipblas",
     "hipblaslt",
     "hipfft",
+    "hiptensor",
     "hiprand",
 ]
 
@@ -66,6 +67,9 @@ hipblas = ["hip"]
 hipblaslt = ["hip"]
 hipfft = ["hip"]
 hiprand = ["hip"]
+# hipTensor ships a C API from ROCm 7.2 only; older ABI nodes are rejected
+# by build.rs.
+hiptensor = ["hip"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]
@@ -77,3 +81,6 @@ required-features = ["hipfft"]
 [dependencies]
 half = { version = "2", optional = true }
 libloading = "0.8"
+
+[dev-dependencies]
+half = "2"

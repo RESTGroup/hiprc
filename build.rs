@@ -208,6 +208,17 @@ fn main() {
 
     println!("cargo:rustc-cfg=feature=\"{}\"", node.feature);
     println!("cargo:rustc-env=HIPRC_ABI_NODE={}", node.feature);
+
+    // hipTensor ships a C API from ROCm 7.2 (hipTensor 2.2.0) only; pairing
+    // the feature with an older ABI node must fail at build time.
+    if cfg!(feature = "hiptensor") && matches!(node.feature, "rocm-06040" | "rocm-07000") {
+        panic!(
+            "hiprc: the `hiptensor` feature requires rocm-07200 or newer \
+             (hipTensor ships a C API from ROCm 7.2); selected node is {}",
+            node.feature
+        );
+    }
+
     println!(
         "cargo:rustc-env=HIPRC_ABI_MAX_HIP_NODE={}.{}",
         node.max_hip_node.0, node.max_hip_node.1
@@ -315,5 +326,8 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     }
     if cfg!(feature = "hiprand") {
         println!("cargo:rustc-link-lib=dylib=hiprand");
+    }
+    if cfg!(feature = "hiptensor") {
+        println!("cargo:rustc-link-lib=dylib=hiptensor");
     }
 }

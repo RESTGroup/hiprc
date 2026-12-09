@@ -32,7 +32,7 @@ struct Args {
     headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
-    /// hipblaslt, hipfft, hiprand).
+    /// hipblaslt, hipfft, hiprand, hiptensor).
     #[arg(long)]
     only: Option<String>,
 
@@ -171,6 +171,9 @@ fn run_bindgen(
     }
     for pattern in module.block_functions {
         builder = builder.blocklist_function(pattern);
+    }
+    for pattern in module.block_types {
+        builder = builder.blocklist_type(pattern);
     }
     for pattern in module.allow_types {
         builder = builder.allowlist_type(pattern);

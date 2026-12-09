@@ -8,6 +8,8 @@ on:
 env:
   CARGO_TERM_COLOR: always
   MODULES: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand
+  # hiptensor requires rocm-07200 or newer (build.rs rejects older nodes).
+  MODULES_TENSOR: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor
   LOADING: fallback-dynamic-loading
 
 jobs:
@@ -32,6 +34,37 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES"
 
+  check-hiptensor:
+    name: check / hiptensor / ${{ matrix.features }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - features: rocm-07200,fallback-dynamic-loading
+          - features: rocm-07140,fallback-dynamic-loading
+          - features: rocm-10000,fallback-dynamic-loading
+          - features: rocm-10100,fallback-dynamic-loading
+          - features: rocm-10200,fallback-dynamic-loading
+          - features: rocm-07140,dynamic-linking
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES_TENSOR"
+
+  check-hiptensor-rejects-old:
+    name: check / hiptensor rejected below rocm-07200
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: hiptensor + rocm-06040 must fail to build
+        run: |
+          if cargo check --no-default-features --features "rocm-06040,fallback-dynamic-loading,$MODULES_TENSOR"; then
+            echo "::error::hiptensor built against rocm-06040 but the C API needs ROCm 7.2+"
+            exit 1
+          fi
+
   no-default-features:
     name: check / no default features
     runs-on: ubuntu-latest
@@ -48,7 +81,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES" -- -D warnings
+      - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_TENSOR" -- -D warnings
 
   fmt:
     name: rustfmt
@@ -66,6 +99,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo doc --no-deps --no-default-features --features "rocm-10200,$LOADING,f16,$MODULES"
+      - run: cargo doc --no-deps --no-default-features --features "rocm-10200,$LOADING,f16,$MODULES_TENSOR"
         env:
           RUSTDOCFLAGS: -D warnings

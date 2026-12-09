@@ -205,11 +205,15 @@ fn check_reused(
             module.name
         )
     })?;
-    current.sort();
-    let mut expected = owner_runs.clone();
-    expected.sort();
+    // Only the declaration bodies must match; the re-export keeps the
+    // reusing module's own snapshot gate, which may be narrower than the
+    // owner's (hipTensor exists from ROCm 7.2 only).
+    let mut current_bodies: Vec<&String> = current.iter().map(|(_, body)| body).collect();
+    current_bodies.sort();
+    let mut owner_bodies: Vec<&String> = owner_runs.iter().map(|(_, body)| body).collect();
+    owner_bodies.sort();
     anyhow::ensure!(
-        *current == expected,
+        current_bodies == owner_bodies,
         "{}: reused type `{name}` differs from `{owner}`'s declaration; \
          regenerate `{owner}` or stop reusing it",
         module.name

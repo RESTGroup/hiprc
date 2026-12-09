@@ -4,7 +4,7 @@
 # Each snapshot is a normalized include tree:
 #
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
-#       hipblaslt,hipfft,hiprand,rocrand}
+#       hipblaslt,hipfft,hiprand,hiptensor,rocrand}
 #   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
 #
 # Usage:
@@ -142,7 +142,7 @@ locate_include() { # <extracted root>
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand rocrand; do
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rocrand; do
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -186,6 +186,7 @@ snapshot_packages() { # <release>
 
     if url_exists "$repo_base/rocm/apt/$release/"; then
         # Mainline ROCm repository: one versioned package per component.
+        # A leading "?" marks an optional package: hipTensor ships from 7.2.
         local pool="$repo_base/rocm/apt/$release/pool/main"
         for spec in \
             "h/hip-dev$release" \
@@ -194,7 +195,15 @@ snapshot_packages() { # <release>
             "h/hipblaslt-dev$release" \
             "h/hipfft-dev$release" \
             "h/hiprand-dev$release" \
+            "?h/hiptensor-dev$release" \
             "r/rocrand-dev$release"; do
+            if [ "${spec#\?}" != "$spec" ]; then
+                spec="${spec#\?}"
+                if ! url_exists "$pool/$(dirname "$spec")/"; then
+                    echo "warning: optional package $(basename "$spec") not present for ROCm $release" >&2
+                    continue
+                fi
+            fi
             deb="$(download_package "$pool/$(dirname "$spec")" "$(basename "$spec")" "$cache" "$(basename "$spec")_")"
             debs+=("$deb")
         done
@@ -211,7 +220,8 @@ snapshot_packages() { # <release>
             "amdrocm-blas-dev$minor" \
             "amdrocm-fft-dev$minor" \
             "amdrocm-hipblas-common-dev$minor" \
-            "amdrocm-rand-dev$minor"; do
+            "amdrocm-rand-dev$minor" \
+            "amdrocm-hiptensor-dev$minor"; do
             if ! url_exists "$pool/$package/"; then
                 # Some Radeon channels ship core only (7.13 has no BLAS or
                 # RAND packages); the snapshot then carries HIP headers only.
@@ -446,6 +456,38 @@ EOF
     cp -a "$work/library/include/hiprand" "$target/"
     render_version_header "$target/hiprand/hiprand_version.h.in" \
         "$target/hiprand/hiprand_version.h" "$major" "$minor" "$patch"
+
+    # hipTensor moved into the rocm-libraries monorepo; its C API exists from
+    # ROCm 7.2 (hipTensor 2.2.0) only, so older tags carry no hiptensor tree.
+    work="$output_dir/sources/rocm-libraries-$tag"
+    fetch_repo rocm-libraries "$tag" "$work" projects/hiptensor/library/include
+    if [ -d "$work/projects/hiptensor/library/include/hiptensor" ]; then
+        cp -a "$work/projects/hiptensor/library/include/hiptensor" "$target/"
+        render_version_header \
+            "$target/hiptensor/internal/hiptensor-version.h.in" \
+            "$target/hiptensor/internal/hiptensor-version.h" \
+            "$major" "$minor" "$patch"
+        cat >"$target/hiptensor/internal/hiptensor-export.h" <<'EOF'
+#ifndef HIPTENSOR_EXPORT_H
+#define HIPTENSOR_EXPORT_H
+
+#ifdef HIPTENSOR_STATIC_DEFINE
+#  define HIPTENSOR_EXPORT
+#  define HIPTENSOR_NO_EXPORT
+#else
+#  ifndef HIPTENSOR_EXPORT
+#    define HIPTENSOR_EXPORT __attribute__((visibility("default")))
+#  endif
+#  ifndef HIPTENSOR_NO_EXPORT
+#    define HIPTENSOR_NO_EXPORT __attribute__((visibility("hidden")))
+#  endif
+#endif
+
+#endif /* HIPTENSOR_EXPORT_H */
+EOF
+    else
+        echo "warning: no hiptensor headers in rocm-libraries tag $tag" >&2
+    fi
 
     work="$output_dir/sources/rocRAND-$tag"
     fetch_repo rocRAND "$tag" "$work" library/include

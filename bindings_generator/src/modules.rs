@@ -24,6 +24,9 @@ pub struct ModuleConfig {
     pub header: &'static str,
     pub allow_functions: &'static [&'static str],
     pub block_functions: &'static [&'static str],
+    /// Type names blocked outright, for declarations that would drag
+    /// platform-internal structs (glibc `FILE`) into the bindings.
+    pub block_types: &'static [&'static str],
     pub allow_types: &'static [&'static str],
     pub allow_vars: &'static [&'static str],
     /// Logical library name used for runtime candidate lookup.
@@ -44,6 +47,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hip.*", "^ihip.*"],
         allow_vars: &["^hip.*"],
         block_functions: &["^hip_impl_.*"],
+        block_types: &[],
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRuntime,
@@ -57,6 +61,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hipblas.*"],
         allow_vars: &[],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hipblas_common",
         sonames: &[],
         pre_v7_rewrite: PreV7Rewrite::None,
@@ -69,6 +74,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hiprtc.*"],
         allow_vars: &["^hiprtc.*"],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRtc,
@@ -84,6 +90,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hipblas.*"],
         allow_vars: &["^hipblas.*"],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
         pre_v7_rewrite: PreV7Rewrite::HipComplex,
@@ -120,6 +127,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hipblasLt.*", "^hipblaslt.*"],
         allow_vars: &["^hipblasLt.*", "^HIPBLASLT.*"],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
@@ -141,6 +149,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hipfft.*", "^hipLib.*", "^hipXt.*", "^hiplib.*"],
         allow_vars: &["^hipfft.*", "^HIPFFT.*", "^MAX_HIP.*"],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hipfft",
         sonames: &["libhipfft.so.0", "libhipfft.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
@@ -171,8 +180,37 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hiprand.*"],
         allow_vars: &["^hiprand.*"],
         block_functions: &[],
+        block_types: &[],
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t"],
+        }],
+    },
+    ModuleConfig {
+        // hipTensor ships a C API from ROCm 7.2 only; releases before that
+        // carry no hiptensor header, so the module gates itself to
+        // `rocm-07200` and newer snapshots.
+        name: "hiptensor",
+        header: "hiptensor/hiptensor.h",
+        allow_functions: &["^hiptensor.*"],
+        allow_types: &["^hiptensor.*"],
+        allow_vars: &["^hiptensor.*", "^HIPTENSOR.*"],
+        // `hiptensorLoggerSetFile(FILE*)` would pull the glibc `FILE` struct
+        // into the bindings; `hiptensorLoggerOpenFile` covers file logging.
+        block_functions: &["hiptensorLoggerSetFile"],
+        block_types: &[
+            "_IO_FILE",
+            "FILE",
+            "_IO_marker",
+            "_IO_codecvt",
+            "_IO_wide_data",
+            "_IO_lock_t",
+        ],
+        logical_lib: "hiptensor",
+        sonames: &["libhiptensor.so.0", "libhiptensor.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         reuse: &[Reuse {
             owner: "hip",

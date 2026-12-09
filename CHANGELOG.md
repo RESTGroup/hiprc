@@ -23,6 +23,13 @@ Initial v0.1 development; the crate is not published yet.
   execution wrappers for C2C, R2C/C2R, Z2Z, and D2Z/Z2D, batched `plan_many`,
   and result-level `hipfftXt` descriptors, callbacks, and multi-device plans.
   ROCm 10.1+ adds JIT-callback and extended work-area entry points.
+- hipTensor (`hiptensor`, opt-in, ROCm 7.2+): result-level wrappers over the
+  C API's contraction, trinary contraction (ROCm 7.14+), reduction,
+  permutation, and elementwise pipelines, plus plan and kernel cache
+  management. Enabling the feature with `rocm-06040` or `rocm-07000` is a
+  build error. The `hiptensorLogger*` family stays `sys`-only; the
+  `hiptensorLoggerSetFile` entry point is not bound because it requires the
+  glibc `FILE` layout.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device
