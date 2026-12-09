@@ -58,9 +58,12 @@ and the build-time installation path.
 
 ## Installation
 
+hiprc is not yet published on crates.io. Until the first release, depend on
+the repository:
+
 ```toml
 [dependencies]
-hiprc = { version = "0.1", features = ["rocm-07140"] }
+hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-07140"] }
 ```
 
 Prerequisites:
