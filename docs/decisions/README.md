@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [Pre-7.0 hipBLAS complex types](2026-12-09-pre-v7-hipblas-complex-types.md) | accepted |
 | 2026-12-09 | [hip::safe parity with cudarc](2026-12-09-safe-wrapper-parity.md) | accepted |
 | 2026-12-09 | [Agent artifacts: decisions vs session logs](2026-12-09-agent-artifacts.md) | accepted |
 | 2026-10-19 | [Initial design](2026-10-19-initial-design.md) | accepted |

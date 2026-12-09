@@ -1,7 +1,8 @@
 # bindings_generator
 
 Regenerates the committed `sys` bindings in `src/*/sys/mod.rs` from ROCm
-header snapshots. No ROCm installation is required.
+header snapshots. Do not edit those files by hand; change the generator and
+rerun it. No ROCm installation is required.
 
 ```text
 cargo run -p bindings_generator -- \
@@ -22,6 +23,9 @@ then:
 
 - uses one snapshot per ABI node, preferring the newest release in the node's
   interval and skipping releases that do not ship a module's header;
+- for pre-7.0 hipBLAS, defines `ROCM_MATHLIBS_API_USE_HIP_COMPLEX=1`, drops
+  the resulting legacy complex typedefs, and rewrites their uses to
+  `hipComplex`/`hipDoubleComplex` so declarations merge with 7.0+;
 - merges declarations across those snapshots into a union; version labels are
   ROCm releases, not HIP versions, because the two diverge at ROCm 10;
 - gates each item by the `rocm-*` features that expose it: a run of releases

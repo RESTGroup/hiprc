@@ -101,7 +101,7 @@ fn main() -> Result<()> {
         let mut raw_files = Vec::with_capacity(selected.len());
         for snapshot in &selected {
             let raw_file = raw_dir.join(format!("{}-{}.rs", module.name, snapshot.label));
-            run_bindgen(module, &wrapper, &snapshot.include, &raw_file)?;
+            run_bindgen(module, &wrapper, snapshot, &raw_file)?;
             raw_files.push(raw_file);
         }
 
@@ -119,12 +119,12 @@ fn main() -> Result<()> {
 fn run_bindgen(
     module: &modules::ModuleConfig,
     wrapper: &Path,
-    include_dir: &Path,
+    snapshot: &snapshots::Snapshot,
     output: &Path,
 ) -> Result<()> {
     let mut builder = Builder::default()
         .header(wrapper.to_string_lossy())
-        .clang_arg(format!("-I{}", include_dir.display()))
+        .clang_arg(format!("-I{}", snapshot.include.display()))
         .clang_arg("-D__HIP_PLATFORM_AMD__=1")
         .clang_arg("-x")
         .clang_arg("c++")
@@ -139,6 +139,10 @@ fn run_bindgen(
         .generate_comments(false)
         .layout_tests(false)
         .allowlist_recursively(true);
+
+    if module.pre_v7_hip_complex && snapshot.version.0 < 7 {
+        builder = builder.clang_arg("-DROCM_MATHLIBS_API_USE_HIP_COMPLEX=1");
+    }
 
     for pattern in module.allow_functions {
         builder = builder.allowlist_function(pattern);
@@ -157,6 +161,38 @@ fn run_bindgen(
         .generate()
         .with_context(|| format!("bindgen failed for module {}", module.name))?
         .write_to_file(output)
+        .with_context(|| format!("failed to write {}", output.display()))?;
+
+    if module.pre_v7_hip_complex && snapshot.version.0 < 7 {
+        normalize_pre_v7_hip_complex(output)?;
+    }
+
+    Ok(())
+}
+
+/// Rewrites the pre-7.0 hipBLAS complex typedefs to the 7.0+ names.
+///
+/// The header switch makes the old names aliases of the HIP complex types;
+/// removing the aliases and renaming their uses lets the merge collapse
+/// identical pre-7.0 and 7.0+ declarations into one ungated item.
+fn normalize_pre_v7_hip_complex(output: &Path) -> Result<()> {
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    let mut normalized = String::with_capacity(text.len());
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("pub type hipblasComplex =")
+            || trimmed.starts_with("pub type hipblasDoubleComplex =")
+        {
+            continue;
+        }
+        normalized.push_str(line);
+        normalized.push('\n');
+    }
+    let normalized = normalized
+        .replace("hipblasDoubleComplex", "hipDoubleComplex")
+        .replace("hipblasComplex", "hipComplex");
+    std::fs::write(output, normalized)
         .with_context(|| format!("failed to write {}", output.display()))?;
     Ok(())
 }
