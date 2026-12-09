@@ -42,6 +42,7 @@ pub use crate::hipblas::sys::hipblasDiagType_t;
 pub use crate::hipblas::sys::hipblasFillMode_t;
 pub use crate::hipblas::sys::hipblasSideMode_t;
 pub use crate::hipblas_common::sys::hipblasOperation_t;
+pub use crate::hipsparse::sys::hipsparseMatDescr_t;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsolverAlgMode_t {
@@ -158,7 +159,6 @@ pub enum hipsolverStorevMode_t {
     HIPBLAS_STOREV_ROWWISE = 262,
 }
 pub type hipsolverSyevjInfo_t = *mut ::std::os::raw::c_void;
-pub type hipsparseMatDescr_t = *mut ::std::os::raw::c_void;
 #[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
 impl hipsolverDirectMode_t {
     pub const HIPSOLVER_DIRECT_BACKWARD: hipsolverDirectMode_t =

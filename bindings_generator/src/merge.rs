@@ -123,7 +123,20 @@ fn is_blocked(name: &str, patterns: &[&str]) -> bool {
 ///
 /// Each entry holds one `(cfg gate, declaration)` pair per versioned run; the
 /// gate is empty when the declaration is ungated.
-pub type ModuleItems = BTreeMap<String, Vec<(String, String)>>;
+#[derive(Default, Debug)]
+pub struct ModuleItems {
+    /// Type declarations by name, gated per snapshot.
+    pub types: BTreeMap<String, Vec<(String, String)>>,
+    /// Cross-module re-exports (`pub use crate::X::sys::NAME;`) by name.
+    pub reexports: BTreeMap<String, String>,
+}
+
+impl ModuleItems {
+    /// Whether the module declares the type outright or re-exports it.
+    fn provides(&self, name: &str) -> bool {
+        self.types.contains_key(name) || self.reexports.contains_key(name)
+    }
+}
 
 /// Parses a generated `sys` module into its type declarations.
 pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
@@ -132,8 +145,33 @@ pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
     let file =
         syn::parse_file(&content).with_context(|| format!("failed to parse {}", path.display()))?;
 
-    let mut items = ModuleItems::new();
+    let mut items = ModuleItems::default();
     for item in file.items {
+        if let Item::Use(item_use) = &item {
+            // `pub use crate::X::sys::NAME;` borrows NAME from module X; the
+            // chain resolves transitively when a reuser claims it.
+            let mut tree = &item_use.tree;
+            if let syn::UseTree::Path(path) = tree {
+                if path.ident == "crate" {
+                    tree = &path.tree;
+                    if let syn::UseTree::Path(path) = tree {
+                        let source = path.ident.to_string();
+                        if let syn::UseTree::Path(path) = tree {
+                            if path.ident == "sys" {
+                                tree = &path.tree;
+                                if let syn::UseTree::Name(name) = tree {
+                                    items.reexports.insert(
+                                        name.ident.to_string(),
+                                        format!("crate::{source}::sys::{}", name.ident),
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            continue;
+        }
         let Some((name, attrs, declaration)) = split_type_item(item) else {
             continue;
         };
@@ -142,7 +180,7 @@ pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
             .partition(|attr| attr.path().is_ident("cfg"));
         let gate = quote!(#(#gates)*).to_string();
         let body = quote!(#(#others)* #declaration).to_string();
-        items.entry(name).or_default().push((gate, body));
+        items.types.entry(name).or_default().push((gate, body));
     }
     Ok(items)
 }
@@ -175,14 +213,22 @@ fn split_type_item(item: Item) -> Option<(String, Vec<Attribute>, TokenStream)> 
 }
 
 /// Whether an impl block targets a type owned by another module.
-fn targets_reused_type(item: &syn::ItemImpl, reuse: &BTreeMap<String, String>) -> bool {
+fn targets_reused_type(
+    item: &syn::ItemImpl,
+    reuse: &BTreeMap<String, String>,
+    wildcard_prefixes: &[(&str, &str)],
+) -> bool {
     let syn::Type::Path(path) = item.self_ty.as_ref() else {
         return false;
     };
-    path.path
-        .segments
-        .last()
-        .is_some_and(|segment| reuse.contains_key(&segment.ident.to_string()))
+    let name = match path.path.segments.last() {
+        Some(segment) => segment.ident.to_string(),
+        None => return false,
+    };
+    reuse.contains_key(&name)
+        || wildcard_prefixes
+            .iter()
+            .any(|(prefix, _)| name.starts_with(prefix))
 }
 
 /// Verifies that a reused declaration matches the owner's generated item.
@@ -199,7 +245,7 @@ fn check_reused(
             module.name
         )
     })?;
-    let owner_runs = owner_items.get(name).with_context(|| {
+    let owner_runs = owner_items.types.get(name).with_context(|| {
         format!(
             "{}: reused type `{name}` is not declared by `{owner}`",
             module.name
@@ -209,7 +255,11 @@ fn check_reused(
     // reusing module's own snapshot gate, which may be narrower than the
     // owner's (hipTensor starts at ROCm 7.2, hipfile at 7.14). The reuser's
     // bodies must be a subset of the owner's: same coverage yields equality,
-    // narrower coverage is checked per body.
+    // narrower coverage is checked per body. An owner that itself re-exports
+    // the name defines the chain, so there is nothing to compare.
+    if owner_items.types.get(name).is_none() {
+        return Ok(());
+    }
     let owner_bodies: Vec<&String> = owner_runs.iter().map(|(_, body)| body).collect();
     for (gate, body) in current.iter() {
         anyhow::ensure!(
@@ -274,6 +324,18 @@ pub fn merge_bindings(
                 .types
                 .iter()
                 .map(move |name| (name.to_string(), reuse.owner.to_string()))
+        })
+        .collect();
+
+    let wildcard_prefixes: Vec<(&str, &str)> = module
+        .reuse
+        .iter()
+        .flat_map(|reuse| {
+            reuse
+                .types
+                .iter()
+                .filter(|name| name.ends_with('*'))
+                .map(move |pattern| (pattern.trim_end_matches('*'), reuse.owner))
         })
         .collect();
 
@@ -353,7 +415,7 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Impl(item) => {
-                    if !targets_reused_type(&item, &reuse) {
+                    if !targets_reused_type(&item, &reuse, &wildcard_prefixes) {
                         collected.add_anonymous(item.into_token_stream(), index);
                     }
                 }
@@ -371,23 +433,14 @@ pub fn merge_bindings(
 
     // Wildcard entries (`rocblas_*`) map every collected name with that
     // prefix to the owner; exact entries must exist.
-    let wildcards: Vec<(&str, &str)> = module
-        .reuse
-        .iter()
-        .flat_map(|reuse| {
-            reuse
-                .types
-                .iter()
-                .filter(|name| name.ends_with('*'))
-                .map(move |pattern| (pattern.trim_end_matches('*'), reuse.owner))
-        })
-        .collect();
     let mut wildcard_reuse: Vec<String> = Vec::new();
     for name in collected.types.keys() {
-        for (prefix, owner) in &wildcards {
+        for (prefix, owner) in &wildcard_prefixes {
             if name.starts_with(prefix) {
+                // First matching pattern wins; reuse order defines priority.
                 wildcard_reuse.push(name.clone());
                 reuse.insert(name.clone(), (*owner).to_string());
+                break;
             }
         }
     }
@@ -404,8 +457,17 @@ pub fn merge_bindings(
             continue;
         }
         for (owner, items) in owners {
+            if *owner == module.name {
+                // A module's earlier sys snapshot of itself is not a
+                // conflicting owner when regenerating.
+                continue;
+            }
+            if items.reexports.contains_key(name.as_str()) {
+                // The owner itself borrows the name; follow the chain.
+                continue;
+            }
             anyhow::ensure!(
-                !items.contains_key(name),
+                !items.types.contains_key(name),
                 "{}: `{name}` duplicates a type owned by `{owner}`; \
                  add it to the reuse table or exclude it from the bindings",
                 module.name
@@ -415,15 +477,18 @@ pub fn merge_bindings(
 
     let mut reuse_items = Vec::new();
     let mut type_items = Vec::new();
+    let body_skip: std::collections::BTreeSet<&str> =
+        module.reuse_body_skip.iter().copied().collect();
     for (name, versions) in &collected.types {
         let runs = runs(versions);
         let wildcard_matched = wildcard_reuse.iter().any(|matched| matched == name);
         let owner_declares = owners
             .get(reuse.get(name.as_str()).map(String::as_str).unwrap_or(""))
-            .is_some_and(|owner| owner.contains_key(name));
+            .is_some_and(|owner| owner.provides(name));
+        let skip_bodies = body_skip.contains(name.as_str());
         if let Some(owner) = reuse
             .get(name.as_str())
-            .filter(|_| owner_declares || !wildcard_matched)
+            .filter(|_| owner_declares || !wildcard_matched || skip_bodies)
         {
             let mut current = Vec::new();
             let owner_ident = format_ident!("{}", owner);
@@ -435,7 +500,9 @@ pub fn merge_bindings(
                     #gate pub use crate::#owner_ident::sys::#name_ident;
                 });
             }
-            check_reused(module, owner, name, &mut current, owners)?;
+            if !skip_bodies {
+                check_reused(module, owner, name, &mut current, owners)?;
+            }
         } else {
             for (indices, item) in runs {
                 let gate = gate_for(&indices, snapshots);

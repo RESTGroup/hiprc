@@ -38,6 +38,9 @@ pub use crate::hip::sys::hipDoubleComplex;
 pub use crate::hip::sys::hipFloatComplex;
 pub use crate::hip::sys::hipStream_t;
 pub use crate::hip::sys::ihipStream_t;
+pub use crate::hipsparselt::sys::hipsparseOperation_t;
+pub use crate::hipsparselt::sys::hipsparseOrder_t;
+pub use crate::hipsparselt::sys::hipsparseStatus_t;
 #[repr(C)]
 #[derive(Debug)]
 pub struct bsric02Info {
@@ -257,19 +260,6 @@ pub enum hipsparseMatrixType_t {
 }
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipsparseOperation_t {
-    HIPSPARSE_OPERATION_NON_TRANSPOSE = 0,
-    HIPSPARSE_OPERATION_TRANSPOSE = 1,
-    HIPSPARSE_OPERATION_CONJUGATE_TRANSPOSE = 2,
-}
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipsparseOrder_t {
-    HIPSPARSE_ORDER_COLUMN = 1,
-    HIPSPARSE_ORDER_ROW = 2,
-}
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparsePointerMode_t {
     HIPSPARSE_POINTER_MODE_HOST = 0,
     HIPSPARSE_POINTER_MODE_DEVICE = 1,
@@ -461,31 +451,12 @@ pub type hipsparseSpVecDescr_t = *mut ::std::os::raw::c_void;
 pub enum hipsparseSparseToDenseAlg_t {
     HIPSPARSE_SPARSETODENSE_ALG_DEFAULT = 0,
 }
-#[repr(u32)]
-#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipsparseStatus_t {
-    HIPSPARSE_STATUS_SUCCESS = 0,
-    HIPSPARSE_STATUS_NOT_INITIALIZED = 1,
-    HIPSPARSE_STATUS_ALLOC_FAILED = 2,
-    HIPSPARSE_STATUS_INVALID_VALUE = 3,
-    HIPSPARSE_STATUS_ARCH_MISMATCH = 4,
-    HIPSPARSE_STATUS_MAPPING_ERROR = 5,
-    HIPSPARSE_STATUS_EXECUTION_FAILED = 6,
-    HIPSPARSE_STATUS_INTERNAL_ERROR = 7,
-    HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED = 8,
-    HIPSPARSE_STATUS_ZERO_PIVOT = 9,
-    HIPSPARSE_STATUS_NOT_SUPPORTED = 10,
-    HIPSPARSE_STATUS_INSUFFICIENT_RESOURCES = 11,
-}
 #[repr(C)]
 #[derive(Debug)]
 pub struct pruneInfo {
     _unused: [u8; 0],
 }
 pub type pruneInfo_t = *mut pruneInfo;
-impl hipsparseOrder_t {
-    pub const HIPSPARSE_ORDER_COL: hipsparseOrder_t = hipsparseOrder_t::HIPSPARSE_ORDER_COLUMN;
-}
 impl hipsparseSpMMAlg_t {
     pub const HIPSPARSE_SPMM_ALG_DEFAULT: hipsparseSpMMAlg_t =
         hipsparseSpMMAlg_t::HIPSPARSE_MM_ALG_DEFAULT;

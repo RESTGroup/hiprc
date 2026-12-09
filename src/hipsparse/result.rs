@@ -13,11 +13,11 @@ use super::sys::*;
 pub type HipsparseResult<T> = core::result::Result<T, HipsparseError>;
 /// A status code from the library.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
-pub struct HipsparseError(pub sys::hipsparseStatus_t);
+pub struct HipsparseError(pub crate::hipsparselt::sys::hipsparseStatus_t);
 impl HipsparseError {
     /// Treats the success variant as `Ok(())`.
     pub fn result(self) -> HipsparseResult<()> {
-        if self.0 == sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS {
+        if self.0 == crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS {
             core::result::Result::Ok(())
         } else {
             core::result::Result::Err(self)
@@ -25,29 +25,47 @@ impl HipsparseError {
     }
     /// The raw status code.
     #[must_use]
-    pub fn code(&self) -> sys::hipsparseStatus_t {
+    pub fn code(&self) -> crate::hipsparselt::sys::hipsparseStatus_t {
         self.0
     }
     /// The status variant name, in words.
     #[must_use]
     pub fn description(&self) -> &'static str {
         match self.0 {
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS => "hipsparse success",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_INITIALIZED => "hipsparse not initialized",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ALLOC_FAILED => "hipsparse alloc failed",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INVALID_VALUE => "hipsparse invalid value",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ARCH_MISMATCH => "hipsparse arch mismatch",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_MAPPING_ERROR => "hipsparse mapping error",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_EXECUTION_FAILED => {
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS => {
+                "hipsparse success"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_INITIALIZED => {
+                "hipsparse not initialized"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ALLOC_FAILED => {
+                "hipsparse alloc failed"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INVALID_VALUE => {
+                "hipsparse invalid value"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ARCH_MISMATCH => {
+                "hipsparse arch mismatch"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_MAPPING_ERROR => {
+                "hipsparse mapping error"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_EXECUTION_FAILED => {
                 "hipsparse execution failed"
             }
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INTERNAL_ERROR => "hipsparse internal error",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED => {
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INTERNAL_ERROR => {
+                "hipsparse internal error"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED => {
                 "hipsparse matrix type not supported"
             }
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ZERO_PIVOT => "hipsparse zero pivot",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_SUPPORTED => "hipsparse not supported",
-            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INSUFFICIENT_RESOURCES => {
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ZERO_PIVOT => {
+                "hipsparse zero pivot"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_SUPPORTED => {
+                "hipsparse not supported"
+            }
+            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INSUFFICIENT_RESOURCES => {
                 "hipsparse insufficient resources"
             }
         }
@@ -73,7 +91,7 @@ impl std::error::Error for HipsparseError {}
 pub(crate) trait StatusExt {
     fn result(self) -> HipsparseResult<()>;
 }
-impl StatusExt for sys::hipsparseStatus_t {
+impl StatusExt for crate::hipsparselt::sys::hipsparseStatus_t {
     fn result(self) -> HipsparseResult<()> {
         HipsparseError(self).result()
     }

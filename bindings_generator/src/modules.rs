@@ -40,6 +40,10 @@ pub struct ModuleConfig {
     /// When set, `result.rs` is generated from `sys` with this status type;
     /// when empty, `result.rs` is hand-written.
     pub result_status_type: Option<&'static str>,
+    /// Reused names whose declaration bodies may differ from the owner's
+    /// (e.g. an SDK-vendored copy of an upstream header); the type identity
+    /// still resolves to the owner.
+    pub reuse_body_skip: &'static [&'static str],
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -47,7 +51,7 @@ pub const MODULES: &[ModuleConfig] = &[
         name: "hip",
         header: "hip/hip_runtime_api.h",
         allow_functions: &["^hip.*"],
-        allow_types: &["^hip.*", "^ihip.*"],
+        allow_types: &["^hip.*", "^ihip.*", "^__hip.*"],
         allow_vars: &["^hip.*"],
         block_functions: &["^hip_impl_.*"],
         block_types: &[],
@@ -55,6 +59,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRuntime,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -70,6 +75,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &[],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -84,6 +90,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRtc,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipJitOption", "hipJitInputType"],
@@ -101,6 +108,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
         pre_v7_rewrite: PreV7Rewrite::HipComplex,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -139,6 +147,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -162,6 +171,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipfft.so.0", "libhipfft.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -194,6 +204,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhiprand.so.1", "libhiprand.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -226,6 +237,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhiptensor.so.0", "libhiptensor.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -245,6 +257,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libroctx64.so.4", "libroctx64.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -262,6 +275,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["librccl.so.1", "librccl.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -281,6 +295,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipfile.so.0", "libhipfile.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t", "hipError_t"],
@@ -301,6 +316,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipsparselt.so.0", "libhipsparselt.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
+        reuse_body_skip: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -326,6 +342,7 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipsolver.so.1", "libhipsolver.so.0", "libhipsolver.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: Some("hipsolverStatus_t"),
+        reuse_body_skip: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -353,6 +370,13 @@ pub const MODULES: &[ModuleConfig] = &[
                     "hipblasSideMode_t",
                 ],
             },
+            Reuse {
+                // The sparse surface references hipsparse descriptors; the
+                // hipsparse module owns them. Wildcard entries fall back to
+                // local emission when the owner does not declare the type.
+                owner: "hipsparse",
+                types: &["hipsparseMat*"],
+            },
         ],
     },
     ModuleConfig {
@@ -370,21 +394,34 @@ pub const MODULES: &[ModuleConfig] = &[
         sonames: &["libhipsparse.so.4", "libhipsparse.so.3", "libhipsparse.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: Some("hipsparseStatus_t"),
-        reuse: &[Reuse {
-            owner: "hip",
-            types: &[
-                "hipStream_t",
-                "ihipStream_t",
-                "hipDataType",
-                "__BindgenOpaqueArray8",
-                "__BindgenOpaqueArray16",
-                "float2",
-                "double2",
-                "hipComplex",
-                "hipFloatComplex",
-                "hipDoubleComplex",
-            ],
-        }],
+        reuse_body_skip: &[],
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &[
+                    "hipStream_t",
+                    "ihipStream_t",
+                    "hipDataType",
+                    "__BindgenOpaqueArray8",
+                    "__BindgenOpaqueArray16",
+                    "float2",
+                    "double2",
+                    "hipComplex",
+                    "hipFloatComplex",
+                    "hipDoubleComplex",
+                ],
+            },
+            Reuse {
+                // hipsparselt generated first and owns the shared operand
+                // enums; hipsparse reuses them from there.
+                owner: "hipsparselt",
+                types: &[
+                    "hipsparseOperation_t",
+                    "hipsparseOrder_t",
+                    "hipsparseStatus_t",
+                ],
+            },
+        ],
     },
     ModuleConfig {
         // rocBLAS is the native backend under hipblas; the native surface
@@ -409,6 +446,7 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t", "hipEvent_t", "ihipEvent_t"],
         }],
         result_status_type: Some("rocblas_status"),
+        reuse_body_skip: &[],
     },
     ModuleConfig {
         // rocSOLVER is the native backend under hipsolver; result-only.
@@ -433,6 +471,7 @@ pub const MODULES: &[ModuleConfig] = &[
             },
         ],
         result_status_type: Some("rocsolver_status"),
+        reuse_body_skip: &[],
     },
     ModuleConfig {
         // MIOpen diverges from cuDNN: sys + generated result only for now;
@@ -452,6 +491,7 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t"],
         }],
         result_status_type: Some("miopenStatus_t"),
+        reuse_body_skip: &[],
     },
     ModuleConfig {
         // rocprofiler-sdk is ROCm 7.14+ only; sys + generated result, no
@@ -460,9 +500,11 @@ pub const MODULES: &[ModuleConfig] = &[
         header: "rocprofiler-sdk/rocprofiler.h",
         allow_functions: &["^rocprofiler_[a-z].*"],
         allow_types: &["^rocprofiler.*"],
+        // The SDK bundles its own nccl.h copy; its local ncclConfig_v22800
+        // struct is dropped in favor of rccl's declaration.
+        block_types: &["ncclConfig_v22800"],
         allow_vars: &["^ROCPROFILER_[A-Z_]*$", "^ROCPROFILER_SDK_[A-Z_]*$"],
         block_functions: &[],
-        block_types: &[],
         logical_lib: "rocprofiler-sdk",
         sonames: &[
             "librocprofiler-sdk.so.4",
@@ -470,7 +512,83 @@ pub const MODULES: &[ModuleConfig] = &[
             "librocprofiler-sdk.so",
         ],
         pre_v7_rewrite: PreV7Rewrite::None,
-        reuse: &[],
+        reuse: &[
+            Reuse {
+                // hipFile* types belong to the hipfile module; listed first
+                // so the broad "hip*" claim below cannot shadow them.
+                owner: "hipfile",
+                types: &[
+                    "hipFile*",
+                    "hoff_t",
+                    "off_t",
+                    "sa_family_t",
+                    "sockaddr",
+                    "__off_t",
+                    "__syscall_slong_t",
+                    "__time_t",
+                    "timespec",
+                ],
+            },
+            Reuse {
+                // RCCL datatypes appear in the collector tracing records;
+                // the SDK's bundled nccl.h carries its own ncclConfig_t
+                // spelling, so only the shared set is claimed.
+                owner: "rccl",
+                types: &[
+                    "ncclDataType_t",
+                    "ncclRedOp_t",
+                    "ncclResult_t",
+                    "ncclScalarResidence_t",
+                    "ncclComm",
+                    "ncclUniqueId",
+                    "ncclComm_t",
+                    "ncclConfig_t",
+                ],
+            },
+            Reuse {
+                // The roctx interceptor records reference roctx ids.
+                owner: "roctx",
+                types: &["roctx*"],
+            },
+            Reuse {
+                // Tracing records reference HIP runtime structures (HIP_ARRAY*
+                // and friends); they are declared by the hip module.
+                owner: "hip",
+                types: &[
+                    // HIP runtime structures referenced by the tracing records.
+                    "HIP_*",
+                    "HIPaddress_*",
+                    "HIPprofiling_*",
+                    "HIPfilter_*",
+                    "HIPtexture_*",
+                    "HIPresourcetype_*",
+                    "HIPresourceViewFormat_*",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_1",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_2",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_3",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_4",
+                    "HIP_RESOURCE_DESC_st__bindgen_ty_1__bindgen_ty_5",
+                    // hsakmt/hsa-flavored types have no owning module; the
+                    // wildcard fallback keeps them local.
+                    "HSA__bindgen_ty_*",
+                    "__hip*",
+                    "_hip*",
+                    "dim3",
+                    // glibc internals and time types leak through the SDK
+                    // headers; hipfile owns the same set from its flat header.
+                    // bindgen helper structs live in the hip module's sys.
+                    "__Bindgen*",
+                    // Everything else hip-prefixed in the tracing records,
+                    // including the internal ihip structs and legacy
+                    // texture/graphics names.
+                    "hip*",
+                    "ihip*",
+                    "textureReference",
+                ],
+            },
+        ],
         result_status_type: Some("rocprofiler_status_t"),
+        reuse_body_skip: &["ncclConfig_t"],
     },
 ];
