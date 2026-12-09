@@ -64,6 +64,11 @@ Initial v0.1 development; the crate is not published yet.
   primitive surface (~226 entry points: handles, tensor/convolution
   descriptors, operators, fusion). MIOpen diverges from cuDNN, so a safe
   layer is deferred; the generated surface lands first.
+- rocprofiler-sdk (`rocprofiler`, opt-in, ROCm 7.14+): generated result
+  wrappers over the profiling SDK surface (contexts, buffers, callback and
+  buffer tracing services, counters, PC sampling, agent queries). Passive
+  queries work in any process; context creation requires the SDK's tool
+  launcher environment.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

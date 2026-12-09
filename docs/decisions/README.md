@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [rocprofiler-sdk module: generated result tier, tool-mode limits](2026-12-09-rocprofiler-module.md) | accepted |
 | 2026-12-09 | [MIOpen module: generated result tier, safe layer deferred](2026-12-09-miopen-module.md) | accepted |
 | 2026-12-09 | [rocBLAS and rocSOLVER modules: native backends, generated result](2026-12-09-rocblas-rocsolver-modules.md) | accepted |
 | 2026-12-09 | [hipSPARSE module: generated result tier, no safe layer](2026-12-09-hipsparse-module.md) | accepted |

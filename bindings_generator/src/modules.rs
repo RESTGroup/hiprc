@@ -453,4 +453,24 @@ pub const MODULES: &[ModuleConfig] = &[
         }],
         result_status_type: Some("miopenStatus_t"),
     },
+    ModuleConfig {
+        // rocprofiler-sdk is ROCm 7.14+ only; sys + generated result, no
+        // cudarc counterpart, no hip dependency (process-level tracing).
+        name: "rocprofiler",
+        header: "rocprofiler-sdk/rocprofiler.h",
+        allow_functions: &["^rocprofiler_[a-z].*"],
+        allow_types: &["^rocprofiler.*"],
+        allow_vars: &["^ROCPROFILER_[A-Z_]*$", "^ROCPROFILER_SDK_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "rocprofiler-sdk",
+        sonames: &[
+            "librocprofiler-sdk.so.4",
+            "librocprofiler-sdk.so.1",
+            "librocprofiler-sdk.so",
+        ],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[],
+        result_status_type: Some("rocprofiler_status_t"),
+    },
 ];

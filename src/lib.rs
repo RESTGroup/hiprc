@@ -18,6 +18,7 @@
 //! | [rocBLAS](https://rocm.docs.amd.com/projects/rocBLAS/en/latest/) | ✅ | ✅ |
 //! | [rocSOLVER](https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/) | ✅ | ✅ |
 //! | [MIOpen](https://rocm.docs.amd.com/projects/MIOpen/en/latest/) | ✅ | ✅ |
+//! | [rocprofiler-sdk](https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/latest/) (7.14+) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
 //! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
@@ -94,6 +95,8 @@ pub mod miopen;
 pub mod rccl;
 #[cfg(feature = "rocblas")]
 pub mod rocblas;
+#[cfg(feature = "rocprofiler")]
+pub mod rocprofiler;
 #[cfg(feature = "rocsolver")]
 pub mod rocsolver;
 #[cfg(feature = "roctx")]

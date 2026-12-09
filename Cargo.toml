@@ -41,6 +41,7 @@ features = [
     "rocblas",
     "rocsolver",
     "miopen",
+    "rocprofiler",
 ]
 
 [features]
@@ -90,6 +91,7 @@ hipsparse = ["hip"]
 rocblas = ["hip"]
 rocsolver = ["hip", "rocblas"]
 miopen = ["hip"]
+rocprofiler = []
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]
