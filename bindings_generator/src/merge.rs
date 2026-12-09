@@ -175,14 +175,14 @@ fn split_type_item(item: Item) -> Option<(String, Vec<Attribute>, TokenStream)> 
 }
 
 /// Whether an impl block targets a type owned by another module.
-fn targets_reused_type(item: &syn::ItemImpl, reuse: &BTreeMap<&str, &str>) -> bool {
+fn targets_reused_type(item: &syn::ItemImpl, reuse: &BTreeMap<String, String>) -> bool {
     let syn::Type::Path(path) = item.self_ty.as_ref() else {
         return false;
     };
     path.path
         .segments
         .last()
-        .is_some_and(|segment| reuse.contains_key(segment.ident.to_string().as_str()))
+        .is_some_and(|segment| reuse.contains_key(&segment.ident.to_string()))
 }
 
 /// Verifies that a reused declaration matches the owner's generated item.
@@ -266,10 +266,15 @@ pub fn merge_bindings(
         "snapshot and binding counts differ"
     );
 
-    let reuse: BTreeMap<&str, &str> = module
+    let mut reuse: BTreeMap<String, String> = module
         .reuse
         .iter()
-        .flat_map(|reuse| reuse.types.iter().map(move |name| (*name, reuse.owner)))
+        .flat_map(|reuse| {
+            reuse
+                .types
+                .iter()
+                .map(move |name| (name.to_string(), reuse.owner.to_string()))
+        })
         .collect();
 
     let mut collected = Collected::default();
@@ -364,9 +369,31 @@ pub fn merge_bindings(
         }
     }
 
-    for name in reuse.keys() {
+    // Wildcard entries (`rocblas_*`) map every collected name with that
+    // prefix to the owner; exact entries must exist.
+    let wildcards: Vec<(&str, &str)> = module
+        .reuse
+        .iter()
+        .flat_map(|reuse| {
+            reuse
+                .types
+                .iter()
+                .filter(|name| name.ends_with('*'))
+                .map(move |pattern| (pattern.trim_end_matches('*'), reuse.owner))
+        })
+        .collect();
+    let mut wildcard_reuse: Vec<String> = Vec::new();
+    for name in collected.types.keys() {
+        for (prefix, owner) in &wildcards {
+            if name.starts_with(prefix) {
+                wildcard_reuse.push(name.clone());
+                reuse.insert(name.clone(), (*owner).to_string());
+            }
+        }
+    }
+    for (name, _) in reuse.iter().filter(|(name, _)| !name.ends_with('*')) {
         anyhow::ensure!(
-            collected.types.contains_key(*name),
+            collected.types.contains_key(name.as_str()),
             "{}: reuse table lists `{name}` but the module does not declare it",
             module.name
         );
@@ -390,7 +417,14 @@ pub fn merge_bindings(
     let mut type_items = Vec::new();
     for (name, versions) in &collected.types {
         let runs = runs(versions);
-        if let Some(owner) = reuse.get(name.as_str()) {
+        let wildcard_matched = wildcard_reuse.iter().any(|matched| matched == name);
+        let owner_declares = owners
+            .get(reuse.get(name.as_str()).map(String::as_str).unwrap_or(""))
+            .is_some_and(|owner| owner.contains_key(name));
+        if let Some(owner) = reuse
+            .get(name.as_str())
+            .filter(|_| owner_declares || !wildcard_matched)
+        {
             let mut current = Vec::new();
             let owner_ident = format_ident!("{}", owner);
             let name_ident = format_ident!("{}", name);

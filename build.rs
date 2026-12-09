@@ -358,4 +358,10 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     if cfg!(feature = "hipsparse") {
         println!("cargo:rustc-link-lib=dylib=hipsparse");
     }
+    if cfg!(feature = "rocblas") {
+        println!("cargo:rustc-link-lib=dylib=rocblas");
+    }
+    if cfg!(feature = "rocsolver") {
+        println!("cargo:rustc-link-lib=dylib=rocsolver");
+    }
 }

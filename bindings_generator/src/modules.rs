@@ -386,4 +386,52 @@ pub const MODULES: &[ModuleConfig] = &[
             ],
         }],
     },
+    ModuleConfig {
+        // rocBLAS is the native backend under hipblas; the native surface
+        // (GEMM_ex-style APIs beyond the hipblas wrapper) is result-only.
+        name: "rocblas",
+        header: "rocblas/rocblas.h",
+        allow_functions: &["^rocblas_[a-z].*"],
+        allow_types: &["^rocblas.*"],
+        allow_vars: &["^ROCBLAS_[A-Z_]*$", "^VERSION$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "rocblas",
+        sonames: &[
+            "librocblas.so.5",
+            "librocblas.so.4",
+            "librocblas.so.0",
+            "librocblas.so",
+        ],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t", "hipEvent_t", "ihipEvent_t"],
+        }],
+        result_status_type: Some("rocblas_status"),
+    },
+    ModuleConfig {
+        // rocSOLVER is the native backend under hipsolver; result-only.
+        name: "rocsolver",
+        header: "rocsolver/rocsolver.h",
+        allow_functions: &["^rocsolver_[a-z].*"],
+        allow_types: &["^rocsolver.*", "^rocblas_[a-z].*"],
+        allow_vars: &["^ROCSOLVER_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "rocsolver",
+        sonames: &["librocsolver.so.0", "librocsolver.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &["hipStream_t", "ihipStream_t"],
+            },
+            Reuse {
+                owner: "rocblas",
+                types: &["rocblas_*", "_rocblas_*"],
+            },
+        ],
+        result_status_type: Some("rocsolver_status"),
+    },
 ];

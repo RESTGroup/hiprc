@@ -56,6 +56,10 @@ Initial v0.1 development; the crate is not published yet.
   sparse surface (generic SpMM/SpMV, conversions, preconditioners, dense-to-
   sparse and sparse-to-dense), matching cudarc's sys + result tier. No safe
   layer.
+- rocBLAS (`rocblas`, opt-in) and rocSOLVER (`rocsolver`, opt-in, depends on
+  `rocblas`): generated result wrappers over the native backend surfaces
+  (~1180 and ~1050 entry points); rocSOLVER reuses the rocBLAS handle and
+  status types via the reuse table's prefix patterns.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

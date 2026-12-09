@@ -15,6 +15,8 @@
 //! | [hipSPARSELt](https://rocm.docs.amd.com/projects/hipSPARSELt/en/latest/) | ✅ | ✅ |
 //! | [hipSOLVER](https://rocm.docs.amd.com/projects/hipSOLVER/en/latest/) | ✅ | ✅ |
 //! | [hipSPARSE](https://rocm.docs.amd.com/projects/hipSPARSE/en/latest/) | ✅ | ✅ |
+//! | [rocBLAS](https://rocm.docs.amd.com/projects/rocBLAS/en/latest/) | ✅ | ✅ |
+//! | [rocSOLVER](https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
 //! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
@@ -87,6 +89,10 @@ pub mod hipsparselt;
 pub mod hiptensor;
 #[cfg(feature = "rccl")]
 pub mod rccl;
+#[cfg(feature = "rocblas")]
+pub mod rocblas;
+#[cfg(feature = "rocsolver")]
+pub mod rocsolver;
 #[cfg(feature = "roctx")]
 pub mod roctx;
 

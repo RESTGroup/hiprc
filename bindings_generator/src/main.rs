@@ -33,7 +33,7 @@ struct Args {
     headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
-    /// hipblaslt, hipfft, hiprand, hiptensor, hipsolver, hipsparse, hipsparselt, rccl, roctx).
+    /// hipblaslt, hipfft, hiprand, hiptensor, hipsolver, hipsparse, hipsparselt, rocblas, rocsolver, rccl, roctx).
     #[arg(long)]
     only: Option<String>,
 
@@ -135,7 +135,7 @@ fn main() -> Result<()> {
         merge::merge_bindings(module, &selected, &raw_files, &output, &owners)?;
         owners.insert(module.name, merge::collect_module_items(&output)?);
         if module.result_status_type.is_some() {
-            result_gen::generate_result(module, &output)?;
+            result_gen::generate_result(module, &output, &owners)?;
             println!(
                 "wrote {}",
                 repo_root

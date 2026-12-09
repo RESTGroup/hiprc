@@ -32,7 +32,9 @@ rename; it is not a compatibility layer.
 | `hipsparselt` | structured-sparse matmul pipeline; result level (opt-in) | implemented |
 | `hipsolver` | dense/sparse solvers; generated result level + thin handle (opt-in) | implemented |
 | `hipsparse` | sparse linear algebra; generated result level (opt-in) | implemented |
-| `miopen`, `rocprofiler`, `rocblas`, `rocsolver` | later stages | planned |
+| `rocblas` | native BLAS backend; generated result level (opt-in) | implemented |
+| `rocsolver` | native LAPACK backend; generated result level (opt-in) | implemented |
+| `miopen`, `rocprofiler` | later stages | planned |
 
 ## Supported ROCm versions
 
@@ -77,7 +79,7 @@ hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10200"] 
 
 Choose the `rocm-*` feature matching your installed ROCm release. The
 The `hipfft`, `hiptensor`, `roctx`, `rccl`, `hipfile`, `hipsparselt`,
-`hipsolver`, and `hipsparse` modules are opt-in;
+`hipsolver`, `hipsparse`, `rocblas`, and `rocsolver` modules are opt-in;
 add them to the feature list to enable them. `hiptensor` needs ROCm 7.2 or
 newer, `hipfile` needs ROCm 7.14 or newer.
 
