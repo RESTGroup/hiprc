@@ -1,4 +1,7 @@
-# hiprc design decisions — grilling session 2026-10-19 (final)
+# 2026-10-19 — Initial hiprc design
+
+Status: accepted. This is a dated decision record; later changes get their own
+record in this directory (see `README.md`).
 
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 

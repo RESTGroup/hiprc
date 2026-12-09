@@ -11,4 +11,7 @@ This project is HIP/ROCm counterpart to cudarc.
 - **Code comments be concise and descriptive, not explanatory**: In many situations, code can explain itself. Some AI models can be too verbose in code comments if no harness restrictions. Make comments concise. Limit non-docstring comments to 1-2 lines, no more than 4 lines; break this rule unless very necessary. Docstring are for API callers; detailed docstring is better, but do not expand explanation on algorithms and techniques in docstring comments.
 - **Create new branch for edits**: Except for trivial edits (typo, formatting) or version release commits, create a new branch for any edits. Do not commit to main branch directly.
 - **Large files**: If you find large or bulky files in a published repository — especially ones that are or would be handled via `.gitignore` — do not act on your own: ask the user. Whether such files stay ignored, get tracked (possibly via Git LFS), or get deleted is the maintainer's decision. Pre-generated bindings files are acknowledged exceptions: keep each single file under 10 MB; total repo size may be large.
-- **Record logs**: Record important session discussions, results and decisions in `.agents/logs`.
+- **Record decisions, not sessions**: durable design decisions go to
+  `docs/decisions/` as dated records (see its `README.md`) and are reviewed
+  with the code. Session logs are local working notes in `.agents/logs/`
+  (gitignored); never commit them.

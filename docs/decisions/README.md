@@ -1,0 +1,11 @@
+# hiprc decision records
+
+Dated snapshots of hiprc's design and workflow decisions. A decision is not
+edited in place: when it changes, add `YYYY-MM-DD-<slug>.md`, link it from the
+record it supersedes, and add it here. Where records disagree, the newest one
+wins; older records stay for their rationale. Newest first.
+
+| Date | Record | Status |
+| --- | --- | --- |
+| 2026-12-09 | [Agent artifacts: decisions vs session logs](2026-12-09-agent-artifacts.md) | accepted |
+| 2026-10-19 | [Initial design](2026-10-19-initial-design.md) | accepted |

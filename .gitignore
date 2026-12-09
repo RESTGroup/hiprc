@@ -51,6 +51,9 @@ Cargo.lock
 .codex
 /CLAUDE.md
 
+# Local session logs; durable decisions live in docs/decisions/
+.agents/logs/
+
 # Aider chat history & caches
 .aider*
 
