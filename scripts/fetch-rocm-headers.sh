@@ -4,7 +4,8 @@
 # Each snapshot is a normalized include tree:
 #
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
-#       hipblaslt,hiprand,hiptensor,rccl,rocrand,roctracer,hipsparselt}
+#       hipblaslt,hiprand,hiptensor,rccl,rocrand,roctracer,hipsparselt,
+#       hipsolver}
 #
 # hipfile: amdrocm-hipfile-dev (Radeon channels) and hipfile-dev (mainline,
 # when present) carry include/hipfile.h at the include root.
@@ -152,7 +153,7 @@ locate_include() { # <extracted root>
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand hipsparselt hipsparse; do
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand hipsparselt hipsparse hipsolver; do
     # hipfile.h installs flat at the include root.
     if [ -f "$source/hipfile.h" ]; then
         cp -a "$source/hipfile.h" "$target/"
@@ -215,6 +216,7 @@ snapshot_packages() { # <release>
             "?h/hipfile-dev$release" \
             "?h/hipsparselt-dev$release" \
             "?h/hipsparse-dev$release" \
+            "?h/hipsolver-dev$release" \
             "r/rocrand-dev$release"; do
             if [ "${spec#\?}" != "$spec" ]; then
                 spec="${spec#\?}"
@@ -243,7 +245,8 @@ snapshot_packages() { # <release>
             "amdrocm-hiptensor-dev$minor" \
             "amdrocm-profiler-base$minor" \
             "amdrocm-hipfile-dev$minor" \
-            "amdrocm-sparse-dev$minor"; do
+            "amdrocm-sparse-dev$minor" \
+            "amdrocm-solver-dev$minor"; do
             if ! url_exists "$pool/$package/"; then
                 # Some Radeon channels ship core only (7.13 has no BLAS or
                 # RAND packages); the snapshot then carries HIP headers only.

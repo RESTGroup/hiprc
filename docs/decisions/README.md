@@ -7,6 +7,8 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [hipSOLVER module: generated result tier, thin handle](2026-12-09-hipsolver-module.md) | accepted |
+| 2026-12-09 | [Generated result tier for large libraries](2026-12-09-generated-result-tier.md) | accepted |
 | 2026-12-09 | [hipSPARSELt module: result level, no cudarc counterpart](2026-12-09-hipsparselt-module.md) | accepted |
 | 2026-12-09 | [hipFile module: result level, ROCm 7.14 floor](2026-12-09-hipfile-module.md) | accepted |
 | 2026-12-09 | [RCCL module: NCCL 2.x surface, init_all rendezvous](2026-12-09-rccl-module.md) | accepted |

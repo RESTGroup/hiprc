@@ -48,6 +48,10 @@ Initial v0.1 development; the crate is not published yet.
   selection, plan, workspace, execution, compression, and pruning. The
   SpMMA pipeline is CDNA-only upstream; unsupported GPUs report
   `HIPSPARSE_STATUS_NOT_SUPPORTED`.
+- hipSOLVER (`hipsolver`, opt-in): generated result wrappers over the full
+  dense, dense-64, refactor, and sparse surfaces (status mapped to `Result`,
+  version-gated per ROCm release), plus a thin safe `HipsolverHandle` with
+  stream binding. `hipsolver` implies `hipblas` for the shared enums.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

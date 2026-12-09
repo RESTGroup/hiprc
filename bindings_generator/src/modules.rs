@@ -37,6 +37,9 @@ pub struct ModuleConfig {
     pub pre_v7_rewrite: PreV7Rewrite,
     /// Declarations owned by another module.
     pub reuse: &'static [Reuse],
+    /// When set, `result.rs` is generated from `sys` with this status type;
+    /// when empty, `result.rs` is hand-written.
+    pub result_status_type: Option<&'static str>,
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -51,6 +54,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRuntime,
+        result_status_type: None,
         reuse: &[],
     },
     ModuleConfig {
@@ -65,6 +69,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipblas_common",
         sonames: &[],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[],
     },
     ModuleConfig {
@@ -78,6 +83,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRtc,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipJitOption", "hipJitInputType"],
@@ -94,6 +100,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
         pre_v7_rewrite: PreV7Rewrite::HipComplex,
+        result_status_type: None,
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -131,6 +138,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
+        result_status_type: None,
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -153,6 +161,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipfft",
         sonames: &["libhipfft.so.0", "libhipfft.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -184,6 +193,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -215,6 +225,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hiptensor",
         sonames: &["libhiptensor.so.0", "libhiptensor.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -233,6 +244,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "roctx64",
         sonames: &["libroctx64.so.4", "libroctx64.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[],
     },
     ModuleConfig {
@@ -249,6 +261,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "rccl",
         sonames: &["librccl.so.1", "librccl.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -267,6 +280,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipfile",
         sonames: &["libhipfile.so.0", "libhipfile.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t", "hipError_t"],
@@ -286,6 +300,7 @@ pub const MODULES: &[ModuleConfig] = &[
         logical_lib: "hipsparselt",
         sonames: &["libhipsparselt.so.0", "libhipsparselt.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: None,
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -295,5 +310,49 @@ pub const MODULES: &[ModuleConfig] = &[
                 "hipLibraryPropertyType",
             ],
         }],
+    },
+    ModuleConfig {
+        // hipSOLVER mirrors cusolver's tier: thin safe handles, everything
+        // else at the result level. The dense64/refactor/sparse surfaces are
+        // version-gated by the header history.
+        name: "hipsolver",
+        header: "hipsolver/hipsolver.h",
+        allow_functions: &["^hipsolver[A-Z].*"],
+        allow_types: &["^hipsolver.*"],
+        allow_vars: &["^HIP_SOLVER_[A-Z_]*$", "^HIPSPARSE_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "hipsolver",
+        sonames: &["libhipsolver.so.1", "libhipsolver.so.0", "libhipsolver.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: Some("hipsolverStatus_t"),
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &[
+                    "hipStream_t",
+                    "ihipStream_t",
+                    "__BindgenOpaqueArray8",
+                    "__BindgenOpaqueArray16",
+                    "float2",
+                    "double2",
+                    "hipDoubleComplex",
+                    "hipFloatComplex",
+                    "hipDataType",
+                ],
+            },
+            Reuse {
+                owner: "hipblas_common",
+                types: &["hipblasOperation_t"],
+            },
+            Reuse {
+                owner: "hipblas",
+                types: &[
+                    "hipblasDiagType_t",
+                    "hipblasFillMode_t",
+                    "hipblasSideMode_t",
+                ],
+            },
+        ],
     },
 ];

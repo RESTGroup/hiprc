@@ -17,6 +17,7 @@ use std::path::{Path, PathBuf};
 
 mod merge;
 mod modules;
+mod result_gen;
 mod snapshots;
 
 use crate::modules::{MODULES, PreV7Rewrite};
@@ -32,7 +33,7 @@ struct Args {
     headers_dir: Option<PathBuf>,
 
     /// Generate only the named module (hip, hipblas_common, hiprtc, hipblas,
-    /// hipblaslt, hipfft, hiprand, hiptensor, hipsparselt, rccl, roctx).
+    /// hipblaslt, hipfft, hiprand, hiptensor, hipsolver, hipsparselt, rccl, roctx).
     #[arg(long)]
     only: Option<String>,
 
@@ -133,6 +134,17 @@ fn main() -> Result<()> {
             .join("mod.rs");
         merge::merge_bindings(module, &selected, &raw_files, &output, &owners)?;
         owners.insert(module.name, merge::collect_module_items(&output)?);
+        if module.result_status_type.is_some() {
+            result_gen::generate_result(module, &output)?;
+            println!(
+                "wrote {}",
+                repo_root
+                    .join("src")
+                    .join(module.name)
+                    .join("result.rs")
+                    .display()
+            );
+        }
         println!("wrote {}", output.display());
     }
     Ok(())
