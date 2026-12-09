@@ -32,6 +32,7 @@ features = [
     "hipfft",
     "hiptensor",
     "hiprand",
+    "roctx",
 ]
 
 [features]
@@ -70,6 +71,8 @@ hiprand = ["hip"]
 # hipTensor ships a C API from ROCm 7.2 only; older ABI nodes are rejected
 # by build.rs.
 hiptensor = ["hip"]
+# ROCTX annotations are standalone: no HIP runtime dependency.
+roctx = []
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]

@@ -330,4 +330,7 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     if cfg!(feature = "hiptensor") {
         println!("cargo:rustc-link-lib=dylib=hiptensor");
     }
+    if cfg!(feature = "roctx") {
+        println!("cargo:rustc-link-lib=dylib=roctx64");
+    }
 }

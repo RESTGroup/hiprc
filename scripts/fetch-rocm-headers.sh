@@ -4,7 +4,7 @@
 # Each snapshot is a normalized include tree:
 #
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
-#       hipblaslt,hipfft,hiprand,hiptensor,rocrand}
+#       hipblaslt,hiprand,hiptensor,rocrand,roctracer}
 #   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
 #
 # Usage:
@@ -142,7 +142,7 @@ locate_include() { # <extracted root>
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rocrand; do
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor roctracer rocrand; do
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -196,6 +196,7 @@ snapshot_packages() { # <release>
             "h/hipfft-dev$release" \
             "h/hiprand-dev$release" \
             "?h/hiptensor-dev$release" \
+            "?r/roctracer-dev$release" \
             "r/rocrand-dev$release"; do
             if [ "${spec#\?}" != "$spec" ]; then
                 spec="${spec#\?}"
@@ -221,7 +222,8 @@ snapshot_packages() { # <release>
             "amdrocm-fft-dev$minor" \
             "amdrocm-hipblas-common-dev$minor" \
             "amdrocm-rand-dev$minor" \
-            "amdrocm-hiptensor-dev$minor"; do
+            "amdrocm-hiptensor-dev$minor" \
+            "amdrocm-profiler-base$minor"; do
             if ! url_exists "$pool/$package/"; then
                 # Some Radeon channels ship core only (7.13 has no BLAS or
                 # RAND packages); the snapshot then carries HIP headers only.

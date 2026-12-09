@@ -26,7 +26,8 @@ rename; it is not a compatibility layer.
 | `hipfft` | plan/exec for C2C, R2C/C2R, Z2Z, D2Z/Z2D; batched plans; Xt result level (opt-in) | implemented |
 | `hiprand` | generator + fill traits | implemented |
 | `hiptensor` | contraction, reduction, permutation, elementwise; result level (opt-in, ROCm 7.2+) | implemented |
-| `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rccl`, `roctx`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
+| `roctx` | marks, pushed ranges, RAII ranges (opt-in, standalone) | implemented |
+| `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rccl`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
 
 ## Supported ROCm versions
 
@@ -70,8 +71,8 @@ hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10200"] 
 ```
 
 Choose the `rocm-*` feature matching your installed ROCm release. The
-The `hipfft` and `hiptensor` modules are opt-in; add them to the feature list
-to enable them. `hiptensor` needs ROCm 7.2 or newer.
+The `hipfft`, `hiptensor`, and `roctx` modules are opt-in; add them to the
+feature list to enable them. `hiptensor` needs ROCm 7.2 or newer.
 
 Prerequisites:
 

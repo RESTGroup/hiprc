@@ -217,4 +217,19 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t"],
         }],
     },
+    ModuleConfig {
+        // The legacy `roctracer/roctx.h` surface is identical across every
+        // supported ROCm release and served by libroctx64.
+        name: "roctx",
+        header: "roctracer/roctx.h",
+        allow_functions: &["^roctx.*"],
+        allow_types: &["^roctx.*"],
+        allow_vars: &[],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "roctx64",
+        sonames: &["libroctx64.so.4", "libroctx64.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[],
+    },
 ];

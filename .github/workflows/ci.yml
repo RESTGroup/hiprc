@@ -7,9 +7,9 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  MODULES: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand
+  MODULES: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,roctx
   # hiptensor requires rocm-07200 or newer (build.rs rejects older nodes).
-  MODULES_TENSOR: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor
+  MODULES_TENSOR: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor,roctx
   LOADING: fallback-dynamic-loading
 
 jobs:

@@ -30,6 +30,9 @@ Initial v0.1 development; the crate is not published yet.
   build error. The `hiptensorLogger*` family stays `sys`-only; the
   `hiptensorLoggerSetFile` entry point is not bound because it requires the
   glibc `FILE` layout.
+- ROCTX annotations (`roctx`, opt-in, standalone): marks, pushed ranges, and
+  an RAII range guard over the legacy `roctracer/roctx.h` surface served by
+  `libroctx64`, matching cudarc's `nvtx` tier.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device
