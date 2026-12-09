@@ -70,6 +70,10 @@ hiprand = ["hip"]
 # Scalar type support in safe layers.
 f16 = ["dep:half"]
 
+[[example]]
+name = "fft"
+required-features = ["hipfft"]
+
 [dependencies]
 half = { version = "2", optional = true }
 libloading = "0.8"

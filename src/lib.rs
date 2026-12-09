@@ -6,6 +6,7 @@
 //! | [hipRTC](https://rocm.docs.amd.com/projects/HIP/en/latest/user_guide/hip_rtc.html) | ✅ | ✅ |
 //! | [hipBLAS](https://rocm.docs.amd.com/projects/hipBLAS/en/latest/) | ✅ | ✅ |
 //! | [hipBLASLt](https://rocm.docs.amd.com/projects/hipBLASLt/en/latest/) | ✅ | ✅ |
+//! | [hipFFT](https://rocm.docs.amd.com/projects/hipFFT/en/latest/) | ✅ | ✅ |
 //! | [hipRAND](https://rocm.docs.amd.com/projects/hipRAND/en/latest/) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP

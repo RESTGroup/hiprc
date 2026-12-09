@@ -23,9 +23,10 @@ rename; it is not a compatibility layer.
 | `hiprtc` | compile to code object, auto device architecture | implemented |
 | `hipblas` | handle + gemm/gemv/asum/grouped-gemm traits | implemented |
 | `hipblaslt` | matmul descriptors, epilogues, heuristics | implemented |
+| `hipfft` | plan/exec for C2C, R2C/C2R, Z2Z, D2Z/Z2D; batched plans; Xt result level (opt-in) | implemented |
 | `hiprand` | generator + fill traits | implemented |
 | `hiptensor` | contraction, reduction, permutation, elementwise; result level (ROCm 7.2+) | planned |
-| `hipfft`, `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rccl`, `roctx`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
+| `hipsparse`, `hipsparselt`, `hipsolver`, `miopen`, `rccl`, `roctx`, `rocprofiler`, `hipfile`, `rocblas`, `rocsolver` | later stages | planned |
 
 ## Supported ROCm versions
 
@@ -68,7 +69,8 @@ the repository:
 hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10200"] }
 ```
 
-Choose the `rocm-*` feature matching your installed ROCm release.
+Choose the `rocm-*` feature matching your installed ROCm release. The
+`hipfft` module is opt-in; add `"hipfft"` to the feature list to enable it.
 
 Prerequisites:
 
@@ -84,13 +86,18 @@ Prerequisites:
 cargo run --example alloc
 cargo run --example saxpy --features hiprtc
 cargo run --example streams
+cargo run --example fft --features hipfft
 ```
 
-GPU tests are ignored by default:
+GPU tests are ignored by default and should run with one test thread:
 
 ```text
-cargo test --features hiprtc -- --ignored
+cargo test --features hiprtc -- --ignored --test-threads=1
+cargo test --features hipfft --test hipfft_gpu -- --ignored --test-threads=1
 ```
+
+The hipFFT Xt descriptor test requires at least two GPUs and skips itself
+otherwise.
 
 ## Platform notes
 

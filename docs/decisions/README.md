@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [hipFFT module: classic safe layer, result-level Xt](2026-12-09-hipfft-module.md) | accepted |
 | 2026-12-09 | [Module inventory amendment: hipTensor](2026-12-09-module-inventory.md) | accepted |
 | 2026-12-09 | [Pre-7.0 FFI shape normalization](2026-12-09-pre-v7-ffi-shape-normalization.md) | accepted |
 | 2026-12-09 | [Pre-7.0 hipBLAS complex types](2026-12-09-pre-v7-hipblas-complex-types.md) | accepted |
