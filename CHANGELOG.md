@@ -52,6 +52,10 @@ Initial v0.1 development; the crate is not published yet.
   dense, dense-64, refactor, and sparse surfaces (status mapped to `Result`,
   version-gated per ROCm release), plus a thin safe `HipsolverHandle` with
   stream binding. `hipsolver` implies `hipblas` for the shared enums.
+- hipSPARSE (`hipsparse`, opt-in): generated result wrappers over the full
+  sparse surface (generic SpMM/SpMV, conversions, preconditioners, dense-to-
+  sparse and sparse-to-dense), matching cudarc's sys + result tier. No safe
+  layer.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

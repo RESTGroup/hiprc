@@ -37,6 +37,7 @@ features = [
     "hipfile",
     "hipsparselt",
     "hipsolver",
+    "hipsparse",
 ]
 
 [features]
@@ -82,6 +83,7 @@ rccl = ["hip"]
 hipfile = ["hip"]
 hipsparselt = ["hip"]
 hipsolver = ["hip", "hipblas", "hipblaslt"]
+hipsparse = ["hip"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]

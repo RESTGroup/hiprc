@@ -14,6 +14,7 @@
 //! | hipFile (ROCm 7.14+) | ✅ | ✅ |
 //! | [hipSPARSELt](https://rocm.docs.amd.com/projects/hipSPARSELt/en/latest/) | ✅ | ✅ |
 //! | [hipSOLVER](https://rocm.docs.amd.com/projects/hipSOLVER/en/latest/) | ✅ | ✅ |
+//! | [hipSPARSE](https://rocm.docs.amd.com/projects/hipSPARSE/en/latest/) | ✅ | ✅ |
 //!
 //! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
 //! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
@@ -78,6 +79,8 @@ pub mod hiprand;
 pub mod hiprtc;
 #[cfg(feature = "hipsolver")]
 pub mod hipsolver;
+#[cfg(feature = "hipsparse")]
+pub mod hipsparse;
 #[cfg(feature = "hipsparselt")]
 pub mod hipsparselt;
 #[cfg(feature = "hiptensor")]

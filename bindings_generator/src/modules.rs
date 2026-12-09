@@ -355,4 +355,35 @@ pub const MODULES: &[ModuleConfig] = &[
             },
         ],
     },
+    ModuleConfig {
+        // hipSPARSE matches cudarc's cusparse tier: sys + generated result,
+        // no safe layer. hipsparse headers ship in every snapshot (they are
+        // also an include dependency of hipsparselt.h).
+        name: "hipsparse",
+        header: "hipsparse/hipsparse.h",
+        allow_functions: &["^hipsparse[A-Z].*"],
+        allow_types: &["^hipsparse.*"],
+        allow_vars: &["^HIPSPARSE_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "hipsparse",
+        sonames: &["libhipsparse.so.4", "libhipsparse.so.3", "libhipsparse.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: Some("hipsparseStatus_t"),
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &[
+                "hipStream_t",
+                "ihipStream_t",
+                "hipDataType",
+                "__BindgenOpaqueArray8",
+                "__BindgenOpaqueArray16",
+                "float2",
+                "double2",
+                "hipComplex",
+                "hipFloatComplex",
+                "hipDoubleComplex",
+            ],
+        }],
+    },
 ];
