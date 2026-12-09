@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-09 | [RCCL module: NCCL 2.x surface, init_all rendezvous](2026-12-09-rccl-module.md) | accepted |
 | 2026-12-09 | [ROCTX module: legacy surface, standalone feature](2026-12-09-roctx-module.md) | accepted |
 | 2026-12-09 | [hipTensor module: result level, ROCm 7.2 floor](2026-12-09-hiptensor-module.md) | accepted |
 | 2026-12-09 | [Shared ROCm base types across sys modules](2026-12-09-shared-sys-base-types.md) | accepted |

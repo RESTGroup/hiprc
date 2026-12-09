@@ -33,6 +33,11 @@ Initial v0.1 development; the crate is not published yet.
 - ROCTX annotations (`roctx`, opt-in, standalone): marks, pushed ranges, and
   an RAII range guard over the legacy `roctracer/roctx.h` surface served by
   `libroctx64`, matching cudarc's `nvtx` tier.
+- RCCL collectives (`rccl`, opt-in): communicator ids, per-rank communicators
+  (`from_rank`, and `from_devices` through `ncclCommInitAll` to avoid the
+  sequential-init deadlock), broadcast/reduce/reduce-scatter/all-gather/
+  all-reduce/send/recv, custom reduction operators, and group batching,
+  matching cudarc's `nccl` tier.
 - ABI-node features `rocm-06040` through `rocm-10200`, with bindings
   generated from ROCm header snapshots.
 - ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device

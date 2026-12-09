@@ -4,7 +4,11 @@
 # Each snapshot is a normalized include tree:
 #
 #   $HIPRC_HEADERS_DIR/rocm-<version>/include/{hip,hipblas,hipblas-common,
-#       hipblaslt,hiprand,hiptensor,rocrand,roctracer}
+#       hipblaslt,hiprand,hiptensor,rccl,rocrand,roctracer}
+#
+# rccl: mainline rccl-dev packages ship include/rccl for 6.4-7.2 only; the
+# Radeon channels carry no rccl headers, so later snapshots bind RCCL from
+# the 7.2-era union (RCCL keeps the NCCL 2.x ABI).
 #   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
 #
 # Usage:
@@ -142,7 +146,7 @@ locate_include() { # <extracted root>
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor roctracer rocrand; do
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand; do
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -197,6 +201,7 @@ snapshot_packages() { # <release>
             "h/hiprand-dev$release" \
             "?h/hiptensor-dev$release" \
             "?r/roctracer-dev$release" \
+            "?r/rccl-dev$release" \
             "r/rocrand-dev$release"; do
             if [ "${spec#\?}" != "$spec" ]; then
                 spec="${spec#\?}"

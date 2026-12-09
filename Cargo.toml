@@ -33,6 +33,7 @@ features = [
     "hiptensor",
     "hiprand",
     "roctx",
+    "rccl",
 ]
 
 [features]
@@ -73,6 +74,7 @@ hiprand = ["hip"]
 hiptensor = ["hip"]
 # ROCTX annotations are standalone: no HIP runtime dependency.
 roctx = []
+rccl = ["hip"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]

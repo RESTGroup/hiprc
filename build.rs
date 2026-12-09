@@ -333,4 +333,7 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     if cfg!(feature = "roctx") {
         println!("cargo:rustc-link-lib=dylib=roctx64");
     }
+    if cfg!(feature = "rccl") {
+        println!("cargo:rustc-link-lib=dylib=rccl");
+    }
 }

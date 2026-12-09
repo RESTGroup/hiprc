@@ -232,4 +232,23 @@ pub const MODULES: &[ModuleConfig] = &[
         pre_v7_rewrite: PreV7Rewrite::None,
         reuse: &[],
     },
+    ModuleConfig {
+        // RCCL headers come from the mainline rccl-dev packages (6.4-7.2);
+        // the Radeon channels ship none, so the bound surface is the 7.2-era
+        // union of the NCCL 2.x ABI.
+        name: "rccl",
+        header: "rccl/rccl.h",
+        allow_functions: &["^nccl[A-Z].*", "^nccl[^A-Z].*"],
+        allow_types: &["^nccl.*"],
+        allow_vars: &["^NCCL_[A-Z_]*$"],
+        block_functions: &["^pnccl.*"],
+        block_types: &[],
+        logical_lib: "rccl",
+        sonames: &["librccl.so.1", "librccl.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &["hipStream_t", "ihipStream_t"],
+        }],
+    },
 ];
