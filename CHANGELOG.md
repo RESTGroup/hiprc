@@ -9,7 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - DTK (Hygon DCU Toolkit) support as a second ABI family: `dtk-25040`,
   `dtk-26040`, and `dtk-26100` features, with DTK header snapshots and
-  build-time detection (`HIPRC_DTK_VERSION`, `HIPRC_DTK_ROOT`, `/opt/dtk-*`).
+  build-time detection (`HIPRC_DTK_VERSION`, `HIPRC_DTK_ROOT`, `/opt/dtk-*`);
+  automatically detected roots are accepted only when they match the selected
+  node.
 - DTK bindings for `hip`, `hiprtc`, `hipblas`, `hipblaslt`, `hipfft`,
   `hiprand`, `hipsolver`, `hipsparse`, `rocblas`, `rocsolver`, `miopen`,
   `rccl`, and `roctx` on all three nodes. hipTensor, hipFile, hipSPARSELt, and
@@ -33,8 +35,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `hipblasDatatype_t` these releases declare; hipRAND `set_ordering` is gated
   off for DTK 25.04, which lacks the symbol.
 - `scripts/fetch-rocm-headers.sh --dtk` downloads the full DTK tarball instead
-  of a 150 MiB prefix, extracts all public component include trees, and caches
-  the archive under `sources/dtk-<version>.tar.gz`.
+  of a 150 MiB prefix, extracts a curated set of public component include
+  trees plus the archive's top-level include, and caches the archive under
+  `sources/dtk-<version>.tar.gz`.
 
 ## [0.1.0] - 2026-12-10
 

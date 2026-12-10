@@ -83,8 +83,9 @@ release reuses its minor's node until a new ABI needs a separate feature.
 The full DTK module set is `hip`, `hiprtc`, `hipblas`, `hipblaslt`, `hipfft`,
 `hiprand`, `hipsolver`, `hipsparse`, `rocblas`, `rocsolver`, `miopen`, `rccl`,
 and `roctx`. DTK ships no hipTensor, hipFile, hipSPARSELt, or rocprofiler-sdk
-headers, so those features fail at build time like they do on early ROCm
-nodes. rocprofiler-sdk is distinct from the older `rocprofiler/v2` headers DTK
+headers, so those features fail at build time on every DTK node. On ROCm,
+hipTensor, hipFile, and rocprofiler-sdk have ABI-node floors; hipSPARSELt does
+not. rocprofiler-sdk is distinct from the older `rocprofiler/v2` headers DTK
 does carry.
 
 Detection is conservative. An explicit `dtk-*` feature is authoritative;
@@ -93,7 +94,9 @@ otherwise `HIPRC_DTK_VERSION` / `HIPRC_DTK_ROOT`, then a HIP path under a
 detection described above, then an installed `/opt/dtk-*`. `HIP_PATH` may
 point at either toolkit. `hipconfig --version` reports the packaged HIP
 version, not the DTK release, so DTK versions come from
-`HIPRC_DTK_VERSION` or the installation path.
+`HIPRC_DTK_VERSION` or the installation path. An automatically detected DTK
+root is used only when it matches the selected node; `HIPRC_DTK_ROOT` is
+treated as an explicit choice.
 
 DTK device queries use `hipGetDeviceProperties_v2` and the larger
 `hipDeviceProp_t_v2`; `hip::result::DeviceProperties` selects the right type at
@@ -101,12 +104,9 @@ compile time. DTK 26.10 also exposes the fat-binary, code-object-library, and
 driver launch-config APIs, so those wrappers are available under
 `dtk-26100`.
 
-Install with the DTK node matching the toolkit:
-
-```toml
-[dependencies]
-hiprc = { version = "0.1", features = ["dtk-26100"] }
-```
+DTK support is unreleased and is not included in hiprc 0.1.0. Until a release
+includes it, build this branch; the published crate does not recognize
+`dtk-*` features.
 
 Source the toolkit's `env.sh` before building or running. DTK keeps OpenMP and
 ROCm SMI in non-default subdirectories, and math libraries will fail to load
@@ -236,11 +236,16 @@ gets one gated entry per family instead of pretending the shapes are
 interchangeable.
 
 The DTK fetch mode downloads the full release tarball, verifies it with
-`gzip -t`, and extracts the public component include trees into one include
-root, skipping compiler/CUDA/internal trees that carry conflicting copies of
-`hsa/` and standard headers. The snapshot's `SOURCE` file records the merged
-trees and `manifest.tsv` records the include root; `build.rs` rejects a module
-whose generated bindings do not list the selected `dtk-*` feature.
+`gzip -t`, and extracts a curated set of public component include trees plus
+the archive's top-level include into one include root. It skips components
+hiprc does not bind (for example hipcub, hipdnn, rocprim, rocthrust,
+rocalution, and opencl) and compiler/CUDA/internal trees that carry
+conflicting copies of `hsa/` and standard headers. The top-level include is
+authoritative; some component trees carry only deprecated wrappers. The
+snapshot's `SOURCE` file records the merged component trees and `manifest.tsv`
+records the include root; a component absent from `SOURCE` can still be
+provided by the top-level include. `build.rs` rejects a module whose generated
+bindings do not list the selected `dtk-*` feature.
 `HIPRC_DTK_TIMEOUT` controls the download timeout (default 7200 seconds). The
 full tarball is cached as `sources/dtk-<version>.tar.gz` and reused on reruns;
 delete that file to force a fresh download.

@@ -36,11 +36,11 @@
 # `10.2`); Radeon package channels are discovered automatically. `--source git` sparse-clones
 # upstream release tags instead. `--from-install` copies an installed tree.
 #
-# DTK is opt-in. --dtk downloads Hygon's monolithic tarball, extracts the
-# public component include trees (plus the archive's top-level include), merges
-# them into $HIPRC_HEADERS_DIR/dtk-<version>/include, and records that snapshot
-# in manifest.tsv. With no --dtk, behavior is unchanged and only ROCm is
-# fetched.
+# DTK is opt-in. --dtk downloads Hygon's monolithic tarball, extracts a
+# curated set of public component include trees (plus the archive's top-level
+# include), merges them into $HIPRC_HEADERS_DIR/dtk-<version>/include, and
+# records that snapshot in manifest.tsv. With no --dtk, behavior is unchanged
+# and only ROCm is fetched.
 #
 # Environment:
 #   HIPRC_HEADERS_DIR    output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
@@ -653,8 +653,9 @@ snapshot_dtk() { # <version>
     trap "rm -rf $(printf '%q' "$work")" EXIT
 
     # DTK ships one include tree per component (hip, hipblas, hipblaslt,
-    # hipfft, rocblas, ...). Extract the public component trees and merge them
-    # into one include root, which is what bindgen and build.rs expect.
+    # hipfft, rocblas, ...). Extract the curated public component trees and
+    # merge them into one include root, which is what bindgen and build.rs
+    # expect.
     tar --no-same-owner --no-same-permissions \
         -xzf "$archive" -C "$work/root" \
         --wildcards '*/include/*' 2>"$work/tar.err" || {

@@ -35,7 +35,7 @@ The manifest uses `dtk-<version>` labels. `snapshots.rs` parses the family from
 the label and reads the packaged HIP version from `hip/hip_version.h`; the
 generator's pre-7.0 normalizations are keyed on that HIP version, not on the
 toolkit version. A DTK 26.10 snapshot therefore gets HIP 7.x shapes even though
-its release number looks older than ROCm 7.14.
+its packaged HIP 7.2 is older than ROCm 7.14's HIP.
 
 The bound module surface follows the headers that actually ship. All three
 DTK snapshots carry the same set: `hip`, `hiprtc`, `hipblas`, `hipblaslt`,
@@ -43,30 +43,34 @@ DTK snapshots carry the same set: `hip`, `hiprtc`, `hipblas`, `hipblaslt`,
 `miopen`, `rccl`, and `roctx`.
 
 - DTK ships no hipTensor, hipFile, hipSPARSELt, or rocprofiler-sdk headers.
-  Those features fail at build time for every DTK node, matching their ROCm
-  floors. DTK does carry the older `rocprofiler/v2` headers, but the
-  `rocprofiler` feature binds rocprofiler-sdk.
+  Those features fail at build time for every DTK node. On ROCm, hipTensor,
+  hipFile, and rocprofiler-sdk have ABI-node floors; hipSPARSELt has none.
+  DTK does carry the older `rocprofiler/v2` headers, but the `rocprofiler`
+  feature binds rocprofiler-sdk.
 - `build.rs` additionally checks `BINDINGS_DTK_VERSIONS` in the selected
   module's generated `sys`; a module without DTK coverage fails with a clear
   "no DTK header snapshot" error instead of producing an empty or half-gated
   API.
 
-The fetch script downloads the full DTK tarball and extracts the public
-component include trees, so each snapshot contains the math components Hygon
-actually shipped for that release. It merges them with the archive's top-level
-include, which carries the real public headers while some component trees
-carry only deprecated wrappers; hip is copied last. Compiler, CUDA, and
-internal trees are skipped because they carry conflicting copies of `hsa/` and
-standard headers. The script also normalizes the pre-26.10 `roctx.h` layout to
-`roctracer/roctx.h`. The snapshot's `SOURCE` file records the merged trees; a
-missing component is a real absence, not a truncated fetch. The full tarball is
-cached under `sources/dtk-<version>.tar.gz` for reruns.
+The fetch script downloads the full DTK tarball and extracts a curated set of
+public component include trees plus the archive's top-level include. The
+top-level include carries the real public headers while some component trees
+carry only deprecated wrappers; the script copies components first, then the
+top-level include, then hip last so hip wins. Components hiprc does not bind
+(such as hipcub, hipdnn, rocprim, rocthrust, rocalution, and opencl) and
+compiler/CUDA/internal trees are skipped; the latter carry conflicting copies
+of `hsa/` and standard headers. The script also normalizes the pre-26.10
+`roctx.h` layout to `roctracer/roctx.h`. The snapshot's `SOURCE` file records
+the merged component trees. A component absent from `SOURCE` does not mean the
+header is absent: the top-level include may still provide it. The full tarball
+is cached under `sources/dtk-<version>.tar.gz` for reruns.
 
 ## Detection
 
 An explicit `dtk-*` feature is authoritative. Otherwise, in order:
 
-1. `HIPRC_DTK_VERSION` (with `HIPRC_DTK_ROOT` when set);
+1. `HIPRC_DTK_VERSION` (with `HIPRC_DTK_ROOT` when set; an automatically
+   detected root is used only when its release matches);
 2. `HIPRC_DTK_ROOT`, reading the version from the path or DTK's
    `.dtk_version` / `.info/rocm_version`;
 3. a `HIP_PATH` / `HIPRC_ROCM_ROOT` / `ROCM_PATH` / `hipconfig --path` under a
@@ -98,7 +102,7 @@ features from both families. Differences are handled in this order:
 3. **Different argument count** — separate FFI entries. Example:
    `hipDeviceGetTexture1DLinearMaxWidth` (DTK takes an extra argument).
 4. **Different exported symbol** — separate FFI entries and keep the symbol
-   spelling. DTK 26.10 exports `hipCreateSurfaceObject`,
+   spelling. All three supported DTK releases export `hipCreateSurfaceObject`,
    `hipDestroySurfaceObject`, and the `hipSurfObject*` family with C++ mangled
    names, while ROCm exports the unmangled names. The generator honors
    bindgen's `#[link_name]` for DTK declarations, drops bindgen's leading

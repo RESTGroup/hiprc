@@ -61,14 +61,16 @@ fn root_from_env(family: AbiFamily) -> Option<PathBuf> {
 ///
 /// `HIPRC_DTK_ROOT` may use any directory name; `HIP_PATH` and `ROCM_PATH`
 /// are shared with ROCm and only count when they look like a DTK install.
-fn dtk_root_from_env() -> Option<PathBuf> {
+fn dtk_root_from_env(version: (u32, u32)) -> Option<PathBuf> {
     if let Ok(root) = std::env::var("HIPRC_DTK_ROOT") {
         return Some(PathBuf::from(root));
     }
     ["HIP_PATH", "ROCM_PATH"].iter().find_map(|var| {
         std::env::var(var)
             .ok()
-            .and_then(|path| dtk_from_root(&PathBuf::from(path)).map(|(_, root)| root))
+            .and_then(|path| dtk_from_root(&PathBuf::from(path)))
+            .filter(|(found, _)| (found.0, found.1) == version)
+            .map(|(_, root)| root)
     })
 }
 
@@ -163,6 +165,16 @@ fn parse_dtk_version(text: &str) -> Option<(u32, u32, u32)> {
     (code >= 10_000).then_some((code / 1000, (code % 1000) / 10, code % 10))
 }
 
+/// Returns a detected DTK root only when it matches the requested release.
+fn dtk_root_for_version(
+    version: (u32, u32, u32),
+    detected: Option<((u32, u32, u32), PathBuf)>,
+) -> Option<PathBuf> {
+    detected
+        .filter(|(found, _)| (found.0, found.1) == (version.0, version.1))
+        .map(|(_, root)| root)
+}
+
 /// Resolves DTK from `HIPRC_DTK_VERSION` / `HIPRC_DTK_ROOT`.
 fn version_from_dtk_env() -> Option<((u32, u32, u32), Option<PathBuf>)> {
     if let Ok(value) = std::env::var("HIPRC_DTK_VERSION") {
@@ -171,7 +183,7 @@ fn version_from_dtk_env() -> Option<((u32, u32, u32), Option<PathBuf>)> {
         let root = std::env::var("HIPRC_DTK_ROOT")
             .ok()
             .map(PathBuf::from)
-            .or_else(|| detect_dtk_installation().map(|(_, root)| root));
+            .or_else(|| dtk_root_for_version(version, detect_dtk_installation()));
         return Some((version, root));
     }
     let root = std::env::var("HIPRC_DTK_ROOT").ok().map(PathBuf::from)?;
@@ -362,7 +374,7 @@ fn main() {
         // Never accept a ROCm root for an explicit DTK build: the sonames
         // overlap, and linking the wrong toolkit would be silent.
         let root = match node.family {
-            AbiFamily::Dtk => dtk_root_from_env(),
+            AbiFamily::Dtk => dtk_root_from_env(node.version),
             AbiFamily::Rocm => root_from_env(AbiFamily::Rocm),
         };
         (node, None, root)
@@ -410,9 +422,12 @@ fn main() {
         AbiFamily::Rocm => version_from_hipconfig()
             .map(|(_, root)| root)
             .or_else(|| detect_installation().map(|(_, root)| root)),
-        AbiFamily::Dtk => {
-            dtk_root_from_env().or_else(|| detect_dtk_installation().map(|(_, root)| root))
-        }
+        AbiFamily::Dtk => dtk_root_from_env(node.version).or_else(|| {
+            dtk_root_for_version(
+                (node.version.0, node.version.1, 0),
+                detect_dtk_installation(),
+            )
+        }),
     });
     if let Some(root) = &runtime_root {
         println!("cargo:rustc-env=HIPRC_DETECTED_ROOT={}", root.display());
