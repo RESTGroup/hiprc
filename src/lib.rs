@@ -1,5 +1,20 @@
 //! Safe HIP/ROCm wrappers, the AMD counterpart to `cudarc`.
 //!
+//! # Origins and related projects
+//!
+//! hiprc originated as an underlying GPU dependency for
+//! [REST](https://gitee.com/restgroup/rest), a Rust-based electronic-structure
+//! toolkit, and [RSTSR](https://github.com/RESTGroup/rstsr), an n-dimensional
+//! tensor library for scientific computing. It now targets a separate layer:
+//! HIP/ROCm FFI bindings and safe wrappers. The crate is usable independently
+//! and does not depend on either project.
+//!
+//! # AI disclosure
+//!
+//! This crate is human-guided. Code generation and documentation are primarily
+//! produced by AI coding agents; humans set the design, scope, review, and
+//! release decisions.
+//!
 //! | library | dynamic load | dynamic link |
 //! | --- | --- | --- |
 //! | [HIP runtime](https://rocm.docs.amd.com/projects/HIP/en/latest/) | ✅ | ✅ |
@@ -69,6 +84,18 @@
 //!
 //! Not every module has a `safe` tier; the module table in `README.md` lists
 //! the implemented scope.
+//!
+//! # Acknowledgments
+//!
+//! hiprc significantly follows the design and spirit of
+//! [cudarc](https://github.com/chelsea0x3b/cudarc), the CUDA counterpart.
+//!
+//! # Funding
+//!
+//! Supported by the National Natural Science Foundation of China (NSFC), grant
+//! 22503020, and by the REST development team in the groups of Xin Xu (徐昕)
+//! and Igor Ying Zhang (张颖). See
+//! [FUNDING.md](https://github.com/RESTGroup/hiprc/blob/main/FUNDING.md).
 
 pub mod types;
 
