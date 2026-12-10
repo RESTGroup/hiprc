@@ -14,8 +14,8 @@ let host = stream.clone_dtoh(&a)?;
 
 ## Status
 
-Early `0.1`. The API follows cudarc's shape closely so code can be ported by
-rename; it is not a compatibility layer.
+Initial `0.1` release. The API follows cudarc's shape closely so code can be
+ported by rename; it is not a compatibility layer.
 
 | module | tier | status |
 | --- | --- | --- |
@@ -76,17 +76,16 @@ and the build-time installation path.
 
 ## Installation
 
-hiprc is not yet published on crates.io. Until the first release, depend on
-the repository:
+hiprc 0.1 is published on crates.io. Add it with the `rocm-*` feature matching
+your installed ROCm release:
 
 ```toml
 [dependencies]
-hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10020"] }
+hiprc = { version = "0.1", features = ["rocm-10020"] }
 ```
 
-Choose the `rocm-*` feature matching your installed ROCm release. `hip`,
-`hiprtc`, `hipblas`, `hipblaslt`, and `hiprand` are default features; the
-remaining modules are opt-in. `hiptensor` needs ROCm 7.2 or newer,
+`hip`, `hiprtc`, `hipblas`, `hipblaslt`, and `hiprand` are default features;
+the remaining modules are opt-in. `hiptensor` needs ROCm 7.2 or newer,
 `hipfile` needs ROCm 7.14 or newer.
 
 A publish dry run needs no ROCm installation; pass an explicit ABI node so
