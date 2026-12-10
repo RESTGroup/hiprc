@@ -18,10 +18,13 @@ use std::path::{Path, PathBuf};
 
 mod merge;
 mod modules;
+#[path = "../../releases.rs"]
+mod releases;
 mod result_gen;
 mod snapshots;
 
-use crate::modules::{MODULES, PreV7Rewrite};
+use crate::modules::{MODULES, ModuleConfig, PreV7Rewrite};
+use crate::releases::AbiFamily;
 
 /// Writes `contents` to a sibling temporary file and renames it into place.
 pub(crate) fn write_atomic(path: &Path, contents: impl AsRef<[u8]>) -> Result<()> {
@@ -240,7 +243,7 @@ fn run_bindgen(
         .layout_tests(false)
         .allowlist_recursively(true);
 
-    if module.pre_v7_rewrite == PreV7Rewrite::HipComplex && snapshot.version.0 < 7 {
+    if module.pre_v7_rewrite == PreV7Rewrite::HipComplex && snapshot.hip_version.0 < 7 {
         builder = builder.clang_arg("-DROCM_MATHLIBS_API_USE_HIP_COMPLEX=1");
     }
 
@@ -268,8 +271,18 @@ fn run_bindgen(
 
     normalize_vector_types(output)?;
 
-    if snapshot.version.0 < 7 {
+    if snapshot.hip_version.0 < 7 {
         normalize_pre_v7(module.pre_v7_rewrite, output)?;
+    }
+
+    // DTK 26.10 packages HIP 7.2 but keeps the pre-7.0 hipBLASLt FP8 field
+    // spelling; normalize it regardless of the HIP version.
+    if module.pre_v7_rewrite == PreV7Rewrite::HipBlasLtFp8 {
+        normalize_pre_v7_hipblaslt_fp8(output)?;
+    }
+
+    if snapshot.family == AbiFamily::Dtk {
+        normalize_dtk(module, output)?;
     }
 
     Ok(())
@@ -427,6 +440,107 @@ fn normalize_pre_v7_hip_runtime(output: &Path) -> Result<()> {
     )
 }
 
+/// Normalizes DTK-only ABI-equivalent shapes to the ROCm spelling.
+///
+/// DTK 26.10 packages HIP 7.2 but keeps `int*` for `hipCtxGetApiVersion` and
+/// `const` pointers for two peer-copy/graph entry points. These are
+/// ABI-equivalent; normalizing them lets one FFI entry cover both toolkits.
+fn normalize_dtk(module: &ModuleConfig, output: &Path) -> Result<()> {
+    if module.name != "hip" {
+        return Ok(());
+    }
+    // DTK 26.10 omits the trailing comma that the pre-7.0 declarations and
+    // ROCm 7.x carry; add it so both toolkits merge into one token stream.
+    rewrite_function_optional(
+        output,
+        "hipCtxGetApiVersion",
+        &[
+            (
+                "apiVersion: *mut ::std::os::raw::c_int,",
+                "apiVersion: *mut ::std::os::raw::c_uint,",
+            ),
+            (
+                "apiVersion: *mut ::std::os::raw::c_int\n",
+                "apiVersion: *mut ::std::os::raw::c_uint,\n",
+            ),
+            (
+                "apiVersion: *mut ::std::os::raw::c_int)",
+                "apiVersion: *mut ::std::os::raw::c_uint,)",
+            ),
+        ],
+    )?;
+    rewrite_function_optional(
+        output,
+        "hipMemcpy3DPeer",
+        &[(
+            "p: *const hipMemcpy3DPeerParms",
+            "p: *mut hipMemcpy3DPeerParms",
+        )],
+    )?;
+    rewrite_function_optional(
+        output,
+        "hipMemcpy3DPeerAsync",
+        &[(
+            "p: *const hipMemcpy3DPeerParms",
+            "p: *mut hipMemcpy3DPeerParms",
+        )],
+    )?;
+    rewrite_function_optional(
+        output,
+        "hipGraphBatchMemOpNodeSetParams",
+        &[(
+            "pNodeParams: *const hipBatchMemOpNodeParams",
+            "pNodeParams: *mut hipBatchMemOpNodeParams",
+        )],
+    )?;
+    // DTK 25.04/26.04 expose these stream-attribute aliases; DTK 26.10 uses
+    // the underlying names. Both are ABI-identical.
+    for function in ["hipStreamGetAttribute", "hipStreamSetAttribute"] {
+        rewrite_function_optional(
+            output,
+            function,
+            &[
+                ("hStream: hipStream_t", "stream: hipStream_t"),
+                ("hipStreamAttrID", "hipLaunchAttributeID"),
+                ("*mut hipStreamAttrValue", "*mut hipLaunchAttributeValue"),
+                (
+                    "*const hipStreamAttrValue",
+                    "*const hipLaunchAttributeValue",
+                ),
+            ],
+        )?;
+    }
+    // DTK 26.10 adds const to the source pointer; the older DTK headers do
+    // not, and constness does not change the call ABI.
+    for function in ["hipMemcpyHtoD_spt", "hipMemcpyHtoDAsync_spt"] {
+        rewrite_function_optional(
+            output,
+            function,
+            &[(
+                "srcHost: *const ::std::os::raw::c_void",
+                "srcHost: *mut ::std::os::raw::c_void",
+            )],
+        )?;
+    }
+    // `hipDevice_t` is an `int` alias, and `hipDeviceptr_t` is `*mut c_void`.
+    rewrite_function_optional(
+        output,
+        "hipMipmappedArrayGetMemoryRequirements",
+        &[("device: ::std::os::raw::c_int", "device: hipDevice_t")],
+    )?;
+    for function in ["hipLibraryGetGlobal", "hipLibraryGetManaged"] {
+        rewrite_function_optional(
+            output,
+            function,
+            &[(
+                "dptr: *mut hipDeviceptr_t",
+                "dptr: *mut *mut ::std::os::raw::c_void",
+            )],
+        )?;
+    }
+    Ok(())
+}
+
 /// Rewrites pre-7.0 hipRTC `const`-qualified pointer differences to the
 /// 7.0+ shape.
 fn normalize_pre_v7_hiprtc(output: &Path) -> Result<()> {
@@ -462,14 +576,33 @@ fn normalize_pre_v7_hipblaslt_fp8(output: &Path) -> Result<()> {
         "hipblaslt_bf8",
         "hipblaslt_bf8_fnuz",
     ] {
-        rewrite_struct_field(output, name, "pub data: u8", "pub __x: u8")?;
+        rewrite_struct_field_optional(output, name, "pub data: u8", "pub __x: u8")?;
     }
     Ok(())
 }
 
 /// Replaces one or more exact substrings inside a generated function
-/// declaration.
+/// declaration, failing when the function is absent or unchanged.
 fn rewrite_function(output: &Path, function: &str, replacements: &[(&str, &str)]) -> Result<()> {
+    rewrite_function_impl(output, function, replacements, true)
+}
+
+/// Like [`rewrite_function`], but does nothing when the function or the old
+/// shape is absent.
+fn rewrite_function_optional(
+    output: &Path,
+    function: &str,
+    replacements: &[(&str, &str)],
+) -> Result<()> {
+    rewrite_function_impl(output, function, replacements, false)
+}
+
+fn rewrite_function_impl(
+    output: &Path,
+    function: &str,
+    replacements: &[(&str, &str)],
+    required: bool,
+) -> Result<()> {
     let text = std::fs::read_to_string(output)
         .with_context(|| format!("failed to read {}", output.display()))?;
     let needle = format!("pub fn {function}(");
@@ -488,41 +621,71 @@ fn rewrite_function(output: &Path, function: &str, replacements: &[(&str, &str)]
                 changed = true;
             }
         }
-        anyhow::ensure!(
-            changed,
-            "pre-7.0 normalization did not match {function} in {}",
-            output.display()
-        );
+        if required {
+            anyhow::ensure!(
+                changed,
+                "normalization did not match {function} in {}",
+                output.display()
+            );
+        }
         normalized.push_str(&declaration);
         found = true;
         rest = &tail[end..];
     }
-    anyhow::ensure!(
-        found,
-        "pre-7.0 normalization could not find {function} in {}",
-        output.display()
-    );
+    if required {
+        anyhow::ensure!(
+            found,
+            "normalization could not find {function} in {}",
+            output.display()
+        );
+    }
     normalized.push_str(rest);
     write_atomic(output, normalized)?;
     Ok(())
 }
 
-/// Replaces one exact field declaration inside a generated struct.
+/// Replaces one exact field declaration inside a generated struct, failing
+/// when the struct or field is absent.
+#[allow(dead_code)]
 fn rewrite_struct_field(output: &Path, name: &str, old: &str, new: &str) -> Result<()> {
+    rewrite_struct_field_impl(output, name, old, new, true)
+}
+
+/// Like [`rewrite_struct_field`], but does nothing when the struct or the old
+/// field is absent.
+fn rewrite_struct_field_optional(output: &Path, name: &str, old: &str, new: &str) -> Result<()> {
+    rewrite_struct_field_impl(output, name, old, new, false)
+}
+
+fn rewrite_struct_field_impl(
+    output: &Path,
+    name: &str,
+    old: &str,
+    new: &str,
+    required: bool,
+) -> Result<()> {
     let text = std::fs::read_to_string(output)
         .with_context(|| format!("failed to read {}", output.display()))?;
     let needle = format!("pub struct {name} {{");
-    let offset = text
-        .find(&needle)
-        .with_context(|| format!("could not find struct {name} in {}", output.display()))?;
+    let Some(offset) = text.find(&needle) else {
+        anyhow::ensure!(
+            !required,
+            "could not find struct {name} in {}",
+            output.display()
+        );
+        return Ok(());
+    };
     let start = offset + needle.len();
     let end = struct_end(&text[start..])? + start;
     let mut body = text[start..end].to_string();
-    anyhow::ensure!(
-        body.contains(old),
-        "pre-7.0 normalization did not match {name} in {}",
-        output.display()
-    );
+    if !body.contains(old) {
+        anyhow::ensure!(
+            !required,
+            "normalization did not match {name} in {}",
+            output.display()
+        );
+        return Ok(());
+    }
     body = body.replace(old, new);
     let normalized = format!("{}{}{}", &text[..start], body, &text[end..]);
     write_atomic(output, normalized)?;

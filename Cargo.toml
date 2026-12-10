@@ -54,10 +54,10 @@ default = [
     "fallback-dynamic-loading",
 ]
 
-# ABI-node features, encoded arithmetically from the introducing ROCm release:
-# `rocm-` + zero-padded `major * 1000 + minor * 10` (7.2 -> rocm-07020).
-# Enable at most one explicitly; with none, build.rs selects the newest node
-# or the one required by the detected installation.
+# ABI-node features, encoded arithmetically from the introducing toolkit
+# release: `<family>-` + zero-padded `major * 1000 + minor * 10` (ROCm 7.2 ->
+# rocm-07020, DTK 26.04 -> dtk-26040). Enable at most one across both families;
+# with none, build.rs selects the newest node or the detected installation.
 rocm-06040 = []
 rocm-07000 = []
 rocm-07020 = []
@@ -65,6 +65,13 @@ rocm-07140 = []
 rocm-10000 = []
 rocm-10010 = []
 rocm-10020 = []
+
+# DTK (Hygon DCU Toolkit) nodes. DTK versions are independent from the HIP API
+# version they package. Only the modules whose headers the DTK snapshots carry
+# are available under each node.
+dtk-25040 = []
+dtk-26040 = []
+dtk-26100 = []
 
 # Linking modes.
 fallback-dynamic-loading = []
@@ -86,11 +93,11 @@ roctx = []
 rccl = ["hip"]
 # hipFile ships from ROCm 7.14 only; older ABI nodes are rejected by build.rs.
 hipfile = ["hip"]
-hipsparselt = ["hip"]
+hipsparselt = ["hip", "hipsparse"]
 # The generated sys layers re-export a few shared types from the owning
 # module, so each feature must enable its owners to build standalone.
 hipsolver = ["hip", "hipblas", "hipblaslt", "hipsparse"]
-hipsparse = ["hip", "hipsparselt"]
+hipsparse = ["hip"]
 rocblas = ["hip"]
 rocsolver = ["hip", "rocblas"]
 miopen = ["hip"]

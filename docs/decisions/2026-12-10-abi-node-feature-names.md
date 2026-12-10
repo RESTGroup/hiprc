@@ -1,6 +1,10 @@
 # 2026-12-10 — ABI-node features use arithmetic version codes
 
-Status: accepted.
+Status: accepted. Extended by
+[DTK is a second ABI family](2026-12-10-dtk-abi-family.md): the same arithmetic
+code applies to the DTK axis, and the registry is now split into
+`ROCM_NODES` / `DTK_NODES`. The tables and rename history below remain the
+ROCm record.
 
 The `rocm-*` features name the ROCm release that introduced each ABI node, but
 three labels did not decode arithmetically: `rocm-07200` (ROCm 7.2),

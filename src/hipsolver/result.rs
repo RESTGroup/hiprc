@@ -8,6 +8,7 @@
 #![allow(non_snake_case)]
 #![allow(unexpected_cfgs)]
 #![allow(clippy::non_minimal_cfg)]
+#![allow(unreachable_patterns)]
 use super::sys;
 use super::sys::*;
 pub type HipsolverResult<T> = core::result::Result<T, HipsolverError>;
@@ -52,6 +53,7 @@ impl HipsolverError {
             sys::hipsolverStatus_t::HIPSOLVER_STATUS_MATRIX_TYPE_NOT_SUPPORTED => {
                 "hipsolver matrix type not supported"
             }
+            _ => "unknown status",
         }
     }
 }
@@ -164,6 +166,270 @@ pub unsafe fn hipsolverCCgesv_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCEgels`].
+pub unsafe fn hipsolverCEgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCEgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCEgels_bufferSize`].
+pub unsafe fn hipsolverCEgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverCEgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCEgesv`].
+pub unsafe fn hipsolverCEgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCEgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCEgesv_bufferSize`].
+pub unsafe fn hipsolverCEgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCEgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCKgels`].
+pub unsafe fn hipsolverCKgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCKgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCKgels_bufferSize`].
+pub unsafe fn hipsolverCKgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverCKgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCKgesv`].
+pub unsafe fn hipsolverCKgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCKgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCKgesv_bufferSize`].
+pub unsafe fn hipsolverCKgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCKgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCYgels`].
+pub unsafe fn hipsolverCYgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCYgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCYgels_bufferSize`].
+pub unsafe fn hipsolverCYgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverCYgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCYgesv`].
+pub unsafe fn hipsolverCYgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCYgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverCYgesv_bufferSize`].
+pub unsafe fn hipsolverCYgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverCYgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverCgebrd`].
 pub unsafe fn hipsolverCgebrd(
     handle: hipsolverHandle_t,
@@ -191,7 +457,7 @@ pub unsafe fn hipsolverCgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgelsBatched`].
 pub unsafe fn hipsolverCgelsBatched(
     handle: hipsolverHandle_t,
@@ -229,7 +495,7 @@ pub unsafe fn hipsolverCgelsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgelsBatched_bufferSize`].
 pub unsafe fn hipsolverCgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -275,7 +541,7 @@ pub unsafe fn hipsolverCgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgeqrfBatched`].
 pub unsafe fn hipsolverCgeqrfBatched(
     handle: hipsolverHandle_t,
@@ -294,7 +560,7 @@ pub unsafe fn hipsolverCgeqrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverCgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -498,7 +764,7 @@ pub unsafe fn hipsolverCgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetrfBatched`].
 pub unsafe fn hipsolverCgetrfBatched(
     handle: hipsolverHandle_t,
@@ -530,7 +796,7 @@ pub unsafe fn hipsolverCgetrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverCgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -558,7 +824,7 @@ pub unsafe fn hipsolverCgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetriBatched`].
 pub unsafe fn hipsolverCgetriBatched(
     handle: hipsolverHandle_t,
@@ -592,7 +858,7 @@ pub unsafe fn hipsolverCgetriBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetriBatched_bufferSize`].
 pub unsafe fn hipsolverCgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -644,7 +910,7 @@ pub unsafe fn hipsolverCgetrs(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetrsBatched`].
 pub unsafe fn hipsolverCgetrsBatched(
     handle: hipsolverHandle_t,
@@ -682,7 +948,7 @@ pub unsafe fn hipsolverCgetrsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverCgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverCgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -762,6 +1028,17 @@ pub unsafe fn hipsolverCheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCheevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverCheevdx`].
 pub unsafe fn hipsolverCheevdx(
     handle: hipsolverHandle_t,
@@ -788,6 +1065,17 @@ pub unsafe fn hipsolverCheevdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverCheevdx_bufferSize`].
 pub unsafe fn hipsolverCheevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -952,6 +1240,17 @@ pub unsafe fn hipsolverChegvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverChegvdx`].
 pub unsafe fn hipsolverChegvdx(
     handle: hipsolverHandle_t,
@@ -982,6 +1281,17 @@ pub unsafe fn hipsolverChegvdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverChegvdx_bufferSize`].
 pub unsafe fn hipsolverChegvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -1467,6 +1777,94 @@ pub unsafe fn hipsolverCunmtr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDBgels`].
+pub unsafe fn hipsolverDBgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDBgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDBgels_bufferSize`].
+pub unsafe fn hipsolverDBgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDBgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDBgesv`].
+pub unsafe fn hipsolverDBgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDBgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDBgesv_bufferSize`].
+pub unsafe fn hipsolverDBgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDBgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverDDgels`].
 pub unsafe fn hipsolverDDgels(
     handle: hipsolverHandle_t,
@@ -1551,6 +1949,270 @@ pub unsafe fn hipsolverDDgesv_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDHgels`].
+pub unsafe fn hipsolverDHgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDHgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDHgels_bufferSize`].
+pub unsafe fn hipsolverDHgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDHgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDHgesv`].
+pub unsafe fn hipsolverDHgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDHgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDHgesv_bufferSize`].
+pub unsafe fn hipsolverDHgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDHgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDSgels`].
+pub unsafe fn hipsolverDSgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDSgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDSgels_bufferSize`].
+pub unsafe fn hipsolverDSgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDSgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDSgesv`].
+pub unsafe fn hipsolverDSgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDSgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDSgesv_bufferSize`].
+pub unsafe fn hipsolverDSgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDSgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDXgels`].
+pub unsafe fn hipsolverDXgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDXgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDXgels_bufferSize`].
+pub unsafe fn hipsolverDXgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDXgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDXgesv`].
+pub unsafe fn hipsolverDXgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDXgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDXgesv_bufferSize`].
+pub unsafe fn hipsolverDXgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDXgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverDestroy`].
 pub unsafe fn hipsolverDestroy(handle: hipsolverHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDestroy(handle) }.result()
@@ -1590,7 +2252,7 @@ pub unsafe fn hipsolverDgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgelsBatched`].
 pub unsafe fn hipsolverDgelsBatched(
     handle: hipsolverHandle_t,
@@ -1628,7 +2290,7 @@ pub unsafe fn hipsolverDgelsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgelsBatched_bufferSize`].
 pub unsafe fn hipsolverDgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -1674,7 +2336,7 @@ pub unsafe fn hipsolverDgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgeqrfBatched`].
 pub unsafe fn hipsolverDgeqrfBatched(
     handle: hipsolverHandle_t,
@@ -1693,7 +2355,7 @@ pub unsafe fn hipsolverDgeqrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverDgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -1897,7 +2559,7 @@ pub unsafe fn hipsolverDgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetrfBatched`].
 pub unsafe fn hipsolverDgetrfBatched(
     handle: hipsolverHandle_t,
@@ -1929,7 +2591,7 @@ pub unsafe fn hipsolverDgetrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverDgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -1957,7 +2619,7 @@ pub unsafe fn hipsolverDgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetriBatched`].
 pub unsafe fn hipsolverDgetriBatched(
     handle: hipsolverHandle_t,
@@ -1991,7 +2653,7 @@ pub unsafe fn hipsolverDgetriBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetriBatched_bufferSize`].
 pub unsafe fn hipsolverDgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -2043,7 +2705,7 @@ pub unsafe fn hipsolverDgetrs(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetrsBatched`].
 pub unsafe fn hipsolverDgetrsBatched(
     handle: hipsolverHandle_t,
@@ -2081,7 +2743,7 @@ pub unsafe fn hipsolverDgetrsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverDgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -2218,6 +2880,288 @@ pub unsafe fn hipsolverDnCCgesv_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe {
         sys::hipsolverDnCCgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCEgels`].
+pub unsafe fn hipsolverDnCEgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCEgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCEgels_bufferSize`].
+pub unsafe fn hipsolverDnCEgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCEgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCEgesv`].
+pub unsafe fn hipsolverDnCEgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCEgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCEgesv_bufferSize`].
+pub unsafe fn hipsolverDnCEgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCEgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCKgels`].
+pub unsafe fn hipsolverDnCKgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCKgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCKgels_bufferSize`].
+pub unsafe fn hipsolverDnCKgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCKgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCKgesv`].
+pub unsafe fn hipsolverDnCKgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCKgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCKgesv_bufferSize`].
+pub unsafe fn hipsolverDnCKgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCKgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCYgels`].
+pub unsafe fn hipsolverDnCYgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCYgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCYgels_bufferSize`].
+pub unsafe fn hipsolverDnCYgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCYgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCYgesv`].
+pub unsafe fn hipsolverDnCYgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCYgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCYgesv_bufferSize`].
+pub unsafe fn hipsolverDnCYgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipFloatComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCYgesv_bufferSize(
             handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
         )
     }
@@ -2558,6 +3502,15 @@ pub unsafe fn hipsolverDnCgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCgetrs`].
 pub unsafe fn hipsolverDnCgetrs(
     handle: hipsolverHandle_t,
@@ -2574,6 +3527,49 @@ pub unsafe fn hipsolverDnCgetrs(
     unsafe { sys::hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnCgetrs`].
+pub unsafe fn hipsolverDnCgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipsolverOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCgetrs`].
+pub unsafe fn hipsolverDnCgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipblasOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevd`].
 pub unsafe fn hipsolverDnCheevd(
     handle: hipsolverHandle_t,
@@ -2590,6 +3586,32 @@ pub unsafe fn hipsolverDnCheevd(
     unsafe { sys::hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevd`].
+pub unsafe fn hipsolverDnCheevd(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevd_bufferSize`].
 pub unsafe fn hipsolverDnCheevd_bufferSize(
     handle: hipsolverHandle_t,
@@ -2603,6 +3625,29 @@ pub unsafe fn hipsolverDnCheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevd_bufferSize`].
+pub unsafe fn hipsolverDnCheevd_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevdx`].
 pub unsafe fn hipsolverDnCheevdx(
     handle: hipsolverHandle_t,
@@ -2629,6 +3674,69 @@ pub unsafe fn hipsolverDnCheevdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnCheevdx`].
+pub unsafe fn hipsolverDnCheevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevdx`].
+pub unsafe fn hipsolverDnCheevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevdx_bufferSize`].
 pub unsafe fn hipsolverDnCheevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -2653,6 +3761,65 @@ pub unsafe fn hipsolverDnCheevdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnCheevdx_bufferSize`].
+pub unsafe fn hipsolverDnCheevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevdx_bufferSize`].
+pub unsafe fn hipsolverDnCheevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevj`].
 pub unsafe fn hipsolverDnCheevj(
     handle: hipsolverDnHandle_t,
@@ -2674,6 +3841,37 @@ pub unsafe fn hipsolverDnCheevj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevj`].
+pub unsafe fn hipsolverDnCheevj(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevj(
+            handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevjBatched`].
 pub unsafe fn hipsolverDnCheevjBatched(
     handle: hipsolverDnHandle_t,
@@ -2707,6 +3905,49 @@ pub unsafe fn hipsolverDnCheevjBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevjBatched`].
+pub unsafe fn hipsolverDnCheevjBatched(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevjBatched(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            work,
+            lwork,
+            devInfo,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -2736,6 +3977,45 @@ pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevjBatched_bufferSize`].
+pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCheevjBatched_bufferSize(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            lwork,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCheevj_bufferSize`].
 pub unsafe fn hipsolverDnCheevj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -2751,6 +4031,31 @@ pub unsafe fn hipsolverDnCheevj_bufferSize(
     unsafe { sys::hipsolverDnCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCheevj_bufferSize`].
+pub unsafe fn hipsolverDnCheevj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvd`].
 pub unsafe fn hipsolverDnChegvd(
     handle: hipsolverHandle_t,
@@ -2774,6 +4079,39 @@ pub unsafe fn hipsolverDnChegvd(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvd`].
+pub unsafe fn hipsolverDnChegvd(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvd(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvd_bufferSize`].
 pub unsafe fn hipsolverDnChegvd_bufferSize(
     handle: hipsolverHandle_t,
@@ -2793,6 +4131,35 @@ pub unsafe fn hipsolverDnChegvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvd_bufferSize`].
+pub unsafe fn hipsolverDnChegvd_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvdx`].
 pub unsafe fn hipsolverDnChegvdx(
     handle: hipsolverHandle_t,
@@ -2823,6 +4190,77 @@ pub unsafe fn hipsolverDnChegvdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnChegvdx`].
+pub unsafe fn hipsolverDnChegvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvdx`].
+pub unsafe fn hipsolverDnChegvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvdx_bufferSize`].
 pub unsafe fn hipsolverDnChegvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -2850,6 +4288,71 @@ pub unsafe fn hipsolverDnChegvdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnChegvdx_bufferSize`].
+pub unsafe fn hipsolverDnChegvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvdx_bufferSize`].
+pub unsafe fn hipsolverDnChegvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvj`].
 pub unsafe fn hipsolverDnChegvj(
     handle: hipsolverDnHandle_t,
@@ -2874,6 +4377,40 @@ pub unsafe fn hipsolverDnChegvj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvj`].
+pub unsafe fn hipsolverDnChegvj(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvj(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChegvj_bufferSize`].
 pub unsafe fn hipsolverDnChegvj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -2896,6 +4433,38 @@ pub unsafe fn hipsolverDnChegvj_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChegvj_bufferSize`].
+pub unsafe fn hipsolverDnChegvj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnChegvj_bufferSize(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChetrd`].
 pub unsafe fn hipsolverDnChetrd(
     handle: hipsolverHandle_t,
@@ -2913,6 +4482,33 @@ pub unsafe fn hipsolverDnChetrd(
     unsafe { sys::hipsolverDnChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChetrd`].
+pub unsafe fn hipsolverDnChetrd(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    D: *mut f32,
+    E: *mut f32,
+    tau: *mut hipFloatComplex,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnChetrd_bufferSize`].
 pub unsafe fn hipsolverDnChetrd_bufferSize(
     handle: hipsolverHandle_t,
@@ -2927,6 +4523,30 @@ pub unsafe fn hipsolverDnChetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnChetrd_bufferSize`].
+pub unsafe fn hipsolverDnChetrd_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    D: *const f32,
+    E: *const f32,
+    tau: *const hipFloatComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotrf`].
 pub unsafe fn hipsolverDnCpotrf(
     handle: hipsolverHandle_t,
@@ -2940,6 +4560,29 @@ pub unsafe fn hipsolverDnCpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotrf`].
+pub unsafe fn hipsolverDnCpotrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotrfBatched`].
 pub unsafe fn hipsolverDnCpotrfBatched(
     handle: hipsolverHandle_t,
@@ -2952,6 +4595,28 @@ pub unsafe fn hipsolverDnCpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotrfBatched`].
+pub unsafe fn hipsolverDnCpotrfBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotrf_bufferSize`].
 pub unsafe fn hipsolverDnCpotrf_bufferSize(
     handle: hipsolverHandle_t,
@@ -2963,6 +4628,27 @@ pub unsafe fn hipsolverDnCpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotrf_bufferSize`].
+pub unsafe fn hipsolverDnCpotrf_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotri`].
 pub unsafe fn hipsolverDnCpotri(
     handle: hipsolverHandle_t,
@@ -2976,6 +4662,29 @@ pub unsafe fn hipsolverDnCpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotri`].
+pub unsafe fn hipsolverDnCpotri(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotri_bufferSize`].
 pub unsafe fn hipsolverDnCpotri_bufferSize(
     handle: hipsolverHandle_t,
@@ -2987,6 +4696,27 @@ pub unsafe fn hipsolverDnCpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotri_bufferSize`].
+pub unsafe fn hipsolverDnCpotri_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotrs`].
 pub unsafe fn hipsolverDnCpotrs(
     handle: hipsolverHandle_t,
@@ -3001,10 +4731,53 @@ pub unsafe fn hipsolverDnCpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotrs`].
+pub unsafe fn hipsolverDnCpotrs(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCpotrsBatched`].
 pub unsafe fn hipsolverDnCpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCpotrsBatched`].
+pub unsafe fn hipsolverDnCpotrsBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut *mut hipFloatComplex,
@@ -3035,10 +4808,34 @@ pub unsafe fn hipsolverDnCreateParams(params: *mut hipsolverDnParams_t) -> Hipso
 pub unsafe fn hipsolverDnCreateSyevjInfo(info: *mut hipsolverSyevjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCreateSyevjInfo(info) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCsytrf`].
 pub unsafe fn hipsolverDnCsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    ipiv: *mut ::std::os::raw::c_int,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCsytrf`].
+pub unsafe fn hipsolverDnCsytrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -3059,6 +4856,15 @@ pub unsafe fn hipsolverDnCsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCungbr`].
 pub unsafe fn hipsolverDnCungbr(
     handle: hipsolverHandle_t,
@@ -3076,10 +4882,52 @@ pub unsafe fn hipsolverDnCungbr(
     unsafe { sys::hipsolverDnCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCungbr`].
+pub unsafe fn hipsolverDnCungbr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCungbr_bufferSize`].
 pub unsafe fn hipsolverDnCungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCungbr_bufferSize`].
+pub unsafe fn hipsolverDnCungbr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -3118,6 +4966,15 @@ pub unsafe fn hipsolverDnCungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCungtr`].
 pub unsafe fn hipsolverDnCungtr(
     handle: hipsolverHandle_t,
@@ -3132,6 +4989,30 @@ pub unsafe fn hipsolverDnCungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCungtr`].
+pub unsafe fn hipsolverDnCungtr(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCungtr_bufferSize`].
 pub unsafe fn hipsolverDnCungtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3144,6 +5025,28 @@ pub unsafe fn hipsolverDnCungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCungtr_bufferSize`].
+pub unsafe fn hipsolverDnCungtr_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCunmqr`].
 pub unsafe fn hipsolverDnCunmqr(
     handle: hipsolverHandle_t,
@@ -3168,6 +5071,40 @@ pub unsafe fn hipsolverDnCunmqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCunmqr`].
+pub unsafe fn hipsolverDnCunmqr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    C: *mut hipFloatComplex,
+    ldc: ::std::os::raw::c_int,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCunmqr(
+            handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCunmqr_bufferSize`].
 pub unsafe fn hipsolverDnCunmqr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3188,6 +5125,36 @@ pub unsafe fn hipsolverDnCunmqr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCunmqr_bufferSize`].
+pub unsafe fn hipsolverDnCunmqr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    C: *const hipFloatComplex,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCunmqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCunmtr`].
 pub unsafe fn hipsolverDnCunmtr(
     handle: hipsolverHandle_t,
@@ -3212,6 +5179,40 @@ pub unsafe fn hipsolverDnCunmtr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCunmtr`].
+pub unsafe fn hipsolverDnCunmtr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *mut hipFloatComplex,
+    C: *mut hipFloatComplex,
+    ldc: ::std::os::raw::c_int,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCunmtr(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnCunmtr_bufferSize`].
 pub unsafe fn hipsolverDnCunmtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3230,6 +5231,123 @@ pub unsafe fn hipsolverDnCunmtr_bufferSize(
     unsafe {
         sys::hipsolverDnCunmtr_bufferSize(
             handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnCunmtr_bufferSize`].
+pub unsafe fn hipsolverDnCunmtr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipFloatComplex,
+    C: *const hipFloatComplex,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnCunmtr_bufferSize(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDBgels`].
+pub unsafe fn hipsolverDnDBgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDBgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDBgels_bufferSize`].
+pub unsafe fn hipsolverDnDBgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDBgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDBgesv`].
+pub unsafe fn hipsolverDnDBgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDBgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDBgesv_bufferSize`].
+pub unsafe fn hipsolverDnDBgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDBgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
         )
     }
     .result()
@@ -3319,6 +5437,288 @@ pub unsafe fn hipsolverDnDDgesv_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe {
         sys::hipsolverDnDDgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDHgels`].
+pub unsafe fn hipsolverDnDHgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDHgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDHgels_bufferSize`].
+pub unsafe fn hipsolverDnDHgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDHgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDHgesv`].
+pub unsafe fn hipsolverDnDHgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDHgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDHgesv_bufferSize`].
+pub unsafe fn hipsolverDnDHgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDHgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDSgels`].
+pub unsafe fn hipsolverDnDSgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDSgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDSgels_bufferSize`].
+pub unsafe fn hipsolverDnDSgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDSgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDSgesv`].
+pub unsafe fn hipsolverDnDSgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDSgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDSgesv_bufferSize`].
+pub unsafe fn hipsolverDnDSgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDSgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDXgels`].
+pub unsafe fn hipsolverDnDXgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDXgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDXgels_bufferSize`].
+pub unsafe fn hipsolverDnDXgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDXgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDXgesv`].
+pub unsafe fn hipsolverDnDXgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDXgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDXgesv_bufferSize`].
+pub unsafe fn hipsolverDnDXgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f64,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDXgesv_bufferSize(
             handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
         )
     }
@@ -3675,6 +6075,15 @@ pub unsafe fn hipsolverDnDgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDgetrs`].
 pub unsafe fn hipsolverDnDgetrs(
     handle: hipsolverHandle_t,
@@ -3691,6 +6100,49 @@ pub unsafe fn hipsolverDnDgetrs(
     unsafe { sys::hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnDgetrs`].
+pub unsafe fn hipsolverDnDgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipsolverOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDgetrs`].
+pub unsafe fn hipsolverDnDgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipblasOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDorgbr`].
 pub unsafe fn hipsolverDnDorgbr(
     handle: hipsolverHandle_t,
@@ -3708,10 +6160,52 @@ pub unsafe fn hipsolverDnDorgbr(
     unsafe { sys::hipsolverDnDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDorgbr`].
+pub unsafe fn hipsolverDnDorgbr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDorgbr_bufferSize`].
 pub unsafe fn hipsolverDnDorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDorgbr_bufferSize`].
+pub unsafe fn hipsolverDnDorgbr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -3750,6 +6244,15 @@ pub unsafe fn hipsolverDnDorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDorgtr`].
 pub unsafe fn hipsolverDnDorgtr(
     handle: hipsolverHandle_t,
@@ -3764,6 +6267,30 @@ pub unsafe fn hipsolverDnDorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDorgtr`].
+pub unsafe fn hipsolverDnDorgtr(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDorgtr_bufferSize`].
 pub unsafe fn hipsolverDnDorgtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3776,6 +6303,28 @@ pub unsafe fn hipsolverDnDorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDorgtr_bufferSize`].
+pub unsafe fn hipsolverDnDorgtr_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDormqr`].
 pub unsafe fn hipsolverDnDormqr(
     handle: hipsolverHandle_t,
@@ -3800,6 +6349,40 @@ pub unsafe fn hipsolverDnDormqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDormqr`].
+pub unsafe fn hipsolverDnDormqr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    C: *mut f64,
+    ldc: ::std::os::raw::c_int,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDormqr(
+            handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDormqr_bufferSize`].
 pub unsafe fn hipsolverDnDormqr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3820,6 +6403,36 @@ pub unsafe fn hipsolverDnDormqr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDormqr_bufferSize`].
+pub unsafe fn hipsolverDnDormqr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    C: *const f64,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDormqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDormtr`].
 pub unsafe fn hipsolverDnDormtr(
     handle: hipsolverHandle_t,
@@ -3844,6 +6457,40 @@ pub unsafe fn hipsolverDnDormtr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDormtr`].
+pub unsafe fn hipsolverDnDormtr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    tau: *mut f64,
+    C: *mut f64,
+    ldc: ::std::os::raw::c_int,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDormtr(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDormtr_bufferSize`].
 pub unsafe fn hipsolverDnDormtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -3866,6 +6513,38 @@ pub unsafe fn hipsolverDnDormtr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDormtr_bufferSize`].
+pub unsafe fn hipsolverDnDormtr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    tau: *const f64,
+    C: *const f64,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDormtr_bufferSize(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotrf`].
 pub unsafe fn hipsolverDnDpotrf(
     handle: hipsolverHandle_t,
@@ -3879,6 +6558,29 @@ pub unsafe fn hipsolverDnDpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotrf`].
+pub unsafe fn hipsolverDnDpotrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotrfBatched`].
 pub unsafe fn hipsolverDnDpotrfBatched(
     handle: hipsolverHandle_t,
@@ -3891,6 +6593,28 @@ pub unsafe fn hipsolverDnDpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotrfBatched`].
+pub unsafe fn hipsolverDnDpotrfBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut *mut f64,
+    lda: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotrf_bufferSize`].
 pub unsafe fn hipsolverDnDpotrf_bufferSize(
     handle: hipsolverHandle_t,
@@ -3902,6 +6626,27 @@ pub unsafe fn hipsolverDnDpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotrf_bufferSize`].
+pub unsafe fn hipsolverDnDpotrf_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotri`].
 pub unsafe fn hipsolverDnDpotri(
     handle: hipsolverHandle_t,
@@ -3915,6 +6660,29 @@ pub unsafe fn hipsolverDnDpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotri`].
+pub unsafe fn hipsolverDnDpotri(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotri_bufferSize`].
 pub unsafe fn hipsolverDnDpotri_bufferSize(
     handle: hipsolverHandle_t,
@@ -3926,6 +6694,27 @@ pub unsafe fn hipsolverDnDpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotri_bufferSize`].
+pub unsafe fn hipsolverDnDpotri_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotrs`].
 pub unsafe fn hipsolverDnDpotrs(
     handle: hipsolverHandle_t,
@@ -3940,6 +6729,30 @@ pub unsafe fn hipsolverDnDpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotrs`].
+pub unsafe fn hipsolverDnDpotrs(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDpotrsBatched`].
 pub unsafe fn hipsolverDnDpotrsBatched(
     handle: hipsolverHandle_t,
@@ -3958,6 +6771,34 @@ pub unsafe fn hipsolverDnDpotrsBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDpotrsBatched`].
+pub unsafe fn hipsolverDnDpotrsBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut *mut f64,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevd`].
 pub unsafe fn hipsolverDnDsyevd(
     handle: hipsolverHandle_t,
@@ -3974,6 +6815,32 @@ pub unsafe fn hipsolverDnDsyevd(
     unsafe { sys::hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevd`].
+pub unsafe fn hipsolverDnDsyevd(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevd_bufferSize`].
 pub unsafe fn hipsolverDnDsyevd_bufferSize(
     handle: hipsolverHandle_t,
@@ -3987,6 +6854,29 @@ pub unsafe fn hipsolverDnDsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevd_bufferSize`].
+pub unsafe fn hipsolverDnDsyevd_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevdx`].
 pub unsafe fn hipsolverDnDsyevdx(
     handle: hipsolverHandle_t,
@@ -4013,6 +6903,69 @@ pub unsafe fn hipsolverDnDsyevdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx`].
+pub unsafe fn hipsolverDnDsyevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx`].
+pub unsafe fn hipsolverDnDsyevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevdx_bufferSize`].
 pub unsafe fn hipsolverDnDsyevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -4037,6 +6990,65 @@ pub unsafe fn hipsolverDnDsyevdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx_bufferSize`].
+pub unsafe fn hipsolverDnDsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx_bufferSize`].
+pub unsafe fn hipsolverDnDsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevj`].
 pub unsafe fn hipsolverDnDsyevj(
     handle: hipsolverDnHandle_t,
@@ -4058,6 +7070,37 @@ pub unsafe fn hipsolverDnDsyevj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevj`].
+pub unsafe fn hipsolverDnDsyevj(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevj(
+            handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevjBatched`].
 pub unsafe fn hipsolverDnDsyevjBatched(
     handle: hipsolverDnHandle_t,
@@ -4091,6 +7134,49 @@ pub unsafe fn hipsolverDnDsyevjBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevjBatched`].
+pub unsafe fn hipsolverDnDsyevjBatched(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevjBatched(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            work,
+            lwork,
+            devInfo,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -4120,6 +7206,45 @@ pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevjBatched_bufferSize`].
+pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsyevjBatched_bufferSize(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            lwork,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsyevj_bufferSize`].
 pub unsafe fn hipsolverDnDsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -4135,6 +7260,31 @@ pub unsafe fn hipsolverDnDsyevj_bufferSize(
     unsafe { sys::hipsolverDnDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsyevj_bufferSize`].
+pub unsafe fn hipsolverDnDsyevj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvd`].
 pub unsafe fn hipsolverDnDsygvd(
     handle: hipsolverHandle_t,
@@ -4158,6 +7308,39 @@ pub unsafe fn hipsolverDnDsygvd(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvd`].
+pub unsafe fn hipsolverDnDsygvd(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvd(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvd_bufferSize`].
 pub unsafe fn hipsolverDnDsygvd_bufferSize(
     handle: hipsolverHandle_t,
@@ -4177,6 +7360,35 @@ pub unsafe fn hipsolverDnDsygvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvd_bufferSize`].
+pub unsafe fn hipsolverDnDsygvd_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvdx`].
 pub unsafe fn hipsolverDnDsygvdx(
     handle: hipsolverHandle_t,
@@ -4207,6 +7419,77 @@ pub unsafe fn hipsolverDnDsygvdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx`].
+pub unsafe fn hipsolverDnDsygvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx`].
+pub unsafe fn hipsolverDnDsygvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvdx_bufferSize`].
 pub unsafe fn hipsolverDnDsygvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -4234,6 +7517,71 @@ pub unsafe fn hipsolverDnDsygvdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx_bufferSize`].
+pub unsafe fn hipsolverDnDsygvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx_bufferSize`].
+pub unsafe fn hipsolverDnDsygvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvj`].
 pub unsafe fn hipsolverDnDsygvj(
     handle: hipsolverDnHandle_t,
@@ -4258,6 +7606,40 @@ pub unsafe fn hipsolverDnDsygvj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvj`].
+pub unsafe fn hipsolverDnDsygvj(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvj(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsygvj_bufferSize`].
 pub unsafe fn hipsolverDnDsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -4280,6 +7662,38 @@ pub unsafe fn hipsolverDnDsygvj_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsygvj_bufferSize`].
+pub unsafe fn hipsolverDnDsygvj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnDsygvj_bufferSize(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsytrd`].
 pub unsafe fn hipsolverDnDsytrd(
     handle: hipsolverHandle_t,
@@ -4297,6 +7711,33 @@ pub unsafe fn hipsolverDnDsytrd(
     unsafe { sys::hipsolverDnDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsytrd`].
+pub unsafe fn hipsolverDnDsytrd(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    D: *mut f64,
+    E: *mut f64,
+    tau: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsytrd_bufferSize`].
 pub unsafe fn hipsolverDnDsytrd_bufferSize(
     handle: hipsolverHandle_t,
@@ -4311,10 +7752,49 @@ pub unsafe fn hipsolverDnDsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsytrd_bufferSize`].
+pub unsafe fn hipsolverDnDsytrd_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    D: *const f64,
+    E: *const f64,
+    tau: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnDsytrf`].
 pub unsafe fn hipsolverDnDsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    ipiv: *mut ::std::os::raw::c_int,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnDsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnDsytrf`].
+pub unsafe fn hipsolverDnDsytrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -4348,6 +7828,458 @@ pub unsafe fn hipsolverDnGetStream(
     streamId: *mut hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnGetStream(handle, streamId) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosCreate`].
+pub unsafe fn hipsolverDnIRSInfosCreate(
+    infos_ptr: *mut hipsolverDnIRSInfos_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosCreate(infos_ptr) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosDestroy`].
+pub unsafe fn hipsolverDnIRSInfosDestroy(infos: hipsolverDnIRSInfos_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosDestroy(infos) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosGetMaxIters`].
+pub unsafe fn hipsolverDnIRSInfosGetMaxIters(
+    infos: hipsolverDnIRSInfos_t,
+    maxiters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosGetMaxIters(infos, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosGetNiters`].
+pub unsafe fn hipsolverDnIRSInfosGetNiters(
+    infos: hipsolverDnIRSInfos_t,
+    niters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosGetNiters(infos, niters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosGetOuterNiters`].
+pub unsafe fn hipsolverDnIRSInfosGetOuterNiters(
+    infos: hipsolverDnIRSInfos_t,
+    outer_niters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosGetOuterNiters(infos, outer_niters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosGetResidualHistory`].
+pub unsafe fn hipsolverDnIRSInfosGetResidualHistory(
+    infos: hipsolverDnIRSInfos_t,
+    residual_history: *mut *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosGetResidualHistory(infos, residual_history) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSInfosRequestResidual`].
+pub unsafe fn hipsolverDnIRSInfosRequestResidual(
+    infos: hipsolverDnIRSInfos_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSInfosRequestResidual(infos) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsCreate`].
+pub unsafe fn hipsolverDnIRSParamsCreate(
+    params: *mut hipsolverDnIRSParams_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsCreate(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsDestroy`].
+pub unsafe fn hipsolverDnIRSParamsDestroy(params: hipsolverDnIRSParams_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsDestroy(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsDisableFallback`].
+pub unsafe fn hipsolverDnIRSParamsDisableFallback(
+    params: hipsolverDnIRSParams_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsDisableFallback(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsEnableFallback`].
+pub unsafe fn hipsolverDnIRSParamsEnableFallback(
+    params: hipsolverDnIRSParams_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsEnableFallback(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsGetMaxIters`].
+pub unsafe fn hipsolverDnIRSParamsGetMaxIters(
+    params: hipsolverDnIRSParams_t,
+    maxiters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsGetMaxIters(params, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetMaxIters`].
+pub unsafe fn hipsolverDnIRSParamsSetMaxIters(
+    params: hipsolverDnIRSParams_t,
+    maxiters: hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetMaxIters(params, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetMaxItersInner`].
+pub unsafe fn hipsolverDnIRSParamsSetMaxItersInner(
+    params: hipsolverDnIRSParams_t,
+    maxiters_inner: hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetMaxItersInner(params, maxiters_inner) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetRefinementSolver`].
+pub unsafe fn hipsolverDnIRSParamsSetRefinementSolver(
+    params: hipsolverDnIRSParams_t,
+    solver: hipsolverIRSRefinement_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetRefinementSolver(params, solver) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetSolverLowestPrecision`].
+pub unsafe fn hipsolverDnIRSParamsSetSolverLowestPrecision(
+    params: hipsolverDnIRSParams_t,
+    solver_lowest_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetSolverLowestPrecision(params, solver_lowest_precision) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetSolverMainPrecision`].
+pub unsafe fn hipsolverDnIRSParamsSetSolverMainPrecision(
+    params: hipsolverDnIRSParams_t,
+    solver_main_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetSolverMainPrecision(params, solver_main_precision) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetSolverPrecisions`].
+pub unsafe fn hipsolverDnIRSParamsSetSolverPrecisions(
+    params: hipsolverDnIRSParams_t,
+    solver_main_precision: hipsolverPrecType_t,
+    solver_lowest_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnIRSParamsSetSolverPrecisions(
+            params,
+            solver_main_precision,
+            solver_lowest_precision,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetTol`].
+pub unsafe fn hipsolverDnIRSParamsSetTol(
+    params: hipsolverDnIRSParams_t,
+    val: f64,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetTol(params, val) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSParamsSetTolInner`].
+pub unsafe fn hipsolverDnIRSParamsSetTolInner(
+    params: hipsolverDnIRSParams_t,
+    val: f64,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSParamsSetTolInner(params, val) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSXgels`].
+pub unsafe fn hipsolverDnIRSXgels(
+    handle: hipsolverDnHandle_t,
+    gels_irs_params: hipsolverDnIRSParams_t,
+    gels_irs_infos: hipsolverDnIRSInfos_t,
+    m: hipsolver_int_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    dA: *mut ::std::os::raw::c_void,
+    ldda: hipsolver_int_t,
+    dB: *mut ::std::os::raw::c_void,
+    lddb: hipsolver_int_t,
+    dX: *mut ::std::os::raw::c_void,
+    lddx: hipsolver_int_t,
+    dWorkspace: *mut ::std::os::raw::c_void,
+    lwork_bytes: usize,
+    niters: *mut hipsolver_int_t,
+    d_info: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnIRSXgels(
+            handle,
+            gels_irs_params,
+            gels_irs_infos,
+            m,
+            n,
+            nrhs,
+            dA,
+            ldda,
+            dB,
+            lddb,
+            dX,
+            lddx,
+            dWorkspace,
+            lwork_bytes,
+            niters,
+            d_info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSXgels_bufferSize`].
+pub unsafe fn hipsolverDnIRSXgels_bufferSize(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnIRSParams_t,
+    m: hipsolver_int_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    lwork_bytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSXgels_bufferSize(handle, params, m, n, nrhs, lwork_bytes) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSXgesv`].
+pub unsafe fn hipsolverDnIRSXgesv(
+    handle: hipsolverDnHandle_t,
+    gesv_irs_params: hipsolverDnIRSParams_t,
+    gesv_irs_infos: hipsolverDnIRSInfos_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    dA: *mut ::std::os::raw::c_void,
+    ldda: hipsolver_int_t,
+    dB: *mut ::std::os::raw::c_void,
+    lddb: hipsolver_int_t,
+    dX: *mut ::std::os::raw::c_void,
+    lddx: hipsolver_int_t,
+    dWorkspace: *mut ::std::os::raw::c_void,
+    lwork_bytes: usize,
+    niters: *mut hipsolver_int_t,
+    d_info: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnIRSXgesv(
+            handle,
+            gesv_irs_params,
+            gesv_irs_infos,
+            n,
+            nrhs,
+            dA,
+            ldda,
+            dB,
+            lddb,
+            dX,
+            lddx,
+            dWorkspace,
+            lwork_bytes,
+            niters,
+            d_info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnIRSXgesv_bufferSize`].
+pub unsafe fn hipsolverDnIRSXgesv_bufferSize(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnIRSParams_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    lwork_bytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnIRSXgesv_bufferSize(handle, params, n, nrhs, lwork_bytes) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSBgels`].
+pub unsafe fn hipsolverDnSBgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSBgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSBgels_bufferSize`].
+pub unsafe fn hipsolverDnSBgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSBgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSBgesv`].
+pub unsafe fn hipsolverDnSBgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSBgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSBgesv_bufferSize`].
+pub unsafe fn hipsolverDnSBgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSBgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSHgels`].
+pub unsafe fn hipsolverDnSHgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSHgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSHgels_bufferSize`].
+pub unsafe fn hipsolverDnSHgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSHgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSHgesv`].
+pub unsafe fn hipsolverDnSHgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSHgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSHgesv_bufferSize`].
+pub unsafe fn hipsolverDnSHgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSHgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsolverDnSSgels`].
 pub unsafe fn hipsolverDnSSgels(
@@ -4434,6 +8366,100 @@ pub unsafe fn hipsolverDnSSgesv_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe {
         sys::hipsolverDnSSgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSXgels`].
+pub unsafe fn hipsolverDnSXgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSXgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSXgels_bufferSize`].
+pub unsafe fn hipsolverDnSXgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSXgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSXgesv`].
+pub unsafe fn hipsolverDnSXgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSXgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSXgesv_bufferSize`].
+pub unsafe fn hipsolverDnSXgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSXgesv_bufferSize(
             handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
         )
     }
@@ -4796,6 +8822,15 @@ pub unsafe fn hipsolverDnSgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSgetrs`].
 pub unsafe fn hipsolverDnSgetrs(
     handle: hipsolverHandle_t,
@@ -4812,6 +8847,49 @@ pub unsafe fn hipsolverDnSgetrs(
     unsafe { sys::hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnSgetrs`].
+pub unsafe fn hipsolverDnSgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipsolverOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSgetrs`].
+pub unsafe fn hipsolverDnSgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipblasOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSorgbr`].
 pub unsafe fn hipsolverDnSorgbr(
     handle: hipsolverHandle_t,
@@ -4829,10 +8907,52 @@ pub unsafe fn hipsolverDnSorgbr(
     unsafe { sys::hipsolverDnSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSorgbr`].
+pub unsafe fn hipsolverDnSorgbr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSorgbr_bufferSize`].
 pub unsafe fn hipsolverDnSorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSorgbr_bufferSize`].
+pub unsafe fn hipsolverDnSorgbr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -4871,6 +8991,15 @@ pub unsafe fn hipsolverDnSorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSorgtr`].
 pub unsafe fn hipsolverDnSorgtr(
     handle: hipsolverHandle_t,
@@ -4885,6 +9014,30 @@ pub unsafe fn hipsolverDnSorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSorgtr`].
+pub unsafe fn hipsolverDnSorgtr(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSorgtr_bufferSize`].
 pub unsafe fn hipsolverDnSorgtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -4897,6 +9050,28 @@ pub unsafe fn hipsolverDnSorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSorgtr_bufferSize`].
+pub unsafe fn hipsolverDnSorgtr_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSormqr`].
 pub unsafe fn hipsolverDnSormqr(
     handle: hipsolverHandle_t,
@@ -4921,6 +9096,40 @@ pub unsafe fn hipsolverDnSormqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSormqr`].
+pub unsafe fn hipsolverDnSormqr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    C: *mut f32,
+    ldc: ::std::os::raw::c_int,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSormqr(
+            handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSormqr_bufferSize`].
 pub unsafe fn hipsolverDnSormqr_bufferSize(
     handle: hipsolverHandle_t,
@@ -4941,6 +9150,36 @@ pub unsafe fn hipsolverDnSormqr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSormqr_bufferSize`].
+pub unsafe fn hipsolverDnSormqr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    C: *const f32,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSormqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSormtr`].
 pub unsafe fn hipsolverDnSormtr(
     handle: hipsolverHandle_t,
@@ -4965,6 +9204,40 @@ pub unsafe fn hipsolverDnSormtr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSormtr`].
+pub unsafe fn hipsolverDnSormtr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    tau: *mut f32,
+    C: *mut f32,
+    ldc: ::std::os::raw::c_int,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSormtr(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSormtr_bufferSize`].
 pub unsafe fn hipsolverDnSormtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -4987,6 +9260,38 @@ pub unsafe fn hipsolverDnSormtr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSormtr_bufferSize`].
+pub unsafe fn hipsolverDnSormtr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    tau: *const f32,
+    C: *const f32,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSormtr_bufferSize(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotrf`].
 pub unsafe fn hipsolverDnSpotrf(
     handle: hipsolverHandle_t,
@@ -5000,6 +9305,29 @@ pub unsafe fn hipsolverDnSpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotrf`].
+pub unsafe fn hipsolverDnSpotrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotrfBatched`].
 pub unsafe fn hipsolverDnSpotrfBatched(
     handle: hipsolverHandle_t,
@@ -5012,6 +9340,28 @@ pub unsafe fn hipsolverDnSpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotrfBatched`].
+pub unsafe fn hipsolverDnSpotrfBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut *mut f32,
+    lda: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotrf_bufferSize`].
 pub unsafe fn hipsolverDnSpotrf_bufferSize(
     handle: hipsolverHandle_t,
@@ -5023,6 +9373,27 @@ pub unsafe fn hipsolverDnSpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotrf_bufferSize`].
+pub unsafe fn hipsolverDnSpotrf_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotri`].
 pub unsafe fn hipsolverDnSpotri(
     handle: hipsolverHandle_t,
@@ -5036,6 +9407,29 @@ pub unsafe fn hipsolverDnSpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotri`].
+pub unsafe fn hipsolverDnSpotri(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotri_bufferSize`].
 pub unsafe fn hipsolverDnSpotri_bufferSize(
     handle: hipsolverHandle_t,
@@ -5047,6 +9441,27 @@ pub unsafe fn hipsolverDnSpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotri_bufferSize`].
+pub unsafe fn hipsolverDnSpotri_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotrs`].
 pub unsafe fn hipsolverDnSpotrs(
     handle: hipsolverHandle_t,
@@ -5061,6 +9476,30 @@ pub unsafe fn hipsolverDnSpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotrs`].
+pub unsafe fn hipsolverDnSpotrs(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSpotrsBatched`].
 pub unsafe fn hipsolverDnSpotrsBatched(
     handle: hipsolverHandle_t,
@@ -5079,6 +9518,34 @@ pub unsafe fn hipsolverDnSpotrsBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSpotrsBatched`].
+pub unsafe fn hipsolverDnSpotrsBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut *mut f32,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevd`].
 pub unsafe fn hipsolverDnSsyevd(
     handle: hipsolverHandle_t,
@@ -5095,6 +9562,32 @@ pub unsafe fn hipsolverDnSsyevd(
     unsafe { sys::hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevd`].
+pub unsafe fn hipsolverDnSsyevd(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevd_bufferSize`].
 pub unsafe fn hipsolverDnSsyevd_bufferSize(
     handle: hipsolverHandle_t,
@@ -5108,6 +9601,29 @@ pub unsafe fn hipsolverDnSsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevd_bufferSize`].
+pub unsafe fn hipsolverDnSsyevd_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevdx`].
 pub unsafe fn hipsolverDnSsyevdx(
     handle: hipsolverHandle_t,
@@ -5134,6 +9650,69 @@ pub unsafe fn hipsolverDnSsyevdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx`].
+pub unsafe fn hipsolverDnSsyevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx`].
+pub unsafe fn hipsolverDnSsyevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevdx_bufferSize`].
 pub unsafe fn hipsolverDnSsyevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -5158,6 +9737,65 @@ pub unsafe fn hipsolverDnSsyevdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx_bufferSize`].
+pub unsafe fn hipsolverDnSsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx_bufferSize`].
+pub unsafe fn hipsolverDnSsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevj`].
 pub unsafe fn hipsolverDnSsyevj(
     handle: hipsolverDnHandle_t,
@@ -5179,6 +9817,37 @@ pub unsafe fn hipsolverDnSsyevj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevj`].
+pub unsafe fn hipsolverDnSsyevj(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevj(
+            handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevjBatched`].
 pub unsafe fn hipsolverDnSsyevjBatched(
     handle: hipsolverDnHandle_t,
@@ -5212,6 +9881,49 @@ pub unsafe fn hipsolverDnSsyevjBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevjBatched`].
+pub unsafe fn hipsolverDnSsyevjBatched(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevjBatched(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            work,
+            lwork,
+            devInfo,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -5241,6 +9953,45 @@ pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevjBatched_bufferSize`].
+pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsyevjBatched_bufferSize(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            lwork,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsyevj_bufferSize`].
 pub unsafe fn hipsolverDnSsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -5256,6 +10007,31 @@ pub unsafe fn hipsolverDnSsyevj_bufferSize(
     unsafe { sys::hipsolverDnSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsyevj_bufferSize`].
+pub unsafe fn hipsolverDnSsyevj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvd`].
 pub unsafe fn hipsolverDnSsygvd(
     handle: hipsolverHandle_t,
@@ -5279,6 +10055,39 @@ pub unsafe fn hipsolverDnSsygvd(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvd`].
+pub unsafe fn hipsolverDnSsygvd(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvd(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvd_bufferSize`].
 pub unsafe fn hipsolverDnSsygvd_bufferSize(
     handle: hipsolverHandle_t,
@@ -5298,6 +10107,35 @@ pub unsafe fn hipsolverDnSsygvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvd_bufferSize`].
+pub unsafe fn hipsolverDnSsygvd_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvdx`].
 pub unsafe fn hipsolverDnSsygvdx(
     handle: hipsolverHandle_t,
@@ -5328,6 +10166,77 @@ pub unsafe fn hipsolverDnSsygvdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx`].
+pub unsafe fn hipsolverDnSsygvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx`].
+pub unsafe fn hipsolverDnSsygvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvdx_bufferSize`].
 pub unsafe fn hipsolverDnSsygvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -5355,6 +10264,71 @@ pub unsafe fn hipsolverDnSsygvdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx_bufferSize`].
+pub unsafe fn hipsolverDnSsygvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx_bufferSize`].
+pub unsafe fn hipsolverDnSsygvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvj`].
 pub unsafe fn hipsolverDnSsygvj(
     handle: hipsolverDnHandle_t,
@@ -5379,6 +10353,40 @@ pub unsafe fn hipsolverDnSsygvj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvj`].
+pub unsafe fn hipsolverDnSsygvj(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvj(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsygvj_bufferSize`].
 pub unsafe fn hipsolverDnSsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -5401,6 +10409,38 @@ pub unsafe fn hipsolverDnSsygvj_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsygvj_bufferSize`].
+pub unsafe fn hipsolverDnSsygvj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnSsygvj_bufferSize(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsytrd`].
 pub unsafe fn hipsolverDnSsytrd(
     handle: hipsolverHandle_t,
@@ -5418,6 +10458,33 @@ pub unsafe fn hipsolverDnSsytrd(
     unsafe { sys::hipsolverDnSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsytrd`].
+pub unsafe fn hipsolverDnSsytrd(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    D: *mut f32,
+    E: *mut f32,
+    tau: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsytrd_bufferSize`].
 pub unsafe fn hipsolverDnSsytrd_bufferSize(
     handle: hipsolverHandle_t,
@@ -5432,10 +10499,49 @@ pub unsafe fn hipsolverDnSsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsytrd_bufferSize`].
+pub unsafe fn hipsolverDnSsytrd_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    D: *const f32,
+    E: *const f32,
+    tau: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnSsytrf`].
 pub unsafe fn hipsolverDnSsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    ipiv: *mut ::std::os::raw::c_int,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnSsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnSsytrf`].
+pub unsafe fn hipsolverDnSsytrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -5515,6 +10621,60 @@ pub unsafe fn hipsolverDnXgeev(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgeev`].
+pub unsafe fn hipsolverDnXgeev(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobvl: hipsolverEigMode_t,
+    jobvr: hipsolverEigMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    dataTypeVL: hipDataType,
+    VL: *mut ::std::os::raw::c_void,
+    ldvl: i64,
+    dataTypeVR: hipDataType,
+    VR: *mut ::std::os::raw::c_void,
+    ldvr: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeev(
+            handle,
+            params,
+            jobvl,
+            jobvr,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            dataTypeVL,
+            VL,
+            ldvl,
+            dataTypeVR,
+            VR,
+            ldvr,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -5568,6 +10728,63 @@ pub unsafe fn hipsolverDnXgeev_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgeev_bufferSize`].
+pub unsafe fn hipsolverDnXgeev_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobvl: hipsolverEigMode_t,
+    jobvr: hipsolverEigMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *const ::std::os::raw::c_void,
+    dataTypeVL: hipDataType,
+    VL: *const ::std::os::raw::c_void,
+    ldvl: i64,
+    dataTypeVR: hipDataType,
+    VR: *const ::std::os::raw::c_void,
+    ldvr: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeev_bufferSize(
+            handle,
+            params,
+            jobvl,
+            jobvr,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            dataTypeVL,
+            VL,
+            ldvl,
+            dataTypeVR,
+            VR,
+            ldvr,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnXgeqrf`].
 pub unsafe fn hipsolverDnXgeqrf(
     handle: hipsolverDnHandle_t,
@@ -5607,6 +10824,95 @@ pub unsafe fn hipsolverDnXgeqrf(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf`].
+pub unsafe fn hipsolverDnXgeqrf(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeqrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf`].
+pub unsafe fn hipsolverDnXgeqrf(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    workOnDevice: *mut ::std::os::raw::c_void,
+    lworkOnDevice: usize,
+    workOnHost: *mut ::std::os::raw::c_void,
+    lworkOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeqrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            workOnDevice,
+            lworkOnDevice,
+            workOnHost,
+            lworkOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnXgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnXgeqrf_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -5636,6 +10942,180 @@ pub unsafe fn hipsolverDnXgeqrf_bufferSize(
             computeType,
             lworkOnDevice,
             lworkOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf_bufferSize`].
+pub unsafe fn hipsolverDnXgeqrf_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    computeType: hipDataType,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeqrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf_bufferSize`].
+pub unsafe fn hipsolverDnXgeqrf_bufferSize(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lworkOnDevice: *mut usize,
+    lworkOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgeqrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            lworkOnDevice,
+            lworkOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvd`].
+pub unsafe fn hipsolverDnXgesvd(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobvt: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvd(
+            handle,
+            params,
+            jobu,
+            jobvt,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvd_bufferSize`].
+pub unsafe fn hipsolverDnXgesvd_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobvt: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvd_bufferSize(
+            handle,
+            params,
+            jobu,
+            jobvt,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
         )
     }
     .result()
@@ -5677,6 +11157,241 @@ pub unsafe fn hipsolverDnXgesvdjSetTolerance(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjSetTolerance(info, tolerance) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvdp`].
+pub unsafe fn hipsolverDnXgesvdp(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    econ: ::std::os::raw::c_int,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+    h_err_sigma: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvdp(
+            handle,
+            params,
+            jobz,
+            econ,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+            h_err_sigma,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvdp_bufferSize`].
+pub unsafe fn hipsolverDnXgesvdp_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    econ: ::std::os::raw::c_int,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvdp_bufferSize(
+            handle,
+            params,
+            jobz,
+            econ,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvdr`].
+pub unsafe fn hipsolverDnXgesvdr(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobv: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    k: i64,
+    p: i64,
+    niters: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvdr(
+            handle,
+            params,
+            jobu,
+            jobv,
+            m,
+            n,
+            k,
+            p,
+            niters,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgesvdr_bufferSize`].
+pub unsafe fn hipsolverDnXgesvdr_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobv: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    k: i64,
+    p: i64,
+    niters: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgesvdr_bufferSize(
+            handle,
+            params,
+            jobu,
+            jobv,
+            m,
+            n,
+            k,
+            p,
+            niters,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnXgetrf`].
 pub unsafe fn hipsolverDnXgetrf(
     handle: hipsolverDnHandle_t,
@@ -5714,6 +11429,91 @@ pub unsafe fn hipsolverDnXgetrf(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnXgetrf`].
+pub unsafe fn hipsolverDnXgetrf(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *mut i64,
+    computeType: hipDataType,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            devIpiv,
+            computeType,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgetrf`].
+pub unsafe fn hipsolverDnXgetrf(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *mut i64,
+    computeType: hipDataType,
+    workOnDevice: *mut ::std::os::raw::c_void,
+    lworkOnDevice: usize,
+    workOnHost: *mut ::std::os::raw::c_void,
+    lworkOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            devIpiv,
+            computeType,
+            workOnDevice,
+            lworkOnDevice,
+            workOnHost,
+            lworkOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnXgetrf_bufferSize`].
 pub unsafe fn hipsolverDnXgetrf_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -5743,6 +11543,123 @@ pub unsafe fn hipsolverDnXgetrf_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnXgetrf_bufferSize`].
+pub unsafe fn hipsolverDnXgetrf_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXgetrf_bufferSize`].
+pub unsafe fn hipsolverDnXgetrf_bufferSize(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    computeType: hipDataType,
+    lworkOnDevice: *mut usize,
+    lworkOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            computeType,
+            lworkOnDevice,
+            lworkOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
+/// Thin wrapper over [`sys::hipsolverDnXgetrs`].
+pub unsafe fn hipsolverDnXgetrs(
+    handle: hipsolverDnHandle_t,
+    params: hipsolverDnParams_t,
+    trans: hipsolverOperation_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrs(
+            handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnXgetrs`].
+pub unsafe fn hipsolverDnXgetrs(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    trans: hipsolverOperation_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *mut i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXgetrs(
+            handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
 /// Thin wrapper over [`sys::hipsolverDnXgetrs`].
 pub unsafe fn hipsolverDnXgetrs(
     handle: hipsolverDnHandle_t,
@@ -5814,6 +11731,54 @@ pub unsafe fn hipsolverDnXlarft(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXlarft`].
+pub unsafe fn hipsolverDnXlarft(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    direct: hipsolverDirectMode_t,
+    storev: hipsolverStorevMode_t,
+    n: i64,
+    k: i64,
+    dataTypeV: hipDataType,
+    V: *const ::std::os::raw::c_void,
+    ldv: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    dataTypeT: hipDataType,
+    T: *mut ::std::os::raw::c_void,
+    ldt: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXlarft(
+            handle,
+            params,
+            direct,
+            storev,
+            n,
+            k,
+            dataTypeV,
+            V,
+            ldv,
+            dataTypeTau,
+            tau,
+            dataTypeT,
+            T,
+            ldt,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 /// Thin wrapper over [`sys::hipsolverDnXlarft_bufferSize`].
 pub unsafe fn hipsolverDnXlarft_bufferSize(
@@ -5858,6 +11823,50 @@ pub unsafe fn hipsolverDnXlarft_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXlarft_bufferSize`].
+pub unsafe fn hipsolverDnXlarft_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    direct: hipsolverDirectMode_t,
+    storev: hipsolverStorevMode_t,
+    n: i64,
+    k: i64,
+    dataTypeV: hipDataType,
+    V: *const ::std::os::raw::c_void,
+    ldv: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    dataTypeT: hipDataType,
+    T: *mut ::std::os::raw::c_void,
+    ldt: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXlarft_bufferSize(
+            handle,
+            params,
+            direct,
+            storev,
+            n,
+            k,
+            dataTypeV,
+            V,
+            ldv,
+            dataTypeTau,
+            tau,
+            dataTypeT,
+            T,
+            ldt,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverDnXpotrf`].
 pub unsafe fn hipsolverDnXpotrf(
     handle: hipsolverDnHandle_t,
@@ -5868,11 +11877,11 @@ pub unsafe fn hipsolverDnXpotrf(
     A: *mut ::std::os::raw::c_void,
     lda: i64,
     computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    info: *mut ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe {
         sys::hipsolverDnXpotrf(
@@ -5884,11 +11893,11 @@ pub unsafe fn hipsolverDnXpotrf(
             A,
             lda,
             computeType,
-            workOnDevice,
-            lworkOnDevice,
-            workOnHost,
-            lworkOnHost,
-            info,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
         )
     }
     .result()
@@ -5903,8 +11912,8 @@ pub unsafe fn hipsolverDnXpotrf_bufferSize(
     A: *const ::std::os::raw::c_void,
     lda: i64,
     computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
 ) -> HipsolverResult<()> {
     unsafe {
         sys::hipsolverDnXpotrf_bufferSize(
@@ -5916,12 +11925,21 @@ pub unsafe fn hipsolverDnXpotrf_bufferSize(
             A,
             lda,
             computeType,
-            lworkOnDevice,
-            lworkOnHost,
+            lwork,
+            workspaceInBytesOnHost,
         )
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnXpotrs`].
 pub unsafe fn hipsolverDnXpotrs(
     handle: hipsolverDnHandle_t,
@@ -5940,6 +11958,29 @@ pub unsafe fn hipsolverDnXpotrs(
     unsafe {
         sys::hipsolverDnXpotrs(
             handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXpotrs`].
+pub unsafe fn hipsolverDnXpotrs(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXpotrs(
+            handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, devInfo,
         )
     }
     .result()
@@ -5993,6 +12034,50 @@ pub unsafe fn hipsolverDnXsyevBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevBatched`].
+pub unsafe fn hipsolverDnXsyevBatched(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    info: *mut ::std::os::raw::c_int,
+    batch_count: i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevBatched(
+            handle,
+            params,
+            jobz,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            info,
+            batch_count,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -6032,6 +12117,44 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
             lworkOnDevice,
             lworkOnHost,
             batchSize,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevBatched_bufferSize`].
+pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *const ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+    batch_count: i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevBatched_bufferSize(
+            handle,
+            params,
+            jobz,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+            batch_count,
         )
     }
     .result()
@@ -6083,6 +12206,48 @@ pub unsafe fn hipsolverDnXsyevd(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevd`].
+pub unsafe fn hipsolverDnXsyevd(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeD: hipDataType,
+    D: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevd(
+            handle,
+            params,
+            evect,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeD,
+            D,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -6120,6 +12285,144 @@ pub unsafe fn hipsolverDnXsyevd_bufferSize(
             computeType,
             lworkOnDevice,
             lworkOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevd_bufferSize`].
+pub unsafe fn hipsolverDnXsyevd_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeD: hipDataType,
+    D: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevd_bufferSize(
+            handle,
+            params,
+            evect,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeD,
+            D,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevdx`].
+pub unsafe fn hipsolverDnXsyevdx(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    erange: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    vl: *mut ::std::os::raw::c_void,
+    vu: *mut ::std::os::raw::c_void,
+    il: i64,
+    iu: i64,
+    h_nev: *mut i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevdx(
+            handle,
+            params,
+            evect,
+            erange,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            vl,
+            vu,
+            il,
+            iu,
+            h_nev,
+            dataTypeW,
+            W,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsyevdx_bufferSize`].
+pub unsafe fn hipsolverDnXsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    erange: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    vl: *mut ::std::os::raw::c_void,
+    vu: *mut ::std::os::raw::c_void,
+    il: i64,
+    iu: i64,
+    h_nev: *mut i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsyevdx_bufferSize(
+            handle,
+            params,
+            evect,
+            erange,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            vl,
+            vu,
+            il,
+            iu,
+            h_nev,
+            dataTypeW,
+            W,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
         )
     }
     .result()
@@ -6208,6 +12511,48 @@ pub unsafe fn hipsolverDnXsytrs(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsytrs`].
+pub unsafe fn hipsolverDnXsytrs(
+    handle: hipsolverDnHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    ipiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsytrs(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            dataTypeA,
+            A,
+            lda,
+            ipiv,
+            dataTypeB,
+            B,
+            ldb,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -6249,7 +12594,43 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXsytrs_bufferSize`].
+pub unsafe fn hipsolverDnXsytrs_bufferSize(
+    handle: hipsolverDnHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    ipiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXsytrs_bufferSize(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            dataTypeA,
+            A,
+            lda,
+            ipiv,
+            dataTypeB,
+            B,
+            ldb,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDnXtrtri`].
 pub unsafe fn hipsolverDnXtrtri(
     handle: hipsolverDnHandle_t,
@@ -6283,7 +12664,41 @@ pub unsafe fn hipsolverDnXtrtri(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXtrtri`].
+pub unsafe fn hipsolverDnXtrtri(
+    handle: hipsolverDnHandle_t,
+    uplo: hipsolverFillMode_t,
+    diag: hipblasDiagType_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXtrtri(
+            handle,
+            uplo,
+            diag,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverDnXtrtri_bufferSize`].
 pub unsafe fn hipsolverDnXtrtri_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -6307,6 +12722,410 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
             lda,
             lworkOnDevice,
             lworkOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnXtrtri_bufferSize`].
+pub unsafe fn hipsolverDnXtrtri_bufferSize(
+    handle: hipsolverDnHandle_t,
+    uplo: hipsolverFillMode_t,
+    diag: hipblasDiagType_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnXtrtri_bufferSize(
+            handle,
+            uplo,
+            diag,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZCgels`].
+pub unsafe fn hipsolverDnZCgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZCgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZCgels_bufferSize`].
+pub unsafe fn hipsolverDnZCgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZCgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZCgesv`].
+pub unsafe fn hipsolverDnZCgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZCgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZCgesv_bufferSize`].
+pub unsafe fn hipsolverDnZCgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZCgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZEgels`].
+pub unsafe fn hipsolverDnZEgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZEgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZEgels_bufferSize`].
+pub unsafe fn hipsolverDnZEgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZEgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZEgesv`].
+pub unsafe fn hipsolverDnZEgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZEgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZEgesv_bufferSize`].
+pub unsafe fn hipsolverDnZEgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZEgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZKgels`].
+pub unsafe fn hipsolverDnZKgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZKgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZKgels_bufferSize`].
+pub unsafe fn hipsolverDnZKgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZKgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZKgesv`].
+pub unsafe fn hipsolverDnZKgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZKgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZKgesv_bufferSize`].
+pub unsafe fn hipsolverDnZKgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZKgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZYgels`].
+pub unsafe fn hipsolverDnZYgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZYgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZYgels_bufferSize`].
+pub unsafe fn hipsolverDnZYgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZYgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZYgesv`].
+pub unsafe fn hipsolverDnZYgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZYgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZYgesv_bufferSize`].
+pub unsafe fn hipsolverDnZYgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZYgesv_bufferSize(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork,
         )
     }
     .result()
@@ -6736,6 +13555,15 @@ pub unsafe fn hipsolverDnZgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZgetrs`].
 pub unsafe fn hipsolverDnZgetrs(
     handle: hipsolverHandle_t,
@@ -6752,6 +13580,49 @@ pub unsafe fn hipsolverDnZgetrs(
     unsafe { sys::hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnZgetrs`].
+pub unsafe fn hipsolverDnZgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipsolverOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZgetrs`].
+pub unsafe fn hipsolverDnZgetrs(
+    handle: hipsolverHandle_t,
+    trans: hipblasOperation_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *const ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevd`].
 pub unsafe fn hipsolverDnZheevd(
     handle: hipsolverHandle_t,
@@ -6768,6 +13639,32 @@ pub unsafe fn hipsolverDnZheevd(
     unsafe { sys::hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevd`].
+pub unsafe fn hipsolverDnZheevd(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevd_bufferSize`].
 pub unsafe fn hipsolverDnZheevd_bufferSize(
     handle: hipsolverHandle_t,
@@ -6781,6 +13678,29 @@ pub unsafe fn hipsolverDnZheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevd_bufferSize`].
+pub unsafe fn hipsolverDnZheevd_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevdx`].
 pub unsafe fn hipsolverDnZheevdx(
     handle: hipsolverHandle_t,
@@ -6807,6 +13727,69 @@ pub unsafe fn hipsolverDnZheevdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnZheevdx`].
+pub unsafe fn hipsolverDnZheevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevdx`].
+pub unsafe fn hipsolverDnZheevdx(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevdx(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevdx_bufferSize`].
 pub unsafe fn hipsolverDnZheevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -6831,6 +13814,65 @@ pub unsafe fn hipsolverDnZheevdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnZheevdx_bufferSize`].
+pub unsafe fn hipsolverDnZheevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevdx_bufferSize`].
+pub unsafe fn hipsolverDnZheevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevdx_bufferSize(
+            handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevj`].
 pub unsafe fn hipsolverDnZheevj(
     handle: hipsolverDnHandle_t,
@@ -6852,6 +13894,37 @@ pub unsafe fn hipsolverDnZheevj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevj`].
+pub unsafe fn hipsolverDnZheevj(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevj(
+            handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevjBatched`].
 pub unsafe fn hipsolverDnZheevjBatched(
     handle: hipsolverDnHandle_t,
@@ -6885,6 +13958,49 @@ pub unsafe fn hipsolverDnZheevjBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevjBatched`].
+pub unsafe fn hipsolverDnZheevjBatched(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevjBatched(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            work,
+            lwork,
+            devInfo,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -6914,6 +14030,45 @@ pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevjBatched_bufferSize`].
+pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZheevjBatched_bufferSize(
+            handle,
+            jobz,
+            uplo,
+            n,
+            A,
+            lda,
+            W,
+            lwork,
+            params,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZheevj_bufferSize`].
 pub unsafe fn hipsolverDnZheevj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -6929,6 +14084,31 @@ pub unsafe fn hipsolverDnZheevj_bufferSize(
     unsafe { sys::hipsolverDnZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZheevj_bufferSize`].
+pub unsafe fn hipsolverDnZheevj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvd`].
 pub unsafe fn hipsolverDnZhegvd(
     handle: hipsolverHandle_t,
@@ -6952,6 +14132,39 @@ pub unsafe fn hipsolverDnZhegvd(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvd`].
+pub unsafe fn hipsolverDnZhegvd(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvd(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvd_bufferSize`].
 pub unsafe fn hipsolverDnZhegvd_bufferSize(
     handle: hipsolverHandle_t,
@@ -6971,6 +14184,35 @@ pub unsafe fn hipsolverDnZhegvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvd_bufferSize`].
+pub unsafe fn hipsolverDnZhegvd_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvdx`].
 pub unsafe fn hipsolverDnZhegvdx(
     handle: hipsolverHandle_t,
@@ -7001,6 +14243,77 @@ pub unsafe fn hipsolverDnZhegvdx(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx`].
+pub unsafe fn hipsolverDnZhegvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx`].
+pub unsafe fn hipsolverDnZhegvdx(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvdx(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvdx_bufferSize`].
 pub unsafe fn hipsolverDnZhegvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -7028,6 +14341,71 @@ pub unsafe fn hipsolverDnZhegvdx_bufferSize(
     }
     .result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx_bufferSize`].
+pub unsafe fn hipsolverDnZhegvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx_bufferSize`].
+pub unsafe fn hipsolverDnZhegvdx_bufferSize(
+    handle: hipsolverHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvdx_bufferSize(
+            handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvj`].
 pub unsafe fn hipsolverDnZhegvj(
     handle: hipsolverDnHandle_t,
@@ -7052,6 +14430,40 @@ pub unsafe fn hipsolverDnZhegvj(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvj`].
+pub unsafe fn hipsolverDnZhegvj(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvj(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhegvj_bufferSize`].
 pub unsafe fn hipsolverDnZhegvj_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -7074,6 +14486,38 @@ pub unsafe fn hipsolverDnZhegvj_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhegvj_bufferSize`].
+pub unsafe fn hipsolverDnZhegvj_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+    params: hipsolverSyevjInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZhegvj_bufferSize(
+            handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhetrd`].
 pub unsafe fn hipsolverDnZhetrd(
     handle: hipsolverHandle_t,
@@ -7091,6 +14535,33 @@ pub unsafe fn hipsolverDnZhetrd(
     unsafe { sys::hipsolverDnZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhetrd`].
+pub unsafe fn hipsolverDnZhetrd(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    D: *mut f64,
+    E: *mut f64,
+    tau: *mut hipDoubleComplex,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZhetrd_bufferSize`].
 pub unsafe fn hipsolverDnZhetrd_bufferSize(
     handle: hipsolverHandle_t,
@@ -7105,6 +14576,30 @@ pub unsafe fn hipsolverDnZhetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZhetrd_bufferSize`].
+pub unsafe fn hipsolverDnZhetrd_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    D: *const f64,
+    E: *const f64,
+    tau: *const hipDoubleComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotrf`].
 pub unsafe fn hipsolverDnZpotrf(
     handle: hipsolverHandle_t,
@@ -7118,6 +14613,29 @@ pub unsafe fn hipsolverDnZpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotrf`].
+pub unsafe fn hipsolverDnZpotrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotrfBatched`].
 pub unsafe fn hipsolverDnZpotrfBatched(
     handle: hipsolverHandle_t,
@@ -7130,6 +14648,28 @@ pub unsafe fn hipsolverDnZpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotrfBatched`].
+pub unsafe fn hipsolverDnZpotrfBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotrf_bufferSize`].
 pub unsafe fn hipsolverDnZpotrf_bufferSize(
     handle: hipsolverHandle_t,
@@ -7141,6 +14681,27 @@ pub unsafe fn hipsolverDnZpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotrf_bufferSize`].
+pub unsafe fn hipsolverDnZpotrf_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotri`].
 pub unsafe fn hipsolverDnZpotri(
     handle: hipsolverHandle_t,
@@ -7154,6 +14715,29 @@ pub unsafe fn hipsolverDnZpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotri`].
+pub unsafe fn hipsolverDnZpotri(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotri_bufferSize`].
 pub unsafe fn hipsolverDnZpotri_bufferSize(
     handle: hipsolverHandle_t,
@@ -7165,6 +14749,27 @@ pub unsafe fn hipsolverDnZpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotri_bufferSize`].
+pub unsafe fn hipsolverDnZpotri_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotrs`].
 pub unsafe fn hipsolverDnZpotrs(
     handle: hipsolverHandle_t,
@@ -7179,6 +14784,30 @@ pub unsafe fn hipsolverDnZpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotrs`].
+pub unsafe fn hipsolverDnZpotrs(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZpotrsBatched`].
 pub unsafe fn hipsolverDnZpotrsBatched(
     handle: hipsolverHandle_t,
@@ -7197,10 +14826,53 @@ pub unsafe fn hipsolverDnZpotrsBatched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZpotrsBatched`].
+pub unsafe fn hipsolverDnZpotrsBatched(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+    batch_count: ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZsytrf`].
 pub unsafe fn hipsolverDnZsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    ipiv: *mut ::std::os::raw::c_int,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZsytrf`].
+pub unsafe fn hipsolverDnZsytrf(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -7221,6 +14893,15 @@ pub unsafe fn hipsolverDnZsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZungbr`].
 pub unsafe fn hipsolverDnZungbr(
     handle: hipsolverHandle_t,
@@ -7238,10 +14919,52 @@ pub unsafe fn hipsolverDnZungbr(
     unsafe { sys::hipsolverDnZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZungbr`].
+pub unsafe fn hipsolverDnZungbr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
+        .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZungbr_bufferSize`].
 pub unsafe fn hipsolverDnZungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZungbr_bufferSize`].
+pub unsafe fn hipsolverDnZungbr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -7280,6 +15003,15 @@ pub unsafe fn hipsolverDnZungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZungtr`].
 pub unsafe fn hipsolverDnZungtr(
     handle: hipsolverHandle_t,
@@ -7294,6 +15026,30 @@ pub unsafe fn hipsolverDnZungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZungtr`].
+pub unsafe fn hipsolverDnZungtr(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZungtr_bufferSize`].
 pub unsafe fn hipsolverDnZungtr_bufferSize(
     handle: hipsolverHandle_t,
@@ -7306,6 +15062,28 @@ pub unsafe fn hipsolverDnZungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZungtr_bufferSize`].
+pub unsafe fn hipsolverDnZungtr_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverDnZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZunmqr`].
 pub unsafe fn hipsolverDnZunmqr(
     handle: hipsolverHandle_t,
@@ -7330,6 +15108,40 @@ pub unsafe fn hipsolverDnZunmqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZunmqr`].
+pub unsafe fn hipsolverDnZunmqr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    C: *mut hipDoubleComplex,
+    ldc: ::std::os::raw::c_int,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZunmqr(
+            handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZunmqr_bufferSize`].
 pub unsafe fn hipsolverDnZunmqr_bufferSize(
     handle: hipsolverHandle_t,
@@ -7350,6 +15162,36 @@ pub unsafe fn hipsolverDnZunmqr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZunmqr_bufferSize`].
+pub unsafe fn hipsolverDnZunmqr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    k: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    C: *const hipDoubleComplex,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZunmqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZunmtr`].
 pub unsafe fn hipsolverDnZunmtr(
     handle: hipsolverHandle_t,
@@ -7374,12 +15216,69 @@ pub unsafe fn hipsolverDnZunmtr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZunmtr`].
+pub unsafe fn hipsolverDnZunmtr(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *mut hipDoubleComplex,
+    C: *mut hipDoubleComplex,
+    ldc: ::std::os::raw::c_int,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZunmtr(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverDnZunmtr_bufferSize`].
 pub unsafe fn hipsolverDnZunmtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
     uplo: hipblasFillMode_t,
     trans: hipblasOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    tau: *const hipDoubleComplex,
+    C: *const hipDoubleComplex,
+    ldc: ::std::os::raw::c_int,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverDnZunmtr_bufferSize(
+            handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverDnZunmtr_bufferSize`].
+pub unsafe fn hipsolverDnZunmtr_bufferSize(
+    handle: hipsolverHandle_t,
+    side: hipsolverSideMode_t,
+    uplo: hipsolverFillMode_t,
+    trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *const hipDoubleComplex,
@@ -7769,6 +15668,17 @@ pub unsafe fn hipsolverDsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverDsyevdx`].
 pub unsafe fn hipsolverDsyevdx(
     handle: hipsolverHandle_t,
@@ -7795,6 +15705,17 @@ pub unsafe fn hipsolverDsyevdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverDsyevdx_bufferSize`].
 pub unsafe fn hipsolverDsyevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -7959,6 +15880,17 @@ pub unsafe fn hipsolverDsygvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverDsygvdx`].
 pub unsafe fn hipsolverDsygvdx(
     handle: hipsolverHandle_t,
@@ -7989,6 +15921,17 @@ pub unsafe fn hipsolverDsygvdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverDsygvdx_bufferSize`].
 pub unsafe fn hipsolverDsygvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -8130,6 +16073,754 @@ pub unsafe fn hipsolverGetStream(
     streamId: *mut hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverGetStream(handle, streamId) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosCreate`].
+pub unsafe fn hipsolverIRSInfosCreate(
+    infos_ptr: *mut hipsolverDnIRSInfos_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosCreate(infos_ptr) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosDestroy`].
+pub unsafe fn hipsolverIRSInfosDestroy(infos: hipsolverDnIRSInfos_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosDestroy(infos) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosGetMaxIters`].
+pub unsafe fn hipsolverIRSInfosGetMaxIters(
+    infos: hipsolverDnIRSInfos_t,
+    maxiters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosGetMaxIters(infos, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosGetNiters`].
+pub unsafe fn hipsolverIRSInfosGetNiters(
+    infos: hipsolverDnIRSInfos_t,
+    niters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosGetNiters(infos, niters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosGetOuterNiters`].
+pub unsafe fn hipsolverIRSInfosGetOuterNiters(
+    infos: hipsolverDnIRSInfos_t,
+    outer_niters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosGetOuterNiters(infos, outer_niters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosGetResidualHistory`].
+pub unsafe fn hipsolverIRSInfosGetResidualHistory(
+    infos: hipsolverDnIRSInfos_t,
+    residual_history: *mut *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosGetResidualHistory(infos, residual_history) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSInfosRequestResidual`].
+pub unsafe fn hipsolverIRSInfosRequestResidual(
+    infos: hipsolverDnIRSInfos_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSInfosRequestResidual(infos) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsCreate`].
+pub unsafe fn hipsolverIRSParamsCreate(params: *mut hipsolverDnIRSParams_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsCreate(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsDestroy`].
+pub unsafe fn hipsolverIRSParamsDestroy(params: hipsolverDnIRSParams_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsDestroy(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsDisableFallback`].
+pub unsafe fn hipsolverIRSParamsDisableFallback(
+    params: hipsolverDnIRSParams_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsDisableFallback(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsEnableFallback`].
+pub unsafe fn hipsolverIRSParamsEnableFallback(
+    params: hipsolverDnIRSParams_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsEnableFallback(params) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsGetMaxIters`].
+pub unsafe fn hipsolverIRSParamsGetMaxIters(
+    params: hipsolverDnIRSParams_t,
+    maxiters: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsGetMaxIters(params, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetMaxIters`].
+pub unsafe fn hipsolverIRSParamsSetMaxIters(
+    params: hipsolverDnIRSParams_t,
+    maxiters: hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetMaxIters(params, maxiters) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetMaxItersInner`].
+pub unsafe fn hipsolverIRSParamsSetMaxItersInner(
+    params: hipsolverDnIRSParams_t,
+    maxiters_inner: hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetMaxItersInner(params, maxiters_inner) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetRefinementSolver`].
+pub unsafe fn hipsolverIRSParamsSetRefinementSolver(
+    params: hipsolverDnIRSParams_t,
+    solver: hipsolverIRSRefinement_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetRefinementSolver(params, solver) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetSolverLowestPrecision`].
+pub unsafe fn hipsolverIRSParamsSetSolverLowestPrecision(
+    params: hipsolverDnIRSParams_t,
+    solver_lowest_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetSolverLowestPrecision(params, solver_lowest_precision) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetSolverMainPrecision`].
+pub unsafe fn hipsolverIRSParamsSetSolverMainPrecision(
+    params: hipsolverDnIRSParams_t,
+    solver_main_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetSolverMainPrecision(params, solver_main_precision) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetSolverPrecisions`].
+pub unsafe fn hipsolverIRSParamsSetSolverPrecisions(
+    params: hipsolverDnIRSParams_t,
+    solver_main_precision: hipsolverPrecType_t,
+    solver_lowest_precision: hipsolverPrecType_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverIRSParamsSetSolverPrecisions(
+            params,
+            solver_main_precision,
+            solver_lowest_precision,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetTol`].
+pub unsafe fn hipsolverIRSParamsSetTol(
+    params: hipsolverDnIRSParams_t,
+    val: f64,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetTol(params, val) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSParamsSetTolInner`].
+pub unsafe fn hipsolverIRSParamsSetTolInner(
+    params: hipsolverDnIRSParams_t,
+    val: f64,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSParamsSetTolInner(params, val) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSXgels`].
+pub unsafe fn hipsolverIRSXgels(
+    handle: hipsolverHandle_t,
+    gels_irs_params: hipsolverDnIRSParams_t,
+    gels_irs_infos: hipsolverDnIRSInfos_t,
+    m: hipsolver_int_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    dA: *mut ::std::os::raw::c_void,
+    ldda: hipsolver_int_t,
+    dB: *mut ::std::os::raw::c_void,
+    lddb: hipsolver_int_t,
+    dX: *mut ::std::os::raw::c_void,
+    lddx: hipsolver_int_t,
+    dWorkspace: *mut ::std::os::raw::c_void,
+    lwork_bytes: usize,
+    niters: *mut hipsolver_int_t,
+    d_info: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverIRSXgels(
+            handle,
+            gels_irs_params,
+            gels_irs_infos,
+            m,
+            n,
+            nrhs,
+            dA,
+            ldda,
+            dB,
+            lddb,
+            dX,
+            lddx,
+            dWorkspace,
+            lwork_bytes,
+            niters,
+            d_info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSXgels_bufferSize`].
+pub unsafe fn hipsolverIRSXgels_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnIRSParams_t,
+    m: hipsolver_int_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    lwork_bytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSXgels_bufferSize(handle, params, m, n, nrhs, lwork_bytes) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSXgesv`].
+pub unsafe fn hipsolverIRSXgesv(
+    handle: hipsolverHandle_t,
+    gesv_irs_params: hipsolverDnIRSParams_t,
+    gesv_irs_infos: hipsolverDnIRSInfos_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    dA: *mut ::std::os::raw::c_void,
+    ldda: hipsolver_int_t,
+    dB: *mut ::std::os::raw::c_void,
+    lddb: hipsolver_int_t,
+    dX: *mut ::std::os::raw::c_void,
+    lddx: hipsolver_int_t,
+    dWorkspace: *mut ::std::os::raw::c_void,
+    lwork_bytes: usize,
+    niters: *mut hipsolver_int_t,
+    d_info: *mut hipsolver_int_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverIRSXgesv(
+            handle,
+            gesv_irs_params,
+            gesv_irs_infos,
+            n,
+            nrhs,
+            dA,
+            ldda,
+            dB,
+            lddb,
+            dX,
+            lddx,
+            dWorkspace,
+            lwork_bytes,
+            niters,
+            d_info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverIRSXgesv_bufferSize`].
+pub unsafe fn hipsolverIRSXgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnIRSParams_t,
+    n: hipsolver_int_t,
+    nrhs: hipsolver_int_t,
+    lwork_bytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverIRSXgesv_bufferSize(handle, params, n, nrhs, lwork_bytes) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgCreate`].
+pub unsafe fn hipsolverMgCreate(handle: *mut hipsolverMgHandle_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverMgCreate(handle) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgCreateDeviceGrid`].
+pub unsafe fn hipsolverMgCreateDeviceGrid(
+    grid: *mut hipsolverMgGrid_t,
+    numRowDevices: i32,
+    numColDevices: i32,
+    deviceId: *const i32,
+    mapping: hipsolverMgGridMapping_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgCreateDeviceGrid(grid, numRowDevices, numColDevices, deviceId, mapping)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgCreateMatrixDesc`].
+pub unsafe fn hipsolverMgCreateMatrixDesc(
+    desc: *mut hipsolverMgMatrixDesc_t,
+    numRows: i64,
+    numCols: i64,
+    rowBlockSize: i64,
+    colBlockSize: i64,
+    dataType: hipDataType,
+    grid: hipsolverMgGrid_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgCreateMatrixDesc(
+            desc,
+            numRows,
+            numCols,
+            rowBlockSize,
+            colBlockSize,
+            dataType,
+            grid,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgDestroy`].
+pub unsafe fn hipsolverMgDestroy(handle: hipsolverMgHandle_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverMgDestroy(handle) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgDestroyGrid`].
+pub unsafe fn hipsolverMgDestroyGrid(grid: hipsolverMgGrid_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverMgDestroyGrid(grid) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgDestroyMatrixDesc`].
+pub unsafe fn hipsolverMgDestroyMatrixDesc(desc: hipsolverMgMatrixDesc_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverMgDestroyMatrixDesc(desc) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgDeviceSelect`].
+pub unsafe fn hipsolverMgDeviceSelect(
+    handle: hipsolverMgHandle_t,
+    nbDevices: ::std::os::raw::c_int,
+    deviceId: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverMgDeviceSelect(handle, nbDevices, deviceId) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgGetrf`].
+pub unsafe fn hipsolverMgGetrf(
+    handle: hipsolverMgHandle_t,
+    M: ::std::os::raw::c_int,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_IPIV: *mut *mut ::std::os::raw::c_int,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgGetrf(
+            handle,
+            M,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_IPIV,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgGetrf_bufferSize`].
+pub unsafe fn hipsolverMgGetrf_bufferSize(
+    handle: hipsolverMgHandle_t,
+    M: ::std::os::raw::c_int,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_IPIV: *mut *mut ::std::os::raw::c_int,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgGetrf_bufferSize(
+            handle,
+            M,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_IPIV,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgGetrs`].
+pub unsafe fn hipsolverMgGetrs(
+    handle: hipsolverMgHandle_t,
+    TRANS: hipblasOperation_t,
+    N: ::std::os::raw::c_int,
+    NRHS: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_IPIV: *mut *mut ::std::os::raw::c_int,
+    array_d_B: *mut *mut ::std::os::raw::c_void,
+    IB: ::std::os::raw::c_int,
+    JB: ::std::os::raw::c_int,
+    descrB: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgGetrs(
+            handle,
+            TRANS,
+            N,
+            NRHS,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_IPIV,
+            array_d_B,
+            IB,
+            JB,
+            descrB,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgGetrs_bufferSize`].
+pub unsafe fn hipsolverMgGetrs_bufferSize(
+    handle: hipsolverMgHandle_t,
+    TRANS: hipblasOperation_t,
+    N: ::std::os::raw::c_int,
+    NRHS: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_IPIV: *mut *mut ::std::os::raw::c_int,
+    array_d_B: *mut *mut ::std::os::raw::c_void,
+    IB: ::std::os::raw::c_int,
+    JB: ::std::os::raw::c_int,
+    descrB: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgGetrs_bufferSize(
+            handle,
+            TRANS,
+            N,
+            NRHS,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_IPIV,
+            array_d_B,
+            IB,
+            JB,
+            descrB,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotrf`].
+pub unsafe fn hipsolverMgPotrf(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotrf(
+            handle,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotrf_bufferSize`].
+pub unsafe fn hipsolverMgPotrf_bufferSize(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotrf_bufferSize(
+            handle,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotri`].
+pub unsafe fn hipsolverMgPotri(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotri(
+            handle,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotri_bufferSize`].
+pub unsafe fn hipsolverMgPotri_bufferSize(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotri_bufferSize(
+            handle,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotrs`].
+pub unsafe fn hipsolverMgPotrs(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_B: *mut *mut ::std::os::raw::c_void,
+    IB: ::std::os::raw::c_int,
+    JB: ::std::os::raw::c_int,
+    descrB: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotrs(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_B,
+            IB,
+            JB,
+            descrB,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgPotrs_bufferSize`].
+pub unsafe fn hipsolverMgPotrs_bufferSize(
+    handle: hipsolverMgHandle_t,
+    uplo: hipblasFillMode_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    array_d_B: *mut *mut ::std::os::raw::c_void,
+    IB: ::std::os::raw::c_int,
+    JB: ::std::os::raw::c_int,
+    descrB: hipLibMgMatrixDesc_t,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgPotrs_bufferSize(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            array_d_B,
+            IB,
+            JB,
+            descrB,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgSyevd`].
+pub unsafe fn hipsolverMgSyevd(
+    handle: hipsolverMgHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    W: *mut ::std::os::raw::c_void,
+    dataTypeW: hipDataType,
+    computeType: hipDataType,
+    array_d_work: *mut *mut ::std::os::raw::c_void,
+    lwork: i64,
+    info: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgSyevd(
+            handle,
+            jobz,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            W,
+            dataTypeW,
+            computeType,
+            array_d_work,
+            lwork,
+            info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverMgSyevd_bufferSize`].
+pub unsafe fn hipsolverMgSyevd_bufferSize(
+    handle: hipsolverMgHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipblasFillMode_t,
+    N: ::std::os::raw::c_int,
+    array_d_A: *mut *mut ::std::os::raw::c_void,
+    IA: ::std::os::raw::c_int,
+    JA: ::std::os::raw::c_int,
+    descrA: hipLibMgMatrixDesc_t,
+    W: *mut ::std::os::raw::c_void,
+    dataTypeW: hipDataType,
+    computeType: hipDataType,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverMgSyevd_bufferSize(
+            handle,
+            jobz,
+            uplo,
+            N,
+            array_d_A,
+            IA,
+            JA,
+            descrA,
+            W,
+            dataTypeW,
+            computeType,
+            lwork,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsolverRfAccessBundledFactorsDevice`].
 pub unsafe fn hipsolverRfAccessBundledFactorsDevice(
@@ -8279,6 +16970,15 @@ pub unsafe fn hipsolverRfExtractSplitFactorsHost(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverRfGetAlgs`].
+pub unsafe fn hipsolverRfGetAlgs(
+    handle: hipsolverRfHandle_t,
+    fact_alg: *mut hipsolverRfFactorization_t,
+    solve_alg: *mut hipsolverRfTriangularSolve_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverRfGetAlgs(handle, fact_alg, solve_alg) }.result()
 }
 /// Thin wrapper over [`sys::hipsolverRfGetMatrixFormat`].
 pub unsafe fn hipsolverRfGetMatrixFormat(
@@ -8448,6 +17148,182 @@ pub unsafe fn hipsolverRfSolve(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSolve(handle, P, Q, nrhs, Temp, ldt, XF, ldxf) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSBgels`].
+pub unsafe fn hipsolverSBgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSBgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSBgels_bufferSize`].
+pub unsafe fn hipsolverSBgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSBgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSBgesv`].
+pub unsafe fn hipsolverSBgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSBgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSBgesv_bufferSize`].
+pub unsafe fn hipsolverSBgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSBgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSHgels`].
+pub unsafe fn hipsolverSHgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSHgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSHgels_bufferSize`].
+pub unsafe fn hipsolverSHgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSHgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSHgesv`].
+pub unsafe fn hipsolverSHgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSHgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSHgesv_bufferSize`].
+pub unsafe fn hipsolverSHgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSHgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSSgels`].
 pub unsafe fn hipsolverSSgels(
     handle: hipsolverHandle_t,
@@ -8532,6 +17408,94 @@ pub unsafe fn hipsolverSSgesv_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSXgels`].
+pub unsafe fn hipsolverSXgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSXgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSXgels_bufferSize`].
+pub unsafe fn hipsolverSXgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSXgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSXgesv`].
+pub unsafe fn hipsolverSXgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSXgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSXgesv_bufferSize`].
+pub unsafe fn hipsolverSXgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    X: *mut f32,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSXgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSetDeterministicMode`].
 pub unsafe fn hipsolverSetDeterministicMode(
     handle: hipsolverHandle_t,
@@ -8573,7 +17537,7 @@ pub unsafe fn hipsolverSgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgelsBatched`].
 pub unsafe fn hipsolverSgelsBatched(
     handle: hipsolverHandle_t,
@@ -8611,7 +17575,7 @@ pub unsafe fn hipsolverSgelsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgelsBatched_bufferSize`].
 pub unsafe fn hipsolverSgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -8657,7 +17621,7 @@ pub unsafe fn hipsolverSgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgeqrfBatched`].
 pub unsafe fn hipsolverSgeqrfBatched(
     handle: hipsolverHandle_t,
@@ -8676,7 +17640,7 @@ pub unsafe fn hipsolverSgeqrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverSgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -8880,7 +17844,7 @@ pub unsafe fn hipsolverSgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetrfBatched`].
 pub unsafe fn hipsolverSgetrfBatched(
     handle: hipsolverHandle_t,
@@ -8912,7 +17876,7 @@ pub unsafe fn hipsolverSgetrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverSgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -8940,7 +17904,7 @@ pub unsafe fn hipsolverSgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetriBatched`].
 pub unsafe fn hipsolverSgetriBatched(
     handle: hipsolverHandle_t,
@@ -8974,7 +17938,7 @@ pub unsafe fn hipsolverSgetriBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetriBatched_bufferSize`].
 pub unsafe fn hipsolverSgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -9026,7 +17990,7 @@ pub unsafe fn hipsolverSgetrs(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetrsBatched`].
 pub unsafe fn hipsolverSgetrsBatched(
     handle: hipsolverHandle_t,
@@ -9064,7 +18028,7 @@ pub unsafe fn hipsolverSgetrsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverSgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverSgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -9289,6 +18253,214 @@ pub unsafe fn hipsolverSormtr_bufferSize(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsreigsHost`].
+pub unsafe fn hipsolverSpCcsreigsHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    left_bottom_corner: hipFloatComplex,
+    right_upper_corner: hipFloatComplex,
+    num_eigs: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsreigsHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            left_bottom_corner,
+            right_upper_corner,
+            num_eigs,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsreigvsi`].
+pub unsafe fn hipsolverSpCcsreigvsi(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: hipFloatComplex,
+    x0: *const hipFloatComplex,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f32,
+    mu: *mut hipFloatComplex,
+    x: *mut hipFloatComplex,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsreigvsi(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsreigvsiHost`].
+pub unsafe fn hipsolverSpCcsreigvsiHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: hipFloatComplex,
+    x0: *const hipFloatComplex,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f32,
+    mu: *mut hipFloatComplex,
+    x: *mut hipFloatComplex,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsreigvsiHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsqvqrHost`].
+pub unsafe fn hipsolverSpCcsrlsqvqrHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    rankA: *mut ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    p: *mut ::std::os::raw::c_int,
+    min_norm: *mut f32,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsqvqrHost(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, tolerance, rankA, x, p,
+            min_norm,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvchol`].
+pub unsafe fn hipsolverSpCcsrlsvchol(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsvchol(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvcholHost`].
+pub unsafe fn hipsolverSpCcsrlsvcholHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsvcholHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvluHost`].
+pub unsafe fn hipsolverSpCcsrlsvluHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsvluHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07000",
     feature = "rocm-07020",
@@ -9330,9 +18502,267 @@ pub unsafe fn hipsolverSpCcsrlsvqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvqr`].
+pub unsafe fn hipsolverSpCcsrlsvqr(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsvqr(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvqrHost`].
+pub unsafe fn hipsolverSpCcsrlsvqrHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipFloatComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrlsvqrHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrqrBufferInfoBatched`].
+pub unsafe fn hipsolverSpCcsrqrBufferInfoBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    internalDataInBytes: *mut usize,
+    workspaceInBytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrqrBufferInfoBatched(
+            handle,
+            m,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            batchSize,
+            info,
+            internalDataInBytes,
+            workspaceInBytes,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrqrsvBatched`].
+pub unsafe fn hipsolverSpCcsrqrsvBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipFloatComplex,
+    x: *mut hipFloatComplex,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    pBuffer: *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrqrsvBatched(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, x, batchSize, info,
+            pBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCcsrzfdHost`].
+pub unsafe fn hipsolverSpCcsrzfdHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipFloatComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+    numnz: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpCcsrzfdHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, p, numnz,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSpCreate`].
 pub unsafe fn hipsolverSpCreate(handle: *mut hipsolverSpHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpCreate(handle) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpCreateCsrInfo`].
+pub unsafe fn hipsolverSpCreateCsrInfo(info: *mut hipcsrqrInfo_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpCreateCsrInfo(info) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsreigsHost`].
+pub unsafe fn hipsolverSpDcsreigsHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    left_bottom_corner: hipDoubleComplex,
+    right_upper_corner: hipDoubleComplex,
+    num_eigs: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsreigsHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            left_bottom_corner,
+            right_upper_corner,
+            num_eigs,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsreigvsi`].
+pub unsafe fn hipsolverSpDcsreigvsi(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: f64,
+    x0: *const f64,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f64,
+    mu: *mut f64,
+    x: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsreigvsi(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsreigvsiHost`].
+pub unsafe fn hipsolverSpDcsreigvsiHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: f64,
+    x0: *const f64,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f64,
+    mu: *mut f64,
+    x: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsreigvsiHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsqvqrHost`].
+pub unsafe fn hipsolverSpDcsrlsqvqrHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f64,
+    tolerance: f64,
+    rankA: *mut ::std::os::raw::c_int,
+    x: *mut f64,
+    p: *mut ::std::os::raw::c_int,
+    min_norm: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrlsqvqrHost(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, tolerance, rankA, x, p,
+            min_norm,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsolverSpDcsrlsvchol`].
 pub unsafe fn hipsolverSpDcsrlsvchol(
@@ -9400,14 +18830,48 @@ pub unsafe fn hipsolverSpDcsrlsvcholHost(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsvluHost`].
+pub unsafe fn hipsolverSpDcsrlsvluHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f64,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut f64,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrlsvluHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSpDcsrlsvqr`].
 pub unsafe fn hipsolverSpDcsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
-    nnz: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
     descrA: hipsparseMatDescr_t,
     csrVal: *const f64,
-    csrRowPts: *const ::std::os::raw::c_int,
+    csrRowPtr: *const ::std::os::raw::c_int,
     csrColInd: *const ::std::os::raw::c_int,
     b: *const f64,
     tolerance: f64,
@@ -9419,10 +18883,10 @@ pub unsafe fn hipsolverSpDcsrlsvqr(
         sys::hipsolverSpDcsrlsvqr(
             handle,
             n,
-            nnz,
+            nnzA,
             descrA,
             csrVal,
-            csrRowPts,
+            csrRowPtr,
             csrColInd,
             b,
             tolerance,
@@ -9433,9 +18897,241 @@ pub unsafe fn hipsolverSpDcsrlsvqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsvqrHost`].
+pub unsafe fn hipsolverSpDcsrlsvqrHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f64,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut f64,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrlsvqrHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrqrBufferInfoBatched`].
+pub unsafe fn hipsolverSpDcsrqrBufferInfoBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    internalDataInBytes: *mut usize,
+    workspaceInBytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrqrBufferInfoBatched(
+            handle,
+            m,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            batchSize,
+            info,
+            internalDataInBytes,
+            workspaceInBytes,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrqrsvBatched`].
+pub unsafe fn hipsolverSpDcsrqrsvBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f64,
+    x: *mut f64,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    pBuffer: *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrqrsvBatched(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, x, batchSize, info,
+            pBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDcsrzfdHost`].
+pub unsafe fn hipsolverSpDcsrzfdHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f64,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+    numnz: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpDcsrzfdHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, p, numnz,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSpDestroy`].
 pub unsafe fn hipsolverSpDestroy(handle: hipsolverSpHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpDestroy(handle) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpDestroyCsrInfo`].
+pub unsafe fn hipsolverSpDestroyCsrInfo(info: hipcsrqrInfo_t) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpDestroyCsrInfo(info) }.result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpGetStream`].
+pub unsafe fn hipsolverSpGetStream(
+    handle: hipsolverSpHandle_t,
+    streamId: *mut hipStream_t,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpGetStream(handle, streamId) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsreigsHost`].
+pub unsafe fn hipsolverSpScsreigsHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    left_bottom_corner: hipFloatComplex,
+    right_upper_corner: hipFloatComplex,
+    num_eigs: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsreigsHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            left_bottom_corner,
+            right_upper_corner,
+            num_eigs,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsreigvsi`].
+pub unsafe fn hipsolverSpScsreigvsi(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: f32,
+    x0: *const f32,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f32,
+    mu: *mut f32,
+    x: *mut f32,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsreigvsi(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsreigvsiHost`].
+pub unsafe fn hipsolverSpScsreigvsiHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: f32,
+    x0: *const f32,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f32,
+    mu: *mut f32,
+    x: *mut f32,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsreigvsiHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrlsqvqrHost`].
+pub unsafe fn hipsolverSpScsrlsqvqrHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f32,
+    tolerance: f32,
+    rankA: *mut ::std::os::raw::c_int,
+    x: *mut f32,
+    p: *mut ::std::os::raw::c_int,
+    min_norm: *mut f32,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrlsqvqrHost(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, tolerance, rankA, x, p,
+            min_norm,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsolverSpScsrlsvchol`].
 pub unsafe fn hipsolverSpScsrlsvchol(
@@ -9503,6 +19199,49 @@ pub unsafe fn hipsolverSpScsrlsvcholHost(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvluHost`].
+pub unsafe fn hipsolverSpScsrlsvluHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f32,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut f32,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrlsvluHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::hipsolverSpScsrlsvqr`].
 pub unsafe fn hipsolverSpScsrlsvqr(
     handle: hipsolverSpHandle_t,
@@ -9536,6 +19275,153 @@ pub unsafe fn hipsolverSpScsrlsvqr(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvqr`].
+pub unsafe fn hipsolverSpScsrlsvqr(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f32,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut f32,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrlsvqr(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvqrHost`].
+pub unsafe fn hipsolverSpScsrlsvqrHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f32,
+    tolerance: f32,
+    reorder: ::std::os::raw::c_int,
+    x: *mut f32,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrlsvqrHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrqrBufferInfoBatched`].
+pub unsafe fn hipsolverSpScsrqrBufferInfoBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    internalDataInBytes: *mut usize,
+    workspaceInBytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrqrBufferInfoBatched(
+            handle,
+            m,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            batchSize,
+            info,
+            internalDataInBytes,
+            workspaceInBytes,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrqrsvBatched`].
+pub unsafe fn hipsolverSpScsrqrsvBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const f32,
+    x: *mut f32,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    pBuffer: *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrqrsvBatched(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, x, batchSize, info,
+            pBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpScsrzfdHost`].
+pub unsafe fn hipsolverSpScsrzfdHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const f32,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+    numnz: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpScsrzfdHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, p, numnz,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverSpSetStream`].
 pub unsafe fn hipsolverSpSetStream(
     handle: hipsolverSpHandle_t,
@@ -9543,22 +19429,363 @@ pub unsafe fn hipsolverSpSetStream(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpSetStream(handle, streamId) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrmetisndHost`].
+pub unsafe fn hipsolverSpXcsrmetisndHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    options: *const i64,
+    p: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpXcsrmetisndHost(handle, n, nnzA, descrA, csrRowPtr, csrColInd, options, p)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrpermHost`].
+pub unsafe fn hipsolverSpXcsrpermHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *mut ::std::os::raw::c_int,
+    csrColInd: *mut ::std::os::raw::c_int,
+    p: *const ::std::os::raw::c_int,
+    q: *const ::std::os::raw::c_int,
+    map: *mut ::std::os::raw::c_int,
+    pBuffer: *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpXcsrpermHost(
+            handle, m, n, nnzA, descrA, csrRowPtr, csrColInd, p, q, map, pBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrperm_bufferSizeHost`].
+pub unsafe fn hipsolverSpXcsrperm_bufferSizeHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *mut ::std::os::raw::c_int,
+    csrColInd: *mut ::std::os::raw::c_int,
+    p: *const ::std::os::raw::c_int,
+    q: *const ::std::os::raw::c_int,
+    bufferSizeInBytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpXcsrperm_bufferSizeHost(
+            handle,
+            m,
+            n,
+            nnzA,
+            descrA,
+            csrRowPtr,
+            csrColInd,
+            p,
+            q,
+            bufferSizeInBytes,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrqrAnalysisBatched`].
+pub unsafe fn hipsolverSpXcsrqrAnalysisBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpXcsrqrAnalysisBatched(
+            handle, m, n, nnzA, descrA, csrRowPtr, csrColInd, info,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrsymamdHost`].
+pub unsafe fn hipsolverSpXcsrsymamdHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpXcsrsymamdHost(handle, n, nnzA, descrA, csrRowPtr, csrColInd, p) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrsymmdqHost`].
+pub unsafe fn hipsolverSpXcsrsymmdqHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpXcsrsymmdqHost(handle, n, nnzA, descrA, csrRowPtr, csrColInd, p) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpXcsrsymrcmHost`].
+pub unsafe fn hipsolverSpXcsrsymrcmHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverSpXcsrsymrcmHost(handle, n, nnzA, descrA, csrRowPtr, csrColInd, p) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsreigsHost`].
+pub unsafe fn hipsolverSpZcsreigsHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    left_bottom_corner: hipDoubleComplex,
+    right_upper_corner: hipDoubleComplex,
+    num_eigs: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsreigsHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            left_bottom_corner,
+            right_upper_corner,
+            num_eigs,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsreigvsi`].
+pub unsafe fn hipsolverSpZcsreigvsi(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: hipDoubleComplex,
+    x0: *const hipDoubleComplex,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f64,
+    mu: *mut hipDoubleComplex,
+    x: *mut hipDoubleComplex,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsreigvsi(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsreigvsiHost`].
+pub unsafe fn hipsolverSpZcsreigvsiHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    mu0: hipDoubleComplex,
+    x0: *const hipDoubleComplex,
+    maxite: ::std::os::raw::c_int,
+    tolerance: f64,
+    mu: *mut hipDoubleComplex,
+    x: *mut hipDoubleComplex,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsreigvsiHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, mu0, x0, maxite, tolerance, mu,
+            x,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsqvqrHost`].
+pub unsafe fn hipsolverSpZcsrlsqvqrHost(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    tolerance: f64,
+    rankA: *mut ::std::os::raw::c_int,
+    x: *mut hipDoubleComplex,
+    p: *mut ::std::os::raw::c_int,
+    min_norm: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrlsqvqrHost(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, tolerance, rankA, x, p,
+            min_norm,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsvchol`].
+pub unsafe fn hipsolverSpZcsrlsvchol(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipDoubleComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrlsvchol(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsvcholHost`].
+pub unsafe fn hipsolverSpZcsrlsvcholHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipDoubleComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrlsvcholHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsvluHost`].
+pub unsafe fn hipsolverSpZcsrlsvluHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipDoubleComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrlsvluHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
 #[cfg(any(
     feature = "rocm-07000",
     feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::hipsolverSpZcsrlsvqr`].
 pub unsafe fn hipsolverSpZcsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
-    nnz: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
     descrA: hipsparseMatDescr_t,
     csrVal: *const hipDoubleComplex,
-    csrRowPts: *const ::std::os::raw::c_int,
+    csrRowPtr: *const ::std::os::raw::c_int,
     csrColInd: *const ::std::os::raw::c_int,
     b: *const hipDoubleComplex,
     tolerance: f64,
@@ -9570,16 +19797,129 @@ pub unsafe fn hipsolverSpZcsrlsvqr(
         sys::hipsolverSpZcsrlsvqr(
             handle,
             n,
-            nnz,
+            nnzA,
             descrA,
             csrVal,
-            csrRowPts,
+            csrRowPtr,
             csrColInd,
             b,
             tolerance,
             reorder,
             x,
             singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsvqrHost`].
+pub unsafe fn hipsolverSpZcsrlsvqrHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    tolerance: f64,
+    reorder: ::std::os::raw::c_int,
+    x: *mut hipDoubleComplex,
+    singularity: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrlsvqrHost(
+            handle,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            b,
+            tolerance,
+            reorder,
+            x,
+            singularity,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrqrBufferInfoBatched`].
+pub unsafe fn hipsolverSpZcsrqrBufferInfoBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    internalDataInBytes: *mut usize,
+    workspaceInBytes: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrqrBufferInfoBatched(
+            handle,
+            m,
+            n,
+            nnzA,
+            descrA,
+            csrVal,
+            csrRowPtr,
+            csrColInd,
+            batchSize,
+            info,
+            internalDataInBytes,
+            workspaceInBytes,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrqrsvBatched`].
+pub unsafe fn hipsolverSpZcsrqrsvBatched(
+    handle: hipsolverSpHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    b: *const hipDoubleComplex,
+    x: *mut hipDoubleComplex,
+    batchSize: ::std::os::raw::c_int,
+    info: hipcsrqrInfo_t,
+    pBuffer: *mut ::std::os::raw::c_void,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrqrsvBatched(
+            handle, m, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, b, x, batchSize, info,
+            pBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverSpZcsrzfdHost`].
+pub unsafe fn hipsolverSpZcsrzfdHost(
+    handle: hipsolverSpHandle_t,
+    n: ::std::os::raw::c_int,
+    nnzA: ::std::os::raw::c_int,
+    descrA: hipsparseMatDescr_t,
+    csrVal: *const hipDoubleComplex,
+    csrRowPtr: *const ::std::os::raw::c_int,
+    csrColInd: *const ::std::os::raw::c_int,
+    p: *mut ::std::os::raw::c_int,
+    numnz: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverSpZcsrzfdHost(
+            handle, n, nnzA, descrA, csrVal, csrRowPtr, csrColInd, p, numnz,
         )
     }
     .result()
@@ -9784,6 +20124,17 @@ pub unsafe fn hipsolverSsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverSsyevdx`].
 pub unsafe fn hipsolverSsyevdx(
     handle: hipsolverHandle_t,
@@ -9810,6 +20161,17 @@ pub unsafe fn hipsolverSsyevdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverSsyevdx_bufferSize`].
 pub unsafe fn hipsolverSsyevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -9974,6 +20336,17 @@ pub unsafe fn hipsolverSsygvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverSsygvdx`].
 pub unsafe fn hipsolverSsygvdx(
     handle: hipsolverHandle_t,
@@ -10004,6 +20377,17 @@ pub unsafe fn hipsolverSsygvdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverSsygvdx_bufferSize`].
 pub unsafe fn hipsolverSsygvdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -10132,6 +20516,288 @@ pub unsafe fn hipsolverSsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgeev`].
+pub unsafe fn hipsolverXgeev(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobvl: hipsolverEigMode_t,
+    jobvr: hipsolverEigMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    dataTypeVL: hipDataType,
+    VL: *mut ::std::os::raw::c_void,
+    ldvl: i64,
+    dataTypeVR: hipDataType,
+    VR: *mut ::std::os::raw::c_void,
+    ldvr: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgeev(
+            handle,
+            params,
+            jobvl,
+            jobvr,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            dataTypeVL,
+            VL,
+            ldvl,
+            dataTypeVR,
+            VR,
+            ldvr,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgeev_bufferSize`].
+pub unsafe fn hipsolverXgeev_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobvl: hipsolverEigMode_t,
+    jobvr: hipsolverEigMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *const ::std::os::raw::c_void,
+    dataTypeVL: hipDataType,
+    VL: *const ::std::os::raw::c_void,
+    ldvl: i64,
+    dataTypeVR: hipDataType,
+    VR: *const ::std::os::raw::c_void,
+    ldvr: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgeev_bufferSize(
+            handle,
+            params,
+            jobvl,
+            jobvr,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            dataTypeVL,
+            VL,
+            ldvl,
+            dataTypeVR,
+            VR,
+            ldvr,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgeqrf`].
+pub unsafe fn hipsolverXgeqrf(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgeqrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgeqrf_bufferSize`].
+pub unsafe fn hipsolverXgeqrf_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    computeType: hipDataType,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgeqrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeTau,
+            tau,
+            computeType,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvd`].
+pub unsafe fn hipsolverXgesvd(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobvt: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvd(
+            handle,
+            params,
+            jobu,
+            jobvt,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvd_bufferSize`].
+pub unsafe fn hipsolverXgesvd_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobvt: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvd_bufferSize(
+            handle,
+            params,
+            jobu,
+            jobvt,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverXgesvdjGetResidual`].
 pub unsafe fn hipsolverXgesvdjGetResidual(
     handle: hipsolverHandle_t,
@@ -10169,6 +20835,819 @@ pub unsafe fn hipsolverXgesvdjSetTolerance(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjSetTolerance(info, tolerance) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvdp`].
+pub unsafe fn hipsolverXgesvdp(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    econ: ::std::os::raw::c_int,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+    h_err_sigma: *mut f64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvdp(
+            handle,
+            params,
+            jobz,
+            econ,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+            h_err_sigma,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvdp_bufferSize`].
+pub unsafe fn hipsolverXgesvdp_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    econ: ::std::os::raw::c_int,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvdp_bufferSize(
+            handle,
+            params,
+            jobz,
+            econ,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvdr`].
+pub unsafe fn hipsolverXgesvdr(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobv: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    k: i64,
+    p: i64,
+    niters: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvdr(
+            handle,
+            params,
+            jobu,
+            jobv,
+            m,
+            n,
+            k,
+            p,
+            niters,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXgesvdr_bufferSize`].
+pub unsafe fn hipsolverXgesvdr_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobu: ::std::os::raw::c_schar,
+    jobv: ::std::os::raw::c_schar,
+    m: i64,
+    n: i64,
+    k: i64,
+    p: i64,
+    niters: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeS: hipDataType,
+    S: *mut ::std::os::raw::c_void,
+    dataTypeU: hipDataType,
+    U: *mut ::std::os::raw::c_void,
+    ldu: i64,
+    dataTypeV: hipDataType,
+    V: *mut ::std::os::raw::c_void,
+    ldv: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgesvdr_bufferSize(
+            handle,
+            params,
+            jobu,
+            jobv,
+            m,
+            n,
+            k,
+            p,
+            niters,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeS,
+            S,
+            dataTypeU,
+            U,
+            ldu,
+            dataTypeV,
+            V,
+            ldv,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgetrf`].
+pub unsafe fn hipsolverXgetrf(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *mut i64,
+    computeType: hipDataType,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgetrf(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            devIpiv,
+            computeType,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgetrf_bufferSize`].
+pub unsafe fn hipsolverXgetrf_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    m: i64,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgetrf_bufferSize(
+            handle,
+            params,
+            m,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgetrs`].
+pub unsafe fn hipsolverXgetrs(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    trans: hipsolverOperation_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *mut i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    work: *mut ::std::os::raw::c_void,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgetrs(
+            handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb, work,
+            lwork, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsolverXgetrs_bufferSize`].
+pub unsafe fn hipsolverXgetrs_bufferSize(
+    handle: hipsolverHandle_t,
+    trans: hipsolverOperation_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    devIpiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXgetrs_bufferSize(
+            handle, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXlarft`].
+pub unsafe fn hipsolverXlarft(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    direct: hipsolverDirectMode_t,
+    storev: hipsolverStorevMode_t,
+    n: i64,
+    k: i64,
+    dataTypeV: hipDataType,
+    V: *const ::std::os::raw::c_void,
+    ldv: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    dataTypeT: hipDataType,
+    T: *mut ::std::os::raw::c_void,
+    ldt: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXlarft(
+            handle,
+            params,
+            direct,
+            storev,
+            n,
+            k,
+            dataTypeV,
+            V,
+            ldv,
+            dataTypeTau,
+            tau,
+            dataTypeT,
+            T,
+            ldt,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXlarft_bufferSize`].
+pub unsafe fn hipsolverXlarft_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    direct: hipsolverDirectMode_t,
+    storev: hipsolverStorevMode_t,
+    n: i64,
+    k: i64,
+    dataTypeV: hipDataType,
+    V: *const ::std::os::raw::c_void,
+    ldv: i64,
+    dataTypeTau: hipDataType,
+    tau: *const ::std::os::raw::c_void,
+    dataTypeT: hipDataType,
+    T: *mut ::std::os::raw::c_void,
+    ldt: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXlarft_bufferSize(
+            handle,
+            params,
+            direct,
+            storev,
+            n,
+            k,
+            dataTypeV,
+            V,
+            ldv,
+            dataTypeTau,
+            tau,
+            dataTypeT,
+            T,
+            ldt,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXpotrf`].
+pub unsafe fn hipsolverXpotrf(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXpotrf(
+            handle,
+            params,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXpotrf_bufferSize`].
+pub unsafe fn hipsolverXpotrf_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXpotrf_bufferSize(
+            handle,
+            params,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXpotrs`].
+pub unsafe fn hipsolverXpotrs(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    work: *mut ::std::os::raw::c_void,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXpotrs(
+            handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, work, lwork,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXpotrs_bufferSize`].
+pub unsafe fn hipsolverXpotrs_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    lwork: *mut i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXpotrs_bufferSize(
+            handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, lwork,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevBatched`].
+pub unsafe fn hipsolverXsyevBatched(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    info: *mut ::std::os::raw::c_int,
+    batch_count: i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevBatched(
+            handle,
+            params,
+            jobz,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            info,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevBatched_bufferSize`].
+pub unsafe fn hipsolverXsyevBatched_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *const ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeW: hipDataType,
+    W: *const ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+    batch_count: i64,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevBatched_bufferSize(
+            handle,
+            params,
+            jobz,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeW,
+            W,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevd`].
+pub unsafe fn hipsolverXsyevd(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeD: hipDataType,
+    D: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevd(
+            handle,
+            params,
+            evect,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeD,
+            D,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevd_bufferSize`].
+pub unsafe fn hipsolverXsyevd_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    dataTypeD: hipDataType,
+    D: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevd_bufferSize(
+            handle,
+            params,
+            evect,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            dataTypeD,
+            D,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevdx`].
+pub unsafe fn hipsolverXsyevdx(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    erange: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    vl: *mut ::std::os::raw::c_void,
+    vu: *mut ::std::os::raw::c_void,
+    il: i64,
+    iu: i64,
+    h_nev: *mut i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevdx(
+            handle,
+            params,
+            evect,
+            erange,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            vl,
+            vu,
+            il,
+            iu,
+            h_nev,
+            dataTypeW,
+            W,
+            computeType,
+            work,
+            lwork,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsyevdx_bufferSize`].
+pub unsafe fn hipsolverXsyevdx_bufferSize(
+    handle: hipsolverHandle_t,
+    params: hipsolverDnParams_t,
+    evect: hipsolverEigMode_t,
+    erange: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    vl: *mut ::std::os::raw::c_void,
+    vu: *mut ::std::os::raw::c_void,
+    il: i64,
+    iu: i64,
+    h_nev: *mut i64,
+    dataTypeW: hipDataType,
+    W: *mut ::std::os::raw::c_void,
+    computeType: hipDataType,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsyevdx_bufferSize(
+            handle,
+            params,
+            evect,
+            erange,
+            uplo,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            vl,
+            vu,
+            il,
+            iu,
+            h_nev,
+            dataTypeW,
+            W,
+            computeType,
+            lwork,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsolverXsyevjGetResidual`].
 pub unsafe fn hipsolverXsyevjGetResidual(
     handle: hipsolverHandle_t,
@@ -10205,6 +21684,498 @@ pub unsafe fn hipsolverXsyevjSetTolerance(
     tolerance: f64,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjSetTolerance(info, tolerance) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsytrs`].
+pub unsafe fn hipsolverXsytrs(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    ipiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsytrs(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            dataTypeA,
+            A,
+            lda,
+            ipiv,
+            dataTypeB,
+            B,
+            ldb,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXsytrs_bufferSize`].
+pub unsafe fn hipsolverXsytrs_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    n: i64,
+    nrhs: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    ipiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXsytrs_bufferSize(
+            handle,
+            uplo,
+            n,
+            nrhs,
+            dataTypeA,
+            A,
+            lda,
+            ipiv,
+            dataTypeB,
+            B,
+            ldb,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXtrtri`].
+pub unsafe fn hipsolverXtrtri(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    diag: hipblasDiagType_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    bufferOnDevice: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnDevice: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXtrtri(
+            handle,
+            uplo,
+            diag,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            bufferOnDevice,
+            workspaceInBytesOnDevice,
+            bufferOnHost,
+            workspaceInBytesOnHost,
+            devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverXtrtri_bufferSize`].
+pub unsafe fn hipsolverXtrtri_bufferSize(
+    handle: hipsolverHandle_t,
+    uplo: hipsolverFillMode_t,
+    diag: hipblasDiagType_t,
+    n: i64,
+    dataTypeA: hipDataType,
+    A: *mut ::std::os::raw::c_void,
+    lda: i64,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverXtrtri_bufferSize(
+            handle,
+            uplo,
+            diag,
+            n,
+            dataTypeA,
+            A,
+            lda,
+            workspaceInBytesOnDevice,
+            workspaceInBytesOnHost,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZCgels`].
+pub unsafe fn hipsolverZCgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZCgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZCgels_bufferSize`].
+pub unsafe fn hipsolverZCgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverZCgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZCgesv`].
+pub unsafe fn hipsolverZCgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZCgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZCgesv_bufferSize`].
+pub unsafe fn hipsolverZCgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZCgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZEgels`].
+pub unsafe fn hipsolverZEgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZEgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZEgels_bufferSize`].
+pub unsafe fn hipsolverZEgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverZEgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZEgesv`].
+pub unsafe fn hipsolverZEgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZEgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZEgesv_bufferSize`].
+pub unsafe fn hipsolverZEgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZEgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZKgels`].
+pub unsafe fn hipsolverZKgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZKgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZKgels_bufferSize`].
+pub unsafe fn hipsolverZKgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverZKgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZKgesv`].
+pub unsafe fn hipsolverZKgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZKgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZKgesv_bufferSize`].
+pub unsafe fn hipsolverZKgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZKgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZYgels`].
+pub unsafe fn hipsolverZYgels(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZYgels(
+            handle, m, n, nrhs, A, lda, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZYgels_bufferSize`].
+pub unsafe fn hipsolverZYgels_bufferSize(
+    handle: hipsolverHandle_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe { sys::hipsolverZYgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
+        .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZYgesv`].
+pub unsafe fn hipsolverZYgesv(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    niters: *mut ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZYgesv(
+            handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, work, lwork, niters, devInfo,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsolverZYgesv_bufferSize`].
+pub unsafe fn hipsolverZYgesv_bufferSize(
+    handle: hipsolverHandle_t,
+    n: ::std::os::raw::c_int,
+    nrhs: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    devIpiv: *mut ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    X: *mut hipDoubleComplex,
+    ldx: ::std::os::raw::c_int,
+    lwork: *mut usize,
+) -> HipsolverResult<()> {
+    unsafe {
+        sys::hipsolverZYgesv_bufferSize(handle, n, nrhs, A, lda, devIpiv, B, ldb, X, ldx, lwork)
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsolverZZgels`].
 pub unsafe fn hipsolverZZgels(
@@ -10317,7 +22288,7 @@ pub unsafe fn hipsolverZgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgelsBatched`].
 pub unsafe fn hipsolverZgelsBatched(
     handle: hipsolverHandle_t,
@@ -10355,7 +22326,7 @@ pub unsafe fn hipsolverZgelsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgelsBatched_bufferSize`].
 pub unsafe fn hipsolverZgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -10401,7 +22372,7 @@ pub unsafe fn hipsolverZgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgeqrfBatched`].
 pub unsafe fn hipsolverZgeqrfBatched(
     handle: hipsolverHandle_t,
@@ -10420,7 +22391,7 @@ pub unsafe fn hipsolverZgeqrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverZgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -10624,7 +22595,7 @@ pub unsafe fn hipsolverZgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetrfBatched`].
 pub unsafe fn hipsolverZgetrfBatched(
     handle: hipsolverHandle_t,
@@ -10656,7 +22627,7 @@ pub unsafe fn hipsolverZgetrfBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverZgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -10684,7 +22655,7 @@ pub unsafe fn hipsolverZgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetriBatched`].
 pub unsafe fn hipsolverZgetriBatched(
     handle: hipsolverHandle_t,
@@ -10718,7 +22689,7 @@ pub unsafe fn hipsolverZgetriBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetriBatched_bufferSize`].
 pub unsafe fn hipsolverZgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -10770,7 +22741,7 @@ pub unsafe fn hipsolverZgetrs(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetrsBatched`].
 pub unsafe fn hipsolverZgetrsBatched(
     handle: hipsolverHandle_t,
@@ -10808,7 +22779,7 @@ pub unsafe fn hipsolverZgetrsBatched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::hipsolverZgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverZgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
@@ -10888,6 +22859,17 @@ pub unsafe fn hipsolverZheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZheevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverZheevdx`].
 pub unsafe fn hipsolverZheevdx(
     handle: hipsolverHandle_t,
@@ -10914,6 +22896,17 @@ pub unsafe fn hipsolverZheevdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverZheevdx_bufferSize`].
 pub unsafe fn hipsolverZheevdx_bufferSize(
     handle: hipsolverHandle_t,
@@ -11078,6 +23071,17 @@ pub unsafe fn hipsolverZhegvd_bufferSize(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverZhegvdx`].
 pub unsafe fn hipsolverZhegvdx(
     handle: hipsolverHandle_t,
@@ -11108,6 +23112,17 @@ pub unsafe fn hipsolverZhegvdx(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsolverZhegvdx_bufferSize`].
 pub unsafe fn hipsolverZhegvdx_bufferSize(
     handle: hipsolverHandle_t,

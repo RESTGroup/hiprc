@@ -64,10 +64,16 @@ pub const MODULES: &[ModuleConfig] = &[
     },
     ModuleConfig {
         // `hipblas-common` has no functions, so the generator emits types only.
+        // DTK ships no hipblas-common header and declares these enums inline in
+        // hipblas.h, so bind the shared types from hipblas.h for both toolkits.
         name: "hipblas_common",
-        header: "hipblas-common/hipblas-common.h",
+        header: "hipblas/hipblas.h",
         allow_functions: &[],
-        allow_types: &["^hipblas.*"],
+        allow_types: &[
+            "hipblasStatus_t",
+            "hipblasOperation_t",
+            "hipblasComputeType_t",
+        ],
         allow_vars: &[],
         block_functions: &[],
         block_types: &[],
@@ -155,7 +161,11 @@ pub const MODULES: &[ModuleConfig] = &[
             },
             Reuse {
                 owner: "hipblas_common",
-                types: &["hipblasStatus_t", "hipblasComputeType_t"],
+                types: &[
+                    "hipblasStatus_t",
+                    "hipblasOperation_t",
+                    "hipblasComputeType_t",
+                ],
             },
         ],
     },
@@ -302,9 +312,42 @@ pub const MODULES: &[ModuleConfig] = &[
         }],
     },
     ModuleConfig {
+        // hipSPARSE matches cudarc's cusparse tier: sys + generated result,
+        // no safe layer. hipsparse headers ship in every snapshot (they are
+        // also an include dependency of hipsparselt.h).
+        name: "hipsparse",
+        header: "hipsparse/hipsparse.h",
+        allow_functions: &["^hipsparse[A-Z].*"],
+        allow_types: &["^hipsparse.*"],
+        allow_vars: &["^HIPSPARSE_[A-Z_]*$"],
+        block_functions: &[],
+        block_types: &[],
+        logical_lib: "hipsparse",
+        sonames: &["libhipsparse.so.4", "libhipsparse.so.3", "libhipsparse.so"],
+        pre_v7_rewrite: PreV7Rewrite::None,
+        result_status_type: Some("hipsparseStatus_t"),
+        reuse_body_skip: &[],
+        reuse: &[Reuse {
+            owner: "hip",
+            types: &[
+                "hipStream_t",
+                "ihipStream_t",
+                "hipDataType",
+                "hipLibraryPropertyType",
+                "__BindgenOpaqueArray8",
+                "__BindgenOpaqueArray16",
+                "float2",
+                "double2",
+                "hipComplex",
+                "hipFloatComplex",
+                "hipDoubleComplex",
+            ],
+        }],
+    },
+    ModuleConfig {
         // hipSPARSELt has no cudarc counterpart; the result tier covers the
-        // structured-sparse matmul pipeline. The header pulls a handful of
-        // hipsparse enums; they stay here until a hipsparse module exists.
+        // structured-sparse matmul pipeline. Its header pulls a few hipSPARSE
+        // enums, reused from the hipsparse module.
         name: "hipsparselt",
         header: "hipsparselt/hipsparselt.h",
         allow_functions: &["^hipsparseLt[A-Z].*"],
@@ -317,15 +360,27 @@ pub const MODULES: &[ModuleConfig] = &[
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
         reuse_body_skip: &[],
-        reuse: &[Reuse {
-            owner: "hip",
-            types: &[
-                "hipStream_t",
-                "ihipStream_t",
-                "hipDataType",
-                "hipLibraryPropertyType",
-            ],
-        }],
+        reuse: &[
+            Reuse {
+                owner: "hip",
+                types: &[
+                    "hipStream_t",
+                    "ihipStream_t",
+                    "hipDataType",
+                    "hipLibraryPropertyType",
+                ],
+            },
+            Reuse {
+                // hipSPARSELt's header pulls the hipSPARSE operand enums;
+                // hipsparse owns them and is generated first.
+                owner: "hipsparse",
+                types: &[
+                    "hipsparseOperation_t",
+                    "hipsparseOrder_t",
+                    "hipsparseStatus_t",
+                ],
+            },
+        ],
     },
     ModuleConfig {
         // hipSOLVER mirrors cusolver's tier: thin safe handles, everything
@@ -376,50 +431,6 @@ pub const MODULES: &[ModuleConfig] = &[
                 // local emission when the owner does not declare the type.
                 owner: "hipsparse",
                 types: &["hipsparseMat*"],
-            },
-        ],
-    },
-    ModuleConfig {
-        // hipSPARSE matches cudarc's cusparse tier: sys + generated result,
-        // no safe layer. hipsparse headers ship in every snapshot (they are
-        // also an include dependency of hipsparselt.h).
-        name: "hipsparse",
-        header: "hipsparse/hipsparse.h",
-        allow_functions: &["^hipsparse[A-Z].*"],
-        allow_types: &["^hipsparse.*"],
-        allow_vars: &["^HIPSPARSE_[A-Z_]*$"],
-        block_functions: &[],
-        block_types: &[],
-        logical_lib: "hipsparse",
-        sonames: &["libhipsparse.so.4", "libhipsparse.so.3", "libhipsparse.so"],
-        pre_v7_rewrite: PreV7Rewrite::None,
-        result_status_type: Some("hipsparseStatus_t"),
-        reuse_body_skip: &[],
-        reuse: &[
-            Reuse {
-                owner: "hip",
-                types: &[
-                    "hipStream_t",
-                    "ihipStream_t",
-                    "hipDataType",
-                    "__BindgenOpaqueArray8",
-                    "__BindgenOpaqueArray16",
-                    "float2",
-                    "double2",
-                    "hipComplex",
-                    "hipFloatComplex",
-                    "hipDoubleComplex",
-                ],
-            },
-            Reuse {
-                // hipsparselt generated first and owns the shared operand
-                // enums; hipsparse reuses them from there.
-                owner: "hipsparselt",
-                types: &[
-                    "hipsparseOperation_t",
-                    "hipsparseOrder_t",
-                    "hipsparseStatus_t",
-                ],
             },
         ],
     },

@@ -44,7 +44,7 @@ fn hiprtc_uses_7_0_const_pointer_shape() {
     let _: CreateProgram = sys::hiprtcCreateProgram;
 }
 
-#[cfg(feature = "hipblaslt")]
+#[cfg(all(feature = "hipblaslt", not(feature = "dtk-25040")))]
 #[test]
 fn hipblaslt_fp8_scalars_use_7_0_field_name() {
     use hiprc::hipblaslt::sys;
@@ -53,4 +53,21 @@ fn hipblaslt_fp8_scalars_use_7_0_field_name() {
     let _ = sys::hipblaslt_f8_fnuz { __x: 0 };
     let _ = sys::hipblaslt_bf8 { __x: 0 };
     let _ = sys::hipblaslt_bf8_fnuz { __x: 0 };
+}
+
+#[cfg(all(
+    feature = "hip",
+    any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100")
+))]
+#[test]
+fn dtk_device_properties_use_v2() {
+    use core::ffi::c_int;
+
+    use hiprc::hip::{result, sys};
+
+    type GetProperties = unsafe fn(*mut sys::hipDeviceProp_t_v2, c_int) -> sys::hipError_t;
+    let _: GetProperties = sys::hipGetDeviceProperties_v2;
+
+    let props: result::DeviceProperties = unsafe { core::mem::zeroed() };
+    let _ = props.gcnArchName;
 }

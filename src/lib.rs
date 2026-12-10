@@ -136,16 +136,20 @@ pub mod rocsolver;
 #[cfg(feature = "roctx")]
 pub mod roctx;
 
-/// The ABI-node feature this crate was compiled against, e.g. `rocm-07140`.
+/// The ABI-node feature this crate was compiled against, e.g. `rocm-07140`
+/// or `dtk-26100`.
 pub const ABI_NODE: &str = env!("HIPRC_ABI_NODE");
+
+/// The toolkit family of [`ABI_NODE`]: `"rocm"` or `"dtk"`.
+pub const ABI_FAMILY: &str = env!("HIPRC_ABI_FAMILY");
 
 /// The newest HIP ELF symbol node available in the selected ABI node.
 pub const ABI_MAX_HIP_NODE: &str = env!("HIPRC_ABI_MAX_HIP_NODE");
 
-/// ROCm version detected at build time, when one was detected.
+/// Toolkit version detected at build time, when one was detected.
 pub const DETECTED_VERSION: Option<&str> = option_env!("HIPRC_DETECTED_VERSION");
 
-/// ROCm installation root detected at build time, when one was detected.
+/// Toolkit installation root detected at build time, when one was detected.
 pub const DETECTED_ROOT: Option<&str> = option_env!("HIPRC_DETECTED_ROOT");
 
 /// Builds the list of candidate library file names for a shared library.
@@ -181,7 +185,14 @@ pub fn get_lib_name_candidates(
     if let Some(dir) = option_env!("HIPRC_BUILD_LIB_DIR") {
         dirs.push(PathBuf::from(dir));
     }
-    if let Ok(paths) = std::env::var("HIPRC_ROCM_LIB_PATH") {
+    // Only consult the active family's path: ROCm and DTK share sonames, so
+    // falling back to the other toolkit could load an ABI-incompatible library.
+    let path_var = if cfg!(hiprc_family = "dtk") {
+        "HIPRC_DTK_LIB_PATH"
+    } else {
+        "HIPRC_ROCM_LIB_PATH"
+    };
+    if let Ok(paths) = std::env::var(path_var) {
         dirs.extend(
             paths
                 .split(':')
@@ -209,8 +220,8 @@ pub fn get_lib_name_candidates(
 pub(crate) fn panic_no_lib_found<S: std::fmt::Debug>(lib_name: &str, choices: &[S]) -> ! {
     panic!(
         "Unable to dynamically load the \"{lib_name}\" shared library - searched for library names: {choices:?}. \
-         Ensure that `LD_LIBRARY_PATH` or `HIPRC_ROCM_LIB_PATH` points to the installed ROCm libraries, \
-         or set `HIPRC_LIB_{}` to an explicit path.",
+         Ensure that `LD_LIBRARY_PATH` or `HIPRC_ROCM_LIB_PATH`/`HIPRC_DTK_LIB_PATH` points to the \
+         installed libraries, or set `HIPRC_LIB_{}` to an explicit path.",
         lib_name.to_ascii_uppercase()
     );
 }

@@ -9,8 +9,9 @@ use crate::hip::result::HipError;
 use core::ffi::{CStr, c_int, c_void};
 use core::mem::MaybeUninit;
 
-/// ROCm 6.4 declared `hipblasGemmEx` with the legacy data-type enum.
-#[cfg(feature = "rocm-06040")]
+/// ROCm 6.4 and DTK 25.04/26.04 declared `hipblasGemmEx` with the legacy
+/// data-type enum.
+#[cfg(any(feature = "rocm-06040", feature = "dtk-25040", feature = "dtk-26040"))]
 fn legacy_data_type(value: sys::hipDataType) -> sys::hipblasDatatype_t {
     use sys::hipDataType as Data;
     use sys::hipblasDatatype_t as Legacy;
@@ -35,7 +36,7 @@ fn legacy_data_type(value: sys::hipDataType) -> sys::hipblasDatatype_t {
     }
 }
 
-#[cfg(feature = "rocm-06040")]
+#[cfg(any(feature = "rocm-06040", feature = "dtk-25040", feature = "dtk-26040"))]
 fn legacy_compute_type(value: sys::hipblasComputeType_t) -> sys::hipblasDatatype_t {
     use sys::hipblasComputeType_t as Compute;
     use sys::hipblasDatatype_t as Legacy;
@@ -57,12 +58,12 @@ fn legacy_compute_type(value: sys::hipblasComputeType_t) -> sys::hipblasDatatype
     }
 }
 
-#[cfg(not(feature = "rocm-06040"))]
+#[cfg(not(any(feature = "rocm-06040", feature = "dtk-25040", feature = "dtk-26040")))]
 fn legacy_data_type(value: sys::hipDataType) -> sys::hipDataType {
     value
 }
 
-#[cfg(not(feature = "rocm-06040"))]
+#[cfg(not(any(feature = "rocm-06040", feature = "dtk-25040", feature = "dtk-26040")))]
 fn legacy_compute_type(value: sys::hipblasComputeType_t) -> sys::hipblasComputeType_t {
     value
 }

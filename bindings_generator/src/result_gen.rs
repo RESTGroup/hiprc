@@ -117,6 +117,10 @@ fn parse_status_variants(status_type: &str, sys_path: &std::path::Path) -> Resul
             for variant in &item_enum.variants {
                 variants.push(variant.ident.to_string());
             }
+            // ABI snapshots can declare the same enum several times with
+            // growing variant sets. Use the first (oldest) definition; a
+            // catch-all below covers variants added under newer features.
+            break;
         }
     }
     Ok(variants)
@@ -284,6 +288,7 @@ pub fn generate_result(
         let text = variant_display(variant);
         description_arms.push(quote! { #status_mod::#status::#ident => #text });
     }
+    description_arms.push(quote! { _ => "unknown status" });
 
     let out_path = sys_path
         .parent()
@@ -304,6 +309,8 @@ pub fn generate_result(
         // Single-variant gates mirror the sys gates verbatim.
         #![allow(unexpected_cfgs)]
         #![allow(clippy::non_minimal_cfg)]
+        // The status catch-all covers variants added by newer definitions.
+        #![allow(unreachable_patterns)]
 
         use super::sys;
         // The glob brings reused types (hipStream_t, hipblas enums, ...) into

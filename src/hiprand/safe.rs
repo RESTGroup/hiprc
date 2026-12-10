@@ -83,6 +83,17 @@ impl HipRand {
     }
 
     /// Sets the ordering of the generated sequence.
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
+    ))]
     pub fn set_ordering(&mut self, ordering: sys::hiprandOrdering_t) -> result::HiprandResult<()> {
         self.bind_device();
         unsafe { result::set_ordering(self.generator, ordering) }

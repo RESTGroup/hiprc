@@ -161,8 +161,8 @@ impl HipContext {
         result::runtime_version()
     }
 
-    /// Device properties (`hipDeviceProp_tR0600`).
-    pub fn device_properties(&self) -> Result<sys::hipDeviceProp_tR0600, HipError> {
+    /// Device properties for the active toolkit.
+    pub fn device_properties(&self) -> Result<result::DeviceProperties, HipError> {
         self.bind_to_thread()?;
         result::device::get_properties(self.ordinal as i32)
     }
