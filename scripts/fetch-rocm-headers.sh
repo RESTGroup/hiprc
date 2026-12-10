@@ -26,6 +26,8 @@
 #   scripts/fetch-rocm-headers.sh [release ...]
 #   scripts/fetch-rocm-headers.sh --source git [tag ...]
 #   scripts/fetch-rocm-headers.sh --from-install /opt/rocm/core-7.14
+#   scripts/fetch-rocm-headers.sh --dtk 26.10
+#   scripts/fetch-rocm-headers.sh --dtk 26.10 --dtk-url <tarball url>
 #
 # By default releases are assembled from the official ROCm/Radeon package
 # repositories: the `-dev` component packages are downloaded and their include
@@ -34,10 +36,16 @@
 # `10.2`); Radeon package channels are discovered automatically. `--source git` sparse-clones
 # upstream release tags instead. `--from-install` copies an installed tree.
 #
+# DTK is opt-in. --dtk range-downloads only the first 150 MiB of Hygon's
+# monolithic tarball, extracts hip/include, and removes the partial archive.
+# It writes $HIPRC_HEADERS_DIR/dtk-<version>/include and does not update
+# manifest.tsv. With no --dtk, behavior is unchanged and only ROCm is fetched.
+#
 # Environment:
-#   HIPRC_HEADERS_DIR  output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
-#   HIPRC_REPO_BASE    package repository base (default: https://repo.radeon.com)
-#   HIPRC_GIT_BASE     repository base (default: https://github.com/ROCm)
+#   HIPRC_HEADERS_DIR    output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
+#   HIPRC_REPO_BASE      package repository base (default: https://repo.radeon.com)
+#   HIPRC_GIT_BASE       repository base (default: https://github.com/ROCm)
+#   HIPRC_DTK_PREFIX_MB  range prefix for --dtk (default: 150)
 
 set -euo pipefail
 
@@ -46,10 +54,13 @@ repo_base="${HIPRC_REPO_BASE:-https://repo.radeon.com}"
 git_base="${HIPRC_GIT_BASE:-https://github.com/ROCm}"
 source_kind="packages"
 from_install=""
+dtk_version=""
+dtk_url=""
+dtk_prefix_mb="${HIPRC_DTK_PREFIX_MB:-150}"
 releases=()
 
 usage() {
-    sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -58,6 +69,14 @@ while [ $# -gt 0 ]; do
         --source=*) source_kind="${1#*=}"; shift ;;
         --from-install) from_install="$2"; shift 2 ;;
         --from-install=*) from_install="${1#*=}"; shift ;;
+        --dtk)
+            [ $# -ge 2 ] || { echo "--dtk requires a version" >&2; exit 2; }
+            dtk_version="$2"; shift 2 ;;
+        --dtk=*) dtk_version="${1#*=}"; shift ;;
+        --dtk-url)
+            [ $# -ge 2 ] || { echo "--dtk-url requires a URL" >&2; exit 2; }
+            dtk_url="$2"; shift 2 ;;
+        --dtk-url=*) dtk_url="${1#*=}"; shift ;;
         -h|--help) usage; exit 0 ;;
         *) releases+=("$1"); shift ;;
     esac
@@ -67,6 +86,25 @@ case "$source_kind" in
     packages|git) ;;
     *) echo "unknown source: $source_kind (expected packages or git)" >&2; exit 2 ;;
 esac
+
+if [ -n "$dtk_version" ]; then
+    case "$dtk_version" in
+        ''|*[!0-9A-Za-z._-]*)
+            echo "invalid DTK version: $dtk_version" >&2
+            exit 2
+            ;;
+    esac
+    if [ -n "$from_install" ] || [ ${#releases[@]} -gt 0 ] || [ "$source_kind" != packages ]; then
+        echo "--dtk cannot be combined with release arguments, --source, or --from-install" >&2
+        exit 2
+    fi
+    case "$dtk_prefix_mb" in
+        ''|*[!0-9]*|0)
+            echo "HIPRC_DTK_PREFIX_MB must be a positive integer" >&2
+            exit 2
+            ;;
+    esac
+fi
 
 mkdir -p "$output_dir/sources"
 manifest="$output_dir/manifest.tsv"
@@ -571,6 +609,77 @@ EOF
 }
 
 # ---------------------------------------------------------------------------
+# DTK
+# ---------------------------------------------------------------------------
+
+snapshot_dtk() { # <version>
+    local version="$1"
+    local url prefix_bytes end work target version_header source_include http_code
+
+    url="${dtk_url:-https://download.sourcefind.cn:65024/file/1/DTK-$version/Ubuntu22.04/DTK-$version-Ubuntu22.04-x86_64.tar.gz}"
+    prefix_bytes=$((dtk_prefix_mb * 1024 * 1024))
+    end=$((prefix_bytes - 1))
+    work="$output_dir/sources/dtk-$version"
+    target="$output_dir/dtk-$version/include"
+
+    rm -rf "$work"
+    mkdir -p "$work/root"
+    trap 'rm -rf "$work"' EXIT
+
+    echo "downloading the first ${dtk_prefix_mb} MiB of $url" >&2
+    http_code="$(curl -fsS --max-time 900 --max-filesize "$((prefix_bytes + 1048576))" \
+        -r "0-$end" -D "$work/headers" -o "$work/dtk-prefix.tar.gz" \
+        -w '%{http_code}' "$url")" || {
+        echo "failed to download $url" >&2
+        exit 1
+    }
+    [ "$http_code" = 206 ] || {
+        echo "DTK server did not honor the range request (HTTP $http_code)" >&2
+        exit 1
+    }
+
+    # The prefix ends inside a later component; hip/include is complete first.
+    tar --no-same-owner --no-same-permissions \
+        -xzf "$work/dtk-prefix.tar.gz" -C "$work/root" \
+        --wildcards '*/hip/include/*' 2>"$work/tar.err" || true
+
+    version_header="$(find "$work/root" -type f -path '*/hip/include/hip/hip_version.h' -print -quit)"
+    [ -n "$version_header" ] || {
+        cat "$work/tar.err" >&2
+        echo "no hip/include/hip/hip_version.h found in the DTK prefix" >&2
+        exit 1
+    }
+    source_include="${version_header%/hip/hip_version.h}"
+    [ -s "$source_include/hip/hip_runtime.h" ] && [ -s "$source_include/hip/hiprtc.h" ] || {
+        echo "incomplete HIP headers in the DTK prefix" >&2
+        exit 1
+    }
+    grep -q '^#endif' "$version_header" || {
+        echo "truncated $version_header" >&2
+        exit 1
+    }
+
+    rm -rf "$target"
+    mkdir -p "$target"
+    trap 'rm -rf "$work" "$target"' EXIT
+    cp -a "$source_include/hip" "$target/"
+    write_snapshot_checksums "$target"
+
+    {
+        printf 'version: %s\n' "$version"
+        printf 'url: %s\n' "$url"
+        printf 'range: 0-%s\n' "$end"
+        printf 'prefix_bytes: %s\n' "$prefix_bytes"
+        printf 'http_status: %s\n' "$http_code"
+        grep -i '^content-range:' "$work/headers" | tr -d '\r' || true
+    } >"$output_dir/dtk-$version/SOURCE"
+
+    rm -rf "$work"
+    trap - EXIT
+    echo "prepared DTK $version HIP headers in $target" >&2
+}
+
+# ---------------------------------------------------------------------------
 # Installed tree
 # ---------------------------------------------------------------------------
 
@@ -601,6 +710,11 @@ snapshot_install() { # <rocm root>
     append_manifest "$version" "rocm-$version/include"
     echo "prepared ROCm $version headers from $root in $target" >&2
 }
+
+if [ -n "$dtk_version" ]; then
+    snapshot_dtk "$dtk_version"
+    exit 0
+fi
 
 if [ -n "$from_install" ]; then
     snapshot_install "$from_install"
