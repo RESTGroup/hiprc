@@ -1,8 +1,9 @@
 #![cfg(feature = "hipfft")]
 
-//! GPU tests for the hipFFT module. Ignored by default; run with
-//! `cargo test -- --ignored --test-threads=1` on a machine with HIP devices.
+//! GPU tests for the hipFFT module. They skip when no device is present;
+//! run with `cargo test -- --test-threads=1` on a machine with HIP devices.
 
+mod common;
 use core::ffi::c_void;
 use hiprc::hip::HipContext;
 use hiprc::hipfft::result;
@@ -40,8 +41,10 @@ fn assert_complex_close(found: Complex32, expected: Complex64, tolerance: f32, c
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn c2c_forward_matches_naive_dft() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 16;
@@ -72,8 +75,10 @@ fn c2c_forward_matches_naive_dft() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn c2c_roundtrip() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 16;
@@ -108,8 +113,10 @@ fn c2c_roundtrip() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn r2c_c2r_roundtrip() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 16;
@@ -144,8 +151,10 @@ fn r2c_c2r_roundtrip() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn plan_many_batched() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 8;
@@ -199,8 +208,10 @@ fn plan_many_batched() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn z2z_f64_matches_naive_dft() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 8;
@@ -238,8 +249,10 @@ fn z2z_f64_matches_naive_dft() {
 }
 
 #[test]
-#[ignore = "requires a HIP device and at least two GPUs"]
 fn xt_descriptor_malloc_exec_free() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let devices = HipContext::device_count().expect("device count");
     if devices < 2 {
@@ -331,8 +344,10 @@ fn xt_descriptor_malloc_exec_free() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn version_and_error_codes() {
+    if common::require_devices(1) || common::require_lib("hipfft") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let version = result::get_version().expect("version");
     assert!(version > 0, "version must be positive, got {version}");

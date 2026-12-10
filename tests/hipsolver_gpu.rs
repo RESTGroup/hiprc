@@ -4,6 +4,7 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::hipsolver::safe::HipsolverHandle;
 use hiprc::hipsolver::sys;
 
@@ -40,8 +41,10 @@ fn spd_system(n: usize) -> (Vec<f64>, Vec<f64>) {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn potrf_potrs_solve_matches_reference() {
+    if common::require_devices(1) || common::require_lib("hipsolver") {
+        return;
+    }
     let ctx = hiprc::hip::safe::HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let handle = HipsolverHandle::new(stream.clone()).expect("handle");

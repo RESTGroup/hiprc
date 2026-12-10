@@ -9,8 +9,23 @@ use core::sync::atomic::{AtomicUsize, Ordering};
 use hiprc::rocprofiler::result as rt;
 use hiprc::rocprofiler::sys;
 
+fn lib_available() -> bool {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        unsafe { hiprc::rocprofiler::sys::is_lib_present() }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        true
+    }
+}
+
 #[test]
 fn version_and_context_lifecycle() {
+    if !lib_available() {
+        println!("skip: librocprofiler-sdk is not installed");
+        return;
+    }
     let mut major = 0u32;
     let mut minor = 0u32;
     let mut patch = 0u32;
@@ -43,6 +58,11 @@ fn version_and_context_lifecycle() {
 
 #[test]
 fn agent_enumeration_counts_gpu_agents() {
+    if !lib_available() {
+        println!("skip: librocprofiler-sdk is not installed");
+        return;
+    }
+    static TOTAL_AGENTS: AtomicUsize = AtomicUsize::new(0);
     static GPU_AGENTS: AtomicUsize = AtomicUsize::new(0);
     unsafe extern "C" fn callback(
         _version: sys::rocprofiler_agent_version_t,
@@ -50,6 +70,7 @@ fn agent_enumeration_counts_gpu_agents() {
         num_agents: usize,
         _user_data: *mut core::ffi::c_void,
     ) -> sys::rocprofiler_status_t {
+        TOTAL_AGENTS.fetch_add(num_agents, Ordering::SeqCst);
         for index in 0..num_agents {
             let agent = unsafe { *agents.add(index) } as *const sys::rocprofiler_agent_t;
             let agent = unsafe { &*agent };
@@ -69,7 +90,16 @@ fn agent_enumeration_counts_gpu_agents() {
         )
         .expect("query agents");
     }
-    let found = GPU_AGENTS.load(Ordering::SeqCst);
-    // The machine has two gfx1201 devices.
-    assert!(found >= 1, "expected at least one GPU agent, found {found}");
+    let total = TOTAL_AGENTS.load(Ordering::SeqCst);
+    assert!(total > 0, "expected at least one profiler agent");
+    let gpu = GPU_AGENTS.load(Ordering::SeqCst);
+    let devices = hiprc::hip::result::device::get_count().unwrap_or(0);
+    if devices == 0 {
+        println!("skip: no HIP devices; profiler reported {total} agents, {gpu} GPU agents");
+    } else {
+        assert!(
+            gpu >= 1,
+            "HIP reported {devices} devices but rocprofiler reported no GPU agents"
+        );
+    }
 }

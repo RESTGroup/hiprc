@@ -5,7 +5,7 @@
 //! Run with:
 //!
 //! ```text
-//! cargo test --features rccl --test rccl_gpu -- --ignored --test-threads=1
+//! cargo test --features rccl --test rccl_gpu -- --test-threads=1
 //! ```
 //!
 //! Single-rank tests run on one device. The multi-rank test launches both
@@ -15,6 +15,7 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::hip::safe::{HipContext, HipSlice};
 use hiprc::rccl::safe::{self, Id};
 
@@ -24,8 +25,10 @@ fn allreduce_reference(values: &[f32], world: usize) -> Vec<f32> {
 
 /// One rank on one device: the degenerate-world collective path.
 #[test]
-#[ignore = "requires a HIP device"]
 fn single_rank_all_reduce() {
+    if common::require_devices(1) || common::require_lib("rccl") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let id = Id::new().expect("id");
@@ -37,7 +40,7 @@ fn single_rank_all_reduce() {
     let host: Vec<f32> = (0..64).map(|i| i as f32 * 0.5).collect();
     let send = stream.clone_htod(&host).expect("send");
     let mut recv = stream.alloc_zeros::<f32>(64).expect("recv");
-    comm.all_reduce(&send, &mut recv, sys_op_sum())
+    comm.all_reduce(&send, &mut recv, &safe::ReduceOp::Sum)
         .expect("all_reduce");
     stream.synchronize().expect("sync");
 
@@ -62,9 +65,59 @@ fn single_rank_all_reduce() {
             .all(|(a, b)| (a - b).abs() < 1e-4)
     );
 
+    let mut in_place_all = stream.clone_htod(&host).expect("in place all reduce");
+    comm.all_reduce_in_place(&mut in_place_all, &safe::ReduceOp::Sum)
+        .expect("all_reduce in place");
+    let found = stream.clone_dtoh(&in_place_all).expect("dtoh");
+    assert!(
+        found
+            .iter()
+            .zip(expected.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-4)
+    );
+
     let mut target = stream.alloc_zeros::<f32>(64).expect("target");
-    comm.broadcast(&send, &mut target, 0).expect("broadcast");
+    comm.broadcast(Some(&send), &mut target, 0)
+        .expect("broadcast");
     let found = stream.clone_dtoh(&target).expect("dtoh");
+    assert!(
+        found
+            .iter()
+            .zip(host.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-4)
+    );
+
+    let mut in_place = stream.clone_htod(&host).expect("in place");
+    comm.broadcast_in_place(&mut in_place, 0)
+        .expect("broadcast in place");
+    let found = stream.clone_dtoh(&in_place).expect("dtoh");
+    assert!(
+        found
+            .iter()
+            .zip(host.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-4)
+    );
+
+    let mut reduced = stream.alloc_zeros::<f32>(64).expect("reduced");
+    comm.reduce::<HipSlice<f32>, HipSlice<f32>, f32>(
+        &send,
+        Some(&mut reduced),
+        &safe::ReduceOp::Sum,
+        0,
+    )
+    .expect("reduce");
+    let found = stream.clone_dtoh(&reduced).expect("dtoh");
+    assert!(
+        found
+            .iter()
+            .zip(host.iter())
+            .all(|(a, b)| (a - b).abs() < 1e-4)
+    );
+
+    let mut in_place_sum = stream.clone_htod(&host).expect("in place sum");
+    comm.reduce_in_place(&mut in_place_sum, &safe::ReduceOp::Sum, 0)
+        .expect("reduce in place");
+    let found = stream.clone_dtoh(&in_place_sum).expect("dtoh");
     assert!(
         found
             .iter()
@@ -76,14 +129,17 @@ fn single_rank_all_reduce() {
     ctx.check_err().expect("deferred errors");
 }
 
-fn sys_op_sum() -> hiprc::rccl::sys::ncclRedOp_t {
-    hiprc::rccl::sys::ncclRedOp_t::ncclSum
-}
-
 /// Two ranks on the two local devices, batched as one group.
 #[test]
-#[ignore = "requires two HIP devices"]
 fn two_rank_all_reduce() {
+    if common::require_devices(2) || common::require_lib("rccl") {
+        return;
+    }
+    let devices = hiprc::hip::result::device::get_count().expect("device count");
+    if devices < 2 {
+        println!("skip: two_rank_all_reduce requires two devices, found {devices}");
+        return;
+    }
     let contexts: Vec<_> = (0..2)
         .map(|ordinal| HipContext::new(ordinal).expect("context"))
         .collect();
@@ -109,7 +165,7 @@ fn two_rank_all_reduce() {
 
     let group = safe::Group::start().expect("group");
     for (rank, comm) in comms.iter().enumerate() {
-        comm.all_reduce(&sends[rank], &mut recvs[rank], sys_op_sum())
+        comm.all_reduce(&sends[rank], &mut recvs[rank], &safe::ReduceOp::Sum)
             .expect("grouped all_reduce");
     }
     group.end().expect("group end");

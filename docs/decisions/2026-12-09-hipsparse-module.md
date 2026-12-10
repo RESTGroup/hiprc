@@ -26,9 +26,7 @@ Status: accepted. Implements the `hipsparse` row of the
 
 ## Consequences
 
-- Numeric verification of generic SpMV on the local install is pending: the
-  library returns `INVALID_VALUE` for the probed descriptor combination on
-  gfx1201 (see tmp-record). The module surface compiles and the create/query
-  paths succeed; CDNA hardware or a diagnostic pass can settle it.
+- Numeric verification of generic SpMV is covered by `tests/hipsparse_gpu.rs`
+  (host pointer mode, zero-sized external buffer passed as null).
 - A future safe layer (RAII descriptors) can be added without touching the
   generated files.

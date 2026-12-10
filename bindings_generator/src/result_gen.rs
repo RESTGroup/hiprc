@@ -40,10 +40,10 @@ fn resolve_status(
             syn::Item::Enum(item_enum) => {
                 let name = item_enum.ident.to_string();
                 let strip = |value: &str| value.trim_end_matches('_').to_string();
-                if name == status_type || strip(&name) == strip(status_type) {
-                    if declared.is_empty() {
-                        declared = name;
-                    }
+                if (name == status_type || strip(&name) == strip(status_type))
+                    && declared.is_empty()
+                {
+                    declared = name;
                 }
             }
             syn::Item::Use(item_use) => {
@@ -78,10 +78,8 @@ fn resolve_status(
                                     }
                                 }
                             }
-                            syn::UseTree::Name(name) => {
-                                if name.ident == status_type {
-                                    declared = status_type.to_string();
-                                }
+                            syn::UseTree::Name(name) if name.ident == status_type => {
+                                declared = status_type.to_string();
                             }
                             _ => {}
                         }
@@ -127,17 +125,19 @@ fn parse_status_variants(status_type: &str, sys_path: &std::path::Path) -> Resul
 /// Parses `sys/mod.rs` and returns the module's functions plus the status
 /// enum's variants, in declaration order; the enum may live in a reuse
 /// owner's sys, in which case the qualified module path is also returned.
-fn parse_sys(
-    module: &ModuleConfig,
-    sys_path: &std::path::Path,
-    owners: &std::collections::BTreeMap<&'static str, crate::merge::ModuleItems>,
-) -> Result<(
+type ParsedSys = (
     Vec<SysFn>,
     Vec<String>,
     Option<String>,
     String,
     Option<String>,
-)> {
+);
+
+fn parse_sys(
+    module: &ModuleConfig,
+    sys_path: &std::path::Path,
+    repo_root: &std::path::Path,
+) -> Result<ParsedSys> {
     let status_type = module
         .result_status_type
         .expect("parse_sys requires result_status_type");
@@ -149,7 +149,8 @@ fn parse_sys(
     let mut variants = parse_status_variants(status_type, sys_path)?;
     if variants.is_empty() {
         for reuse in module.reuse {
-            let owner_path = std::path::Path::new("src")
+            let owner_path = repo_root
+                .join("src")
                 .join(reuse.owner)
                 .join("sys")
                 .join("mod.rs");
@@ -173,44 +174,42 @@ fn parse_sys(
 
     let mut functions = Vec::new();
     for item in file.items {
-        match item {
-            Item::Fn(func) => {
-                let name = func.sig.ident.to_string();
-                if !name.starts_with(module.name) {
-                    continue;
-                }
-                if func.sig.unsafety.is_none() || func.sig.asyncness.is_some() {
-                    continue;
-                }
-                let gate = func.attrs.iter().find(|attr| attr.path().is_ident("cfg"));
-                let mut params = Vec::new();
-                let mut args = Vec::new();
-                for arg in &func.sig.inputs {
-                    let syn::FnArg::Typed(pat_type) = arg else {
-                        anyhow::bail!("{}: receiver in sys fn {name}", module.name);
-                    };
-                    let syn::Pat::Ident(pat_ident) = &*pat_type.pat else {
-                        anyhow::bail!("{}: non-ident param in sys fn {name}", module.name);
-                    };
-                    let ident = &pat_ident.ident;
-                    let ty = &pat_type.ty;
-                    params.push(quote! { #ident: #ty });
-                    args.push(quote! { #ident });
-                }
-                let ret = match &func.sig.output {
-                    syn::ReturnType::Default => None,
-                    syn::ReturnType::Type(_, ty) => Some(quote!(#ty).to_string()),
-                };
-                functions.push(SysFn {
-                    gate: gate.map(|attr| quote!(#attr)),
-                    name,
-                    params,
-                    args,
-                    ret,
-                });
-            }
-            _ => {}
+        let Item::Fn(func) = item else {
+            continue;
+        };
+        let name = func.sig.ident.to_string();
+        if !name.starts_with(module.name) {
+            continue;
         }
+        if func.sig.unsafety.is_none() || func.sig.asyncness.is_some() {
+            continue;
+        }
+        let gate = func.attrs.iter().find(|attr| attr.path().is_ident("cfg"));
+        let mut params = Vec::new();
+        let mut args = Vec::new();
+        for arg in &func.sig.inputs {
+            let syn::FnArg::Typed(pat_type) = arg else {
+                anyhow::bail!("{}: receiver in sys fn {name}", module.name);
+            };
+            let syn::Pat::Ident(pat_ident) = &*pat_type.pat else {
+                anyhow::bail!("{}: non-ident param in sys fn {name}", module.name);
+            };
+            let ident = &pat_ident.ident;
+            let ty = &pat_type.ty;
+            params.push(quote! { #ident: #ty });
+            args.push(quote! { #ident });
+        }
+        let ret = match &func.sig.output {
+            syn::ReturnType::Default => None,
+            syn::ReturnType::Type(_, ty) => Some(quote!(#ty).to_string()),
+        };
+        functions.push(SysFn {
+            gate: gate.map(|attr| quote!(#attr)),
+            name,
+            params,
+            args,
+            ret,
+        });
     }
     Ok((functions, variants, status_path, enum_name, ret_alias))
 }
@@ -219,13 +218,13 @@ fn parse_sys(
 pub fn generate_result(
     module: &ModuleConfig,
     sys_path: &std::path::Path,
-    owners: &std::collections::BTreeMap<&'static str, crate::merge::ModuleItems>,
+    repo_root: &std::path::Path,
 ) -> Result<()> {
     let config_status = module
         .result_status_type
         .expect("generate_result requires result_status_type");
     let (functions, variants, status_path, status_type, ret_alias) =
-        parse_sys(module, sys_path, owners)?;
+        parse_sys(module, sys_path, repo_root)?;
     let success_variant = variants
         .iter()
         .find(|variant| variant.to_uppercase().contains("SUCCESS"))
@@ -383,6 +382,7 @@ pub fn generate_result(
     let formatted = prettyplease::unparse(&syn::parse2::<syn::File>(source)?);
     std::fs::write(&out_path, formatted)
         .with_context(|| format!("failed to write {}", out_path.display()))?;
+    crate::merge::rustfmt_in_place(&out_path);
     Ok(())
 }
 
@@ -401,16 +401,7 @@ fn camel(name: &str) -> String {
 
 /// Converts `HIPSPARSE_STATUS_NOT_INITIALIZED` to `not initialized`.
 fn variant_display(variant: &str) -> String {
-    let stripped = variant.rsplit_once('_').map_or(variant, |(prefix, _)| {
-        // Drop the trailing STATUS/ERROR segment only when it names the
-        // group (e.g. HIPSOLVER_STATUS_SUCCESS keeps SUCCESS as the words).
-        if prefix.ends_with("STATUS") || prefix.ends_with("ERROR") {
-            variant
-        } else {
-            variant
-        }
-    });
-    stripped
+    variant
         .split('_')
         .filter(|word| *word != "STATUS")
         .map(str::to_ascii_lowercase)

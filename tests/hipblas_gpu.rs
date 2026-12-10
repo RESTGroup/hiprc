@@ -1,14 +1,17 @@
 #![cfg(feature = "hipblas")]
 
-//! GPU tests for the hipBLAS module. Ignored by default; run with
-//! `cargo test -- --ignored` on a machine with a HIP device.
+//! GPU tests for the hipBLAS module. They skip when no device is present;
+//! run with `cargo test` on a machine with a HIP device.
 
+mod common;
 use hiprc::hip::HipContext;
 use hiprc::hipblas::{Gemm, GemmConfig, HipBlas, sys};
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn gemm_f32() {
+    if common::require_devices(1) || common::require_lib("hipblas") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let blas = HipBlas::new(stream.clone()).expect("hipblas handle");

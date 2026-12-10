@@ -160,12 +160,15 @@ impl HipFft {
     }
 
     /// Associates a different stream with the plan.
-    pub fn set_stream(&mut self, stream: Arc<HipStream>) -> HipfftResult<()> {
+    ///
+    /// # Safety
+    ///
+    /// `stream` must belong to the plan's device and have no outstanding
+    /// transforms using the plan; the caller must synchronize before rebinding.
+    pub unsafe fn set_stream(&mut self, stream: Arc<HipStream>) -> HipfftResult<()> {
         let ctx = stream.context();
         ctx.record_err(ctx.bind_to_thread());
-        unsafe {
-            result::set_stream(self.handle, stream.hip_stream())?;
-        }
+        unsafe { result::set_stream(self.handle, stream.hip_stream())? };
         self.stream = stream;
         Ok(())
     }

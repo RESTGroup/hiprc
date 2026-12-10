@@ -13,6 +13,7 @@
 use anyhow::{Context, Result};
 use bindgen::{Builder, EnumVariation};
 use clap::Parser;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 mod merge;
@@ -63,10 +64,9 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
-    let mut owners: std::collections::BTreeMap<&'static str, merge::ModuleItems> =
-        std::collections::BTreeMap::new();
+    let mut owners: BTreeMap<&'static str, merge::ModuleItems> = BTreeMap::new();
 
-    for module in MODULES {
+    for module in module_order(MODULES)? {
         if let Some(only) = &args.only
             && module.name != only.as_str()
         {
@@ -135,7 +135,7 @@ fn main() -> Result<()> {
         merge::merge_bindings(module, &selected, &raw_files, &output, &owners)?;
         owners.insert(module.name, merge::collect_module_items(&output)?);
         if module.result_status_type.is_some() {
-            result_gen::generate_result(module, &output, &owners)?;
+            result_gen::generate_result(module, &output, repo_root)?;
             println!(
                 "wrote {}",
                 repo_root
@@ -147,6 +147,47 @@ fn main() -> Result<()> {
         }
         println!("wrote {}", output.display());
     }
+    Ok(())
+}
+
+/// Orders modules so every reuse owner is generated before its reusers.
+fn module_order(all: &[modules::ModuleConfig]) -> Result<Vec<&modules::ModuleConfig>> {
+    let mut order = Vec::new();
+    for module in all {
+        visit_module(module, all, &mut Vec::new(), &mut order)?;
+    }
+    Ok(order)
+}
+
+fn visit_module<'a>(
+    module: &'a modules::ModuleConfig,
+    all: &'a [modules::ModuleConfig],
+    visiting: &mut Vec<&'static str>,
+    order: &mut Vec<&'a modules::ModuleConfig>,
+) -> Result<()> {
+    if order.iter().any(|done| std::ptr::eq(*done, module)) {
+        return Ok(());
+    }
+    anyhow::ensure!(
+        !visiting.contains(&module.name),
+        "cycle in reuse ownership at `{}`",
+        module.name
+    );
+    visiting.push(module.name);
+    for reuse in module.reuse {
+        let owner = all
+            .iter()
+            .find(|candidate| candidate.name == reuse.owner)
+            .with_context(|| {
+                format!(
+                    "{}: reuse owner `{}` is not a configured module",
+                    module.name, reuse.owner
+                )
+            })?;
+        visit_module(owner, all, visiting, order)?;
+    }
+    visiting.pop();
+    order.push(module);
     Ok(())
 }
 
@@ -516,6 +557,25 @@ mod tests {
         let path = std::env::temp_dir().join(format!("hiprc-{name}-{}.rs", std::process::id()));
         std::fs::write(&path, contents).expect("write scratch file");
         path
+    }
+
+    #[test]
+    fn reuse_owners_precede_reusers() {
+        let order = module_order(MODULES).expect("module order");
+        for (index, module) in order.iter().enumerate() {
+            for reuse in module.reuse {
+                let owner = order
+                    .iter()
+                    .position(|candidate| candidate.name == reuse.owner)
+                    .expect("owner present");
+                assert!(
+                    owner < index,
+                    "{} must be generated before {}",
+                    reuse.owner,
+                    module.name
+                );
+            }
+        }
     }
 
     #[test]

@@ -27,16 +27,19 @@ impl HipsolverHandle {
         let mut handle = core::mem::MaybeUninit::uninit();
         unsafe { sys::hipsolverCreate(handle.as_mut_ptr()) }.result()?;
         let handle = unsafe { handle.assume_init() };
-        let this = Self { handle, stream };
-        let set = unsafe { sys::hipsolverSetStream(handle, this.stream.hip_stream()) };
+        let set = unsafe { sys::hipsolverSetStream(handle, stream.hip_stream()) };
         if set != sys::hipsolverStatus_t::HIPSOLVER_STATUS_SUCCESS {
             let destroy = unsafe { sys::hipsolverDestroy(handle) };
             if destroy != sys::hipsolverStatus_t::HIPSOLVER_STATUS_SUCCESS {
-                this.defer_destroy_error();
+                eprintln!(
+                    "hiprc: hipsolverDestroy failed after hipsolverSetStream: {}",
+                    HipsolverError(destroy)
+                );
+                ctx.record_err::<()>(Err(solver_error_to_hip(HipsolverError(destroy))));
             }
             return Err(HipsolverError(set));
         }
-        Ok(this)
+        Ok(Self { handle, stream })
     }
 
     /// The raw handle.
@@ -51,31 +54,50 @@ impl HipsolverHandle {
         &self.stream
     }
 
-    /// Moves the handle to another stream's device context.
-    pub fn set_stream(&mut self, stream: Arc<HipStream>) -> HipsolverResult<()> {
-        let error = unsafe { sys::hipsolverSetStream(self.handle, stream.hip_stream()) };
-        if error == sys::hipsolverStatus_t::HIPSOLVER_STATUS_SUCCESS {
-            self.stream = stream;
-            Ok(())
-        } else {
-            Err(HipsolverError(error))
-        }
+    /// Associates a different stream with the handle.
+    ///
+    /// # Safety
+    ///
+    /// `stream` must belong to the handle's device and have no outstanding
+    /// work using the handle; the caller must synchronize before rebinding.
+    pub unsafe fn set_stream(&mut self, stream: Arc<HipStream>) -> HipsolverResult<()> {
+        unsafe { sys::hipsolverSetStream(self.handle, stream.hip_stream()) }.result()?;
+        self.stream = stream;
+        Ok(())
     }
+}
 
-    fn defer_destroy_error(&self) {
-        let ctx = self.stream.context();
-        ctx.record_err(ctx.bind_to_thread());
-        ctx.record_err::<()>(Err(HipError(crate::hip::sys::hipError_t::hipErrorUnknown)));
-    }
+fn solver_error_to_hip(error: HipsolverError) -> HipError {
+    use crate::hip::sys::hipError_t;
+    use sys::hipsolverStatus_t::*;
+    let code = match error.0 {
+        HIPSOLVER_STATUS_NOT_INITIALIZED => hipError_t::hipErrorNotInitialized,
+        HIPSOLVER_STATUS_ALLOC_FAILED => hipError_t::hipErrorOutOfMemory,
+        HIPSOLVER_STATUS_INVALID_VALUE
+        | HIPSOLVER_STATUS_INVALID_ENUM
+        | HIPSOLVER_STATUS_MATRIX_TYPE_NOT_SUPPORTED
+        | HIPSOLVER_STATUS_ZERO_PIVOT => hipError_t::hipErrorInvalidValue,
+        HIPSOLVER_STATUS_MAPPING_ERROR => hipError_t::hipErrorInvalidDevicePointer,
+        HIPSOLVER_STATUS_EXECUTION_FAILED => hipError_t::hipErrorLaunchFailure,
+        HIPSOLVER_STATUS_NOT_SUPPORTED => hipError_t::hipErrorNotSupported,
+        HIPSOLVER_STATUS_ARCH_MISMATCH => hipError_t::hipErrorNoBinaryForGpu,
+        HIPSOLVER_STATUS_HANDLE_IS_NULLPTR => hipError_t::hipErrorInvalidHandle,
+        _ => hipError_t::hipErrorUnknown,
+    };
+    HipError(code)
 }
 
 impl Drop for HipsolverHandle {
     fn drop(&mut self) {
+        let handle = core::mem::replace(&mut self.handle, std::ptr::null_mut());
+        if handle.is_null() {
+            return;
+        }
         let ctx = self.stream.context();
         ctx.record_err(ctx.bind_to_thread());
-        let result = unsafe { sys::hipsolverDestroy(self.handle) };
+        let result = unsafe { sys::hipsolverDestroy(handle) };
         if result != sys::hipsolverStatus_t::HIPSOLVER_STATUS_SUCCESS {
-            ctx.record_err::<()>(Err(HipError(crate::hip::sys::hipError_t::hipErrorUnknown)));
+            ctx.record_err::<()>(Err(solver_error_to_hip(HipsolverError(result))));
         }
     }
 }

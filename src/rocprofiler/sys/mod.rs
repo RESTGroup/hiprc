@@ -28953,6 +28953,17 @@ pub type uint3 = __BindgenOpaqueArray<[u32; 3usize]>;
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
+impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray<[T; N]> {
+    fn default() -> Self {
+        Self([<T as Default>::default(); N])
+    }
+}
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 impl HSA_CAPABILITY__bindgen_ty_1 {
     #[inline]
     #[allow(unnecessary_transmutes)]

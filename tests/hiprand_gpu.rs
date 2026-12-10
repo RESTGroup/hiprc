@@ -1,14 +1,17 @@
 #![cfg(feature = "hiprand")]
 
-//! GPU tests for the hipRAND module. Ignored by default; run with
-//! `cargo test -- --ignored` on a machine with a HIP device.
+//! GPU tests for the hipRAND module. They skip when no device is present;
+//! run with `cargo test` on a machine with a HIP device.
 
+mod common;
 use hiprc::hip::HipContext;
 use hiprc::hiprand::HipRand;
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn uniform_fill_f32() {
+    if common::require_devices(1) || common::require_lib("hiprand") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let mut values = stream.alloc_zeros::<f32>(1024).expect("alloc");

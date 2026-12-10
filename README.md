@@ -86,11 +86,20 @@ modules except `hip` are opt-in features; add them to the feature list to
 enable them. `hiptensor` needs ROCm 7.2 or
 newer, `hipfile` needs ROCm 7.14 or newer.
 
+A publish dry run needs no ROCm installation; pass an explicit ABI node so
+the build does not probe the host:
+
+```text
+cargo publish --dry-run -F rocm-10020
+```
+
 Prerequisites:
 
-- Rust 1.85+ (edition 2024).
-- A ROCm installation when building with `dynamic-linking`; none for the
-  default dynamic-loading mode.
+- Rust 1.88+ (edition 2024, let-chains).
+- A ROCm installation is optional for compilation: generated bindings encode
+  every ABI node, and without an installation or `rocm-*` feature the newest
+  node is selected with a warning. `dynamic-linking` needs the libraries at
+  link time; the default dynamic-loading mode resolves them at runtime.
 - For regenerating bindings: `bindgen`, `rustfmt`, `curl`, and `dpkg-deb`
   (or `ar` and `tar`).
 
@@ -103,11 +112,12 @@ cargo run --example streams
 cargo run --example fft --features hipfft
 ```
 
-GPU tests are ignored by default and should run with one test thread:
+GPU tests skip themselves when no HIP device is present; on a GPU host run
+them with one test thread:
 
 ```text
-cargo test --features hiprtc -- --ignored --test-threads=1
-cargo test --features hipfft --test hipfft_gpu -- --ignored --test-threads=1
+cargo test --features hiprtc -- --test-threads=1
+cargo test --features hipfft --test hipfft_gpu -- --test-threads=1
 ```
 
 The hipFFT Xt descriptor test requires at least two GPUs and skips itself
@@ -133,7 +143,11 @@ scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0, 10.1, 10
 scripts/fetch-rocm-headers.sh 10.0   # one release
 cargo run -p bindings_generator -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
+cargo fmt --all -- --check
 ```
+
+The generator rustfmt-formats both `sys/mod.rs` and generated `result.rs`;
+`cargo fmt --all -- --check` verifies the committed tree.
 
 Headers come from the official package repositories, the same model cudarc
 uses for the CUDA redistributables:
@@ -149,9 +163,12 @@ uses for the CUDA redistributables:
   them.
 - `--from-install <root>` copies an installed include tree.
 
-Every source writes a movable `manifest.tsv` next to the snapshots. Package
-archives include the CMake-generated version and export headers, so no header
-synthesis is needed.
+Every source writes a movable `manifest.tsv` next to the snapshots, and each
+snapshot's include tree carries `SHA256SUMS` for input integrity. Package
+downloads are recorded in `packages.tsv` as `<sha256>\t<url>`; cached `.deb`
+files are verified against their sidecar before reuse. Package archives
+include the CMake-generated version and export headers, so no header synthesis
+is needed.
 
 For each module the generator runs bindgen once per snapshot, merges the
 results into a union of declarations, and gates every item with

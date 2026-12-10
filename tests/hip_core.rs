@@ -1,13 +1,18 @@
 #![cfg(feature = "hip")]
 
-//! GPU tests for the core HIP module. Ignored by default; run with
-//! `cargo test -- --ignored` on a machine with a HIP device.
+//! GPU tests for the core HIP module. They skip when no HIP device is
+//! present; run with `cargo test -- --test-threads=1` on a GPU host.
 
-use hiprc::hip::{HipContext, LaunchConfig, PushKernelArg};
+mod common;
+use hiprc::hip::HipContext;
+#[cfg(feature = "hiprtc")]
+use hiprc::hip::{LaunchConfig, PushKernelArg};
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn allocations_and_copies() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let host = vec![1.0f32, 2.0, 3.0, 4.0];
@@ -19,8 +24,10 @@ fn allocations_and_copies() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn owned_streams_and_events() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.new_stream().expect("stream");
     let slice = stream.alloc_zeros::<f32>(1024).expect("alloc");
@@ -30,13 +37,18 @@ fn owned_streams_and_events() {
     let start = stream.record_event(Some(0)).expect("event");
     let end = stream.record_event(Some(0)).expect("event");
     let elapsed = start.elapsed_ms(&end).expect("elapsed");
-    assert!(elapsed >= 0.0);
+    assert!(
+        elapsed.is_finite() && elapsed < 60_000.0,
+        "implausible event elapsed time: {elapsed}"
+    );
     ctx.check_err().expect("deferred errors");
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn all_devices_copy() {
+    if common::require_devices(1) {
+        return;
+    }
     let count = hiprc::hip::result::device::get_count().expect("device count");
     assert!(count > 0);
     for ordinal in 0..count as usize {
@@ -51,8 +63,10 @@ fn all_devices_copy() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn pinned_memory_and_views() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let mut pinned = unsafe { ctx.alloc_pinned::<f32>(8) }.expect("pinned");
@@ -102,8 +116,10 @@ fn pinned_memory_and_views() {
 
 #[cfg(feature = "hiprtc")]
 #[test]
-#[ignore = "requires a HIP device"]
 fn cross_stream_kernel() {
+    if common::require_devices(1) || common::require_lib("hiprtc") {
+        return;
+    }
     let source = r#"
 extern "C" __global__ void fill(float value, float* out) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -137,8 +153,10 @@ extern "C" __global__ void fill(float value, float* out) {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn slice_helpers_and_stream_fork() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let host = vec![1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
@@ -207,15 +225,17 @@ fn slice_helpers_and_stream_fork() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn context_queries() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     assert!(HipContext::device_count().expect("device count") > 0);
     assert!(!ctx.name().expect("name").is_empty());
     assert!(ctx.total_mem().expect("total memory") > 0);
     assert_eq!(ctx.uuid().expect("uuid").bytes.len(), 16);
-    let (major, minor) = ctx.compute_capability().expect("compute capability");
-    assert!(major >= 0 && minor >= 0);
+    let (major, _minor) = ctx.compute_capability().expect("compute capability");
+    assert!(major > 0, "compute capability major {major}");
     assert!(
         ctx.get_limit(hiprc::hip::sys::hipLimit_t::hipLimitStackSize)
             .expect("stack limit")
@@ -231,8 +251,10 @@ fn context_queries() {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn unified_memory_views_and_copies() {
+    if common::require_devices(1) {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let mut unified = unsafe { ctx.alloc_unified::<f32>(8, true) }.expect("unified");
@@ -279,8 +301,10 @@ fn unified_memory_views_and_copies() {
 
 #[cfg(feature = "hiprtc")]
 #[test]
-#[ignore = "requires a HIP device"]
 fn module_globals_attributes_and_cooperative_launch() {
+    if common::require_devices(1) || common::require_lib("hiprtc") {
+        return;
+    }
     let source = r#"
 __constant__ float coeffs[4] = {1.0f, 2.0f, 3.0f, 4.0f};
 extern "C" __global__ void fill(float* out) {
@@ -304,7 +328,7 @@ extern "C" __global__ void fill(float* out) {
         [1.0, 2.0, 3.0, 4.0]
     );
 
-    assert!(function.num_regs().expect("registers") >= 0);
+    assert!(function.num_regs().expect("registers") > 0);
     assert!(function.max_threads_per_block().expect("max threads") > 0);
     assert!(
         function
@@ -335,8 +359,10 @@ extern "C" __global__ void fill(float* out) {
 
 #[cfg(feature = "hiprtc")]
 #[test]
-#[ignore = "requires a HIP device"]
 fn hiprtc_saxpy() {
+    if common::require_devices(1) || common::require_lib("hiprtc") {
+        return;
+    }
     let source = r#"
 extern "C" __global__ void saxpy(float a, const float* x, float* y) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;

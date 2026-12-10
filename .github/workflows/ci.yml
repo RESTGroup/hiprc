@@ -32,6 +32,7 @@ jobs:
           - features: rocm-10010,fallback-dynamic-loading
           - features: rocm-10020,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading,f16
+          - features: rocm-07140,dynamic-loading
           - features: rocm-07140,dynamic-linking
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +77,14 @@ jobs:
             exit 1
           fi
 
+  check-hipfile:
+    name: check / hipfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_FILE"
+
   no-default-features:
     name: check / no default features
     runs-on: ubuntu-latest
@@ -113,3 +122,72 @@ jobs:
       - run: cargo doc --no-deps --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR"
         env:
           RUSTDOCFLAGS: -D warnings
+
+  test-cpu:
+    name: test / CPU-facing suites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --lib --tests --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR" -- --test-threads=1
+
+  doctest:
+    name: test / doctests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --doc --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR"
+
+  generator:
+    name: generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo test -p bindings_generator
+      - run: cargo clippy -p bindings_generator --all-targets -- -D warnings
+
+  publish-dry-run:
+    name: cargo publish --dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo publish --dry-run -F rocm-10020
+
+  msrv:
+    name: MSRV / 1.88
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - run: cargo check --all-targets --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR"
+
+  check-hipfile-rejects-old:
+    name: check / hipfile rejected below rocm-07140
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: hipfile + rocm-07020 must fail to build
+        run: |
+          if cargo check --no-default-features --features "rocm-07020,$LOADING,hip,hipfile"; then
+            echo "::error::hipfile built against rocm-07020 but hipFile needs ROCm 7.14+"
+            exit 1
+          fi
+
+  link-flags:
+    name: link flags / dynamic-linking hipfft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: dynamic-linking must emit -lhipfft
+        run: |
+          cargo build --no-default-features \
+            --features "rocm-10020,dynamic-linking,hip,hipfft" \
+            --example fft -vv > build.log 2>&1 || true
+          grep -F "rustc-link-lib=dylib=hipfft" build.log

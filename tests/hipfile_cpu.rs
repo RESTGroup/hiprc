@@ -7,8 +7,23 @@
 
 use hiprc::hipfile::result as rt;
 
+fn lib_available() -> bool {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        unsafe { hiprc::hipfile::sys::is_lib_present() }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        true
+    }
+}
+
 #[test]
 fn version_and_error_strings() {
+    if !lib_available() {
+        println!("skip: libhipfile is not installed");
+        return;
+    }
     let (major, minor, _patch) = rt::version().expect("version");
     assert!((major, minor) >= (0, 6), "hipFile {major}.{minor}");
 
@@ -19,18 +34,35 @@ fn version_and_error_strings() {
 
 #[test]
 fn driver_open_fails_cleanly_without_gpu_io_driver() {
-    // The local install has no GPU IO driver; the driver must report that
-    // rather than crash. On machines with the driver this assertion is
-    // skipped by the early-return.
+    if !lib_available() {
+        println!("skip: libhipfile is not installed");
+        return;
+    }
+    // The driver must either open or report a driver/IO-specific failure;
+    // any other error indicates a broken binding.
     match rt::driver_open() {
         Ok(()) => {
             // A driver is present; clean up.
             rt::driver_close().expect("driver close");
         }
         Err(error) => {
+            use hiprc::hipfile::sys::hipFileOpError_t::{
+                hipFileDeviceNotFound, hipFileDriverError, hipFileDriverNotInitialized,
+                hipFileDriverSetupError, hipFileHipDriverError, hipFileIODisabled,
+                hipFileIONotSupported, hipFilePlatformNotSupported,
+            };
             assert!(
-                error.description().to_ascii_lowercase().contains("driver")
-                    || error.err != hiprc::hipfile::sys::hipFileOpError_t::hipFileSuccess,
+                matches!(
+                    error.err,
+                    hipFileDriverNotInitialized
+                        | hipFileDriverSetupError
+                        | hipFileIONotSupported
+                        | hipFilePlatformNotSupported
+                        | hipFileDeviceNotFound
+                        | hipFileDriverError
+                        | hipFileHipDriverError
+                        | hipFileIODisabled
+                ),
                 "unexpected driver-open failure: {error:?}"
             );
         }

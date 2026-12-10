@@ -4,12 +4,15 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::miopen::result as rt;
 use hiprc::miopen::sys;
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn version_and_tensor_descriptor() {
+    if common::require_devices(1) || common::require_lib("miopen") {
+        return;
+    }
     let mut handle = core::mem::MaybeUninit::uninit();
     unsafe {
         rt::miopenCreate(handle.as_mut_ptr()).expect("create");

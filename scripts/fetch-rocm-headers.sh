@@ -16,7 +16,11 @@
 # rccl: mainline rccl-dev packages ship include/rccl for 6.4-7.2 only; the
 # Radeon channels carry no rccl headers, so later snapshots bind RCCL from
 # the 7.2-era union (RCCL keeps the NCCL 2.x ABI).
-#   $HIPRC_HEADERS_DIR/manifest.tsv    # <version>\t<include dir, relative>
+#   $HIPRC_HEADERS_DIR/manifest.tsv     # <version>\t<include dir, relative>
+#   $HIPRC_HEADERS_DIR/packages.tsv     # <sha256>\t<package url>
+#
+# Each snapshot's include tree carries SHA256SUMS; verify it with:
+#   (cd "$HIPRC_HEADERS_DIR/rocm-<version>/include" && sha256sum -c SHA256SUMS)
 #
 # Usage:
 #   scripts/fetch-rocm-headers.sh [release ...]
@@ -45,7 +49,7 @@ from_install=""
 releases=()
 
 usage() {
-    sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -66,10 +70,13 @@ esac
 
 mkdir -p "$output_dir/sources"
 manifest="$output_dir/manifest.tsv"
-touch "$manifest"
+packages_manifest="$output_dir/packages.tsv"
+touch "$manifest" "$packages_manifest"
 
 append_manifest() { # <version> <relative include dir>
-    local version="$1" include="$2" minor="${1%.*}" tmp="$manifest.tmp"
+    local version="$1" include="$2" tmp="$manifest.tmp"
+    local minor
+    minor="$(printf '%s\n' "$version" | cut -d. -f1-2)"
     # One snapshot per ROCm minor (the ABI node granularity); this also
     # replaces older labels from another source, such as 7.14.60850.
     awk -F'\t' -v version="$version" -v minor="$minor" '
@@ -100,14 +107,13 @@ list_debs() { # <listing url> [filename prefix]
         if [ -n "${2:-}" ]; then grep -F "$2"; else cat; fi
 }
 
-pick_deb() { # <listing url> [prefix] -> prefer the newest Ubuntu build
-    local debs deb
+pick_deb() { # <listing url> [prefix] -> newest preferred Ubuntu build
+    local debs matches
     debs="$(list_debs "$@")" || return 1
-    deb="$(printf '%s\n' "$debs" | grep -m1 -E '24\.04_amd64\.deb$' || true)"
-    [ -n "$deb" ] || deb="$(printf '%s\n' "$debs" | grep -m1 -E '22\.04_amd64\.deb$' || true)"
-    [ -n "$deb" ] || deb="$(printf '%s\n' "$debs" | grep -m1 . || true)"
-    [ -n "$deb" ] || return 1
-    printf '%s\n' "$deb"
+    matches="$(printf '%s\n' "$debs" | grep -E '24\.04_amd64\.deb$' || true)"
+    [ -n "$matches" ] || matches="$(printf '%s\n' "$debs" | grep -E '22\.04_amd64\.deb$' || true)"
+    [ -n "$matches" ] || matches="$debs"
+    printf '%s\n' "$matches" | sort -V | tail -n1
 }
 
 extract_deb() { # <deb> <destination root>
@@ -121,21 +127,23 @@ extract_deb() { # <deb> <destination root>
     local data
     data="$(find "$work" -maxdepth 1 -name 'data.tar.*' | head -n1)"
     [ -n "$data" ] || { echo "no data archive in $1" >&2; exit 1; }
-    tar -xf "$data" -C "$2"
+    tar --no-same-owner --no-same-permissions --no-absolute-names -xf "$data" -C "$2"
     rm -rf "$work"
 }
 
 find_radeon_channel() { # <major.minor> -> channel
-    local minor="$1" channel
-    for channel in $(curl -fsS --max-time 30 "$repo_base/rocmradeon/apt/" |
-            grep -oE 'href="[0-9]+\.[0-9]+/"' |
-            sed 's/^href="//;s/"$//;s/\/$//' |
-            sort -Vr); do
+    local minor="$1" channel listing
+    listing="$(curl -fsS --max-time 30 "$repo_base/rocmradeon/apt/")" || return 1
+    while IFS= read -r channel; do
+        [ -n "$channel" ] || continue
         if url_exists "$repo_base/rocmradeon/apt/$channel/pool/main/a/amdrocm-runtime-dev$minor/"; then
             printf '%s\n' "$channel"
             return 0
         fi
-    done
+    done < <(printf '%s\n' "$listing" |
+        grep -oE 'href="[0-9]+\.[0-9]+/"' |
+        sed 's/^href="//;s/"$//;s/\/$//' |
+        sort -Vr)
     return 1
 }
 
@@ -150,14 +158,19 @@ locate_include() { # <extracted root>
     return 1
 }
 
+write_snapshot_checksums() { # <include dir>
+    (cd "$1" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum) \
+        >"$1/SHA256SUMS"
+}
+
 copy_include_tree() { # <source include> <target include>
     local source="$1" target="$2" dir
     mkdir -p "$target"
-    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand hipsparselt hipsparse hipsolver rocblas rocsolver miopen rocprofiler-sdk rocprofiler-sdk-roctx hsakmt hsa; do
     # hipfile.h installs flat at the include root.
     if [ -f "$source/hipfile.h" ]; then
         cp -a "$source/hipfile.h" "$target/"
     fi
+    for dir in hip hipblas hipblas-common hipblaslt hipfft hiprand hiptensor rccl roctracer rocrand hipsparselt hipsparse hipsolver rocblas rocsolver miopen rocprofiler-sdk rocprofiler-sdk-roctx hsakmt hsa; do
         if [ -d "$source/$dir" ]; then
             cp -a "$source/$dir" "$target/"
         fi
@@ -184,11 +197,21 @@ download_package() { # <base pool url> <package dir> <cache dir> <prefix>
         echo "no .deb found at $url" >&2
         exit 1
     }
-    if [ ! -f "$cache/$deb" ]; then
+    if [ -f "$cache/$deb" ]; then
+        (cd "$cache" && sha256sum -c "$deb.sha256" >/dev/null) || {
+            echo "cached package checksum mismatch: $cache/$deb" >&2
+            exit 1
+        }
+    else
         echo "downloading $deb" >&2
         curl -fsS --max-time 600 -o "$cache/$deb.part" "$url/$deb"
         mv "$cache/$deb.part" "$cache/$deb"
+        (cd "$cache" && sha256sum "$deb" >"$deb.sha256")
     fi
+    local digest
+    digest="$(cut -d' ' -f1 "$cache/$deb.sha256")"
+    printf '%s\t%s\n' "$digest" "$url/$deb" >>"$packages_manifest"
+    sort -u -o "$packages_manifest" "$packages_manifest"
     printf '%s\n' "$cache/$deb"
 }
 
@@ -252,7 +275,6 @@ snapshot_packages() { # <release>
             "amdrocm-hipfile-dev$minor" \
             "amdrocm-sparse-dev$minor" \
             "amdrocm-solver-dev$minor" \
-            "amdrocm-blas-dev$minor" \
             "amdrocm-dnn-dev$minor" \
             "amdrocm-core-dev$minor"; do
             if ! url_exists "$pool/$package/"; then
@@ -289,6 +311,7 @@ snapshot_packages() { # <release>
     target="$output_dir/rocm-$label/include"
     rm -rf "$target"
     copy_include_tree "$include" "$target"
+    write_snapshot_checksums "$target"
 
     append_manifest "$label" "rocm-$label/include"
     echo "prepared ROCm $label headers from packages in $target" >&2
@@ -306,7 +329,21 @@ fetch_repo() { # <repo> <tag> <dest> <sparse path...>
         echo "cloning $repo rocm-$tag" >&2
         git clone -q --depth 1 --branch "rocm-$tag" --filter=blob:none \
             --sparse "$git_base/$repo.git" "$dest"
+    else
+        # Reused checkouts must point at the requested repository and tag,
+        # not whatever an earlier run left behind.
+        [ "$(git -C "$dest" remote get-url origin)" = "$git_base/$repo.git" ] || {
+            echo "$dest has an unexpected origin" >&2
+            exit 1
+        }
+        git -C "$dest" fetch -q --depth 1 --force origin \
+            "refs/tags/rocm-$tag:refs/tags/rocm-$tag"
+        git -C "$dest" checkout -q -f "refs/tags/rocm-$tag"
     fi
+    [ "$(git -C "$dest" describe --tags --exact-match HEAD 2>/dev/null || true)" = "rocm-$tag" ] || {
+        echo "$dest is not at tag rocm-$tag" >&2
+        exit 1
+    }
     git -C "$dest" sparse-checkout set "$@" >/dev/null
 }
 
@@ -528,6 +565,7 @@ EOF
     render_version_header "$target/rocrand/rocrand_version.h.in" \
         "$target/rocrand/rocrand_version.h" "$major" "$minor" "$patch"
 
+    write_snapshot_checksums "$target"
     append_manifest "$tag" "rocm-$tag/include"
     echo "prepared ROCm $tag headers in $target" >&2
 }
@@ -538,21 +576,27 @@ EOF
 
 snapshot_install() { # <rocm root>
     local root="$1" target version
-    version="$(awk '
-        /^#define HIP_VERSION_MAJOR/ { major = $3 }
-        /^#define HIP_VERSION_MINOR/ { minor = $3 }
-        /^#define HIP_VERSION_PATCH/ { patch = $3 }
-        END { if (major != "" && minor != "" && patch != "")
-                  print major "." minor "." patch }' \
-        "$root/include/hip/hip_version.h")"
+    # Prefer the ROCm release; HIP_VERSION_* is a different number since ROCm 10.
+    version="$(cat "$root/.info/version" 2>/dev/null || cat "$root/share/rocm-core/rocm_version" 2>/dev/null || true)"
+    version="$(printf '%s' "$version" | tr -d '[:space:]')"
+    if [ -z "$version" ]; then
+        version="$(awk '
+            /^#define HIP_VERSION_MAJOR/ { major = $3 }
+            /^#define HIP_VERSION_MINOR/ { minor = $3 }
+            /^#define HIP_VERSION_PATCH/ { patch = $3 }
+            END { if (major != "" && minor != "" && patch != "")
+                      print major "." minor "." patch }' \
+            "$root/include/hip/hip_version.h")"
+    fi
     [ -n "$version" ] || {
-        echo "cannot read HIP version from $root/include/hip/hip_version.h" >&2
+        echo "cannot read ROCm/HIP version from $root" >&2
         exit 1
     }
 
     target="$output_dir/rocm-$version/include"
     rm -rf "$target"
     copy_include_tree "$root/include" "$target"
+    write_snapshot_checksums "$target"
 
     append_manifest "$version" "rocm-$version/include"
     echo "prepared ROCm $version headers from $root in $target" >&2

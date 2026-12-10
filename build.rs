@@ -137,10 +137,10 @@ fn install_version(root: &Path) -> Option<((u32, u32, u32), PathBuf)> {
 /// Scan standard installation locations for the newest ROCm installation.
 fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
     for var in ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"] {
-        if let Ok(root) = std::env::var(var) {
-            if let Some(found) = install_version(&PathBuf::from(root)) {
-                return Some(found);
-            }
+        if let Ok(root) = std::env::var(var)
+            && let Some(found) = install_version(&PathBuf::from(root))
+        {
+            return Some(found);
         }
     }
 
@@ -200,16 +200,7 @@ fn main() {
         (node, Some(version), root)
     } else if let Some(node) = ABI_NODES.iter().rev().find(|n| node_enabled(n)) {
         (node, None, None)
-    } else {
-        let (version, root) = version_from_hipconfig()
-            .or_else(detect_installation)
-            .unwrap_or_else(|| {
-                panic!(
-                    "hiprc: no ROCm installation found. Set HIPRC_ROCM_VERSION or \
-                     HIPRC_ROCM_ROOT, or enable one of: rocm-06040, rocm-07000, \
-                     rocm-07020, rocm-07140, rocm-10000, rocm-10010, rocm-10020"
-                )
-            });
+    } else if let Some((version, root)) = version_from_hipconfig().or_else(detect_installation) {
         let node = node_for_version(version.0, version.1).unwrap_or_else(|| {
             panic!(
                 "hiprc: ROCm {}.{} is below the supported floor (6.4)",
@@ -217,6 +208,18 @@ fn main() {
             )
         });
         (node, Some(version), Some(root))
+    } else {
+        // Compilation does not require a ROCm installation: generated
+        // bindings already encode the newest ABI. Dynamic linking still
+        // needs the libraries at link time, but the default dynamic-loading
+        // mode resolves them at runtime.
+        let node = ABI_NODES.last().expect("at least one ABI node");
+        println!(
+            "cargo:warning=hiprc: no ROCm installation found; selecting {} \
+             (set HIPRC_ROCM_VERSION to override)",
+            node.feature
+        );
+        (node, None, None)
     };
 
     println!("cargo:rustc-cfg=feature=\"{}\"", node.feature);
@@ -357,6 +360,9 @@ fn dynamic_linking(detected: Option<(u32, u32, u32)>, detected_root: Option<&Pat
     }
     if cfg!(feature = "hipblaslt") {
         println!("cargo:rustc-link-lib=dylib=hipblaslt");
+    }
+    if cfg!(feature = "hipfft") {
+        println!("cargo:rustc-link-lib=dylib=hipfft");
     }
     if cfg!(feature = "hiprand") {
         println!("cargo:rustc-link-lib=dylib=hiprand");

@@ -1,14 +1,17 @@
 #![cfg(feature = "hipblaslt")]
 
-//! GPU tests for the hipBLASLt module. Ignored by default; run with
-//! `cargo test -- --ignored` on a machine with a HIP device.
+//! GPU tests for the hipBLASLt module. They skip when no device is present;
+//! run with `cargo test` on a machine with a HIP device.
 
+mod common;
 use hiprc::hip::{HipContext, HipSlice};
 use hiprc::hipblaslt::{HipBlasLt, Matmul, MatmulConfig};
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn matmul_f32() {
+    if common::require_devices(1) || common::require_lib("hipblaslt") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let blas = HipBlasLt::new(stream.clone()).expect("hipblaslt handle");

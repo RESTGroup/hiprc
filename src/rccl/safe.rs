@@ -52,6 +52,26 @@ nccl_type!(
     f64 => ncclFloat64,
 );
 
+/// Reduction operation for the collective calls.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ReduceOp {
+    Sum,
+    Prod,
+    Max,
+    Min,
+    Avg,
+}
+
+fn nccl_reduce_op(op: &ReduceOp) -> sys::ncclRedOp_t {
+    match op {
+        ReduceOp::Sum => sys::ncclRedOp_t::ncclSum,
+        ReduceOp::Prod => sys::ncclRedOp_t::ncclProd,
+        ReduceOp::Max => sys::ncclRedOp_t::ncclMax,
+        ReduceOp::Min => sys::ncclRedOp_t::ncclMin,
+        ReduceOp::Avg => sys::ncclRedOp_t::ncclAvg,
+    }
+}
+
 /// A communicator id created on one process and shared with the whole job.
 #[derive(Clone, Copy)]
 pub struct Id {
@@ -187,22 +207,49 @@ impl Comm {
         self.stream.hip_stream()
     }
 
-    /// Broadcasts `sendbuf` from `root` into `recvbuf` on every rank.
+    /// Broadcasts from `root` into `recvbuf` on every rank.
+    ///
+    /// `sendbuf` is ignored on non-root ranks and may be `None` there; it
+    /// must be `Some` on the root rank.
     pub fn broadcast<S: DevicePtr<T>, R: DevicePtrMut<T>, T: NcclType>(
         &self,
-        sendbuf: &S,
+        sendbuf: Option<&S>,
         recvbuf: &mut R,
-        root: usize,
+        root: i32,
     ) -> NcclResult<()> {
-        let (src, _src_event) = sendbuf.device_ptr(self.stream.as_ref());
+        debug_assert!(sendbuf.is_some() || self.rank != root as usize);
+        let src = sendbuf.map(|buffer| buffer.device_ptr(self.stream.as_ref()));
+        let src_ptr = src.as_ref().map_or(std::ptr::null_mut(), |(ptr, _)| *ptr);
+        let count = recvbuf.len();
         let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
         unsafe {
             result::broadcast(
-                src.cast(),
+                src_ptr.cast(),
                 dst.cast(),
-                sendbuf.len(),
+                count,
                 T::nccl_type(),
-                root as _,
+                root,
+                self.comm,
+                self.nccl_stream(),
+            )
+        }
+    }
+
+    /// In-place variant of [`Comm::broadcast`].
+    pub fn broadcast_in_place<R: DevicePtrMut<T>, T: NcclType>(
+        &self,
+        recvbuf: &mut R,
+        root: i32,
+    ) -> NcclResult<()> {
+        let count = recvbuf.len();
+        let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
+        unsafe {
+            result::broadcast(
+                dst.cast(),
+                dst.cast(),
+                count,
+                T::nccl_type(),
+                root,
                 self.comm,
                 self.nccl_stream(),
             )
@@ -210,23 +257,51 @@ impl Comm {
     }
 
     /// Reduces `sendbuf` across ranks into `recvbuf` on `root`.
+    ///
+    /// `recvbuf` is ignored on non-root ranks and may be `None` there; it
+    /// must be `Some` on the root rank.
     pub fn reduce<S: DevicePtr<T>, R: DevicePtrMut<T>, T: NcclType>(
         &self,
         sendbuf: &S,
-        recvbuf: &mut R,
-        op: sys::ncclRedOp_t,
-        root: usize,
+        recvbuf: Option<&mut R>,
+        op: &ReduceOp,
+        root: i32,
     ) -> NcclResult<()> {
+        debug_assert!(recvbuf.is_some() || self.rank != root as usize);
         let (src, _src_event) = sendbuf.device_ptr(self.stream.as_ref());
-        let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
+        let dst = recvbuf.map(|buffer| buffer.device_ptr_mut(self.stream.as_ref()));
+        let dst_ptr = dst.as_ref().map_or(std::ptr::null_mut(), |(ptr, _)| *ptr);
         unsafe {
             result::reduce(
                 src.cast(),
-                dst.cast(),
+                dst_ptr.cast(),
                 sendbuf.len(),
                 T::nccl_type(),
-                op,
-                root as _,
+                nccl_reduce_op(op),
+                root,
+                self.comm,
+                self.nccl_stream(),
+            )
+        }
+    }
+
+    /// In-place variant of [`Comm::reduce`].
+    pub fn reduce_in_place<R: DevicePtrMut<T>, T: NcclType>(
+        &self,
+        recvbuf: &mut R,
+        op: &ReduceOp,
+        root: i32,
+    ) -> NcclResult<()> {
+        let count = recvbuf.len();
+        let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
+        unsafe {
+            result::reduce(
+                dst.cast(),
+                dst.cast(),
+                count,
+                T::nccl_type(),
+                nccl_reduce_op(op),
+                root,
                 self.comm,
                 self.nccl_stream(),
             )
@@ -238,7 +313,7 @@ impl Comm {
         &self,
         sendbuf: &S,
         recvbuf: &mut R,
-        op: sys::ncclRedOp_t,
+        op: &ReduceOp,
     ) -> NcclResult<()> {
         let (src, _src_event) = sendbuf.device_ptr(self.stream.as_ref());
         let count = recvbuf.len();
@@ -249,7 +324,7 @@ impl Comm {
                 dst.cast(),
                 count,
                 T::nccl_type(),
-                op,
+                nccl_reduce_op(op),
                 self.comm,
                 self.nccl_stream(),
             )
@@ -281,7 +356,7 @@ impl Comm {
         &self,
         sendbuf: &S,
         recvbuf: &mut R,
-        op: sys::ncclRedOp_t,
+        op: &ReduceOp,
     ) -> NcclResult<()> {
         let (src, _src_event) = sendbuf.device_ptr(self.stream.as_ref());
         let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
@@ -291,7 +366,28 @@ impl Comm {
                 dst.cast(),
                 sendbuf.len(),
                 T::nccl_type(),
-                op,
+                nccl_reduce_op(op),
+                self.comm,
+                self.nccl_stream(),
+            )
+        }
+    }
+
+    /// In-place variant of [`Comm::all_reduce`].
+    pub fn all_reduce_in_place<R: DevicePtrMut<T>, T: NcclType>(
+        &self,
+        recvbuf: &mut R,
+        op: &ReduceOp,
+    ) -> NcclResult<()> {
+        let count = recvbuf.len();
+        let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
+        unsafe {
+            result::all_reduce(
+                dst.cast(),
+                dst.cast(),
+                count,
+                T::nccl_type(),
+                nccl_reduce_op(op),
                 self.comm,
                 self.nccl_stream(),
             )
@@ -299,14 +395,14 @@ impl Comm {
     }
 
     /// Sends `sendbuf` to peer `peer`; pair with [`Comm::recv`].
-    pub fn send<S: DevicePtr<T>, T: NcclType>(&self, sendbuf: &S, peer: usize) -> NcclResult<()> {
+    pub fn send<S: DevicePtr<T>, T: NcclType>(&self, sendbuf: &S, peer: i32) -> NcclResult<()> {
         let (src, _src_event) = sendbuf.device_ptr(self.stream.as_ref());
         unsafe {
             result::send(
                 src.cast(),
                 sendbuf.len(),
                 T::nccl_type(),
-                peer as _,
+                peer,
                 self.comm,
                 self.nccl_stream(),
             )
@@ -317,7 +413,7 @@ impl Comm {
     pub fn recv<R: DevicePtrMut<T>, T: NcclType>(
         &self,
         recvbuf: &mut R,
-        peer: usize,
+        peer: i32,
     ) -> NcclResult<()> {
         let count = recvbuf.len();
         let (dst, _dst_event) = recvbuf.device_ptr_mut(self.stream.as_ref());
@@ -326,7 +422,7 @@ impl Comm {
                 dst.cast(),
                 count,
                 T::nccl_type(),
-                peer as _,
+                peer,
                 self.comm,
                 self.nccl_stream(),
             )

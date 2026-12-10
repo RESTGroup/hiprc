@@ -5,7 +5,7 @@
 //! Run with:
 //!
 //! ```text
-//! cargo test --features hipsparselt --test hipsparselt_gpu -- --ignored --test-threads=1
+//! cargo test --features hipsparselt --test hipsparselt_gpu -- --test-threads=1
 //! ```
 //!
 //! The 50%-sparsity pattern below is produced by pruning a dense matrix with
@@ -14,6 +14,7 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::hip::safe::{HipContext, HipSlice};
 use hiprc::hipsparselt::result as rt;
 use hiprc::hipsparselt::sys;
@@ -28,8 +29,10 @@ fn skip(reason: &str) {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn prune_and_check_structured_sparsity() {
+    if common::require_devices(1) || common::require_lib("hipsparselt") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let handle = rt::init().expect("init");

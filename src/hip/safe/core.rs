@@ -1228,7 +1228,7 @@ impl<'a, T> HipView<'a, T> {
     ///
     /// Panics if `chunk_size` does not divide [`HipView::len`].
     pub fn chunks_exact(&self, chunk_size: usize) -> impl Iterator<Item = HipView<'a, T>> + '_ {
-        assert!(chunk_size > 0 && self.len % chunk_size == 0);
+        assert!(chunk_size > 0 && self.len.is_multiple_of(chunk_size));
         let num_chunks = self.len / chunk_size;
         (0..num_chunks).map(move |index| HipView {
             ptr: unsafe {
@@ -1415,7 +1415,7 @@ impl<'a, T> HipViewMut<'a, T> {
     ///
     /// Panics if `chunk_size` does not divide [`HipViewMut::len`].
     pub fn chunks_exact_mut(self, chunk_size: usize) -> impl Iterator<Item = HipViewMut<'a, T>> {
-        assert!(chunk_size > 0 && self.len % chunk_size == 0);
+        assert!(chunk_size > 0 && self.len.is_multiple_of(chunk_size));
         let num_chunks = self.len / chunk_size;
         (0..num_chunks).map(move |index| HipViewMut {
             ptr: unsafe {

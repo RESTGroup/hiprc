@@ -147,6 +147,32 @@ impl ModuleItems {
     }
 }
 
+/// Parses `use crate::<module>::sys::<name>;` into `(module, name)`.
+fn parse_reexport(tree: &syn::UseTree) -> Option<(String, String)> {
+    let syn::UseTree::Path(crate_path) = tree else {
+        return None;
+    };
+    if crate_path.ident != "crate" {
+        return None;
+    }
+    let syn::UseTree::Path(module) = &*crate_path.tree else {
+        return None;
+    };
+    let syn::UseTree::Path(sys) = &*module.tree else {
+        return None;
+    };
+    if sys.ident != "sys" {
+        return None;
+    }
+    let syn::UseTree::Name(name) = &*sys.tree else {
+        return None;
+    };
+    Some((
+        name.ident.to_string(),
+        format!("crate::{}::sys::{}", module.ident, name.ident),
+    ))
+}
+
 /// Parses a generated `sys` module into its type declarations.
 pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
     let content =
@@ -159,25 +185,8 @@ pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
         if let Item::Use(item_use) = &item {
             // `pub use crate::X::sys::NAME;` borrows NAME from module X; the
             // chain resolves transitively when a reuser claims it.
-            let mut tree = &item_use.tree;
-            if let syn::UseTree::Path(path) = tree {
-                if path.ident == "crate" {
-                    tree = &path.tree;
-                    if let syn::UseTree::Path(path) = tree {
-                        let source = path.ident.to_string();
-                        if let syn::UseTree::Path(path) = tree {
-                            if path.ident == "sys" {
-                                tree = &path.tree;
-                                if let syn::UseTree::Name(name) = tree {
-                                    items.reexports.insert(
-                                        name.ident.to_string(),
-                                        format!("crate::{source}::sys::{}", name.ident),
-                                    );
-                                }
-                            }
-                        }
-                    }
-                }
+            if let Some((name, path)) = parse_reexport(&item_use.tree) {
+                items.reexports.insert(name, path);
             }
             continue;
         }
@@ -226,6 +235,7 @@ fn targets_reused_type(
     item: &syn::ItemImpl,
     reuse: &BTreeMap<String, String>,
     wildcard_prefixes: &[(&str, &str)],
+    owners: &BTreeMap<&'static str, ModuleItems>,
 ) -> bool {
     let syn::Type::Path(path) = item.self_ty.as_ref() else {
         return false;
@@ -234,10 +244,15 @@ fn targets_reused_type(
         Some(segment) => segment.ident.to_string(),
         None => return false,
     };
-    reuse.contains_key(&name)
-        || wildcard_prefixes
-            .iter()
-            .any(|(prefix, _)| name.starts_with(prefix))
+    if reuse.contains_key(&name) {
+        return true;
+    }
+    wildcard_prefixes.iter().any(|(prefix, owner)| {
+        name.starts_with(prefix)
+            && owners
+                .get(owner)
+                .is_some_and(|items| items.provides(name.as_str()))
+    })
 }
 
 /// Verifies that a reused declaration matches the owner's generated item.
@@ -245,7 +260,7 @@ fn check_reused(
     module: &ModuleConfig,
     owner: &str,
     name: &str,
-    current: &mut Vec<(String, String)>,
+    current: &[(String, String)],
     owners: &BTreeMap<&'static str, ModuleItems>,
 ) -> Result<()> {
     let owner_items = owners.get(owner).with_context(|| {
@@ -254,21 +269,21 @@ fn check_reused(
             module.name
         )
     })?;
-    let owner_runs = owner_items.types.get(name).with_context(|| {
-        format!(
-            "{}: reused type `{name}` is not declared by `{owner}`",
+    let Some(owner_runs) = owner_items.types.get(name) else {
+        // An owner that itself re-exports the name defines the chain, so
+        // there is nothing to compare.
+        anyhow::ensure!(
+            owner_items.reexports.contains_key(name),
+            "{}: reused type `{name}` is not provided by `{owner}`",
             module.name
-        )
-    })?;
+        );
+        return Ok(());
+    };
     // Only the declaration bodies must match; the re-export keeps the
     // reusing module's own snapshot gate, which may be narrower than the
     // owner's (hipTensor starts at ROCm 7.2, hipfile at 7.14). The reuser's
     // bodies must be a subset of the owner's: same coverage yields equality,
-    // narrower coverage is checked per body. An owner that itself re-exports
-    // the name defines the chain, so there is nothing to compare.
-    if owner_items.types.get(name).is_none() {
-        return Ok(());
-    }
+    // narrower coverage is checked per body.
     let owner_bodies: Vec<&String> = owner_runs.iter().map(|(_, body)| body).collect();
     for (gate, body) in current.iter() {
         anyhow::ensure!(
@@ -424,7 +439,7 @@ pub fn merge_bindings(
                     );
                 }
                 Item::Impl(item) => {
-                    if !targets_reused_type(&item, &reuse, &wildcard_prefixes) {
+                    if !targets_reused_type(&item, &reuse, &wildcard_prefixes, owners) {
                         collected.add_anonymous(item.into_token_stream(), index);
                     }
                 }
@@ -510,7 +525,7 @@ pub fn merge_bindings(
                 });
             }
             if !skip_bodies {
-                check_reused(module, owner, name, &mut current, owners)?;
+                check_reused(module, owner, name, &current, owners)?;
             }
         } else {
             for (indices, item) in runs {
@@ -630,19 +645,24 @@ pub fn merge_bindings(
         fs::create_dir_all(parent)?;
     }
     fs::write(output_file, output.to_string())?;
+    rustfmt_in_place(output_file);
+    Ok(())
+}
+
+/// Formats a generated file in place; generated output stays rustfmt-clean.
+pub(crate) fn rustfmt_in_place(path: &Path) {
     let status = Command::new("rustfmt")
         .args(["--edition", "2024"])
-        .arg(output_file)
+        .arg(path)
         .status();
     if let Ok(status) = status
         && !status.success()
     {
         eprintln!(
             "warning: rustfmt failed on {} (output is still valid Rust)",
-            output_file.display()
+            path.display()
         );
     }
-    Ok(())
 }
 
 #[cfg(test)]
@@ -663,10 +683,25 @@ mod tests {
             assert_eq!(node.feature, expected);
         }
         assert!(ABI_NODES.windows(2).all(|pair| pair[0].rocm < pair[1].rocm));
-        for (index, node) in ABI_NODES.iter().enumerate() {
+        for (index, _) in ABI_NODES.iter().enumerate() {
             let expected: Vec<_> = ABI_NODES[index..].iter().map(|n| n.feature).collect();
             assert_eq!(FEATURES_FROM[index], expected);
         }
+    }
+
+    #[test]
+    fn parses_cross_module_reexports() {
+        let item: syn::ItemUse =
+            syn::parse_str("pub use crate::hip::sys::hipStream_t;").expect("parse");
+        assert_eq!(
+            parse_reexport(&item.tree),
+            Some((
+                "hipStream_t".to_string(),
+                "crate::hip::sys::hipStream_t".to_string()
+            ))
+        );
+        let item: syn::ItemUse = syn::parse_str("pub use crate::hip::sys;").expect("parse");
+        assert_eq!(parse_reexport(&item.tree), None);
     }
 
     #[test]

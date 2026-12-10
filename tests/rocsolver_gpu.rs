@@ -4,6 +4,7 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::hip::safe::{HipContext, HipSlice};
 use hiprc::rocblas::sys;
 use hiprc::rocsolver::result as rt;
@@ -38,8 +39,10 @@ fn spd_system(n: usize) -> (Vec<f64>, Vec<f64>) {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn dpotrf_factors_spd_matrix() {
+    if common::require_devices(1) || common::require_lib("rocsolver") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let n = 16usize;

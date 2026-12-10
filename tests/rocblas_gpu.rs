@@ -4,6 +4,7 @@
 
 #![allow(clippy::undocumented_unsafe_blocks)]
 
+mod common;
 use hiprc::hip::safe::{HipContext, HipSlice};
 use hiprc::rocblas::result as rt;
 use hiprc::rocblas::sys;
@@ -18,8 +19,10 @@ fn host_b() -> Vec<f64> {
 }
 
 #[test]
-#[ignore = "requires a HIP device"]
 fn dgemm_matches_reference() {
+    if common::require_devices(1) || common::require_lib("rocblas") {
+        return;
+    }
     let ctx = HipContext::new(0).expect("context");
     let stream = ctx.default_stream();
 
