@@ -1,8 +1,9 @@
 //! Safe RCCL communicator and collective operations.
 //!
 //! Follows cudarc's `nccl` shape: an [`Id`] for process-group setup, a
-//! [`Comm`] rank handle bound to its stream's device, the collective
-//! methods, and a [`Group`] guard for peer-matched calls.
+//! [`Comm`] rank handle created for its stream's device, collective methods,
+//! and a [`Group`] guard that batches calls. The communicator is not rebound
+//! when a slice from another device is passed.
 //!
 //! # Example
 //!
@@ -423,8 +424,8 @@ impl Comm {
         }
     }
 
-    /// Starts a group; peer-matched calls issued until the [`Group`] ends
-    /// launch together.
+    /// Starts a group; RCCL calls issued until the [`Group`] ends launch
+    /// together.
     ///
     /// # Errors
     ///
@@ -444,12 +445,11 @@ impl Drop for Comm {
     }
 }
 
-/// Batches peer-matched calls ([`Comm::send`] / [`Comm::recv`]) so they
-/// launch together.
+/// Batches RCCL calls so they launch together.
 ///
-/// Groups are thread-local in RCCL: operations issued on this thread between
-/// [`Group::start`] and the end (explicit [`Group::end`] or drop) join one
-/// launch.
+/// Groups are thread-local in RCCL: any collective or peer-to-peer call issued
+/// on this thread between [`Group::start`] and the end (explicit
+/// [`Group::end`] or drop) joins one launch.
 pub struct Group {
     started: bool,
 }

@@ -740,6 +740,22 @@ pub unsafe fn launch_kernel_ex(
     unsafe { sys::hipLaunchKernelExC(config, function, args.as_mut_ptr()) }.result()
 }
 
+/// Launches a kernel from a driver function handle with a launch configuration.
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
+pub unsafe fn drv_launch_kernel_ex(
+    config: &sys::HIP_LAUNCH_CONFIG,
+    function: sys::hipFunction_t,
+    args: &mut [*mut std::ffi::c_void],
+) -> HipResult<()> {
+    unsafe { sys::hipDrvLaunchKernelEx(config, function, args.as_mut_ptr(), std::ptr::null_mut()) }
+        .result()
+}
+
 /// Code-object library management (`hipLibrary*`).
 #[cfg(any(
     feature = "rocm-07020",

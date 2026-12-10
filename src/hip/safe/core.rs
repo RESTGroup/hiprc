@@ -2147,6 +2147,17 @@ impl HipFunction {
         self.function
     }
 
+    /// The raw library kernel handle (ROCm 7.14+).
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub fn hip_kernel(&self) -> sys::hipKernel_t {
+        self.kernel
+    }
+
     /// Read a function attribute.
     pub fn get_attribute(&self, attribute: sys::hipFunction_attribute) -> Result<i32, HipError> {
         self.ctx.bind_to_thread()?;

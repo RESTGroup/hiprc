@@ -240,23 +240,21 @@ fn dispatch_launch(
         feature = "rocm-10020"
     ))]
     {
-        let config = sys::hipLaunchConfig_t {
-            gridDim: sys::dim3 {
-                x: cfg.grid_dim.0,
-                y: cfg.grid_dim.1,
-                z: cfg.grid_dim.2,
-            },
-            blockDim: sys::dim3 {
-                x: cfg.block_dim.0,
-                y: cfg.block_dim.1,
-                z: cfg.block_dim.2,
-            },
-            dynamicSmemBytes: cfg.shared_mem_bytes as usize,
-            stream: stream.stream,
+        // Library-backed functions carry a `hipFunction_t`; launch them through
+        // the matching driver API rather than casting an opaque kernel handle.
+        let config = sys::HIP_LAUNCH_CONFIG {
+            gridDimX: cfg.grid_dim.0,
+            gridDimY: cfg.grid_dim.1,
+            gridDimZ: cfg.grid_dim.2,
+            blockDimX: cfg.block_dim.0,
+            blockDimY: cfg.block_dim.1,
+            blockDimZ: cfg.block_dim.2,
+            sharedMemBytes: cfg.shared_mem_bytes,
+            hStream: stream.stream,
             attrs: std::ptr::null_mut(),
             numAttrs: 0,
         };
-        unsafe { result::launch_kernel_ex(&config, func.kernel.cast(), args) }
+        unsafe { result::drv_launch_kernel_ex(&config, func.function, args) }
     }
     #[cfg(not(any(
         feature = "rocm-07140",
