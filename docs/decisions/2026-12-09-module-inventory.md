@@ -32,7 +32,7 @@ The initial design's module survey predates the current ROCm libraries:
 - Add `hiptensor` to the module inventory as the cuTENSOR counterpart.
   - Tier: `sys` + `result` first, matching cudarc's tier. A `safe` layer is a
     later extension only if a consumer needs one.
-  - Availability: only where `hiptensor.h` exists, that is `rocm-07200` and
+  - Availability: only where `hiptensor.h` exists, that is `rocm-07020` and
     later. The module must not compile against `rocm-06040` or `rocm-07000`.
   - `hiptensorContractTrinary` and `hiptensorCreateContractionTrinary` gate to
     `rocm-07140` and later (hipTensor 2.3.0+).

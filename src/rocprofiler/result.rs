@@ -186,8 +186,8 @@ impl StatusExt for sys::rocprofiler_status_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_assign_callback_thread`].
 pub unsafe fn rocprofiler_assign_callback_thread(
@@ -199,8 +199,8 @@ pub unsafe fn rocprofiler_assign_callback_thread(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_at_intercept_table_registration`].
 pub unsafe fn rocprofiler_at_intercept_table_registration(
@@ -213,8 +213,8 @@ pub unsafe fn rocprofiler_at_intercept_table_registration(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_at_internal_thread_create`].
 pub unsafe fn rocprofiler_at_internal_thread_create(
@@ -229,8 +229,8 @@ pub unsafe fn rocprofiler_at_internal_thread_create(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_buffer_dispatch_counting_service`].
 pub unsafe fn rocprofiler_configure_buffer_dispatch_counting_service(
@@ -252,8 +252,8 @@ pub unsafe fn rocprofiler_configure_buffer_dispatch_counting_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_buffer_tracing_service`].
 pub unsafe fn rocprofiler_configure_buffer_tracing_service(
@@ -277,8 +277,8 @@ pub unsafe fn rocprofiler_configure_buffer_tracing_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_callback_dispatch_counting_service`].
 pub unsafe fn rocprofiler_configure_callback_dispatch_counting_service(
@@ -302,8 +302,8 @@ pub unsafe fn rocprofiler_configure_callback_dispatch_counting_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_callback_tracing_service`].
 pub unsafe fn rocprofiler_configure_callback_tracing_service(
@@ -329,8 +329,8 @@ pub unsafe fn rocprofiler_configure_callback_tracing_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_device_counting_service`].
 pub unsafe fn rocprofiler_configure_device_counting_service(
@@ -350,8 +350,8 @@ pub unsafe fn rocprofiler_configure_device_counting_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_external_correlation_id_request_service`].
 pub unsafe fn rocprofiler_configure_external_correlation_id_request_service(
@@ -375,8 +375,8 @@ pub unsafe fn rocprofiler_configure_external_correlation_id_request_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_configure_pc_sampling_service`].
 pub unsafe fn rocprofiler_configure_pc_sampling_service(
@@ -398,8 +398,8 @@ pub unsafe fn rocprofiler_configure_pc_sampling_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_context_is_active`].
 pub unsafe fn rocprofiler_context_is_active(
@@ -411,8 +411,8 @@ pub unsafe fn rocprofiler_context_is_active(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_context_is_valid`].
 pub unsafe fn rocprofiler_context_is_valid(
@@ -424,8 +424,8 @@ pub unsafe fn rocprofiler_context_is_valid(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_create_buffer`].
 pub unsafe fn rocprofiler_create_buffer(
@@ -453,8 +453,8 @@ pub unsafe fn rocprofiler_create_buffer(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_create_callback_thread`].
 pub unsafe fn rocprofiler_create_callback_thread(
@@ -465,8 +465,8 @@ pub unsafe fn rocprofiler_create_callback_thread(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_create_context`].
 pub unsafe fn rocprofiler_create_context(
@@ -477,8 +477,8 @@ pub unsafe fn rocprofiler_create_context(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_create_counter`].
 pub unsafe fn rocprofiler_create_counter(
@@ -508,8 +508,8 @@ pub unsafe fn rocprofiler_create_counter(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_create_counter_config`].
 pub unsafe fn rocprofiler_create_counter_config(
@@ -526,8 +526,8 @@ pub unsafe fn rocprofiler_create_counter_config(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_destroy_buffer`].
 pub unsafe fn rocprofiler_destroy_buffer(
@@ -538,8 +538,8 @@ pub unsafe fn rocprofiler_destroy_buffer(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_destroy_counter_config`].
 pub unsafe fn rocprofiler_destroy_counter_config(
@@ -547,7 +547,7 @@ pub unsafe fn rocprofiler_destroy_counter_config(
 ) -> RocprofilerResult<()> {
     unsafe { sys::rocprofiler_destroy_counter_config(config_id) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocprofiler_dispatch_counting_service_set_agents`].
 pub unsafe fn rocprofiler_dispatch_counting_service_set_agents(
     context_id: rocprofiler_context_id_t,
@@ -560,8 +560,8 @@ pub unsafe fn rocprofiler_dispatch_counting_service_set_agents(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_flush_buffer`].
 pub unsafe fn rocprofiler_flush_buffer(
@@ -572,8 +572,8 @@ pub unsafe fn rocprofiler_flush_buffer(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_pc_sampling_instruction_not_issued_reason_name`].
 pub unsafe fn rocprofiler_get_pc_sampling_instruction_not_issued_reason_name(
@@ -586,8 +586,8 @@ pub unsafe fn rocprofiler_get_pc_sampling_instruction_not_issued_reason_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_pc_sampling_instruction_type_name`].
 pub unsafe fn rocprofiler_get_pc_sampling_instruction_type_name(
@@ -598,8 +598,8 @@ pub unsafe fn rocprofiler_get_pc_sampling_instruction_type_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_status_name`].
 pub unsafe fn rocprofiler_get_status_name(
@@ -610,8 +610,8 @@ pub unsafe fn rocprofiler_get_status_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_status_string`].
 pub unsafe fn rocprofiler_get_status_string(
@@ -622,8 +622,8 @@ pub unsafe fn rocprofiler_get_status_string(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_thread_id`].
 pub unsafe fn rocprofiler_get_thread_id(
@@ -634,8 +634,8 @@ pub unsafe fn rocprofiler_get_thread_id(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_timestamp`].
 pub unsafe fn rocprofiler_get_timestamp(ts: *mut rocprofiler_timestamp_t) -> RocprofilerResult<()> {
@@ -644,8 +644,8 @@ pub unsafe fn rocprofiler_get_timestamp(ts: *mut rocprofiler_timestamp_t) -> Roc
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_version`].
 pub unsafe fn rocprofiler_get_version(
@@ -658,8 +658,8 @@ pub unsafe fn rocprofiler_get_version(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_get_version_triplet`].
 pub unsafe fn rocprofiler_get_version_triplet(
@@ -670,8 +670,8 @@ pub unsafe fn rocprofiler_get_version_triplet(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_agent_supported_counters`].
 pub unsafe fn rocprofiler_iterate_agent_supported_counters(
@@ -684,8 +684,8 @@ pub unsafe fn rocprofiler_iterate_agent_supported_counters(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_buffer_tracing_kind_operations`].
 pub unsafe fn rocprofiler_iterate_buffer_tracing_kind_operations(
@@ -699,8 +699,8 @@ pub unsafe fn rocprofiler_iterate_buffer_tracing_kind_operations(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_buffer_tracing_kinds`].
 pub unsafe fn rocprofiler_iterate_buffer_tracing_kinds(
@@ -712,8 +712,8 @@ pub unsafe fn rocprofiler_iterate_buffer_tracing_kinds(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_buffer_tracing_record_args`].
 pub unsafe fn rocprofiler_iterate_buffer_tracing_record_args(
@@ -727,8 +727,8 @@ pub unsafe fn rocprofiler_iterate_buffer_tracing_record_args(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_callback_tracing_kind_operation_args`].
 pub unsafe fn rocprofiler_iterate_callback_tracing_kind_operation_args(
@@ -750,8 +750,8 @@ pub unsafe fn rocprofiler_iterate_callback_tracing_kind_operation_args(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_callback_tracing_kind_operations`].
 pub unsafe fn rocprofiler_iterate_callback_tracing_kind_operations(
@@ -765,8 +765,8 @@ pub unsafe fn rocprofiler_iterate_callback_tracing_kind_operations(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_callback_tracing_kinds`].
 pub unsafe fn rocprofiler_iterate_callback_tracing_kinds(
@@ -778,8 +778,8 @@ pub unsafe fn rocprofiler_iterate_callback_tracing_kinds(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_iterate_counter_dimensions`].
 pub unsafe fn rocprofiler_iterate_counter_dimensions(
@@ -792,8 +792,8 @@ pub unsafe fn rocprofiler_iterate_counter_dimensions(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_ompt_is_finalized`].
 pub unsafe fn rocprofiler_ompt_is_finalized(
@@ -804,8 +804,8 @@ pub unsafe fn rocprofiler_ompt_is_finalized(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_ompt_is_initialized`].
 pub unsafe fn rocprofiler_ompt_is_initialized(
@@ -816,8 +816,8 @@ pub unsafe fn rocprofiler_ompt_is_initialized(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_ompt_start_tool`].
 pub unsafe fn rocprofiler_ompt_start_tool(
@@ -829,8 +829,8 @@ pub unsafe fn rocprofiler_ompt_start_tool(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_pop_external_correlation_id`].
 pub unsafe fn rocprofiler_pop_external_correlation_id(
@@ -844,8 +844,8 @@ pub unsafe fn rocprofiler_pop_external_correlation_id(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_push_external_correlation_id`].
 pub unsafe fn rocprofiler_push_external_correlation_id(
@@ -859,8 +859,8 @@ pub unsafe fn rocprofiler_push_external_correlation_id(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_available_agents`].
 pub unsafe fn rocprofiler_query_available_agents(
@@ -875,8 +875,8 @@ pub unsafe fn rocprofiler_query_available_agents(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_buffer_tracing_kind_name`].
 pub unsafe fn rocprofiler_query_buffer_tracing_kind_name(
@@ -889,8 +889,8 @@ pub unsafe fn rocprofiler_query_buffer_tracing_kind_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_buffer_tracing_kind_operation_name`].
 pub unsafe fn rocprofiler_query_buffer_tracing_kind_operation_name(
@@ -907,8 +907,8 @@ pub unsafe fn rocprofiler_query_buffer_tracing_kind_operation_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_callback_tracing_kind_name`].
 pub unsafe fn rocprofiler_query_callback_tracing_kind_name(
@@ -921,8 +921,8 @@ pub unsafe fn rocprofiler_query_callback_tracing_kind_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_callback_tracing_kind_operation_name`].
 pub unsafe fn rocprofiler_query_callback_tracing_kind_operation_name(
@@ -939,8 +939,8 @@ pub unsafe fn rocprofiler_query_callback_tracing_kind_operation_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_counter_info`].
 pub unsafe fn rocprofiler_query_counter_info(
@@ -953,8 +953,8 @@ pub unsafe fn rocprofiler_query_counter_info(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_counter_instance_count`].
 pub unsafe fn rocprofiler_query_counter_instance_count(
@@ -968,8 +968,8 @@ pub unsafe fn rocprofiler_query_counter_instance_count(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_external_correlation_id_request_kind_name`].
 pub unsafe fn rocprofiler_query_external_correlation_id_request_kind_name(
@@ -985,8 +985,8 @@ pub unsafe fn rocprofiler_query_external_correlation_id_request_kind_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_intercept_table_name`].
 pub unsafe fn rocprofiler_query_intercept_table_name(
@@ -999,8 +999,8 @@ pub unsafe fn rocprofiler_query_intercept_table_name(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_pc_sampling_agent_configurations`].
 pub unsafe fn rocprofiler_query_pc_sampling_agent_configurations(
@@ -1014,8 +1014,8 @@ pub unsafe fn rocprofiler_query_pc_sampling_agent_configurations(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_record_counter_id`].
 pub unsafe fn rocprofiler_query_record_counter_id(
@@ -1027,8 +1027,8 @@ pub unsafe fn rocprofiler_query_record_counter_id(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_query_record_dimension_position`].
 pub unsafe fn rocprofiler_query_record_dimension_position(
@@ -1041,8 +1041,8 @@ pub unsafe fn rocprofiler_query_record_dimension_position(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_sample_device_counting_service`].
 pub unsafe fn rocprofiler_sample_device_counting_service(
@@ -1066,8 +1066,8 @@ pub unsafe fn rocprofiler_sample_device_counting_service(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_start_context`].
 pub unsafe fn rocprofiler_start_context(
@@ -1078,8 +1078,8 @@ pub unsafe fn rocprofiler_start_context(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocprofiler_stop_context`].
 pub unsafe fn rocprofiler_stop_context(

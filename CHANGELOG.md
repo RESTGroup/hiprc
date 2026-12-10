@@ -41,7 +41,7 @@ Initial v0.1 development; the crate is not published yet.
 - hipFile (`hipfile`, opt-in, ROCm 7.14+): result-level wrappers over the
   GPU IO driver, file-handle and buffer registration, stream registration,
   synchronous and asynchronous reads/writes, batch IO queues, configuration
-  parameters, and statistics. Enabling the feature with `rocm-07200` or
+  parameters, and statistics. Enabling the feature with `rocm-07020` or
   older is a build error.
 - hipSPARSELt (`hipsparselt`, opt-in): result-level wrappers over handle,
   dense and structured-sparse descriptors, matmul descriptor, algorithm
@@ -69,9 +69,9 @@ Initial v0.1 development; the crate is not published yet.
   buffer tracing services, counters, PC sampling, agent queries). Passive
   queries work in any process; context creation requires the SDK's tool
   launcher environment.
-- ABI-node features `rocm-06040` through `rocm-10200`, with bindings
+- ABI-node features `rocm-06040` through `rocm-10020`, with bindings
   generated from ROCm header snapshots.
-- ROCm 10.2 bindings (`rocm-10200`): GPUDirect RDMA flush, per-device
+- ROCm 10.2 bindings (`rocm-10020`): GPUDirect RDMA flush, per-device
   kernel attributes, library-to-module lookup, and module function
   enumeration.
 - Dynamic loading (default) and dynamic linking modes.
@@ -84,6 +84,10 @@ Initial v0.1 development; the crate is not published yet.
   owns `hipblasStatus_t`, `hipblasOperation_t`, and `hipblasComputeType_t`.
   Library `sys` paths remain valid, and cross-module handles no longer need
   casts.
+- ABI-node features use arithmetic ROCm version codes (`major * 1000 + minor *
+  10`, zero-padded to five digits): `rocm-07020` (ROCm 7.2, was
+  `rocm-07200`), `rocm-10010` (10.1, was `rocm-10100`), and `rocm-10020`
+  (10.2, was `rocm-10200`).
 - `hiprtc` now enables `hip`, matching its existing use of the HIP runtime.
 - `sys::hipblasStatus_t::result()` is no longer inherent; use
   `HipblasError(status).result()` or `HipblasLtError(status).result()`.

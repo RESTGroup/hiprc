@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -19,49 +20,49 @@ fn load<F: Copy>(name: &str) -> F {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipStream_t;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::ihipStream_t;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const HIPTENSOR_MAJOR_VERSION: u32 = 2;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const HIPTENSOR_MINOR_VERSION: u32 = 2;
 #[cfg(any(feature = "rocm-07140"))]
 pub const HIPTENSOR_MINOR_VERSION: u32 = 3;
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 pub const HIPTENSOR_MINOR_VERSION: u32 = 4;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const HIPTENSOR_PATCH_VERSION: u32 = 0;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(i32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -71,11 +72,11 @@ pub enum hiptensorAlgo_t {
     HIPTENSOR_ALGO_DEFAULT_PATIENT = -6,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -84,11 +85,11 @@ pub enum hiptensorAutotuneMode_t {
     HIPTENSOR_AUTOTUNE_MODE_INCREMENTAL = 1,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -97,11 +98,11 @@ pub enum hiptensorCacheMode_t {
     HIPTENSOR_CACHE_MODE_PEDANTIC = 1,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -119,11 +120,11 @@ pub enum hiptensorComputeDescriptor_t {
     HIPTENSOR_COMPUTE_DESC_32I = 512,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -158,11 +159,11 @@ pub enum hiptensorDataType_t {
     HIPTENSOR_C_64U = 27,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -170,19 +171,19 @@ pub struct hiptensorHandle {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorHandle_t = *mut hiptensorHandle;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -191,11 +192,11 @@ pub enum hiptensorJitMode_t {
     HIPTENSOR_JIT_MODE_DEFAULT = 1,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -208,11 +209,11 @@ pub enum hiptensorLogLevel_t {
     HIPTENSOR_LOG_LEVEL_API_TRACE = 16,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorLoggerCallback_t = ::std::option::Option<
     unsafe extern "C" fn(
@@ -222,11 +223,11 @@ pub type hiptensorLoggerCallback_t = ::std::option::Option<
     ),
 >;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -234,11 +235,11 @@ pub struct hiptensorOperationDescriptor {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -252,19 +253,19 @@ pub enum hiptensorOperationDescriptorAttribute_t {
     HIPTENSOR_OPERATION_DESCRIPTOR_PADDING_VALUE = 6,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorOperationDescriptor_t = *mut hiptensorOperationDescriptor;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -300,11 +301,11 @@ pub enum hiptensorOperator_t {
     HIPTENSOR_OP_UNKNOWN = 126,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -312,11 +313,11 @@ pub struct hiptensorPlan {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -324,11 +325,11 @@ pub enum hiptensorPlanAttribute_t {
     HIPTENSOR_PLAN_REQUIRED_WORKSPACE = 0,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -336,11 +337,11 @@ pub struct hiptensorPlanPreference {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -353,27 +354,27 @@ pub enum hiptensorPlanPreferenceAttribute_t {
     HIPTENSOR_PLAN_PREFERENCE_JIT = 5,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorPlanPreference_t = *mut hiptensorPlanPreference;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorPlan_t = *mut hiptensorPlan;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -393,11 +394,11 @@ pub enum hiptensorStatus_t {
     HIPTENSOR_STATUS_IO_ERROR = 21,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -405,19 +406,19 @@ pub struct hiptensorTensorDescriptor {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hiptensorTensorDescriptor_t = *mut hiptensorTensorDescriptor;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -427,11 +428,11 @@ pub enum hiptensorWorksizePreference_t {
     HIPTENSOR_WORKSPACE_MAX = 3,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorContract(
     handle: hiptensorHandle_t,
@@ -516,8 +517,8 @@ pub unsafe fn hiptensorContract(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorContractTrinary(
     handle: hiptensorHandle_t,
@@ -605,11 +606,11 @@ pub unsafe fn hiptensorContractTrinary(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreate(handle: *mut hiptensorHandle_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -628,11 +629,11 @@ pub unsafe fn hiptensorCreate(handle: *mut hiptensorHandle_t) -> hiptensorStatus
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateContraction(
     handle: hiptensorHandle_t,
@@ -732,8 +733,8 @@ pub unsafe fn hiptensorCreateContraction(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateContractionTrinary(
     handle: hiptensorHandle_t,
@@ -846,11 +847,11 @@ pub unsafe fn hiptensorCreateContractionTrinary(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateElementwiseBinary(
     handle: hiptensorHandle_t,
@@ -938,11 +939,11 @@ pub unsafe fn hiptensorCreateElementwiseBinary(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateElementwiseTrinary(
     handle: hiptensorHandle_t,
@@ -1050,11 +1051,11 @@ pub unsafe fn hiptensorCreateElementwiseTrinary(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreatePermutation(
     handle: hiptensorHandle_t,
@@ -1102,11 +1103,11 @@ pub unsafe fn hiptensorCreatePermutation(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreatePlan(
     handle: hiptensorHandle_t,
@@ -1143,11 +1144,11 @@ pub unsafe fn hiptensorCreatePlan(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreatePlanPreference(
     handle: hiptensorHandle_t,
@@ -1181,11 +1182,11 @@ pub unsafe fn hiptensorCreatePlanPreference(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateReduction(
     handle: hiptensorHandle_t,
@@ -1273,11 +1274,11 @@ pub unsafe fn hiptensorCreateReduction(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorCreateTensorDescriptor(
     handle: hiptensorHandle_t,
@@ -1340,11 +1341,11 @@ pub unsafe fn hiptensorCreateTensorDescriptor(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorDestroy(handle: hiptensorHandle_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1363,11 +1364,11 @@ pub unsafe fn hiptensorDestroy(handle: hiptensorHandle_t) -> hiptensorStatus_t {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorDestroyOperationDescriptor(
     desc: hiptensorOperationDescriptor_t,
@@ -1390,11 +1391,11 @@ pub unsafe fn hiptensorDestroyOperationDescriptor(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorDestroyPlan(plan: hiptensorPlan_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1413,11 +1414,11 @@ pub unsafe fn hiptensorDestroyPlan(plan: hiptensorPlan_t) -> hiptensorStatus_t {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorDestroyPlanPreference(pref: hiptensorPlanPreference_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1437,11 +1438,11 @@ pub unsafe fn hiptensorDestroyPlanPreference(pref: hiptensorPlanPreference_t) ->
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorDestroyTensorDescriptor(
     desc: hiptensorTensorDescriptor_t,
@@ -1464,11 +1465,11 @@ pub unsafe fn hiptensorDestroyTensorDescriptor(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorElementwiseBinaryExecute(
     handle: hiptensorHandle_t,
@@ -1514,11 +1515,11 @@ pub unsafe fn hiptensorElementwiseBinaryExecute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorElementwiseTrinaryExecute(
     handle: hiptensorHandle_t,
@@ -1572,11 +1573,11 @@ pub unsafe fn hiptensorElementwiseTrinaryExecute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorEstimateWorkspaceSize(
     handle: hiptensorHandle_t,
@@ -1621,11 +1622,11 @@ pub unsafe fn hiptensorEstimateWorkspaceSize(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorGetErrorString(error: hiptensorStatus_t) -> *const ::std::os::raw::c_char {
     #[cfg(feature = "dynamic-loading")]
@@ -1644,11 +1645,11 @@ pub unsafe fn hiptensorGetErrorString(error: hiptensorStatus_t) -> *const ::std:
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorGetHiprtVersion() -> ::std::os::raw::c_int {
     #[cfg(feature = "dynamic-loading")]
@@ -1667,11 +1668,11 @@ pub unsafe fn hiptensorGetHiprtVersion() -> ::std::os::raw::c_int {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorGetVersion() -> usize {
     #[cfg(feature = "dynamic-loading")]
@@ -1690,11 +1691,11 @@ pub unsafe fn hiptensorGetVersion() -> usize {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorHandleReadPlanCacheFromFile(
     handle: hiptensorHandle_t,
@@ -1725,11 +1726,11 @@ pub unsafe fn hiptensorHandleReadPlanCacheFromFile(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorHandleResizePlanCache(
     handle: hiptensorHandle_t,
@@ -1754,11 +1755,11 @@ pub unsafe fn hiptensorHandleResizePlanCache(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorHandleWritePlanCacheToFile(
     handle: hiptensorHandle_t,
@@ -1786,11 +1787,11 @@ pub unsafe fn hiptensorHandleWritePlanCacheToFile(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorLoggerForceDisable() -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1809,11 +1810,11 @@ pub unsafe fn hiptensorLoggerForceDisable() -> hiptensorStatus_t {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorLoggerOpenFile(logFile: *const ::std::os::raw::c_char) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1833,11 +1834,11 @@ pub unsafe fn hiptensorLoggerOpenFile(logFile: *const ::std::os::raw::c_char) ->
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorLoggerSetCallback(callback: hiptensorLoggerCallback_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1857,11 +1858,11 @@ pub unsafe fn hiptensorLoggerSetCallback(callback: hiptensorLoggerCallback_t) ->
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorLoggerSetLevel(level: hiptensorLogLevel_t) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1880,11 +1881,11 @@ pub unsafe fn hiptensorLoggerSetLevel(level: hiptensorLogLevel_t) -> hiptensorSt
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorLoggerSetMask(mask: i32) -> hiptensorStatus_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1903,11 +1904,11 @@ pub unsafe fn hiptensorLoggerSetMask(mask: i32) -> hiptensorStatus_t {
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorOperationDescriptorGetAttribute(
     handle: hiptensorHandle_t,
@@ -1945,11 +1946,11 @@ pub unsafe fn hiptensorOperationDescriptorGetAttribute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorOperationDescriptorSetAttribute(
     handle: hiptensorHandle_t,
@@ -1987,11 +1988,11 @@ pub unsafe fn hiptensorOperationDescriptorSetAttribute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorPermute(
     handle: hiptensorHandle_t,
@@ -2031,11 +2032,11 @@ pub unsafe fn hiptensorPermute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorPlanGetAttribute(
     handle: hiptensorHandle_t,
@@ -2072,11 +2073,11 @@ pub unsafe fn hiptensorPlanGetAttribute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorPlanPreferenceSetAttribute(
     handle: hiptensorHandle_t,
@@ -2113,11 +2114,11 @@ pub unsafe fn hiptensorPlanPreferenceSetAttribute(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorReadKernelCacheFromFile(
     handle: hiptensorHandle_t,
@@ -2145,11 +2146,11 @@ pub unsafe fn hiptensorReadKernelCacheFromFile(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorReduce(
     handle: hiptensorHandle_t,
@@ -2227,11 +2228,11 @@ pub unsafe fn hiptensorReduce(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hiptensorWriteKernelCacheToFile(
     handle: hiptensorHandle_t,

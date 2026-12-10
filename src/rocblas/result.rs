@@ -7900,14 +7900,6 @@ pub unsafe fn rocblas_ddot_strided_batched_64(
 pub unsafe fn rocblas_destroy_handle(handle: rocblas_handle) -> RocblasResult<()> {
     unsafe { sys::rocblas_destroy_handle(handle) }.result()
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_alloc`].
-pub unsafe fn rocblas_device_malloc_alloc(
-    handle: rocblas_handle,
-    res: *mut *mut rocblas_device_malloc_base,
-    count: usize,
-) -> RocblasResult<()> {
-    unsafe { sys::rocblas_device_malloc_alloc(handle, res, count) }.result()
-}
 ///Thin wrapper over [`sys::rocblas_device_malloc_free`].
 pub unsafe fn rocblas_device_malloc_free(
     ptr: *mut rocblas_device_malloc_base,
@@ -8485,7 +8477,7 @@ pub unsafe fn rocblas_dgemm_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_dgemm_grouped_batched`].
 pub unsafe fn rocblas_dgemm_grouped_batched(
     handle: rocblas_handle,
@@ -8527,7 +8519,7 @@ pub unsafe fn rocblas_dgemm_grouped_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_dgemm_grouped_batched_64`].
 pub unsafe fn rocblas_dgemm_grouped_batched_64(
     handle: rocblas_handle,
@@ -13899,7 +13891,7 @@ pub unsafe fn rocblas_gemm_ex_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex`].
 pub unsafe fn rocblas_gemm_grouped_batched_ex(
     handle: rocblas_handle,
@@ -13959,7 +13951,7 @@ pub unsafe fn rocblas_gemm_grouped_batched_ex(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex_64`].
 pub unsafe fn rocblas_gemm_grouped_batched_ex_64(
     handle: rocblas_handle,
@@ -14163,8 +14155,8 @@ pub unsafe fn rocblas_get_atomics_mode(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_get_batch_alpha_stride`].
 pub unsafe fn rocblas_get_batch_alpha_stride(
@@ -14176,8 +14168,8 @@ pub unsafe fn rocblas_get_batch_alpha_stride(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_get_batch_beta_stride`].
 pub unsafe fn rocblas_get_batch_beta_stride(
@@ -14188,11 +14180,11 @@ pub unsafe fn rocblas_get_batch_beta_stride(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_get_commit_hash_string`].
 pub unsafe fn rocblas_get_commit_hash_string(
@@ -14203,11 +14195,11 @@ pub unsafe fn rocblas_get_commit_hash_string(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_get_commit_hash_string_size`].
 pub unsafe fn rocblas_get_commit_hash_string_size(len: *mut usize) -> RocblasResult<()> {
@@ -14577,8 +14569,8 @@ pub unsafe fn rocblas_hdot_strided_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_herk_ex`].
 pub unsafe fn rocblas_herk_ex(
@@ -16983,8 +16975,8 @@ pub unsafe fn rocblas_set_atomics_mode(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_set_batch_alpha_stride`].
 pub unsafe fn rocblas_set_batch_alpha_stride(
@@ -16996,8 +16988,8 @@ pub unsafe fn rocblas_set_batch_alpha_stride(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_set_batch_beta_stride`].
 pub unsafe fn rocblas_set_batch_beta_stride(
@@ -17070,13 +17062,6 @@ pub unsafe fn rocblas_set_matrix_async_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_matrix_async_64(rows, cols, elem_size, a, lda, b, ldb, stream) }
         .result()
-}
-///Thin wrapper over [`sys::rocblas_set_optimal_device_memory_size_impl`].
-pub unsafe fn rocblas_set_optimal_device_memory_size_impl(
-    handle: rocblas_handle,
-    count: usize,
-) -> RocblasResult<()> {
-    unsafe { sys::rocblas_set_optimal_device_memory_size_impl(handle, count) }.result()
 }
 ///Thin wrapper over [`sys::rocblas_set_performance_metric`].
 pub unsafe fn rocblas_set_performance_metric(
@@ -17713,7 +17698,7 @@ pub unsafe fn rocblas_sgemm_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_sgemm_grouped_batched`].
 pub unsafe fn rocblas_sgemm_grouped_batched(
     handle: rocblas_handle,
@@ -17755,7 +17740,7 @@ pub unsafe fn rocblas_sgemm_grouped_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocblas_sgemm_grouped_batched_64`].
 pub unsafe fn rocblas_sgemm_grouped_batched_64(
     handle: rocblas_handle,
@@ -22310,11 +22295,11 @@ pub unsafe fn rocblas_strtri_strided_batched(
     .result()
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocblas_syrk_ex`].
 pub unsafe fn rocblas_syrk_ex(

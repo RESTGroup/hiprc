@@ -24,8 +24,8 @@ Status: accepted. Implements the `hipfile` row of the
 - Tier: `sys` + `result` (matching cudarc's `cufile` surface); handle,
   buffer, and batch lifetimes stay with the caller.
 - `hipfile = ["hip"]` is opt-in; `build.rs` rejects the feature with
-  `rocm-06040`, `rocm-07000`, or `rocm-07200`. Stats wrappers gate to
-  `rocm-10100`+.
+  `rocm-06040`, `rocm-07000`, or `rocm-07020`. Stats wrappers gate to
+  `rocm-10010`+.
 - The `hipFileError_t` struct (library status plus embedded `hipError_t`) is
   surfaced as a two-field `HipfileError`; the sync read/write wrappers return
   the raw byte count like the C entry points.

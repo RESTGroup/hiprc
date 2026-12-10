@@ -131,7 +131,7 @@ pub unsafe fn rocsolver_cbdsqr(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr`].
 pub unsafe fn rocsolver_ccholqr(
     handle: rocblas_handle,
@@ -149,7 +149,7 @@ pub unsafe fn rocsolver_ccholqr(
     unsafe { sys::rocsolver_ccholqr(handle, cholshift, cholnum, m, n, A, lda, W, ldw, sigma, nr) }
         .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr_64`].
 pub unsafe fn rocsolver_ccholqr_64(
     handle: rocblas_handle,
@@ -169,7 +169,7 @@ pub unsafe fn rocsolver_ccholqr_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr_batched`].
 pub unsafe fn rocsolver_ccholqr_batched(
     handle: rocblas_handle,
@@ -205,7 +205,7 @@ pub unsafe fn rocsolver_ccholqr_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr_batched_64`].
 pub unsafe fn rocsolver_ccholqr_batched_64(
     handle: rocblas_handle,
@@ -241,7 +241,7 @@ pub unsafe fn rocsolver_ccholqr_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr_strided_batched`].
 pub unsafe fn rocsolver_ccholqr_strided_batched(
     handle: rocblas_handle,
@@ -279,7 +279,7 @@ pub unsafe fn rocsolver_ccholqr_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ccholqr_strided_batched_64`].
 pub unsafe fn rocsolver_ccholqr_strided_batched_64(
     handle: rocblas_handle,
@@ -776,8 +776,8 @@ pub unsafe fn rocsolver_cgebrd_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgecon`].
 pub unsafe fn rocsolver_cgecon(
@@ -794,8 +794,8 @@ pub unsafe fn rocsolver_cgecon(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgecon_64`].
 pub unsafe fn rocsolver_cgecon_64(
@@ -809,7 +809,7 @@ pub unsafe fn rocsolver_cgecon_64(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_cgecon_64(handle, norm_type, n, A, lda, anorm, rcond) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehd2`].
 pub unsafe fn rocsolver_cgehd2(
     handle: rocblas_handle,
@@ -822,7 +822,7 @@ pub unsafe fn rocsolver_cgehd2(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_cgehd2(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehd2_batched`].
 pub unsafe fn rocsolver_cgehd2_batched(
     handle: rocblas_handle,
@@ -838,7 +838,7 @@ pub unsafe fn rocsolver_cgehd2_batched(
     unsafe { sys::rocsolver_cgehd2_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehd2_strided_batched`].
 pub unsafe fn rocsolver_cgehd2_strided_batched(
     handle: rocblas_handle,
@@ -868,7 +868,7 @@ pub unsafe fn rocsolver_cgehd2_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehrd`].
 pub unsafe fn rocsolver_cgehrd(
     handle: rocblas_handle,
@@ -881,7 +881,7 @@ pub unsafe fn rocsolver_cgehrd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_cgehrd(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehrd_batched`].
 pub unsafe fn rocsolver_cgehrd_batched(
     handle: rocblas_handle,
@@ -897,7 +897,7 @@ pub unsafe fn rocsolver_cgehrd_batched(
     unsafe { sys::rocsolver_cgehrd_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cgehrd_strided_batched`].
 pub unsafe fn rocsolver_cgehrd_strided_batched(
     handle: rocblas_handle,
@@ -2891,8 +2891,8 @@ pub unsafe fn rocsolver_cgetrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt`].
 pub unsafe fn rocsolver_cgetrs_npvt(
@@ -2910,8 +2910,8 @@ pub unsafe fn rocsolver_cgetrs_npvt(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt_64`].
 pub unsafe fn rocsolver_cgetrs_npvt_64(
@@ -2929,8 +2929,8 @@ pub unsafe fn rocsolver_cgetrs_npvt_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt_batched`].
 pub unsafe fn rocsolver_cgetrs_npvt_batched(
@@ -2952,8 +2952,8 @@ pub unsafe fn rocsolver_cgetrs_npvt_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt_batched_64`].
 pub unsafe fn rocsolver_cgetrs_npvt_batched_64(
@@ -2975,8 +2975,8 @@ pub unsafe fn rocsolver_cgetrs_npvt_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt_strided_batched`].
 pub unsafe fn rocsolver_cgetrs_npvt_strided_batched(
@@ -3012,8 +3012,8 @@ pub unsafe fn rocsolver_cgetrs_npvt_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_cgetrs_npvt_strided_batched_64`].
 pub unsafe fn rocsolver_cgetrs_npvt_strided_batched_64(
@@ -3130,7 +3130,7 @@ pub unsafe fn rocsolver_cheev(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_cheev(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheev_64`].
 pub unsafe fn rocsolver_cheev_64(
     handle: rocblas_handle,
@@ -3178,7 +3178,7 @@ pub unsafe fn rocsolver_cheev_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheev_batched_64`].
 pub unsafe fn rocsolver_cheev_batched_64(
     handle: rocblas_handle,
@@ -3247,7 +3247,7 @@ pub unsafe fn rocsolver_cheev_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheev_strided_batched_64`].
 pub unsafe fn rocsolver_cheev_strided_batched_64(
     handle: rocblas_handle,
@@ -3297,7 +3297,7 @@ pub unsafe fn rocsolver_cheevd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_cheevd(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheevd_64`].
 pub unsafe fn rocsolver_cheevd_64(
     handle: rocblas_handle,
@@ -3345,7 +3345,7 @@ pub unsafe fn rocsolver_cheevd_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheevd_batched_64`].
 pub unsafe fn rocsolver_cheevd_batched_64(
     handle: rocblas_handle,
@@ -3414,7 +3414,7 @@ pub unsafe fn rocsolver_cheevd_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_cheevd_strided_batched_64`].
 pub unsafe fn rocsolver_cheevd_strided_batched_64(
     handle: rocblas_handle,
@@ -4899,8 +4899,8 @@ pub unsafe fn rocsolver_clacgv_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_clange`].
 pub unsafe fn rocsolver_clange(
@@ -4917,8 +4917,8 @@ pub unsafe fn rocsolver_clange(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_clange_64`].
 pub unsafe fn rocsolver_clange_64(
@@ -5021,7 +5021,7 @@ pub unsafe fn rocsolver_clarft(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_clarft(handle, direct, storev, n, k, V, ldv, tau, T, ldt) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_clarft_64`].
 pub unsafe fn rocsolver_clarft_64(
     handle: rocblas_handle,
@@ -5674,8 +5674,8 @@ pub unsafe fn rocsolver_csytrf_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs`].
 pub unsafe fn rocsolver_csytrs(
@@ -5694,8 +5694,8 @@ pub unsafe fn rocsolver_csytrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs_64`].
 pub unsafe fn rocsolver_csytrs_64(
@@ -5714,8 +5714,8 @@ pub unsafe fn rocsolver_csytrs_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs_batched`].
 pub unsafe fn rocsolver_csytrs_batched(
@@ -5751,8 +5751,8 @@ pub unsafe fn rocsolver_csytrs_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs_batched_64`].
 pub unsafe fn rocsolver_csytrs_batched_64(
@@ -5788,8 +5788,8 @@ pub unsafe fn rocsolver_csytrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs_strided_batched`].
 pub unsafe fn rocsolver_csytrs_strided_batched(
@@ -5829,8 +5829,8 @@ pub unsafe fn rocsolver_csytrs_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_csytrs_strided_batched_64`].
 pub unsafe fn rocsolver_csytrs_strided_batched_64(
@@ -6198,7 +6198,7 @@ pub unsafe fn rocsolver_dbdsvdx(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr`].
 pub unsafe fn rocsolver_dcholqr(
     handle: rocblas_handle,
@@ -6216,7 +6216,7 @@ pub unsafe fn rocsolver_dcholqr(
     unsafe { sys::rocsolver_dcholqr(handle, cholshift, cholnum, m, n, A, lda, W, ldw, sigma, nr) }
         .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr_64`].
 pub unsafe fn rocsolver_dcholqr_64(
     handle: rocblas_handle,
@@ -6236,7 +6236,7 @@ pub unsafe fn rocsolver_dcholqr_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr_batched`].
 pub unsafe fn rocsolver_dcholqr_batched(
     handle: rocblas_handle,
@@ -6272,7 +6272,7 @@ pub unsafe fn rocsolver_dcholqr_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr_batched_64`].
 pub unsafe fn rocsolver_dcholqr_batched_64(
     handle: rocblas_handle,
@@ -6308,7 +6308,7 @@ pub unsafe fn rocsolver_dcholqr_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr_strided_batched`].
 pub unsafe fn rocsolver_dcholqr_strided_batched(
     handle: rocblas_handle,
@@ -6346,7 +6346,7 @@ pub unsafe fn rocsolver_dcholqr_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dcholqr_strided_batched_64`].
 pub unsafe fn rocsolver_dcholqr_strided_batched_64(
     handle: rocblas_handle,
@@ -6990,8 +6990,8 @@ pub unsafe fn rocsolver_dgebrd_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgecon`].
 pub unsafe fn rocsolver_dgecon(
@@ -7008,8 +7008,8 @@ pub unsafe fn rocsolver_dgecon(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgecon_64`].
 pub unsafe fn rocsolver_dgecon_64(
@@ -7023,7 +7023,7 @@ pub unsafe fn rocsolver_dgecon_64(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dgecon_64(handle, norm_type, n, A, lda, anorm, rcond) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehd2`].
 pub unsafe fn rocsolver_dgehd2(
     handle: rocblas_handle,
@@ -7036,7 +7036,7 @@ pub unsafe fn rocsolver_dgehd2(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dgehd2(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehd2_batched`].
 pub unsafe fn rocsolver_dgehd2_batched(
     handle: rocblas_handle,
@@ -7052,7 +7052,7 @@ pub unsafe fn rocsolver_dgehd2_batched(
     unsafe { sys::rocsolver_dgehd2_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehd2_strided_batched`].
 pub unsafe fn rocsolver_dgehd2_strided_batched(
     handle: rocblas_handle,
@@ -7082,7 +7082,7 @@ pub unsafe fn rocsolver_dgehd2_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehrd`].
 pub unsafe fn rocsolver_dgehrd(
     handle: rocblas_handle,
@@ -7095,7 +7095,7 @@ pub unsafe fn rocsolver_dgehrd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dgehrd(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehrd_batched`].
 pub unsafe fn rocsolver_dgehrd_batched(
     handle: rocblas_handle,
@@ -7111,7 +7111,7 @@ pub unsafe fn rocsolver_dgehrd_batched(
     unsafe { sys::rocsolver_dgehrd_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dgehrd_strided_batched`].
 pub unsafe fn rocsolver_dgehrd_strided_batched(
     handle: rocblas_handle,
@@ -9105,8 +9105,8 @@ pub unsafe fn rocsolver_dgetrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt`].
 pub unsafe fn rocsolver_dgetrs_npvt(
@@ -9124,8 +9124,8 @@ pub unsafe fn rocsolver_dgetrs_npvt(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt_64`].
 pub unsafe fn rocsolver_dgetrs_npvt_64(
@@ -9143,8 +9143,8 @@ pub unsafe fn rocsolver_dgetrs_npvt_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt_batched`].
 pub unsafe fn rocsolver_dgetrs_npvt_batched(
@@ -9166,8 +9166,8 @@ pub unsafe fn rocsolver_dgetrs_npvt_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt_batched_64`].
 pub unsafe fn rocsolver_dgetrs_npvt_batched_64(
@@ -9189,8 +9189,8 @@ pub unsafe fn rocsolver_dgetrs_npvt_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt_strided_batched`].
 pub unsafe fn rocsolver_dgetrs_npvt_strided_batched(
@@ -9226,8 +9226,8 @@ pub unsafe fn rocsolver_dgetrs_npvt_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dgetrs_npvt_strided_batched_64`].
 pub unsafe fn rocsolver_dgetrs_npvt_strided_batched_64(
@@ -9353,8 +9353,8 @@ pub unsafe fn rocsolver_dlabrd(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dlange`].
 pub unsafe fn rocsolver_dlange(
@@ -9371,8 +9371,8 @@ pub unsafe fn rocsolver_dlange(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dlange_64`].
 pub unsafe fn rocsolver_dlange_64(
@@ -9475,7 +9475,7 @@ pub unsafe fn rocsolver_dlarft(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dlarft(handle, direct, storev, n, k, V, ldv, tau, T, ldt) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dlarft_64`].
 pub unsafe fn rocsolver_dlarft_64(
     handle: rocblas_handle,
@@ -10276,7 +10276,7 @@ pub unsafe fn rocsolver_dsyev(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dsyev(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyev_64`].
 pub unsafe fn rocsolver_dsyev_64(
     handle: rocblas_handle,
@@ -10324,7 +10324,7 @@ pub unsafe fn rocsolver_dsyev_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyev_batched_64`].
 pub unsafe fn rocsolver_dsyev_batched_64(
     handle: rocblas_handle,
@@ -10393,7 +10393,7 @@ pub unsafe fn rocsolver_dsyev_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyev_strided_batched_64`].
 pub unsafe fn rocsolver_dsyev_strided_batched_64(
     handle: rocblas_handle,
@@ -10443,7 +10443,7 @@ pub unsafe fn rocsolver_dsyevd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_dsyevd(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyevd_64`].
 pub unsafe fn rocsolver_dsyevd_64(
     handle: rocblas_handle,
@@ -10491,7 +10491,7 @@ pub unsafe fn rocsolver_dsyevd_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyevd_batched_64`].
 pub unsafe fn rocsolver_dsyevd_batched_64(
     handle: rocblas_handle,
@@ -10560,7 +10560,7 @@ pub unsafe fn rocsolver_dsyevd_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_dsyevd_strided_batched_64`].
 pub unsafe fn rocsolver_dsyevd_strided_batched_64(
     handle: rocblas_handle,
@@ -12123,8 +12123,8 @@ pub unsafe fn rocsolver_dsytrf_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs`].
 pub unsafe fn rocsolver_dsytrs(
@@ -12143,8 +12143,8 @@ pub unsafe fn rocsolver_dsytrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs_64`].
 pub unsafe fn rocsolver_dsytrs_64(
@@ -12163,8 +12163,8 @@ pub unsafe fn rocsolver_dsytrs_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs_batched`].
 pub unsafe fn rocsolver_dsytrs_batched(
@@ -12200,8 +12200,8 @@ pub unsafe fn rocsolver_dsytrs_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs_batched_64`].
 pub unsafe fn rocsolver_dsytrs_batched_64(
@@ -12237,8 +12237,8 @@ pub unsafe fn rocsolver_dsytrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs_strided_batched`].
 pub unsafe fn rocsolver_dsytrs_strided_batched(
@@ -12278,8 +12278,8 @@ pub unsafe fn rocsolver_dsytrs_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_dsytrs_strided_batched_64`].
 pub unsafe fn rocsolver_dsytrs_strided_batched_64(
@@ -12507,7 +12507,7 @@ pub unsafe fn rocsolver_sbdsvdx(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr`].
 pub unsafe fn rocsolver_scholqr(
     handle: rocblas_handle,
@@ -12525,7 +12525,7 @@ pub unsafe fn rocsolver_scholqr(
     unsafe { sys::rocsolver_scholqr(handle, cholshift, cholnum, m, n, A, lda, W, ldw, sigma, nr) }
         .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr_64`].
 pub unsafe fn rocsolver_scholqr_64(
     handle: rocblas_handle,
@@ -12545,7 +12545,7 @@ pub unsafe fn rocsolver_scholqr_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr_batched`].
 pub unsafe fn rocsolver_scholqr_batched(
     handle: rocblas_handle,
@@ -12581,7 +12581,7 @@ pub unsafe fn rocsolver_scholqr_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr_batched_64`].
 pub unsafe fn rocsolver_scholqr_batched_64(
     handle: rocblas_handle,
@@ -12617,7 +12617,7 @@ pub unsafe fn rocsolver_scholqr_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr_strided_batched`].
 pub unsafe fn rocsolver_scholqr_strided_batched(
     handle: rocblas_handle,
@@ -12655,7 +12655,7 @@ pub unsafe fn rocsolver_scholqr_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_scholqr_strided_batched_64`].
 pub unsafe fn rocsolver_scholqr_strided_batched_64(
     handle: rocblas_handle,
@@ -13336,8 +13336,8 @@ pub unsafe fn rocsolver_sgebrd_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgecon`].
 pub unsafe fn rocsolver_sgecon(
@@ -13354,8 +13354,8 @@ pub unsafe fn rocsolver_sgecon(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgecon_64`].
 pub unsafe fn rocsolver_sgecon_64(
@@ -13369,7 +13369,7 @@ pub unsafe fn rocsolver_sgecon_64(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_sgecon_64(handle, norm_type, n, A, lda, anorm, rcond) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehd2`].
 pub unsafe fn rocsolver_sgehd2(
     handle: rocblas_handle,
@@ -13382,7 +13382,7 @@ pub unsafe fn rocsolver_sgehd2(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_sgehd2(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehd2_batched`].
 pub unsafe fn rocsolver_sgehd2_batched(
     handle: rocblas_handle,
@@ -13398,7 +13398,7 @@ pub unsafe fn rocsolver_sgehd2_batched(
     unsafe { sys::rocsolver_sgehd2_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehd2_strided_batched`].
 pub unsafe fn rocsolver_sgehd2_strided_batched(
     handle: rocblas_handle,
@@ -13428,7 +13428,7 @@ pub unsafe fn rocsolver_sgehd2_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehrd`].
 pub unsafe fn rocsolver_sgehrd(
     handle: rocblas_handle,
@@ -13441,7 +13441,7 @@ pub unsafe fn rocsolver_sgehrd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_sgehrd(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehrd_batched`].
 pub unsafe fn rocsolver_sgehrd_batched(
     handle: rocblas_handle,
@@ -13457,7 +13457,7 @@ pub unsafe fn rocsolver_sgehrd_batched(
     unsafe { sys::rocsolver_sgehrd_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_sgehrd_strided_batched`].
 pub unsafe fn rocsolver_sgehrd_strided_batched(
     handle: rocblas_handle,
@@ -15451,8 +15451,8 @@ pub unsafe fn rocsolver_sgetrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt`].
 pub unsafe fn rocsolver_sgetrs_npvt(
@@ -15470,8 +15470,8 @@ pub unsafe fn rocsolver_sgetrs_npvt(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt_64`].
 pub unsafe fn rocsolver_sgetrs_npvt_64(
@@ -15489,8 +15489,8 @@ pub unsafe fn rocsolver_sgetrs_npvt_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt_batched`].
 pub unsafe fn rocsolver_sgetrs_npvt_batched(
@@ -15512,8 +15512,8 @@ pub unsafe fn rocsolver_sgetrs_npvt_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt_batched_64`].
 pub unsafe fn rocsolver_sgetrs_npvt_batched_64(
@@ -15535,8 +15535,8 @@ pub unsafe fn rocsolver_sgetrs_npvt_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt_strided_batched`].
 pub unsafe fn rocsolver_sgetrs_npvt_strided_batched(
@@ -15572,8 +15572,8 @@ pub unsafe fn rocsolver_sgetrs_npvt_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_sgetrs_npvt_strided_batched_64`].
 pub unsafe fn rocsolver_sgetrs_npvt_strided_batched_64(
@@ -15699,8 +15699,8 @@ pub unsafe fn rocsolver_slabrd(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_slange`].
 pub unsafe fn rocsolver_slange(
@@ -15717,8 +15717,8 @@ pub unsafe fn rocsolver_slange(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_slange_64`].
 pub unsafe fn rocsolver_slange_64(
@@ -15821,7 +15821,7 @@ pub unsafe fn rocsolver_slarft(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_slarft(handle, direct, storev, n, k, V, ldv, tau, T, ldt) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_slarft_64`].
 pub unsafe fn rocsolver_slarft_64(
     handle: rocblas_handle,
@@ -16622,7 +16622,7 @@ pub unsafe fn rocsolver_ssyev(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_ssyev(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyev_64`].
 pub unsafe fn rocsolver_ssyev_64(
     handle: rocblas_handle,
@@ -16670,7 +16670,7 @@ pub unsafe fn rocsolver_ssyev_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyev_batched_64`].
 pub unsafe fn rocsolver_ssyev_batched_64(
     handle: rocblas_handle,
@@ -16739,7 +16739,7 @@ pub unsafe fn rocsolver_ssyev_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyev_strided_batched_64`].
 pub unsafe fn rocsolver_ssyev_strided_batched_64(
     handle: rocblas_handle,
@@ -16789,7 +16789,7 @@ pub unsafe fn rocsolver_ssyevd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_ssyevd(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyevd_64`].
 pub unsafe fn rocsolver_ssyevd_64(
     handle: rocblas_handle,
@@ -16837,7 +16837,7 @@ pub unsafe fn rocsolver_ssyevd_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyevd_batched_64`].
 pub unsafe fn rocsolver_ssyevd_batched_64(
     handle: rocblas_handle,
@@ -16906,7 +16906,7 @@ pub unsafe fn rocsolver_ssyevd_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_ssyevd_strided_batched_64`].
 pub unsafe fn rocsolver_ssyevd_strided_batched_64(
     handle: rocblas_handle,
@@ -18469,8 +18469,8 @@ pub unsafe fn rocsolver_ssytrf_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs`].
 pub unsafe fn rocsolver_ssytrs(
@@ -18489,8 +18489,8 @@ pub unsafe fn rocsolver_ssytrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs_64`].
 pub unsafe fn rocsolver_ssytrs_64(
@@ -18509,8 +18509,8 @@ pub unsafe fn rocsolver_ssytrs_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs_batched`].
 pub unsafe fn rocsolver_ssytrs_batched(
@@ -18546,8 +18546,8 @@ pub unsafe fn rocsolver_ssytrs_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs_batched_64`].
 pub unsafe fn rocsolver_ssytrs_batched_64(
@@ -18583,8 +18583,8 @@ pub unsafe fn rocsolver_ssytrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs_strided_batched`].
 pub unsafe fn rocsolver_ssytrs_strided_batched(
@@ -18624,8 +18624,8 @@ pub unsafe fn rocsolver_ssytrs_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_ssytrs_strided_batched_64`].
 pub unsafe fn rocsolver_ssytrs_strided_batched_64(
@@ -18740,7 +18740,7 @@ pub unsafe fn rocsolver_zbdsqr(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr`].
 pub unsafe fn rocsolver_zcholqr(
     handle: rocblas_handle,
@@ -18758,7 +18758,7 @@ pub unsafe fn rocsolver_zcholqr(
     unsafe { sys::rocsolver_zcholqr(handle, cholshift, cholnum, m, n, A, lda, W, ldw, sigma, nr) }
         .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr_64`].
 pub unsafe fn rocsolver_zcholqr_64(
     handle: rocblas_handle,
@@ -18778,7 +18778,7 @@ pub unsafe fn rocsolver_zcholqr_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr_batched`].
 pub unsafe fn rocsolver_zcholqr_batched(
     handle: rocblas_handle,
@@ -18814,7 +18814,7 @@ pub unsafe fn rocsolver_zcholqr_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr_batched_64`].
 pub unsafe fn rocsolver_zcholqr_batched_64(
     handle: rocblas_handle,
@@ -18850,7 +18850,7 @@ pub unsafe fn rocsolver_zcholqr_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr_strided_batched`].
 pub unsafe fn rocsolver_zcholqr_strided_batched(
     handle: rocblas_handle,
@@ -18888,7 +18888,7 @@ pub unsafe fn rocsolver_zcholqr_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zcholqr_strided_batched_64`].
 pub unsafe fn rocsolver_zcholqr_strided_batched_64(
     handle: rocblas_handle,
@@ -19385,8 +19385,8 @@ pub unsafe fn rocsolver_zgebrd_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgecon`].
 pub unsafe fn rocsolver_zgecon(
@@ -19403,8 +19403,8 @@ pub unsafe fn rocsolver_zgecon(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgecon_64`].
 pub unsafe fn rocsolver_zgecon_64(
@@ -19418,7 +19418,7 @@ pub unsafe fn rocsolver_zgecon_64(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zgecon_64(handle, norm_type, n, A, lda, anorm, rcond) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehd2`].
 pub unsafe fn rocsolver_zgehd2(
     handle: rocblas_handle,
@@ -19431,7 +19431,7 @@ pub unsafe fn rocsolver_zgehd2(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zgehd2(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehd2_batched`].
 pub unsafe fn rocsolver_zgehd2_batched(
     handle: rocblas_handle,
@@ -19447,7 +19447,7 @@ pub unsafe fn rocsolver_zgehd2_batched(
     unsafe { sys::rocsolver_zgehd2_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehd2_strided_batched`].
 pub unsafe fn rocsolver_zgehd2_strided_batched(
     handle: rocblas_handle,
@@ -19477,7 +19477,7 @@ pub unsafe fn rocsolver_zgehd2_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehrd`].
 pub unsafe fn rocsolver_zgehrd(
     handle: rocblas_handle,
@@ -19490,7 +19490,7 @@ pub unsafe fn rocsolver_zgehrd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zgehrd(handle, n, ilo, ihi, A, lda, tau) }.result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehrd_batched`].
 pub unsafe fn rocsolver_zgehrd_batched(
     handle: rocblas_handle,
@@ -19506,7 +19506,7 @@ pub unsafe fn rocsolver_zgehrd_batched(
     unsafe { sys::rocsolver_zgehrd_batched(handle, n, ilo, ihi, A, lda, tau, strideP, batch_count) }
         .result()
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zgehrd_strided_batched`].
 pub unsafe fn rocsolver_zgehrd_strided_batched(
     handle: rocblas_handle,
@@ -21500,8 +21500,8 @@ pub unsafe fn rocsolver_zgetrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt`].
 pub unsafe fn rocsolver_zgetrs_npvt(
@@ -21519,8 +21519,8 @@ pub unsafe fn rocsolver_zgetrs_npvt(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt_64`].
 pub unsafe fn rocsolver_zgetrs_npvt_64(
@@ -21538,8 +21538,8 @@ pub unsafe fn rocsolver_zgetrs_npvt_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt_batched`].
 pub unsafe fn rocsolver_zgetrs_npvt_batched(
@@ -21561,8 +21561,8 @@ pub unsafe fn rocsolver_zgetrs_npvt_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt_batched_64`].
 pub unsafe fn rocsolver_zgetrs_npvt_batched_64(
@@ -21584,8 +21584,8 @@ pub unsafe fn rocsolver_zgetrs_npvt_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt_strided_batched`].
 pub unsafe fn rocsolver_zgetrs_npvt_strided_batched(
@@ -21621,8 +21621,8 @@ pub unsafe fn rocsolver_zgetrs_npvt_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zgetrs_npvt_strided_batched_64`].
 pub unsafe fn rocsolver_zgetrs_npvt_strided_batched_64(
@@ -21739,7 +21739,7 @@ pub unsafe fn rocsolver_zheev(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zheev(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheev_64`].
 pub unsafe fn rocsolver_zheev_64(
     handle: rocblas_handle,
@@ -21787,7 +21787,7 @@ pub unsafe fn rocsolver_zheev_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheev_batched_64`].
 pub unsafe fn rocsolver_zheev_batched_64(
     handle: rocblas_handle,
@@ -21856,7 +21856,7 @@ pub unsafe fn rocsolver_zheev_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheev_strided_batched_64`].
 pub unsafe fn rocsolver_zheev_strided_batched_64(
     handle: rocblas_handle,
@@ -21906,7 +21906,7 @@ pub unsafe fn rocsolver_zheevd(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zheevd(handle, evect, uplo, n, A, lda, D, E, info) }.result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheevd_64`].
 pub unsafe fn rocsolver_zheevd_64(
     handle: rocblas_handle,
@@ -21954,7 +21954,7 @@ pub unsafe fn rocsolver_zheevd_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheevd_batched_64`].
 pub unsafe fn rocsolver_zheevd_batched_64(
     handle: rocblas_handle,
@@ -22023,7 +22023,7 @@ pub unsafe fn rocsolver_zheevd_strided_batched(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zheevd_strided_batched_64`].
 pub unsafe fn rocsolver_zheevd_strided_batched_64(
     handle: rocblas_handle,
@@ -23508,8 +23508,8 @@ pub unsafe fn rocsolver_zlacgv_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zlange`].
 pub unsafe fn rocsolver_zlange(
@@ -23526,8 +23526,8 @@ pub unsafe fn rocsolver_zlange(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zlange_64`].
 pub unsafe fn rocsolver_zlange_64(
@@ -23630,7 +23630,7 @@ pub unsafe fn rocsolver_zlarft(
 ) -> RocsolverResult<()> {
     unsafe { sys::rocsolver_zlarft(handle, direct, storev, n, k, V, ldv, tau, T, ldt) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::rocsolver_zlarft_64`].
 pub unsafe fn rocsolver_zlarft_64(
     handle: rocblas_handle,
@@ -24272,8 +24272,8 @@ pub unsafe fn rocsolver_zsytrf_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs`].
 pub unsafe fn rocsolver_zsytrs(
@@ -24292,8 +24292,8 @@ pub unsafe fn rocsolver_zsytrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs_64`].
 pub unsafe fn rocsolver_zsytrs_64(
@@ -24312,8 +24312,8 @@ pub unsafe fn rocsolver_zsytrs_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs_batched`].
 pub unsafe fn rocsolver_zsytrs_batched(
@@ -24349,8 +24349,8 @@ pub unsafe fn rocsolver_zsytrs_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs_batched_64`].
 pub unsafe fn rocsolver_zsytrs_batched_64(
@@ -24386,8 +24386,8 @@ pub unsafe fn rocsolver_zsytrs_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs_strided_batched`].
 pub unsafe fn rocsolver_zsytrs_strided_batched(
@@ -24427,8 +24427,8 @@ pub unsafe fn rocsolver_zsytrs_strided_batched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::rocsolver_zsytrs_strided_batched_64`].
 pub unsafe fn rocsolver_zsytrs_strided_batched_64(

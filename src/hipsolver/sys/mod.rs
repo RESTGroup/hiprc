@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -26,18 +27,18 @@ pub use crate::hip::sys::float2;
 pub use crate::hip::sys::hipDataType;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipDataType;
 pub use crate::hip::sys::hipDoubleComplex;
 pub use crate::hip::sys::hipFloatComplex;
 pub use crate::hip::sys::hipStream_t;
 pub use crate::hip::sys::ihipStream_t;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub use crate::hipblas::sys::hipblasDiagType_t;
 pub use crate::hipblas::sys::hipblasFillMode_t;
 pub use crate::hipblas::sys::hipblasSideMode_t;
@@ -55,7 +56,7 @@ pub enum hipsolverDeterministicMode_t {
     HIPSOLVER_DETERMINISTIC_RESULTS = 241,
     HIPSOLVER_ALLOW_NON_DETERMINISTIC_RESULTS = 242,
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsolverDirectMode_t {
@@ -151,7 +152,7 @@ pub enum hipsolverStatus_t {
     HIPSOLVER_STATUS_ZERO_PIVOT = 12,
     HIPSOLVER_STATUS_MATRIX_TYPE_NOT_SUPPORTED = 13,
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsolverStorevMode_t {
@@ -159,27 +160,27 @@ pub enum hipsolverStorevMode_t {
     HIPBLAS_STOREV_ROWWISE = 262,
 }
 pub type hipsolverSyevjInfo_t = *mut ::std::os::raw::c_void;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 impl hipsolverDirectMode_t {
     pub const HIPSOLVER_DIRECT_BACKWARD: hipsolverDirectMode_t =
         hipsolverDirectMode_t::HIPBLAS_DIRECT_BACKWARD;
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 impl hipsolverDirectMode_t {
     pub const HIPSOLVER_DIRECT_FORWARD: hipsolverDirectMode_t =
         hipsolverDirectMode_t::HIPBLAS_DIRECT_FORWARD;
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 impl hipsolverStorevMode_t {
     pub const HIPSOLVER_STOREV_COLUMNWISE: hipsolverStorevMode_t =
         hipsolverStorevMode_t::HIPBLAS_STOREV_COLUMNWISE;
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 impl hipsolverStorevMode_t {
     pub const HIPSOLVER_STOREV_ROWWISE: hipsolverStorevMode_t =
         hipsolverStorevMode_t::HIPBLAS_STOREV_ROWWISE;
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub use self::hipblasDiagType_t as hipsolverDiagType_t;
 pub use self::hipblasFillMode_t as hipsolverFillMode_t;
 pub use self::hipblasOperation_t as hipsolverOperation_t;
@@ -514,7 +515,7 @@ pub unsafe fn hipsolverCgebrd_bufferSize(
         unsafe { hipsolverCgebrd_bufferSize(handle, m, n, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -610,7 +611,7 @@ pub unsafe fn hipsolverCgelsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -737,7 +738,7 @@ pub unsafe fn hipsolverCgeqrf(
         unsafe { hipsolverCgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -789,7 +790,7 @@ pub unsafe fn hipsolverCgeqrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1369,7 +1370,7 @@ pub unsafe fn hipsolverCgetrf(
         unsafe { hipsolverCgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1450,7 +1451,7 @@ pub unsafe fn hipsolverCgetrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1533,7 +1534,7 @@ pub unsafe fn hipsolverCgetrf_bufferSize(
         unsafe { hipsolverCgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1619,7 +1620,7 @@ pub unsafe fn hipsolverCgetriBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1758,7 +1759,7 @@ pub unsafe fn hipsolverCgetrs(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -1854,7 +1855,7 @@ pub unsafe fn hipsolverCgetrsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverCgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -4521,7 +4522,7 @@ pub unsafe fn hipsolverDgebrd_bufferSize(
         unsafe { hipsolverDgebrd_bufferSize(handle, m, n, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -4617,7 +4618,7 @@ pub unsafe fn hipsolverDgelsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -4744,7 +4745,7 @@ pub unsafe fn hipsolverDgeqrf(
         unsafe { hipsolverDgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4796,7 +4797,7 @@ pub unsafe fn hipsolverDgeqrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -5376,7 +5377,7 @@ pub unsafe fn hipsolverDgetrf(
         unsafe { hipsolverDgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -5457,7 +5458,7 @@ pub unsafe fn hipsolverDgetrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -5540,7 +5541,7 @@ pub unsafe fn hipsolverDgetrf_bufferSize(
         unsafe { hipsolverDgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -5626,7 +5627,7 @@ pub unsafe fn hipsolverDgetriBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -5765,7 +5766,7 @@ pub unsafe fn hipsolverDgetrs(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -5861,7 +5862,7 @@ pub unsafe fn hipsolverDgetrsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -15737,8 +15738,8 @@ pub unsafe fn hipsolverDnSsytrf_bufferSize(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXgeev(
     handle: hipsolverDnHandle_t,
@@ -15878,8 +15879,8 @@ pub unsafe fn hipsolverDnXgeev(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXgeev_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -16548,7 +16549,7 @@ pub unsafe fn hipsolverDnXgetrs(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsolverDnXlarft(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -16669,7 +16670,7 @@ pub unsafe fn hipsolverDnXlarft(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsolverDnXlarft_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -17011,8 +17012,8 @@ pub unsafe fn hipsolverDnXpotrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsyevBatched(
     handle: hipsolverDnHandle_t,
@@ -17127,8 +17128,8 @@ pub unsafe fn hipsolverDnXsyevBatched(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -17228,8 +17229,8 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsyevd(
     handle: hipsolverDnHandle_t,
@@ -17339,8 +17340,8 @@ pub unsafe fn hipsolverDnXsyevd(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsyevd_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -17559,8 +17560,8 @@ pub unsafe fn hipsolverDnXsyevjSetTolerance(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsytrs(
     handle: hipsolverDnHandle_t,
@@ -17670,8 +17671,8 @@ pub unsafe fn hipsolverDnXsytrs(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverDnXsytrs_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -17763,7 +17764,7 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDnXtrtri(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -17849,7 +17850,7 @@ pub unsafe fn hipsolverDnXtrtri(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverDnXtrtri_bufferSize(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -24576,7 +24577,7 @@ pub unsafe fn hipsolverSgebrd_bufferSize(
         unsafe { hipsolverSgebrd_bufferSize(handle, m, n, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -24672,7 +24673,7 @@ pub unsafe fn hipsolverSgelsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -24799,7 +24800,7 @@ pub unsafe fn hipsolverSgeqrf(
         unsafe { hipsolverSgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -24851,7 +24852,7 @@ pub unsafe fn hipsolverSgeqrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -25431,7 +25432,7 @@ pub unsafe fn hipsolverSgetrf(
         unsafe { hipsolverSgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -25512,7 +25513,7 @@ pub unsafe fn hipsolverSgetrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -25595,7 +25596,7 @@ pub unsafe fn hipsolverSgetrf_bufferSize(
         unsafe { hipsolverSgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -25681,7 +25682,7 @@ pub unsafe fn hipsolverSgetriBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -25820,7 +25821,7 @@ pub unsafe fn hipsolverSgetrs(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -25916,7 +25917,7 @@ pub unsafe fn hipsolverSgetrsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverSgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -26583,11 +26584,11 @@ pub unsafe fn hipsolverSormtr_bufferSize(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverSpCcsrlsvqr(
     handle: hipsolverSpHandle_t,
@@ -27240,11 +27241,11 @@ pub unsafe fn hipsolverSpSetStream(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsolverSpZcsrlsvqr(
     handle: hipsolverSpHandle_t,
@@ -29485,7 +29486,7 @@ pub unsafe fn hipsolverZgebrd_bufferSize(
         unsafe { hipsolverZgebrd_bufferSize(handle, m, n, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -29581,7 +29582,7 @@ pub unsafe fn hipsolverZgelsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -29708,7 +29709,7 @@ pub unsafe fn hipsolverZgeqrf(
         unsafe { hipsolverZgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -29760,7 +29761,7 @@ pub unsafe fn hipsolverZgeqrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -30340,7 +30341,7 @@ pub unsafe fn hipsolverZgetrf(
         unsafe { hipsolverZgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -30421,7 +30422,7 @@ pub unsafe fn hipsolverZgetrfBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -30504,7 +30505,7 @@ pub unsafe fn hipsolverZgetrf_bufferSize(
         unsafe { hipsolverZgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -30590,7 +30591,7 @@ pub unsafe fn hipsolverZgetriBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -30729,7 +30730,7 @@ pub unsafe fn hipsolverZgetrs(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -30825,7 +30826,7 @@ pub unsafe fn hipsolverZgetrsBatched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub unsafe fn hipsolverZgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,

@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -22,11 +23,11 @@ fn load<F: Copy>(name: &str) -> F {
 pub use crate::hip::sys::hipDataType;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipDataType;
 pub use crate::hip::sys::hipLibraryPropertyType;
@@ -55,7 +56,7 @@ pub enum hipsparseLtDatatype_t {
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000"
 ))]
@@ -64,7 +65,7 @@ pub enum hipsparseLtDatatype_t {
 pub struct hipsparseLtHandle_t {
     pub data: [u8; 11024usize],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[repr(align(16))]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -80,7 +81,7 @@ pub enum hipsparseLtMatDescAttribute_t {
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000"
 ))]
@@ -89,7 +90,7 @@ pub enum hipsparseLtMatDescAttribute_t {
 pub struct hipsparseLtMatDescriptor_t {
     pub data: [u8; 11024usize],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[repr(align(16))]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -109,7 +110,7 @@ pub enum hipsparseLtMatmulAlgAttribute_t {
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000"
 ))]
@@ -118,7 +119,7 @@ pub enum hipsparseLtMatmulAlgAttribute_t {
 pub struct hipsparseLtMatmulAlgSelection_t {
     pub data: [u8; 11024usize],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[repr(align(16))]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -152,7 +153,7 @@ pub enum hipsparseLtMatmulDescAttribute_t {
     HIPSPARSELT_MATMUL_ACTIVATION_TANH_BETA = 15,
     HIPSPARSELT_MATMUL_BIAS_TYPE = 16,
 }
-#[cfg(any(feature = "rocm-07000", feature = "rocm-07200", feature = "rocm-07140"))]
+#[cfg(any(feature = "rocm-07000", feature = "rocm-07020", feature = "rocm-07140"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseLtMatmulDescAttribute_t {
@@ -175,7 +176,7 @@ pub enum hipsparseLtMatmulDescAttribute_t {
     HIPSPARSELT_MATMUL_BIAS_TYPE = 16,
     HIPSPARSELT_MATMUL_SPARSE_MAT_POINTER = 17,
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseLtMatmulDescAttribute_t {
@@ -203,7 +204,7 @@ pub enum hipsparseLtMatmulDescAttribute_t {
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000"
 ))]
@@ -212,7 +213,7 @@ pub enum hipsparseLtMatmulDescAttribute_t {
 pub struct hipsparseLtMatmulDescriptor_t {
     pub data: [u8; 11024usize],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[repr(align(16))]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -222,7 +223,7 @@ pub struct hipsparseLtMatmulDescriptor_t {
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000"
 ))]
@@ -231,7 +232,7 @@ pub struct hipsparseLtMatmulDescriptor_t {
 pub struct hipsparseLtMatmulPlan_t {
     pub data: [u8; 11024usize],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[repr(align(16))]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -666,8 +667,8 @@ pub unsafe fn hipsparseLtMatmulAlgGetAttribute(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseLtMatmulAlgSelectionDestroy(
     algSelection: *const hipsparseLtMatmulAlgSelection_t,

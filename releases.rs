@@ -12,6 +12,9 @@ pub struct AbiNode {
     pub max_hip_node: (u32, u32),
 }
 
+// Feature names use cudarc's arithmetic version code: `major * 1000 +
+// minor * 10`, zero-padded to five digits (7.2 -> `rocm-07020`, 7.14 ->
+// `rocm-07140`, 10.2 -> `rocm-10020`).
 pub const ABI_NODES: &[AbiNode] = &[
     AbiNode {
         feature: "rocm-06040",
@@ -24,7 +27,7 @@ pub const ABI_NODES: &[AbiNode] = &[
         max_hip_node: (6, 5),
     },
     AbiNode {
-        feature: "rocm-07200",
+        feature: "rocm-07020",
         rocm: (7, 2),
         max_hip_node: (7, 2),
     },
@@ -39,12 +42,12 @@ pub const ABI_NODES: &[AbiNode] = &[
         max_hip_node: (7, 15),
     },
     AbiNode {
-        feature: "rocm-10100",
+        feature: "rocm-10010",
         rocm: (10, 1),
         max_hip_node: (10, 1),
     },
     AbiNode {
-        feature: "rocm-10200",
+        feature: "rocm-10020",
         rocm: (10, 2),
         max_hip_node: (7, 18),
     },
@@ -78,36 +81,36 @@ const FEATURES_FROM: &[&[&str]] = &[
     &[
         "rocm-06040",
         "rocm-07000",
-        "rocm-07200",
+        "rocm-07020",
         "rocm-07140",
         "rocm-10000",
-        "rocm-10100",
-        "rocm-10200",
+        "rocm-10010",
+        "rocm-10020",
     ],
     &[
         "rocm-07000",
-        "rocm-07200",
+        "rocm-07020",
         "rocm-07140",
         "rocm-10000",
-        "rocm-10100",
-        "rocm-10200",
+        "rocm-10010",
+        "rocm-10020",
     ],
     &[
-        "rocm-07200",
+        "rocm-07020",
         "rocm-07140",
         "rocm-10000",
-        "rocm-10100",
-        "rocm-10200",
+        "rocm-10010",
+        "rocm-10020",
     ],
     &[
         "rocm-07140",
         "rocm-10000",
-        "rocm-10100",
-        "rocm-10200",
+        "rocm-10010",
+        "rocm-10020",
     ],
-    &["rocm-10000", "rocm-10100", "rocm-10200"],
-    &["rocm-10100", "rocm-10200"],
-    &["rocm-10200"],
+    &["rocm-10000", "rocm-10010", "rocm-10020"],
+    &["rocm-10010", "rocm-10020"],
+    &["rocm-10020"],
 ];
 
 /// Returns the features that expose a symbol introduced at `feature`:

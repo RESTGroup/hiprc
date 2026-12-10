@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -27,39 +28,39 @@ pub use crate::hip::sys::hipComplex;
 pub use crate::hip::sys::hipDataType;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipDataType;
 pub use crate::hip::sys::hipDoubleComplex;
 pub use crate::hip::sys::hipFloatComplex;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipLibrary_t;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipLibraryOption_e;
 pub use crate::hip::sys::hipLibraryPropertyType;
 pub use crate::hip::sys::hipStream_t;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::ihipLibrary_t;
 pub use crate::hip::sys::ihipStream_t;
@@ -164,7 +165,7 @@ pub type hipfftHandle = *mut hipfftHandle_t;
 pub struct hipfftHandle_t {
     _unused: [u8; 0],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackLoadC = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -173,7 +174,7 @@ pub type hipfftJITCallbackLoadC = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ) -> hipfftComplex,
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackLoadD = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -182,7 +183,7 @@ pub type hipfftJITCallbackLoadD = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ) -> hipfftDoubleReal,
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackLoadR = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -191,7 +192,7 @@ pub type hipfftJITCallbackLoadR = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ) -> hipfftReal,
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackLoadZ = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -200,7 +201,7 @@ pub type hipfftJITCallbackLoadZ = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ) -> hipfftDoubleComplex,
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackStoreC = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -210,7 +211,7 @@ pub type hipfftJITCallbackStoreC = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ),
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackStoreD = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -220,7 +221,7 @@ pub type hipfftJITCallbackStoreD = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ),
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackStoreR = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -230,7 +231,7 @@ pub type hipfftJITCallbackStoreR = ::std::option::Option<
         sharedMem: *mut ::std::os::raw::c_void,
     ),
 >;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipfftJITCallbackStoreZ = ::std::option::Option<
     unsafe extern "C" fn(
         data: *mut ::std::os::raw::c_void,
@@ -284,15 +285,15 @@ pub const hipfftVersionMinor: u32 = 0;
 pub const hipfftVersionPatch: u32 = 18;
 #[cfg(any(feature = "rocm-07000"))]
 pub const hipfftVersionPatch: u32 = 20;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const hipfftVersionPatch: u32 = 22;
 #[cfg(any(feature = "rocm-07140"))]
 pub const hipfftVersionPatch: u32 = 24;
 #[cfg(any(feature = "rocm-10000"))]
 pub const hipfftVersionPatch: u32 = 25;
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10010"))]
 pub const hipfftVersionPatch: u32 = 26;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const hipfftVersionPatch: u32 = 27;
 #[cfg(any(feature = "rocm-06040"))]
 pub const hipfftVersionTweak: u32 = 3998288;
@@ -334,11 +335,11 @@ pub enum hiplibFormat_t {
     HIPLIB_FORMAT_UNDEFINED = 1,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use self::hipLibraryOption_e as hipLibraryOption;
 pub use self::hipfftLibraryPropertyType_t as hipfftLibraryPropertyType;
@@ -2069,7 +2070,7 @@ pub unsafe fn hipfftXtSetGPUs(
         unsafe { hipfftXtSetGPUs(plan, count, gpus) }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipfftXtSetJITCallback(
     plan: hipfftHandle,
     symbol_name: *const ::std::os::raw::c_char,
@@ -2125,7 +2126,7 @@ pub unsafe fn hipfftXtSetJITCallback(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipfftXtSetWorkArea(
     plan: hipfftHandle,
     workArea: *mut *mut ::std::os::raw::c_void,

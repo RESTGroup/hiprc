@@ -111,11 +111,11 @@ pub unsafe fn miopenActivationForward(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormBackwardActivation`].
 pub unsafe fn miopenBatchNormBackwardActivation(
@@ -176,11 +176,11 @@ pub unsafe fn miopenBatchNormBackwardActivation(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivation`].
 pub unsafe fn miopenBatchNormForwardInferenceActivation(
@@ -230,8 +230,8 @@ pub unsafe fn miopenBatchNormForwardInferenceActivation(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivationInvVariance`].
 pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
@@ -278,11 +278,11 @@ pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation`].
 pub unsafe fn miopenBatchNormForwardTrainingActivation(
@@ -338,8 +338,8 @@ pub unsafe fn miopenBatchNormForwardTrainingActivation(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation_V2`].
 pub unsafe fn miopenBatchNormForwardTrainingActivation_V2(
@@ -536,8 +536,8 @@ pub unsafe fn miopenBatchNormalizationForwardInference(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormalizationForwardInferenceInvVariance`].
 pub unsafe fn miopenBatchNormalizationForwardInferenceInvVariance(
@@ -718,8 +718,8 @@ pub unsafe fn miopenBatchNormalizationForwardTraining_V2(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V3`].
 pub unsafe fn miopenBatchNormalizationForwardTraining_V3(
@@ -1778,11 +1778,11 @@ pub unsafe fn miopenExecuteFusionPlan(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenExecuteFusionPlan_v2`].
 pub unsafe fn miopenExecuteFusionPlan_v2(
@@ -2677,11 +2677,11 @@ pub unsafe fn miopenGetTensorNumBytes(
     unsafe { sys::miopenGetTensorNumBytes(tensorDesc, numBytes) }.result()
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenGetTuningPolicy`].
 pub unsafe fn miopenGetTuningPolicy(
@@ -3906,11 +3906,11 @@ pub unsafe fn miopenSetTransposeConvOutputPadding(
     unsafe { sys::miopenSetTransposeConvOutputPadding(convDesc, adj_h, adj_w) }.result()
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::miopenSetTuningPolicy`].
 pub unsafe fn miopenSetTuningPolicy(

@@ -135,7 +135,7 @@ pub unsafe fn hipsparseBlockedEllGet(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseBlockedEllSetPointers`].
 pub unsafe fn hipsparseBlockedEllSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
@@ -2807,8 +2807,8 @@ pub unsafe fn hipsparseCreateBlockedEll(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseCreateBsr`].
 pub unsafe fn hipsparseCreateBsr(
@@ -2899,8 +2899,8 @@ pub unsafe fn hipsparseCreateConstBlockedEll(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseCreateConstBsr`].
 pub unsafe fn hipsparseCreateConstBsr(
@@ -3047,8 +3047,8 @@ pub unsafe fn hipsparseCreateConstDnVec(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
 pub unsafe fn hipsparseCreateConstSlicedEll(
@@ -3274,8 +3274,8 @@ pub unsafe fn hipsparseCreatePruneInfo(info: *mut pruneInfo_t) -> HipsparseResul
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseCreateSlicedEll`].
 pub unsafe fn hipsparseCreateSlicedEll(
@@ -5825,11 +5825,11 @@ pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
@@ -9189,7 +9189,7 @@ pub unsafe fn hipsparseSnnz_compress(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseSpGEAM`].
 pub unsafe fn hipsparseSpGEAM(
     handle: hipsparseHandle_t,
@@ -9223,7 +9223,7 @@ pub unsafe fn hipsparseSpGEAM(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseSpGEAM_bufferSize`].
 pub unsafe fn hipsparseSpGEAM_bufferSize(
     handle: hipsparseHandle_t,
@@ -9257,19 +9257,19 @@ pub unsafe fn hipsparseSpGEAM_bufferSize(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseSpGEAM_createDescr`].
 pub unsafe fn hipsparseSpGEAM_createDescr(
     descr: *mut hipsparseSpGEAMDescr_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEAM_createDescr(descr) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseSpGEAM_destroyDescr`].
 pub unsafe fn hipsparseSpGEAM_destroyDescr(descr: hipsparseSpGEAMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEAM_destroyDescr(descr) }.result()
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 ///Thin wrapper over [`sys::hipsparseSpGEAM_nnz`].
 pub unsafe fn hipsparseSpGEAM_nnz(
     handle: hipsparseHandle_t,
@@ -9893,8 +9893,8 @@ pub unsafe fn hipsparseSpSM_solve(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 ///Thin wrapper over [`sys::hipsparseSpSM_solve_ex`].
 pub unsafe fn hipsparseSpSM_solve_ex(

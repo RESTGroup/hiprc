@@ -1,3 +1,5 @@
+#![cfg(feature = "rocsolver")]
+
 //! GPU test for the `rocsolver` module: dpotrf on a small SPD matrix.
 
 #![allow(clippy::undocumented_unsafe_blocks)]

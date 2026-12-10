@@ -213,7 +213,7 @@ pub const MODULES: &[ModuleConfig] = &[
     ModuleConfig {
         // hipTensor ships a C API from ROCm 7.2 only; releases before that
         // carry no hiptensor header, so the module gates itself to
-        // `rocm-07200` and newer snapshots.
+        // `rocm-07020` and newer snapshots.
         name: "hiptensor",
         header: "hiptensor/hiptensor.h",
         allow_functions: &["^hiptensor.*"],
@@ -431,7 +431,14 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_functions: &["^rocblas_[a-z].*"],
         allow_types: &["^rocblas.*"],
         allow_vars: &["^ROCBLAS_[A-Z_]*$", "^VERSION$"],
-        block_functions: &[],
+        // Variadic entry points cannot be exposed through a Rust `extern "C"`
+        // wrapper; they are internal device-memory helpers driven by the C++
+        // `rocblas_device_malloc.hpp` templates. Binding them without the
+        // `...` list would be unsound, so they are excluded outright.
+        block_functions: &[
+            "rocblas_device_malloc_alloc",
+            "rocblas_set_optimal_device_memory_size_impl",
+        ],
         block_types: &[],
         logical_lib: "rocblas",
         sonames: &[

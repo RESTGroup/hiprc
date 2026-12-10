@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "7.2.4";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -21,19 +22,19 @@ fn load<F: Copy>(name: &str) -> F {
 pub use crate::hip::sys::hipStream_t;
 pub use crate::hip::sys::ihipStream_t;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_CTA_POLICY_DEFAULT: u32 = 0;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_CTA_POLICY_EFFICIENCY: u32 = 1;
 pub const NCCL_MAJOR: u32 = 2;
@@ -42,11 +43,11 @@ pub const NCCL_MINOR: u32 = 22;
 #[cfg(any(feature = "rocm-07000"))]
 pub const NCCL_MINOR: u32 = 26;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_MINOR: u32 = 27;
 #[cfg(any(feature = "rocm-06040"))]
@@ -54,27 +55,27 @@ pub const NCCL_PATCH: u32 = 3;
 #[cfg(any(feature = "rocm-07000"))]
 pub const NCCL_PATCH: u32 = 6;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_PATCH: u32 = 7;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_SHRINK_ABORT: u32 = 1;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_SHRINK_DEFAULT: u32 = 0;
 pub const NCCL_SPLIT_NOCOLOR: i32 = -1;
@@ -86,27 +87,27 @@ pub const NCCL_VERSION_CODE: u32 = 22203;
 #[cfg(any(feature = "rocm-07000"))]
 pub const NCCL_VERSION_CODE: u32 = 22606;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_VERSION_CODE: u32 = 22707;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_WIN_COLL_SYMMETRIC: u32 = 1;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const NCCL_WIN_DEFAULT: u32 = 0;
 #[repr(C)]
@@ -118,11 +119,11 @@ pub type ncclComm_t = *mut ncclComm;
 #[cfg(any(feature = "rocm-06040", feature = "rocm-07000"))]
 pub type ncclConfig_t = ncclConfig_v21700;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type ncclConfig_t = ncclConfig_v22700;
 #[cfg(any(feature = "rocm-06040"))]
@@ -155,11 +156,11 @@ pub struct ncclConfig_v21700 {
     pub trafficClass: ::std::os::raw::c_int,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -200,11 +201,11 @@ pub enum ncclDataType_t {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -273,11 +274,11 @@ pub struct ncclUniqueId {
     pub internal: [::std::os::raw::c_char; 128usize],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -285,11 +286,11 @@ pub struct ncclWindow {
     _unused: [u8; 0],
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type ncclWindow_t = *mut ncclWindow;
 impl ncclDataType_t {
@@ -385,11 +386,11 @@ pub unsafe fn ncclAllReduce(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclAllReduceWithBias(
     sendbuff: *const ::std::os::raw::c_void,
@@ -829,11 +830,11 @@ pub unsafe fn ncclCommInitRankConfig(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclCommInitRankScalable(
     newcomm: *mut ncclComm_t,
@@ -904,11 +905,11 @@ pub unsafe fn ncclCommRegister(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclCommShrink(
     comm: ncclComm_t,
@@ -1017,11 +1018,11 @@ pub unsafe fn ncclCommUserRank(comm: ncclComm_t, rank: *mut ::std::os::raw::c_in
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclCommWindowDeregister(comm: ncclComm_t, win: ncclWindow_t) -> ncclResult_t {
     #[cfg(feature = "dynamic-loading")]
@@ -1040,11 +1041,11 @@ pub unsafe fn ncclCommWindowDeregister(comm: ncclComm_t, win: ncclWindow_t) -> n
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclCommWindowRegister(
     comm: ncclComm_t,
@@ -1436,11 +1437,11 @@ pub unsafe fn ncclReduceScatter(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn ncclResetDebugInit() {
     #[cfg(feature = "dynamic-loading")]

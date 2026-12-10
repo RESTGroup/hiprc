@@ -2,11 +2,10 @@
 
 use crate::hip::result::{self, HipError};
 #[cfg(any(
-    feature = "rocm-07200",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 use crate::hip::sys;
 use crate::types::DeviceRepr;
@@ -235,11 +234,10 @@ fn dispatch_launch(
     args: &mut [*mut std::ffi::c_void],
 ) -> Result<(), HipError> {
     #[cfg(any(
-        feature = "rocm-07200",
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     {
         let config = sys::hipLaunchConfig_t {
@@ -261,11 +259,10 @@ fn dispatch_launch(
         unsafe { result::launch_kernel_ex(&config, func.kernel.cast(), args) }
     }
     #[cfg(not(any(
-        feature = "rocm-07200",
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     )))]
     {
         unsafe {

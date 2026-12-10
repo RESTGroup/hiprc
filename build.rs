@@ -12,11 +12,11 @@ fn node_enabled(node: &AbiNode) -> bool {
     match node.feature {
         "rocm-06040" => cfg!(feature = "rocm-06040"),
         "rocm-07000" => cfg!(feature = "rocm-07000"),
-        "rocm-07200" => cfg!(feature = "rocm-07200"),
+        "rocm-07020" => cfg!(feature = "rocm-07020"),
         "rocm-07140" => cfg!(feature = "rocm-07140"),
         "rocm-10000" => cfg!(feature = "rocm-10000"),
-        "rocm-10100" => cfg!(feature = "rocm-10100"),
-        "rocm-10200" => cfg!(feature = "rocm-10200"),
+        "rocm-10010" => cfg!(feature = "rocm-10010"),
+        "rocm-10020" => cfg!(feature = "rocm-10020"),
         _ => false,
     }
 }
@@ -55,20 +55,28 @@ fn version_from_env() -> Option<((u32, u32, u32), Option<PathBuf>)> {
 }
 
 fn version_from_hipconfig() -> Option<((u32, u32, u32), PathBuf)> {
+    let root = Command::new("hipconfig")
+        .arg("--path")
+        .output()
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| PathBuf::from(String::from_utf8_lossy(&output.stdout).trim()))
+        .filter(|root| !root.as_os_str().is_empty());
+
+    // Prefer the ROCm release recorded by the installation root. Since ROCm 10,
+    // `hipconfig --version` reports the HIP runtime version (7.x), which is not
+    // a ROCm release and must not be fed to the ABI-node table.
+    if let Some(found) = root.as_deref().and_then(install_version) {
+        return Some(found);
+    }
+
     let output = Command::new("hipconfig").arg("--version").output().ok()?;
     if !output.status.success() {
         return None;
     }
     let text = String::from_utf8_lossy(&output.stdout);
     let version = parse_version(&text)?;
-    let root = Command::new("hipconfig")
-        .arg("--path")
-        .output()
-        .ok()
-        .filter(|o| o.status.success())
-        .map(|o| PathBuf::from(String::from_utf8_lossy(&o.stdout).trim().to_string()))
-        .unwrap_or_default();
-    Some((version, root))
+    Some((version, root.unwrap_or_default()))
 }
 
 fn version_from_root(root: &Path) -> Option<(u32, u32, u32)> {
@@ -99,13 +107,39 @@ fn version_from_root(root: &Path) -> Option<(u32, u32, u32)> {
     None
 }
 
+/// Resolves an installation root to its ROCm release and concrete directory.
+///
+/// TheRock publishes `/opt/rocm/core-<major>[.<minor>]` directories; the
+/// version is read from the child when present, otherwise from the root.
+fn install_version(root: &Path) -> Option<((u32, u32, u32), PathBuf)> {
+    let version = version_from_root(root)?;
+    if root != Path::new("/opt/rocm") {
+        return Some((version, root.to_path_buf()));
+    }
+    let mut best: Option<((u32, u32, u32), PathBuf)> = None;
+    if let Ok(entries) = std::fs::read_dir(root) {
+        for entry in entries.flatten() {
+            let is_dir = entry.path().is_dir();
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else { continue };
+            if is_dir
+                && name.starts_with("core-")
+                && let Some(child_version) = version_from_root(&entry.path())
+                && best.as_ref().is_none_or(|(bv, _)| child_version > *bv)
+            {
+                best = Some((child_version, entry.path()));
+            }
+        }
+    }
+    Some(best.unwrap_or_else(|| (version, root.to_path_buf())))
+}
+
 /// Scan standard installation locations for the newest ROCm installation.
 fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
     for var in ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"] {
         if let Ok(root) = std::env::var(var) {
-            let root = PathBuf::from(root);
-            if let Some(version) = version_from_root(&root) {
-                return Some((version, root));
+            if let Some(found) = install_version(&PathBuf::from(root)) {
+                return Some(found);
             }
         }
     }
@@ -122,29 +156,8 @@ fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
         }
     }
     for root in roots {
-        if let Some(version) = version_from_root(&root) {
-            // Resolve TheRock's `/opt/rocm/core-*` to the concrete directory.
-            let concrete = if root == Path::new("/opt/rocm") {
-                let mut best: Option<((u32, u32, u32), PathBuf)> = None;
-                if let Ok(entries) = std::fs::read_dir(&root) {
-                    for entry in entries.flatten() {
-                        let is_dir = entry.path().is_dir();
-                        let name = entry.file_name();
-                        let Some(name) = name.to_str() else { continue };
-                        if is_dir
-                            && name.starts_with("core-")
-                            && let Some(v) = version_from_root(&entry.path())
-                            && best.as_ref().is_none_or(|(bv, _)| v > *bv)
-                        {
-                            best = Some((v, entry.path()));
-                        }
-                    }
-                }
-                best.map(|(_, p)| p).unwrap_or(root)
-            } else {
-                root
-            };
-            candidates.push((version, concrete));
+        if let Some(found) = install_version(&root) {
+            candidates.push(found);
         }
     }
     candidates.into_iter().max_by_key(|(version, _)| *version)
@@ -194,7 +207,7 @@ fn main() {
                 panic!(
                     "hiprc: no ROCm installation found. Set HIPRC_ROCM_VERSION or \
                      HIPRC_ROCM_ROOT, or enable one of: rocm-06040, rocm-07000, \
-                     rocm-07200, rocm-07140, rocm-10000, rocm-10100, rocm-10200"
+                     rocm-07020, rocm-07140, rocm-10000, rocm-10010, rocm-10020"
                 )
             });
         let node = node_for_version(version.0, version.1).unwrap_or_else(|| {
@@ -213,18 +226,29 @@ fn main() {
     // the feature with an older ABI node must fail at build time.
     if cfg!(feature = "hiptensor") && matches!(node.feature, "rocm-06040" | "rocm-07000") {
         panic!(
-            "hiprc: the `hiptensor` feature requires rocm-07200 or newer \
+            "hiprc: the `hiptensor` feature requires rocm-07020 or newer \
              (hipTensor ships a C API from ROCm 7.2); selected node is {}",
             node.feature
         );
     }
     // hipFile ships from ROCm 7.14 only (Radeon channels).
     if cfg!(feature = "hipfile")
-        && matches!(node.feature, "rocm-06040" | "rocm-07000" | "rocm-07200")
+        && matches!(node.feature, "rocm-06040" | "rocm-07000" | "rocm-07020")
     {
         panic!(
             "hiprc: the `hipfile` feature requires rocm-07140 or newer \
              (hipFile ships from ROCm 7.14); selected node is {}",
+            node.feature
+        );
+    }
+    // rocprofiler-sdk headers and libraries ship from ROCm 7.14 only; the
+    // module reuses hip/hipfile/rccl types, so it shares that floor.
+    if cfg!(feature = "rocprofiler")
+        && matches!(node.feature, "rocm-06040" | "rocm-07000" | "rocm-07020")
+    {
+        panic!(
+            "hiprc: the `rocprofiler` feature requires rocm-07140 or newer \
+             (rocprofiler-sdk ships from ROCm 7.14); selected node is {}",
             node.feature
         );
     }

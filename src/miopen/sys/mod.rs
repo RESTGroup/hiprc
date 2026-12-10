@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -24,17 +25,17 @@ pub const MIOPEN_ALLOC_BUFFERS: u32 = 0;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_AMDGCN_ASSEMBLER: &[u8; 69] =
     b"/__w/rockrel/rockrel/build/compiler/amd-llvm/dist/lib/llvm/bin/clang\0";
 pub const MIOPEN_AMD_COMGR_VERSION_MAJOR: u32 = 3;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 pub const MIOPEN_AMD_COMGR_VERSION_MINOR: u32 = 0;
 #[cfg(any(feature = "rocm-07140", feature = "rocm-10000"))]
 pub const MIOPEN_AMD_COMGR_VERSION_MINOR: u32 = 3;
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub const MIOPEN_AMD_COMGR_VERSION_MINOR: u32 = 5;
 pub const MIOPEN_AMD_COMGR_VERSION_PATCH: u32 = 0;
 pub const MIOPEN_API_VERSION_REDUCE_TENSOR: u32 = 1;
@@ -42,7 +43,7 @@ pub const MIOPEN_BACKEND_HIP: u32 = 1;
 #[cfg(any(
     feature = "rocm-06040",
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140"
 ))]
 pub const MIOPEN_BACKEND_OPENCL: u32 = 0;
@@ -65,48 +66,48 @@ pub const MIOPEN_GPU_SYNC: u32 = 0;
 pub const MIOPEN_HIPBLASLT_VERSION_FLAT: u32 = 12001;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_HIPBLASLT_VERSION_FLAT: u32 = 1000000;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_FLAT: u32 = 1002002;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10010"))]
 pub const MIOPEN_HIPBLASLT_VERSION_FLAT: u32 = 1004001;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_FLAT: u32 = 1005000;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MAJOR: u32 = 0;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_HIPBLASLT_VERSION_MAJOR: u32 = 1;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MINOR: u32 = 12;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MINOR: u32 = 0;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MINOR: u32 = 2;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10010"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MINOR: u32 = 4;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_MINOR: u32 = 5;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_HIPBLASLT_VERSION_PATCH: u32 = 1;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_HIPBLASLT_VERSION_PATCH: u32 = 0;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_PATCH: u32 = 2;
-#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-07140", feature = "rocm-10000", feature = "rocm-10010"))]
 pub const MIOPEN_HIPBLASLT_VERSION_PATCH: u32 = 1;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const MIOPEN_HIPBLASLT_VERSION_PATCH: u32 = 0;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_HIP_COMPILER: &[u8; 62] =
     b"/__w/rockrel/rockrel/build/core/clr/dist/lib/llvm/bin/clang++\0";
@@ -117,8 +118,8 @@ pub const MIOPEN_NDEBUG: u32 = 0;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_OFFLOADBUNDLER_BIN: &[u8; 85] =
     b"/__w/rockrel/rockrel/build/compiler/amd-llvm/dist/lib/llvm/bin/clang-offload-bundler\0";
@@ -126,76 +127,76 @@ pub const MIOPEN_OFFLOADBUNDLER_BIN: &[u8; 85] =
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 4004001;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5000002;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5002000;
 #[cfg(any(feature = "rocm-07140"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5005000;
 #[cfg(any(feature = "rocm-10000"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5006000;
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10010"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5007000;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const MIOPEN_ROCBLAS_VERSION_FLAT: u32 = 5008000;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_ROCBLAS_VERSION_MAJOR: u32 = 4;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_ROCBLAS_VERSION_MAJOR: u32 = 5;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 4;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 0;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 2;
 #[cfg(any(feature = "rocm-07140"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 5;
 #[cfg(any(feature = "rocm-10000"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 6;
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10010"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 7;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const MIOPEN_ROCBLAS_VERSION_MINOR: u32 = 8;
 #[cfg(any(feature = "rocm-06040"))]
 pub const MIOPEN_ROCBLAS_VERSION_PATCH: u32 = 1;
 #[cfg(any(feature = "rocm-07000"))]
 pub const MIOPEN_ROCBLAS_VERSION_PATCH: u32 = 2;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_ROCBLAS_VERSION_PATCH: u32 = 0;
 pub const MIOPEN_USE_COMGR: u32 = 1;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 pub const MIOPEN_USE_COMPOSABLEKERNEL: u32 = 1;
 #[cfg(any(feature = "rocm-07140"))]
 pub const MIOPEN_USE_COMPOSABLEKERNEL: u32 = 0;
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 pub const MIOPEN_USE_COMPOSABLEKERNEL: u32 = 1;
 pub const MIOPEN_USE_HIPBLASLT: u32 = 1;
 pub const MIOPEN_USE_HIPRTC: u32 = 1;
 pub const MIOPEN_USE_HIP_KERNELS: u32 = 1;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 pub const MIOPEN_USE_MLIR: u32 = 1;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const MIOPEN_USE_MLIR: u32 = 0;
 pub const MIOPEN_USE_ROCBLAS: u32 = 1;
 pub const MIOPEN_USE_ROCTRACER: u32 = 1;
 pub const MIOPEN_USE_SQLITE_PERFDB: u32 = 0;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 pub const MIOPEN_WORKAROUND_USE_BOOST_FILESYSTEM: u32 = 0;
 pub type miopenAcceleratorQueue_t = hipStream_t;
 #[repr(C)]
@@ -221,11 +222,11 @@ pub enum miopenActivationMode_t {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -251,8 +252,8 @@ pub type miopenAllocatorFunction = ::std::option::Option<
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -337,7 +338,7 @@ pub struct miopenConvSolution_t {
     pub solution_id: u64,
     pub algorithm: miopenConvAlgorithm_t,
 }
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum miopenConvolutionAttrib_t {
@@ -347,8 +348,8 @@ pub enum miopenConvolutionAttrib_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -373,11 +374,11 @@ pub enum miopenConvolutionFindMode_t {
     miopenConvolutionFindModeDynamicHybrid = 5,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -411,11 +412,11 @@ pub enum miopenDataType_t {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -506,8 +507,8 @@ pub enum miopenLRNMode_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -801,11 +802,11 @@ pub enum miopenTensorOp_t {
     miopenTensorOpMax = 3,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -928,11 +929,11 @@ pub unsafe fn miopenActivationForward(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormBackwardActivation(
     handle: miopenHandle_t,
@@ -1081,11 +1082,11 @@ pub unsafe fn miopenBatchNormBackwardActivation(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormForwardInferenceActivation(
     handle: miopenHandle_t,
@@ -1206,8 +1207,8 @@ pub unsafe fn miopenBatchNormForwardInferenceActivation(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
     handle: miopenHandle_t,
@@ -1323,11 +1324,11 @@ pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormForwardTrainingActivation(
     handle: miopenHandle_t,
@@ -1463,8 +1464,8 @@ pub unsafe fn miopenBatchNormForwardTrainingActivation(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormForwardTrainingActivation_V2(
     handle: miopenHandle_t,
@@ -1961,8 +1962,8 @@ pub unsafe fn miopenBatchNormalizationForwardInference(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormalizationForwardInferenceInvVariance(
     handle: miopenHandle_t,
@@ -2422,8 +2423,8 @@ pub unsafe fn miopenBatchNormalizationForwardTraining_V2(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenBatchNormalizationForwardTraining_V3(
     handle: miopenHandle_t,
@@ -5363,11 +5364,11 @@ pub unsafe fn miopenExecuteFusionPlan(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenExecuteFusionPlan_v2(
     handle: miopenHandle_t,
@@ -7920,11 +7921,11 @@ pub unsafe fn miopenGetTensorNumBytes(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenGetTuningPolicy(
     handle: miopenHandle_t,
@@ -11339,11 +11340,11 @@ pub unsafe fn miopenSetTransposeConvOutputPadding(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn miopenSetTuningPolicy(
     handle: miopenHandle_t,

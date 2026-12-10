@@ -1,3 +1,5 @@
+#![cfg(feature = "hipfile")]
+
 //! CPU tests for the `hipfile` module.
 //!
 //! These need `libhipfile` present but do not require a GPU IO driver: the

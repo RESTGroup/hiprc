@@ -410,7 +410,7 @@ pub fn set_parameter_string(
 /// # Safety
 ///
 /// `stats` must point to initialized memory.
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn get_stats_l1(stats: *mut sys::hipFileStatsLevel1_t) -> HipfileResult<()> {
     unsafe { sys::hipFileGetStatsL1(stats) }.result()
 }
@@ -422,7 +422,7 @@ pub unsafe fn get_stats_l1(stats: *mut sys::hipFileStatsLevel1_t) -> HipfileResu
 /// # Safety
 ///
 /// `stats` must point to initialized memory.
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn get_stats_l2(stats: *mut sys::hipFileStatsLevel2_t) -> HipfileResult<()> {
     unsafe { sys::hipFileGetStatsL2(stats) }.result()
 }
@@ -434,7 +434,7 @@ pub unsafe fn get_stats_l2(stats: *mut sys::hipFileStatsLevel2_t) -> HipfileResu
 /// # Safety
 ///
 /// `stats` must point to initialized memory.
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn get_stats_l3(stats: *mut sys::hipFileStatsLevel3_t) -> HipfileResult<()> {
     unsafe { sys::hipFileGetStatsL3(stats) }.result()
 }

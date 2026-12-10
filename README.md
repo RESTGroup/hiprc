@@ -39,23 +39,26 @@ rename; it is not a compatibility layer.
 
 ## Supported ROCm versions
 
-The version axis follows the HIP ELF ABI nodes exported by `libamdhip64`,
-named after the ROCm release that introduced them. ROCm 8 and 9 were never
-released; ROCm 10.x ships HIP 7.15 and newer.
+The version axis follows the HIP ELF ABI nodes exported by `libamdhip64`.
+Each feature is named by the introducing ROCm release as its arithmetic version
+code (`major * 1000 + minor * 10`, zero-padded to five digits): ROCm 7.2 is
+`rocm-07020`, 7.14 is `rocm-07140`, and 10.2 is `rocm-10020`. ROCm 8 and 9
+were never released; ROCm 10.x ships HIP 7.15 and newer.
 
 | feature | ROCm releases | newest HIP ABI node |
 | --- | --- | --- |
 | `rocm-06040` | 6.4–6.x | `hip_6.4` |
 | `rocm-07000` | 7.0–7.1 | `hip_6.5` |
-| `rocm-07200` | 7.2–7.13 | `hip_7.2` |
+| `rocm-07020` | 7.2–7.13 | `hip_7.2` |
 | `rocm-07140` | 7.14 | `hip_7.14` |
 | `rocm-10000` | 10.0 | `hip_7.15` |
-| `rocm-10100` | 10.1 | `hip_10.1` |
-| `rocm-10200` | 10.2 | `hip_7.18` |
+| `rocm-10010` | 10.1 | `hip_10.1` |
+| `rocm-10020` | 10.2 | `hip_7.18` |
 
 With no `rocm-*` feature, the version is detected at build time from
-`HIPRC_ROCM_VERSION`, then `hipconfig --version`, then `.info/version` files
-under the usual installation roots.
+`HIPRC_ROCM_VERSION`, then the ROCm release file of the installation reported
+by `hipconfig --path` (`.info/version` or `share/rocm-core/rocm_version`), then
+`hipconfig --version` as a last resort.
 
 ## Linking
 
@@ -75,12 +78,12 @@ the repository:
 
 ```toml
 [dependencies]
-hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10200"] }
+hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10020"] }
 ```
 
-Choose the `rocm-*` feature matching your installed ROCm release. The
-All modules except `hip` are opt-in features;
-add them to the feature list to enable them. `hiptensor` needs ROCm 7.2 or
+Choose the `rocm-*` feature matching your installed ROCm release. All
+modules except `hip` are opt-in features; add them to the feature list to
+enable them. `hiptensor` needs ROCm 7.2 or
 newer, `hipfile` needs ROCm 7.14 or newer.
 
 Prerequisites:
@@ -158,10 +161,10 @@ calling an API with a newer shape than the selected `rocm-*` feature is a
 compile error rather than a runtime `dlopen` failure.
 
 Each `rocm-*` feature uses the newest header snapshot in its ABI-node
-interval: `rocm-07200` uses 7.2 (7.13 is core-only), `rocm-10000` uses 10.0
-(HIP 7.15), `rocm-10100` uses 10.1 (HIP 7.16 / `hip_10.1`), and
-`rocm-10200` uses 10.2 (HIP 7.17 / `hip_7.18`). Runs of identical
-declarations extend through `rocm-10200`.
+interval: `rocm-07020` uses 7.2 (7.13 is core-only), `rocm-10000` uses 10.0
+(HIP 7.15), `rocm-10010` uses 10.1 (HIP 7.16 / `hip_10.1`), and
+`rocm-10020` uses 10.2 (HIP 7.17 / `hip_7.18`). Runs of identical
+declarations extend through `rocm-10020`.
 
 ROCm 10.2 exports HIP-versioned nodes (`hip_7.16` through `hip_7.18`)
 instead of a ROCm-versioned one; 10.1's `hip_10.1` was a one-off.

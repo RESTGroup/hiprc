@@ -1,3 +1,5 @@
+#![cfg(feature = "rocblas")]
+
 //! GPU test for the `rocblas` module: dgemm on small matrices.
 
 #![allow(clippy::undocumented_unsafe_blocks)]

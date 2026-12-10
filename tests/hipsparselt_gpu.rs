@@ -1,3 +1,5 @@
+#![cfg(feature = "hipsparselt")]
+
 //! GPU tests for the `hipsparselt` module.
 //!
 //! Run with:

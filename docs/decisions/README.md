@@ -7,6 +7,8 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-10 | [ABI-node features use arithmetic version codes](2026-12-10-abi-node-feature-names.md) | accepted |
+| 2026-12-10 | [Review-driven FFI fixes: variadic declarations, vector types, feature closure, detection, and rocm-07020 routing](2026-12-10-review-driven-ffi-fixes.md) | accepted |
 | 2026-12-09 | [rocprofiler-sdk module: generated result tier, tool-mode limits](2026-12-09-rocprofiler-module.md) | accepted |
 | 2026-12-09 | [MIOpen module: generated result tier, safe layer deferred](2026-12-09-miopen-module.md) | accepted |
 | 2026-12-09 | [rocBLAS and rocSOLVER modules: native backends, generated result](2026-12-09-rocblas-rocsolver-modules.md) | accepted |

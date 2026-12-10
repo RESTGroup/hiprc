@@ -1,3 +1,5 @@
+#![cfg(feature = "miopen")]
+
 //! GPU test for the `miopen` module: version query and a tensor descriptor.
 
 #![allow(clippy::undocumented_unsafe_blocks)]

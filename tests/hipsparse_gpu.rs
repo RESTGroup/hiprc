@@ -1,3 +1,5 @@
+#![cfg(feature = "hipsparse")]
+
 //! GPU test for the `hipsparse` module: SpMV (y = A·x) on a small CSR matrix.
 
 #![allow(clippy::undocumented_unsafe_blocks)]

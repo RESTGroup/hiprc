@@ -250,8 +250,8 @@ impl MatmulDesc {
                 #[cfg(any(
                     feature = "rocm-07140",
                     feature = "rocm-10000",
-                    feature = "rocm-10100",
-                    feature = "rocm-10200"
+                    feature = "rocm-10010",
+                    feature = "rocm-10020"
                 ))]
                 unsafe {
                     result::set_matmul_desc_attribute(
@@ -264,8 +264,8 @@ impl MatmulDesc {
                 #[cfg(not(any(
                     feature = "rocm-07140",
                     feature = "rocm-10000",
-                    feature = "rocm-10100",
-                    feature = "rocm-10200"
+                    feature = "rocm-10010",
+                    feature = "rocm-10020"
                 )))]
                 {
                     let _ = stride_bias;

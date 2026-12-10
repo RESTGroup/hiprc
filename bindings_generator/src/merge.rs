@@ -19,11 +19,20 @@ include!("../../releases.rs");
 
 /// Builds a per-symbol adapter that resolves lazily under dynamic loading and
 /// falls back to a plain `extern "C"` declaration otherwise.
-fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> TokenStream {
+///
+/// Variadic declarations are rejected: a wrapper that silently drops the
+/// `...` list changes the call ABI and is unsound. Blocklist such functions in
+/// the module config when only their non-variadic surface is usable.
+fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> Result<TokenStream> {
     let sig = &func.sig;
     let fn_name = &sig.ident;
     let inputs = &sig.inputs;
     let output = &sig.output;
+    anyhow::ensure!(
+        sig.variadic.is_none(),
+        "variadic function `{fn_name}` cannot be wrapped; add it to the \
+         module `block_functions` or bind it manually"
+    );
 
     let (arg_names, arg_types): (Vec<_>, Vec<_>) = inputs
         .iter()
@@ -39,7 +48,7 @@ fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> TokenStream {
         .unzip();
     let symbol = fn_name.to_string();
 
-    quote! {
+    Ok(quote! {
         #gate
         pub unsafe fn #fn_name(#inputs) #output {
             #[cfg(feature = "dynamic-loading")]
@@ -57,7 +66,7 @@ fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> TokenStream {
                 unsafe { #fn_name(#(#arg_names),*) }
             }
         }
-    }
+    })
 }
 
 /// Gate covering the releases where one declaration is in effect.
@@ -526,7 +535,7 @@ pub fn merge_bindings(
         }
         for (indices, func) in runs(versions) {
             let gate = gate_for(&indices, snapshots);
-            adapters.push(build_adapter(func, &gate));
+            adapters.push(build_adapter(func, &gate)?);
         }
     }
 
@@ -593,6 +602,9 @@ pub fn merge_bindings(
         #![allow(non_snake_case)]
         #![allow(dead_code)]
         #![allow(clippy::all)]
+        // `double2` is a transparent wrapper over an x86_64 SIMD type, which
+        // keeps the C extended-vector ABI per the `repr(transparent)` guarantee.
+        #![allow(improper_ctypes)]
 
         /// Newest ROCm version these bindings were generated from.
         pub const BINDINGS_ROCM_VERSION: &str = #rocm_version;
@@ -631,4 +643,35 @@ pub fn merge_bindings(
         );
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn variadic_functions_are_rejected() {
+        let func: syn::ForeignItemFn = syn::parse_str("fn f(x: i32, ...);").expect("parse");
+        let err = build_adapter(&func, &TokenStream::new()).expect_err("must reject `...`");
+        assert!(err.to_string().contains("variadic function `f`"));
+    }
+
+    #[test]
+    fn abi_node_features_are_arithmetic() {
+        for node in ABI_NODES {
+            let expected = format!("rocm-{:05}", node.rocm.0 * 1000 + node.rocm.1 * 10);
+            assert_eq!(node.feature, expected);
+        }
+        assert!(ABI_NODES.windows(2).all(|pair| pair[0].rocm < pair[1].rocm));
+        for (index, node) in ABI_NODES.iter().enumerate() {
+            let expected: Vec<_> = ABI_NODES[index..].iter().map(|n| n.feature).collect();
+            assert_eq!(FEATURES_FROM[index], expected);
+        }
+    }
+
+    #[test]
+    fn non_variadic_functions_are_wrapped() {
+        let func: syn::ForeignItemFn = syn::parse_str("fn f(x: i32);").expect("parse");
+        assert!(build_adapter(&func, &TokenStream::new()).is_ok());
+    }
 }

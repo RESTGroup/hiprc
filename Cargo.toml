@@ -23,7 +23,7 @@ resolver = "2"
 
 [package.metadata.docs.rs]
 features = [
-    "rocm-10200",
+    "rocm-10020",
     "f16",
     "hip",
     "hiprtc",
@@ -54,16 +54,17 @@ default = [
     "fallback-dynamic-loading",
 ]
 
-# ABI-node features, named by the ROCm release that introduced the node.
+# ABI-node features, encoded arithmetically from the introducing ROCm release:
+# `rocm-` + zero-padded `major * 1000 + minor * 10` (7.2 -> rocm-07020).
 # Exactly one is active after build.rs resolution (the newest enabled by
 # default, or the one required by the detected installation).
 rocm-06040 = []
 rocm-07000 = []
-rocm-07200 = []
+rocm-07020 = []
 rocm-07140 = []
 rocm-10000 = []
-rocm-10100 = []
-rocm-10200 = []
+rocm-10010 = []
+rocm-10020 = []
 
 # Linking modes.
 fallback-dynamic-loading = []
@@ -86,12 +87,15 @@ rccl = ["hip"]
 # hipFile ships from ROCm 7.14 only; older ABI nodes are rejected by build.rs.
 hipfile = ["hip"]
 hipsparselt = ["hip"]
-hipsolver = ["hip", "hipblas", "hipblaslt"]
-hipsparse = ["hip"]
+# The generated sys layers re-export a few shared types from the owning
+# module, so each feature must enable its owners to build standalone.
+hipsolver = ["hip", "hipblas", "hipblaslt", "hipsparse"]
+hipsparse = ["hip", "hipsparselt"]
 rocblas = ["hip"]
 rocsolver = ["hip", "rocblas"]
 miopen = ["hip"]
-rocprofiler = []
+# rocprofiler-sdk's sys layer re-exports HIP, hipFile, RCCL, and ROCTX types.
+rocprofiler = ["hip", "hipfile", "rccl", "roctx"]
 
 # Scalar type support in safe layers.
 f16 = ["dep:half"]

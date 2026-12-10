@@ -10,8 +10,10 @@ env:
   MODULES: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rccl,roctx
   # hipfile requires rocm-07140 or newer.
   MODULES_FILE: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rccl,roctx,hipfile
-  # hiptensor requires rocm-07200 or newer (build.rs rejects older nodes).
+  # hiptensor requires rocm-07020 or newer (build.rs rejects older nodes).
   MODULES_TENSOR: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rocprofiler,rccl,roctx,hipfile
+  # hiptensor at its 7.2 floor: hipFile and rocprofiler-sdk require rocm-07140.
+  MODULES_TENSOR_72: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rccl,roctx
   LOADING: fallback-dynamic-loading
 
 jobs:
@@ -24,11 +26,11 @@ jobs:
         include:
           - features: rocm-06040,fallback-dynamic-loading
           - features: rocm-07000,fallback-dynamic-loading
-          - features: rocm-07200,fallback-dynamic-loading
+          - features: rocm-07020,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading
           - features: rocm-10000,fallback-dynamic-loading
-          - features: rocm-10100,fallback-dynamic-loading
-          - features: rocm-10200,fallback-dynamic-loading
+          - features: rocm-10010,fallback-dynamic-loading
+          - features: rocm-10020,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading,f16
           - features: rocm-07140,dynamic-linking
     steps:
@@ -43,26 +45,33 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - features: rocm-07200,fallback-dynamic-loading
           - features: rocm-07140,fallback-dynamic-loading
           - features: rocm-10000,fallback-dynamic-loading
-          - features: rocm-10100,fallback-dynamic-loading
-          - features: rocm-10200,fallback-dynamic-loading
+          - features: rocm-10010,fallback-dynamic-loading
+          - features: rocm-10020,fallback-dynamic-loading
           - features: rocm-07140,dynamic-linking
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES_TENSOR"
 
+  check-hiptensor-72:
+    name: check / hiptensor / rocm-07020
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check --all-targets --no-default-features --features "rocm-07020,$LOADING,$MODULES_TENSOR_72"
+
   check-hiptensor-rejects-old:
-    name: check / hiptensor rejected below rocm-07200
+    name: check / hiptensor rejected below rocm-07020
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: hiptensor + rocm-06040 must fail to build
         run: |
-          if cargo check --no-default-features --features "rocm-06040,fallback-dynamic-loading,$MODULES_TENSOR"; then
+          if cargo check --no-default-features --features "rocm-06040,$LOADING,$MODULES_TENSOR_72"; then
             echo "::error::hiptensor built against rocm-06040 but the C API needs ROCm 7.2+"
             exit 1
           fi
@@ -101,6 +110,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo doc --no-deps --no-default-features --features "rocm-10200,$LOADING,f16,$MODULES_TENSOR"
+      - run: cargo doc --no-deps --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR"
         env:
           RUSTDOCFLAGS: -D warnings

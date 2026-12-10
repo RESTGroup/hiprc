@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -22,46 +23,46 @@ pub use crate::hip::sys::hipEvent_t;
 pub use crate::hip::sys::hipStream_t;
 pub use crate::hip::sys::ihipEvent_t;
 pub use crate::hip::sys::ihipStream_t;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const ROCBLAS_COMMIT_ID: &[u8; 41] = b"8faffed0f978198ccf6fcfbd57e8db6afc83f35f\0";
 #[cfg(any(feature = "rocm-06040"))]
 pub const ROCBLAS_VERSION_MAJOR: u32 = 4;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const ROCBLAS_VERSION_MAJOR: u32 = 5;
 #[cfg(any(feature = "rocm-06040"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 4;
 #[cfg(any(feature = "rocm-07000"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 0;
-#[cfg(any(feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-07020"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 2;
 #[cfg(any(feature = "rocm-07140"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 5;
 #[cfg(any(feature = "rocm-10000"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 6;
-#[cfg(any(feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10010"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 7;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const ROCBLAS_VERSION_MINOR: u32 = 8;
 #[cfg(any(feature = "rocm-06040"))]
 pub const ROCBLAS_VERSION_PATCH: u32 = 1;
 #[cfg(any(feature = "rocm-07000"))]
 pub const ROCBLAS_VERSION_PATCH: u32 = 2;
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub const ROCBLAS_VERSION_PATCH: u32 = 0;
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 pub const ROCBLAS_VERSION_STRING: &[u8; 16] = b"5.8.0.8faffed0f\0";
 #[repr(C)]
 #[derive(Debug)]
@@ -131,11 +132,11 @@ pub enum rocblas_datatype_ {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -236,11 +237,11 @@ pub enum rocblas_layer_mode_ {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -21739,34 +21740,6 @@ pub unsafe fn rocblas_destroy_handle(handle: rocblas_handle) -> rocblas_status {
         unsafe { rocblas_destroy_handle(handle) }
     }
 }
-pub unsafe fn rocblas_device_malloc_alloc(
-    handle: rocblas_handle,
-    res: *mut *mut rocblas_device_malloc_base,
-    count: usize,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            rocblas_handle,
-            *mut *mut rocblas_device_malloc_base,
-            usize,
-        ) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("rocblas_device_malloc_alloc") });
-        unsafe { _f(handle, res, count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocblas_device_malloc_alloc(
-                handle: rocblas_handle,
-                res: *mut *mut rocblas_device_malloc_base,
-                count: usize,
-            ) -> rocblas_status;
-        }
-        unsafe { rocblas_device_malloc_alloc(handle, res, count) }
-    }
-}
 pub unsafe fn rocblas_device_malloc_free(ptr: *mut rocblas_device_malloc_base) -> rocblas_status {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -23317,7 +23290,7 @@ pub unsafe fn rocblas_dgemm_batched_64(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_dgemm_grouped_batched(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -23423,7 +23396,7 @@ pub unsafe fn rocblas_dgemm_grouped_batched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_dgemm_grouped_batched_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -38047,7 +38020,7 @@ pub unsafe fn rocblas_gemm_ex_64(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_gemm_grouped_batched_ex(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -38198,7 +38171,7 @@ pub unsafe fn rocblas_gemm_grouped_batched_ex(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_gemm_grouped_batched_ex_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -38714,8 +38687,8 @@ pub unsafe fn rocblas_get_atomics_mode(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_get_batch_alpha_stride(
     handle: rocblas_handle,
@@ -38742,8 +38715,8 @@ pub unsafe fn rocblas_get_batch_alpha_stride(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_get_batch_beta_stride(
     handle: rocblas_handle,
@@ -38769,11 +38742,11 @@ pub unsafe fn rocblas_get_batch_beta_stride(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_get_commit_hash_string(
     buf: *mut ::std::os::raw::c_char,
@@ -38799,11 +38772,11 @@ pub unsafe fn rocblas_get_commit_hash_string(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_get_commit_hash_string_size(len: *mut usize) -> rocblas_status {
     #[cfg(feature = "dynamic-loading")]
@@ -39925,8 +39898,8 @@ pub unsafe fn rocblas_hdot_strided_batched_64(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_herk_ex(
     handle: rocblas_handle,
@@ -46717,8 +46690,8 @@ pub unsafe fn rocblas_set_atomics_mode(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_set_batch_alpha_stride(
     handle: rocblas_handle,
@@ -46745,8 +46718,8 @@ pub unsafe fn rocblas_set_batch_alpha_stride(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_set_batch_beta_stride(
     handle: rocblas_handle,
@@ -46978,29 +46951,6 @@ pub unsafe fn rocblas_set_matrix_async_64(
             ) -> rocblas_status;
         }
         unsafe { rocblas_set_matrix_async_64(rows, cols, elem_size, a, lda, b, ldb, stream) }
-    }
-}
-pub unsafe fn rocblas_set_optimal_device_memory_size_impl(
-    handle: rocblas_handle,
-    count: usize,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(rocblas_handle, usize) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f =
-            _S.get_or_init(|| unsafe { load::<_F>("rocblas_set_optimal_device_memory_size_impl") });
-        unsafe { _f(handle, count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocblas_set_optimal_device_memory_size_impl(
-                handle: rocblas_handle,
-                count: usize,
-            ) -> rocblas_status;
-        }
-        unsafe { rocblas_set_optimal_device_memory_size_impl(handle, count) }
     }
 }
 pub unsafe fn rocblas_set_performance_metric(
@@ -48740,7 +48690,7 @@ pub unsafe fn rocblas_sgemm_batched_64(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_sgemm_grouped_batched(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -48846,7 +48796,7 @@ pub unsafe fn rocblas_sgemm_grouped_batched(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn rocblas_sgemm_grouped_batched_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -61312,11 +61262,11 @@ pub unsafe fn rocblas_strtri_strided_batched(
     }
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn rocblas_syrk_ex(
     handle: rocblas_handle,

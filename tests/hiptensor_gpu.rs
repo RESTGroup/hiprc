@@ -1,3 +1,5 @@
+#![cfg(feature = "hiptensor")]
+
 //! GPU tests for the `hiptensor` module.
 //!
 //! Run with:

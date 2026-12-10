@@ -1,3 +1,5 @@
+#![cfg(feature = "rccl")]
+
 //! GPU tests for the `rccl` module.
 //!
 //! Run with:

@@ -278,8 +278,8 @@ pub unsafe fn create_contraction(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn create_contraction_trinary(
     handle: sys::hiptensorHandle_t,
@@ -692,8 +692,8 @@ pub unsafe fn contract(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn contract_trinary(
     handle: sys::hiptensorHandle_t,

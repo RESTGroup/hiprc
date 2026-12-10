@@ -3,6 +3,10 @@
 Status: accepted. Implements the `rocprofiler` row of the
 [module inventory](2026-12-09-module-inventory.md); the tier follows
 [2026-12-09 Generated result tier](2026-12-09-generated-result-tier.md).
+Amended by
+[2026-12-10 Review-driven FFI fixes](2026-12-10-review-driven-ffi-fixes.md):
+the feature now depends on `hip`, `hipfile`, `rccl`, and `roctx` because its
+sys layer re-exports their types.
 
 ## Context
 

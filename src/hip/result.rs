@@ -536,11 +536,11 @@ pub mod module {
     }
 
     #[cfg(any(
-        feature = "rocm-07200",
+        feature = "rocm-07020",
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     pub unsafe fn load_fatbin(code: *const std::ffi::c_void) -> HipResult<sys::hipModule_t> {
         let mut module = std::ptr::null_mut();
@@ -726,11 +726,11 @@ pub unsafe fn launch_cooperative_kernel(
 /// Launches a kernel by address with a launch configuration.
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn launch_kernel_ex(
     config: &sys::hipLaunchConfig_t,
@@ -742,11 +742,11 @@ pub unsafe fn launch_kernel_ex(
 
 /// Code-object library management (`hipLibrary*`).
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub mod library {
     use super::*;
@@ -803,8 +803,8 @@ pub mod library {
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     pub unsafe fn get_global(
         library: sys::hipLibrary_t,
@@ -842,11 +842,11 @@ pub mod library {
 
 /// `hipKernel*` operations.
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub mod kernel {
     use super::*;
@@ -854,8 +854,8 @@ pub mod kernel {
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     pub unsafe fn get_function(kernel: sys::hipKernel_t) -> HipResult<sys::hipFunction_t> {
         let mut function = std::ptr::null_mut();
@@ -877,8 +877,8 @@ pub mod kernel {
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     pub unsafe fn get_attribute(
         kernel: sys::hipKernel_t,
@@ -893,8 +893,8 @@ pub mod kernel {
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
-        feature = "rocm-10100",
-        feature = "rocm-10200"
+        feature = "rocm-10010",
+        feature = "rocm-10020"
     ))]
     pub unsafe fn set_attribute(
         kernel: sys::hipKernel_t,

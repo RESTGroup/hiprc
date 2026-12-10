@@ -1,3 +1,5 @@
+#![cfg(feature = "rocprofiler")]
+
 //! CPU tests for the `rocprofiler` module: version, context lifecycle, and
 //! agent enumeration (no HIP device required).
 

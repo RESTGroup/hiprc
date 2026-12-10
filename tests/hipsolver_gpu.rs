@@ -1,3 +1,5 @@
+#![cfg(feature = "hipsolver")]
+
 //! GPU test for the `hipsolver` module: Cholesky solve on a small SPD matrix.
 
 #![allow(clippy::undocumented_unsafe_blocks)]

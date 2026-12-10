@@ -7,6 +7,14 @@ Amended by [2026-12-09 Module inventory](2026-12-09-module-inventory.md):
 hipTensor is a planned module from ROCm 7.2 onward; the statements below that
 give it no HIP counterpart are superseded.
 
+Amended by [2026-12-10 Review-driven FFI fixes](2026-12-10-review-driven-ffi-fixes.md):
+`rocm-07020` uses the hipModule* route, because ROCm 7.2 has no
+`hipKernelGetFunction`/`hipLibraryGetGlobal`.
+
+Amended by [2026-12-10 ABI-node features use arithmetic version codes](2026-12-10-abi-node-feature-names.md):
+the `rocm-*` labels are arithmetic ROCm version codes (`major * 1000 + minor *
+10`, zero-padded; ROCm 7.2 is `rocm-07020`), not ad-hoc five-digit names.
+
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 
 ## Positioning
@@ -20,7 +28,7 @@ Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cuda
 
 ## Version scheme (ROCm reality: 8/9 skipped; 7.3–7.13 never shipped; ROCm 10.x = HIP 7.15+)
 - Floor: ROCm 6.4 (2025-04; RDNA4 enablement — local GPUs are gfx1201).
-- Axis: ABI-node features named by introducing release: `rocm-06040` (floor), `rocm-07000` (+hip_6.5), `rocm-07200` (+hip_7.2), `rocm-07140` (+hip_7.14), `rocm-10000` (+HIP 7.15 content; ROCm 10.0). Never derive HIP version from ROCm ≥ 10.
+- Axis: ABI-node features named by introducing release: `rocm-06040` (floor), `rocm-07000` (+hip_6.5), `rocm-07020` (+hip_7.2), `rocm-07140` (+hip_7.14), `rocm-10000` (+HIP 7.15 content; ROCm 10.0). Never derive HIP version from ROCm ≥ 10.
 - Detection order: env `HIPRC_ROCM_VERSION` > `hipconfig --version` > `/opt/rocm*/.info/version` (classic + TheRock layouts) > error.
 - Bindings: one committed set per ABI node, headers from interval-newest release (~6-8 sets; e.g. hip_7.14 set from 7.14.x). Generator: bindgen + allowlist + syn per-item merge (rocmrc architecture), version list single-sourced in one file. Canonical input: ROCm release tarballs + SHA-256 manifest (cudarc-faithful); local-header override for dev; bootstrap from local 7.14 with manifest retro-filled.
 - Committed binding files: each single file < 10 MB (rule amended in AGENTS.md); total repo size may be large.
@@ -33,7 +41,7 @@ Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cuda
 ## Safe core (hip module)
 - cudarc-0.19-shaped ownership: device-bound `HipContext` (hipSetDevice before ops; no CUcontext games — HIP contexts are vestigial), Arc'd context held by streams/events/modules/functions/slices; event-tracked slices with simplified always-on flag; views (HipView/HipViewMut) sharing event slots; HostSlice machinery for pinned memory (mirrored).
 - Streams: three-way story — default (null), per-thread (hipStreamPerThread), owned (NON_BLOCKING); special-stream Arcs cached (improvement over cudarc's per-call rebuild); AMD null-stream env knobs documented, not fought.
-- Code-object loading: BOTH hipModule* and hipLibrary*/hipKernel* families implemented; safe layer cfg-routes — `rocm-07200`+ compiles to hipLibrary*/hipKernel*, otherwise hipModule*; one public HipModule/HipFunction API.
+- Code-object loading: BOTH hipModule* and hipLibrary*/hipKernel* families implemented; safe layer cfg-routes — `rocm-07140`+ compiles to hipLibrary*/hipKernel*, otherwise (including `rocm-07020`) hipModule*; one public HipModule/HipFunction API. (Superseded 2026-12-10: `rocm-07020` has no `hipKernelGetFunction`/`hipLibraryGetGlobal`, so it uses the hipModule* route; see [2026-12-10 Review-driven FFI fixes](2026-12-10-review-driven-ffi-fixes.md).)
 - `hipDeviceProp_tR0600` bound as-is; future struct revisions become version-gated duplicates.
 - Graphs: stream-capture-only safe layer (mirror cudarc; !Send/!Sync); node-level stays sys/result.
 - Unified/managed memory: RICHER than cudarc — alloc_unified/attach/prefetch/access checks + result wrappers for hipMemAdvise & friends. AMD managed memory is NUMA-based; semantic caveats documented.

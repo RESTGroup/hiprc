@@ -206,10 +206,92 @@ fn run_bindgen(
         .write_to_file(output)
         .with_context(|| format!("failed to write {}", output.display()))?;
 
+    normalize_vector_types(output)?;
+
     if snapshot.version.0 < 7 {
         normalize_pre_v7(module.pre_v7_rewrite, output)?;
     }
 
+    Ok(())
+}
+
+/// Replaces bindgen's opaque-array fallback for the HIP vector typedefs with
+/// ABI-correct definitions.
+///
+/// `float2` and `double2` are `__attribute__((ext_vector_type(N)))` in the HIP
+/// headers. Bindgen cannot model extended vector types; its byte-array
+/// placeholder keeps the size and alignment but not the machine-level ABI
+/// class, so by-value parameters (the hipSPARSE compress tolerances) are
+/// passed differently from C. Every module that includes the HIP headers emits
+/// the same two typedefs, so each copy is rewritten to keep the cross-module
+/// reuse validation exact.
+fn normalize_vector_types(output: &Path) -> Result<()> {
+    const FLOAT_OLD: &str = "pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;";
+    const DOUBLE_OLD: &str = "pub type double2 = __BindgenOpaqueArray16<[u8; 16usize]>;";
+
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    let has_float = text.contains(FLOAT_OLD);
+    let has_double = text.contains(DOUBLE_OLD);
+    anyhow::ensure!(
+        has_float == has_double,
+        "{}: found only one of the HIP vector typedefs; bindgen output changed",
+        output.display()
+    );
+    if !has_float {
+        return Ok(());
+    }
+
+    let float_new = "\
+/// HIP `float2`, the storage behind `hipFloatComplex`.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[repr(C, align(8))]
+pub struct float2 {
+    pub x: f32,
+    pub y: f32,
+}";
+    // `repr(transparent)` inherits the field's ABI, so the argument is passed
+    // in one SSE register like the C extended-vector type. A flat struct of
+    // two `f64` would be passed in two SSE registers instead.
+    let double_new = "\
+/// HIP `double2`, the storage behind `hipDoubleComplex`.
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug)]
+pub struct double2(core::arch::x86_64::__m128d);
+
+impl double2 {
+    /// Builds a `double2` from its two lanes.
+    pub fn new(x: f64, y: f64) -> Self {
+        Self(unsafe { core::arch::x86_64::_mm_set_pd(y, x) })
+    }
+
+    /// Returns the first lane.
+    pub fn x(self) -> f64 {
+        unsafe { core::arch::x86_64::_mm_cvtsd_f64(self.0) }
+    }
+
+    /// Returns the second lane.
+    pub fn y(self) -> f64 {
+        let high = unsafe { core::arch::x86_64::_mm_unpackhi_pd(self.0, self.0) };
+        unsafe { core::arch::x86_64::_mm_cvtsd_f64(high) }
+    }
+}
+
+impl Default for double2 {
+    fn default() -> Self {
+        Self(unsafe { core::arch::x86_64::_mm_setzero_pd() })
+    }
+}";
+    let normalized = text
+        .replace(FLOAT_OLD, float_new)
+        .replace(DOUBLE_OLD, double_new);
+    anyhow::ensure!(
+        !normalized.contains(FLOAT_OLD) && !normalized.contains(DOUBLE_OLD),
+        "{}: HIP vector typedef normalization did not replace every occurrence",
+        output.display()
+    );
+    std::fs::write(output, normalized)
+        .with_context(|| format!("failed to write {}", output.display()))?;
     Ok(())
 }
 
@@ -424,4 +506,55 @@ fn struct_end(text: &str) -> Result<usize> {
         }
     }
     anyhow::bail!("unterminated generated struct")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scratch(name: &str, contents: &str) -> PathBuf {
+        let path = std::env::temp_dir().join(format!("hiprc-{name}-{}.rs", std::process::id()));
+        std::fs::write(&path, contents).expect("write scratch file");
+        path
+    }
+
+    #[test]
+    fn vector_typedefs_become_c_layout_structs() {
+        let path = scratch(
+            "vector-types",
+            "pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;\n\
+             pub type double2 = __BindgenOpaqueArray16<[u8; 16usize]>;\n",
+        );
+        normalize_vector_types(&path).expect("normalize");
+        let text = std::fs::read_to_string(&path).expect("read scratch file");
+        assert!(text.contains("pub struct float2 {"));
+        assert!(text.contains("#[repr(C, align(8))]"));
+        assert!(text.contains("pub struct double2(core::arch::x86_64::__m128d);"));
+        assert!(text.contains("#[repr(transparent)]"));
+        assert!(!text.contains("__BindgenOpaqueArray8<[u8; 8usize]>"));
+        assert!(!text.contains("__BindgenOpaqueArray16<[u8; 16usize]>"));
+        std::fs::remove_file(&path).ok();
+    }
+
+    #[test]
+    fn modules_without_vector_typedefs_are_untouched() {
+        let original = "pub struct hipStream_t {\n    _unused: [u8; 0],\n}\n";
+        let path = scratch("no-vector-types", original);
+        normalize_vector_types(&path).expect("no-op normalize");
+        assert_eq!(
+            std::fs::read_to_string(&path).expect("read scratch file"),
+            original
+        );
+        std::fs::remove_file(&path).ok();
+    }
+
+    #[test]
+    fn unpaired_vector_typedefs_are_rejected() {
+        let path = scratch(
+            "unpaired-vector-types",
+            "pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;\n",
+        );
+        assert!(normalize_vector_types(&path).is_err());
+        std::fs::remove_file(&path).ok();
+    }
 }

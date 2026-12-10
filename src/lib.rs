@@ -20,26 +20,27 @@
 //! | [MIOpen](https://rocm.docs.amd.com/projects/MIOpen/en/latest/) | ✅ | ✅ |
 //! | [rocprofiler-sdk](https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/latest/) (7.14+) | ✅ | ✅ |
 //!
-//! ROCm versions supported: 6.4 and newer. The version axis follows the HIP
-//! ELF ABI nodes exported by `libamdhip64`, named after the ROCm release that
-//! introduced them:
+//! ROCm versions supported: 6.4 and newer. Each `rocm-*` feature is the
+//! arithmetic version code (`major * 1000 + minor * 10`, zero-padded to five
+//! digits) of the ROCm release that introduced its HIP ELF ABI node:
 //!
 //! | feature | ROCm release | newest HIP ABI node |
 //! | --- | --- | --- |
 //! | `rocm-06040` | 6.4 | `hip_6.4` |
 //! | `rocm-07000` | 7.0 | `hip_6.5` |
-//! | `rocm-07200` | 7.2 | `hip_7.2` |
+//! | `rocm-07020` | 7.2 | `hip_7.2` |
 //! | `rocm-07140` | 7.14 | `hip_7.14` |
 //! | `rocm-10000` | 10.0 | `hip_7.15` |
-//! | `rocm-10100` | 10.1 | `hip_10.1` |
-//! | `rocm-10200` | 10.2 | `hip_7.18` |
+//! | `rocm-10010` | 10.1 | `hip_10.1` |
+//! | `rocm-10020` | 10.2 | `hip_7.18` |
 //!
 //! ROCm 10.2 exports HIP-versioned nodes (`hip_7.16` through `hip_7.18`);
 //! 10.1's `hip_10.1` was a one-off.
 //!
 //! If no `rocm-*` feature is enabled, the version is detected at build time
-//! (`HIPRC_ROCM_VERSION`, then `hipconfig --version`, then `.info/version`
-//! files under the usual installation roots).
+//! from `HIPRC_ROCM_VERSION`, then the installation's ROCm release file
+//! (`.info/version` or `share/rocm-core/rocm_version`), then
+//! `hipconfig --version` as a last resort.
 //!
 //! # Configuring linking
 //!

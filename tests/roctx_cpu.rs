@@ -1,3 +1,5 @@
+#![cfg(feature = "roctx")]
+
 //! Tests for the `roctx` module.
 //!
 //! ROCTX annotations are host-side calls; they need a ROCm install that ships

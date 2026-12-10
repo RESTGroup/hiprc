@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
+#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -27,11 +28,11 @@ pub use crate::hip::sys::hipComplex;
 pub use crate::hip::sys::hipDataType;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipDataType;
 pub use crate::hip::sys::hipDoubleComplex;
@@ -108,11 +109,11 @@ pub enum hipsparseAction_t {
     HIPSPARSE_ACTION_NUMERIC = 1,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -120,11 +121,11 @@ pub struct hipsparseBfloat16 {
     pub data: u16,
 }
 #[cfg(any(
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -138,11 +139,11 @@ pub type hipsparseConstDnVecDescr_t = *const ::std::os::raw::c_void;
 pub type hipsparseConstSpMatDescr_t = *const ::std::os::raw::c_void;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hipsparseConstSpMatDescr_t = *const hipsparseSpMatDescr_st;
 pub type hipsparseConstSpVecDescr_t = *const ::std::os::raw::c_void;
@@ -181,8 +182,8 @@ pub enum hipsparseFillMode_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -192,15 +193,15 @@ pub struct hipsparseFloat16 {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipsparseFloat16_public {
     pub data: u16,
 }
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseFormat_t {
@@ -213,8 +214,8 @@ pub enum hipsparseFormat_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -281,19 +282,19 @@ pub enum hipsparseSolvePolicy_t {
     HIPSPARSE_SOLVE_POLICY_NO_LEVEL = 0,
     HIPSPARSE_SOLVE_POLICY_USE_LEVEL = 1,
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseSpGEAMAlg_t {
     HIPSPARSE_SPGEAM_ALG1 = 0,
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 #[repr(C)]
 #[derive(Debug)]
 pub struct hipsparseSpGEAMDescr {
     _unused: [u8; 0],
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub type hipsparseSpGEAMDescr_t = *mut hipsparseSpGEAMDescr;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -311,7 +312,7 @@ pub struct hipsparseSpGEMMDescr {
     _unused: [u8; 0],
 }
 pub type hipsparseSpGEMMDescr_t = *mut hipsparseSpGEMMDescr;
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseSpMMAlg_t {
@@ -328,8 +329,8 @@ pub enum hipsparseSpMMAlg_t {
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
@@ -345,7 +346,7 @@ pub enum hipsparseSpMMAlg_t {
     HIPSPARSE_SPMM_BLOCKED_ELL_ALG1 = 13,
     HIPSPARSE_SPMM_BSR_ALG1 = 14,
 }
-#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07200"))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseSpMVAlg_t {
@@ -367,7 +368,7 @@ pub enum hipsparseSpMVAlg_t {
     HIPSPARSE_SPMV_SELL_ALG1 = 5,
     HIPSPARSE_SPMV_BSR_ALG1 = 6,
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseSpMVAlg_t {
@@ -380,7 +381,7 @@ pub enum hipsparseSpMVAlg_t {
     HIPSPARSE_SPMV_CSR_ALG3 = 7,
     HIPSPARSE_SPMV_BSR_ALG1 = 6,
 }
-#[cfg(any(feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10020"))]
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub enum hipsparseSpMVAlg_t {
@@ -401,11 +402,11 @@ pub enum hipsparseSpMatAttribute_t {
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 #[repr(C)]
 #[derive(Debug)]
@@ -416,11 +417,11 @@ pub struct hipsparseSpMatDescr_st {
 pub type hipsparseSpMatDescr_t = *mut ::std::os::raw::c_void;
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub type hipsparseSpMatDescr_t = *mut hipsparseSpMatDescr_st;
 #[repr(u32)]
@@ -601,7 +602,7 @@ pub unsafe fn hipsparseBlockedEllGet(
         }
     }
 }
-#[cfg(any(feature = "rocm-10000", feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseBlockedEllSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
     ellColInd: *mut ::std::os::raw::c_void,
@@ -7793,8 +7794,8 @@ pub unsafe fn hipsparseCreateBlockedEll(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseCreateBsr(
     spMatDescr: *mut hipsparseSpMatDescr_t,
@@ -8049,8 +8050,8 @@ pub unsafe fn hipsparseCreateConstBlockedEll(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseCreateConstBsr(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
@@ -8440,8 +8441,8 @@ pub unsafe fn hipsparseCreateConstDnVec(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseCreateConstSlicedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
@@ -9103,8 +9104,8 @@ pub unsafe fn hipsparseCreatePruneInfo(info: *mut pruneInfo_t) -> hipsparseStatu
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseCreateSlicedEll(
     spMatDescr: *mut hipsparseSpMatDescr_t,
@@ -16014,11 +16015,11 @@ pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
 }
 #[cfg(any(
     feature = "rocm-07000",
-    feature = "rocm-07200",
+    feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
@@ -25125,7 +25126,7 @@ pub unsafe fn hipsparseSnnz_compress(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseSpGEAM(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -25211,7 +25212,7 @@ pub unsafe fn hipsparseSpGEAM(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseSpGEAM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -25297,7 +25298,7 @@ pub unsafe fn hipsparseSpGEAM_bufferSize(
         }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseSpGEAM_createDescr(descr: *mut hipsparseSpGEAMDescr_t) -> hipsparseStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -25315,7 +25316,7 @@ pub unsafe fn hipsparseSpGEAM_createDescr(descr: *mut hipsparseSpGEAMDescr_t) ->
         unsafe { hipsparseSpGEAM_createDescr(descr) }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseSpGEAM_destroyDescr(descr: hipsparseSpGEAMDescr_t) -> hipsparseStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -25332,7 +25333,7 @@ pub unsafe fn hipsparseSpGEAM_destroyDescr(descr: hipsparseSpGEAMDescr_t) -> hip
         unsafe { hipsparseSpGEAM_destroyDescr(descr) }
     }
 }
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsparseSpGEAM_nnz(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -27017,8 +27018,8 @@ pub unsafe fn hipsparseSpSM_solve(
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
-    feature = "rocm-10100",
-    feature = "rocm-10200"
+    feature = "rocm-10010",
+    feature = "rocm-10020"
 ))]
 pub unsafe fn hipsparseSpSM_solve_ex(
     handle: hipsparseHandle_t,

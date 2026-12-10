@@ -970,7 +970,7 @@ pub unsafe fn xt_set_gpus(
 /// `plan` must be valid; `symbol_name` must be null-terminated; `bitcode_data`
 /// must be readable for `bitcode_len_bytes`; `cbdata` must remain valid while
 /// the plan uses it.
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn xt_set_jit_callback(
     plan: sys::hipfftHandle,
     symbol_name: *const core::ffi::c_char,
@@ -998,7 +998,7 @@ pub unsafe fn xt_set_jit_callback(
 ///
 /// `plan` must be valid and `work_area` must be an array of device pointers
 /// matching the plan's device count and work sizes.
-#[cfg(any(feature = "rocm-10100", feature = "rocm-10200"))]
+#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn xt_set_work_area(
     plan: sys::hipfftHandle,
     work_area: *mut *mut c_void,
