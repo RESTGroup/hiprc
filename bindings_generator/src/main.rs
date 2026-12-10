@@ -23,6 +23,25 @@ mod snapshots;
 
 use crate::modules::{MODULES, PreV7Rewrite};
 
+/// Writes `contents` to a sibling temporary file and renames it into place.
+pub(crate) fn write_atomic(path: &Path, contents: impl AsRef<[u8]>) -> Result<()> {
+    let parent = path.parent().unwrap_or_else(|| Path::new("."));
+    std::fs::create_dir_all(parent)
+        .with_context(|| format!("failed to create {}", parent.display()))?;
+    let name = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .with_context(|| format!("invalid output path {}", path.display()))?;
+    let temp = parent.join(format!(".{name}.tmp-{}", std::process::id()));
+    std::fs::write(&temp, contents)
+        .with_context(|| format!("failed to write {}", temp.display()))?;
+    if let Err(error) = std::fs::rename(&temp, path) {
+        let _ = std::fs::remove_file(&temp);
+        return Err(error).with_context(|| format!("failed to replace {}", path.display()));
+    }
+    Ok(())
+}
+
 #[derive(Parser)]
 #[command(
     version,
@@ -331,8 +350,7 @@ impl Default for double2 {
         "{}: HIP vector typedef normalization did not replace every occurrence",
         output.display()
     );
-    std::fs::write(output, normalized)
-        .with_context(|| format!("failed to write {}", output.display()))?;
+    write_atomic(output, normalized)?;
     Ok(())
 }
 
@@ -369,8 +387,7 @@ fn normalize_pre_v7_hip_complex(output: &Path) -> Result<()> {
     let normalized = normalized
         .replace("hipblasDoubleComplex", "hipDoubleComplex")
         .replace("hipblasComplex", "hipComplex");
-    std::fs::write(output, normalized)
-        .with_context(|| format!("failed to write {}", output.display()))?;
+    write_atomic(output, normalized)?;
     Ok(())
 }
 
@@ -486,8 +503,7 @@ fn rewrite_function(output: &Path, function: &str, replacements: &[(&str, &str)]
         output.display()
     );
     normalized.push_str(rest);
-    std::fs::write(output, normalized)
-        .with_context(|| format!("failed to write {}", output.display()))?;
+    write_atomic(output, normalized)?;
     Ok(())
 }
 
@@ -509,8 +525,7 @@ fn rewrite_struct_field(output: &Path, name: &str, old: &str, new: &str) -> Resu
     );
     body = body.replace(old, new);
     let normalized = format!("{}{}{}", &text[..start], body, &text[end..]);
-    std::fs::write(output, normalized)
-        .with_context(|| format!("failed to write {}", output.display()))?;
+    write_atomic(output, normalized)?;
     Ok(())
 }
 

@@ -376,10 +376,12 @@ pub struct MatmulConfig {
     pub m: u64,
     pub n: u64,
     pub k: u64,
-    pub alpha: f32,
+    /// Scale factor; cast to the matrix compute type by `matmul`.
+    pub alpha: f64,
     pub lda: i64,
     pub ldb: i64,
-    pub beta: f32,
+    /// Scale factor; cast to the matrix compute type by `matmul`.
+    pub beta: f64,
     pub ldc: i64,
     pub stride_a: Option<i64>,
     pub stride_b: Option<i64>,
@@ -487,10 +489,10 @@ pub trait Matmul<T>: MatmulShared {
         let (c_ptr, _record_c) = c.device_ptr_mut(stream);
         let (w_ptr, _record_w) = workspace.buffer.device_ptr(stream);
 
-        let alpha32 = cfg.alpha;
-        let beta32 = cfg.beta;
-        let alpha64 = cfg.alpha as f64;
-        let beta64 = cfg.beta as f64;
+        let alpha32 = cfg.alpha as f32;
+        let beta32 = cfg.beta as f32;
+        let alpha64 = cfg.alpha;
+        let beta64 = cfg.beta;
         let (alpha, beta): (*const c_void, *const c_void) =
             if Self::scale_type() == sys::hipDataType::HIP_R_64F {
                 (

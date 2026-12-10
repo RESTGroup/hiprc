@@ -220,9 +220,6 @@ pub fn generate_result(
     sys_path: &std::path::Path,
     repo_root: &std::path::Path,
 ) -> Result<()> {
-    let config_status = module
-        .result_status_type
-        .expect("generate_result requires result_status_type");
     let (functions, variants, status_path, status_type, ret_alias) =
         parse_sys(module, sys_path, repo_root)?;
     let success_variant = variants
@@ -235,7 +232,6 @@ pub fn generate_result(
         .map_err(|error: proc_macro2::LexError| {
             anyhow::anyhow!("failed to parse status type {status_type}: {error}")
         })?;
-    let _ = config_status;
     let camel_name = camel(module.name);
     let error_ident = quote::format_ident!("{camel_name}Error");
     let result_ident = quote::format_ident!("{camel_name}Result");
@@ -272,7 +268,7 @@ pub fn generate_result(
         } else {
             body
         };
-        let doc = format!("Thin wrapper over [`sys::{}`].", func.name);
+        let doc = format!(" Thin wrapper over [`sys::{}`].", func.name);
         wrappers.push(quote! {
             #gate
             #[doc = #doc]
@@ -380,8 +376,7 @@ pub fn generate_result(
     };
 
     let formatted = prettyplease::unparse(&syn::parse2::<syn::File>(source)?);
-    std::fs::write(&out_path, formatted)
-        .with_context(|| format!("failed to write {}", out_path.display()))?;
+    crate::write_atomic(&out_path, formatted)?;
     crate::merge::rustfmt_in_place(&out_path);
     Ok(())
 }

@@ -24,13 +24,15 @@ Status: accepted. Implements the `hipsparselt` row of the
 
 ## Decision
 
-- Tier: `sys` + `result` only. Wrappers mirror the C entry points; handle,
+- Tier: `sys` + `result` only. Wrappers cover the lifecycle and operation
+  surface; query and legacy entry points remain `sys`-only. Handle,
   descriptor, plan, and algorithm lifetimes stay with the caller.
 - `hipsparselt = ["hip"]` is opt-in, no ABI-node floor (the header exists
   across 6.4–10.2). The version-gated inline struct shapes stay inside `sys`.
-- Descriptor-taking wrappers use Rust references (`&T` / `&mut T`) that
-  coerce to the C pointers; a later `hipsparse` module will take ownership of
-  the `hipsparse*` enums currently emitted here.
+- Descriptor-taking wrappers use Rust references (`&T`) for initialized
+  descriptors and raw `*mut` for out-params that the C API initializes; a
+  later `hipsparse` module will take ownership of the `hipsparse*` enums
+  currently emitted here.
 
 ## Consequences
 

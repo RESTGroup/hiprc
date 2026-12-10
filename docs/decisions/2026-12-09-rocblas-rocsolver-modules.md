@@ -8,7 +8,7 @@ Status: accepted. Implements the `rocblas` and `rocsolver` rows of the
 
 - rocBLAS ships in every supported ROCm release (mainline `rocblas-dev`,
   Radeon `amdrocm-blas-dev`); rocSOLVER likewise (`rocsolver-dev`,
-  `amdrocm-solver-dev`). Surfaces: ~1180 and ~1050 entry points, all
+  `amdrocm-solver-dev`). Surfaces: ~1220 and ~1053 result wrappers, all
   returning the rocBLAS status code (`rocblas_status`, an alias of the
   `rocblas_status_` enum).
 - cudarc has no cusparse-native/cusolver-native counterpart tier for these —

@@ -27,6 +27,8 @@ pub fn require_lib(module: &str) -> bool {
     {
         let present = unsafe {
             match module {
+                #[cfg(feature = "hip")]
+                "hip" => hiprc::hip::sys::is_lib_present(),
                 #[cfg(feature = "hiprtc")]
                 "hiprtc" => hiprc::hiprtc::sys::is_lib_present(),
                 #[cfg(feature = "hipblas")]

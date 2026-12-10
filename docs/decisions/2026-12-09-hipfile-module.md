@@ -21,8 +21,8 @@ Status: accepted. Implements the `hipfile` row of the
 
 ## Decision
 
-- Tier: `sys` + `result` (matching cudarc's `cufile` surface); handle,
-  buffer, and batch lifetimes stay with the caller.
+- Tier: `sys` + `result`, a result-level subset of cudarc's `cufile`
+  surface; handle, buffer, and batch lifetimes stay with the caller.
 - `hipfile = ["hip"]` is opt-in; `build.rs` rejects the feature with
   `rocm-06040`, `rocm-07000`, or `rocm-07020`. Stats wrappers gate to
   `rocm-10010`+.

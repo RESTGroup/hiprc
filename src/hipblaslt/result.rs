@@ -31,6 +31,26 @@ impl HipblasLtError {
         self.0
     }
 
+    /// The hipBLASLt status name.
+    #[must_use]
+    pub fn description(&self) -> &'static str {
+        use sys::hipblasStatus_t as S;
+        match self.0 {
+            S::HIPBLAS_STATUS_SUCCESS => "success",
+            S::HIPBLAS_STATUS_NOT_INITIALIZED => "not initialized",
+            S::HIPBLAS_STATUS_ALLOC_FAILED => "allocation failed",
+            S::HIPBLAS_STATUS_INVALID_VALUE => "invalid value",
+            S::HIPBLAS_STATUS_ARCH_MISMATCH => "architecture mismatch",
+            S::HIPBLAS_STATUS_MAPPING_ERROR => "mapping error",
+            S::HIPBLAS_STATUS_EXECUTION_FAILED => "execution failed",
+            S::HIPBLAS_STATUS_INTERNAL_ERROR => "internal error",
+            S::HIPBLAS_STATUS_NOT_SUPPORTED => "not supported",
+            S::HIPBLAS_STATUS_HANDLE_IS_NULLPTR => "null handle",
+            S::HIPBLAS_STATUS_INVALID_ENUM => "invalid enum",
+            S::HIPBLAS_STATUS_UNKNOWN => "unknown status",
+        }
+    }
+
     /// Maps this status onto the closest HIP runtime error.
     ///
     /// Used to defer errors from `Drop` through
@@ -109,13 +129,13 @@ impl HipblasLtError {
 
 impl std::fmt::Debug for HipblasLtError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "HipblasLtError({:?})", self.0)
+        write!(f, "HipblasLtError({:?}: {})", self.0, self.description())
     }
 }
 
 impl std::fmt::Display for HipblasLtError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self.0)
+        write!(f, "{} ({:?})", self.description(), self.0)
     }
 }
 

@@ -85,6 +85,7 @@ pub fn version(handle: &sys::hipsparseLtHandle_t) -> HipsparseltResult<(u32, u32
     let mut raw = MaybeUninit::uninit();
     unsafe { sys::hipsparseLtGetVersion(handle, raw.as_mut_ptr()) }.result()?;
     let raw = unsafe { raw.assume_init() };
+    // hipSPARSELt encodes major * 100 + minor * 10 + patch (2.0.9 -> 209).
     Ok((
         (raw / 100) as u32,
         ((raw % 100) / 10) as u32,
@@ -130,7 +131,7 @@ pub unsafe fn destroy(handle: sys::hipsparseLtHandle_t) -> HipsparseltResult<()>
 /// must be valid.
 pub unsafe fn dense_descriptor_init(
     handle: &sys::hipsparseLtHandle_t,
-    mat_descr: &mut sys::hipsparseLtMatDescriptor_t,
+    mat_descr: *mut sys::hipsparseLtMatDescriptor_t,
     rows: i64,
     cols: i64,
     ld: i64,
@@ -153,7 +154,7 @@ pub unsafe fn dense_descriptor_init(
 /// Same contract as [`dense_descriptor_init`], with the sparsity format.
 pub unsafe fn structured_descriptor_init(
     handle: &sys::hipsparseLtHandle_t,
-    mat_descr: &mut sys::hipsparseLtMatDescriptor_t,
+    mat_descr: *mut sys::hipsparseLtMatDescriptor_t,
     rows: i64,
     cols: i64,
     ld: i64,
@@ -189,7 +190,7 @@ pub unsafe fn mat_descriptor_destroy(
 /// descriptors must be valid.
 pub unsafe fn matmul_descriptor_init(
     handle: &sys::hipsparseLtHandle_t,
-    matmul_descr: &mut sys::hipsparseLtMatmulDescriptor_t,
+    matmul_descr: *mut sys::hipsparseLtMatmulDescriptor_t,
     op_a: sys::hipsparseOperation_t,
     op_b: sys::hipsparseOperation_t,
     mat_a: &sys::hipsparseLtMatDescriptor_t,
@@ -244,6 +245,23 @@ pub unsafe fn alg_selection_init(
 ) -> HipsparseltResult<()> {
     unsafe { sys::hipsparseLtMatmulAlgSelectionInit(handle, alg_selection, matmul_descr, alg) }
         .result()
+}
+
+/// Destroys an algorithm-selection object.
+///
+/// # Safety
+///
+/// `alg_selection` must not have been destroyed already.
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
+pub unsafe fn alg_selection_destroy(
+    alg_selection: &sys::hipsparseLtMatmulAlgSelection_t,
+) -> HipsparseltResult<()> {
+    unsafe { sys::hipsparseLtMatmulAlgSelectionDestroy(alg_selection) }.result()
 }
 
 /// Writes an algorithm-selection attribute.

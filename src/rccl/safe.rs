@@ -1,8 +1,8 @@
 //! Safe RCCL communicator and collective operations.
 //!
-//! Mirrors cudarc's `nccl` safe surface: an [`Id`] for process-group setup,
-//! a [`Comm`] rank handle bound to its stream's device, the collective
-//! methods, and a [`Group`] for batching peer-matched calls.
+//! Follows cudarc's `nccl` shape: an [`Id`] for process-group setup, a
+//! [`Comm`] rank handle bound to its stream's device, the collective
+//! methods, and a [`Group`] guard for peer-matched calls.
 //!
 //! # Example
 //!
@@ -76,12 +76,6 @@ fn nccl_reduce_op(op: &ReduceOp) -> sys::ncclRedOp_t {
 #[derive(Clone, Copy)]
 pub struct Id {
     id: sys::ncclUniqueId,
-}
-
-impl Default for Id {
-    fn default() -> Self {
-        Self::new().expect("Id::new")
-    }
 }
 
 impl std::fmt::Debug for Id {

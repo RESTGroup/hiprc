@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 include!("../../releases.rs");
 
 /// One ROCm release's header set.
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Snapshot {
     /// Version as recorded in the manifest, e.g. `7.14.0`.
     pub label: String,
@@ -32,7 +32,10 @@ pub fn load(dir: &Path) -> Result<Vec<Snapshot>> {
             continue;
         }
         let Some((label, include)) = line.split_once('\t') else {
-            continue;
+            anyhow::bail!(
+                "invalid manifest line in {}: expected `<label>\\t<include>`, got `{line}`",
+                manifest.display()
+            );
         };
         let label = label.trim();
         let mut include = PathBuf::from(include.trim());
@@ -103,5 +106,20 @@ mod tests {
         assert_eq!(parse_version("7.14.60850"), Some((7, 14, 60850)));
         assert_eq!(parse_version("7.2"), Some((7, 2, 0)));
         assert_eq!(parse_version("nonsense"), None);
+    }
+
+    #[test]
+    fn rejects_manifest_lines_without_a_tab() {
+        let dir = std::env::temp_dir().join(format!(
+            "hiprc-snapshots-test-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        std::fs::create_dir_all(&dir).expect("create temp dir");
+        std::fs::write(dir.join("manifest.tsv"), "rocm-7.0.2 include/hip\n")
+            .expect("write manifest");
+        let error = load(&dir).expect_err("malformed line must fail");
+        assert!(error.to_string().contains("expected `<label>"));
+        let _ = std::fs::remove_dir_all(dir);
     }
 }

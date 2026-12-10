@@ -31,3 +31,27 @@ fn uniform_fill_f32() {
     );
     ctx.check_err().expect("deferred errors");
 }
+
+#[test]
+fn normal_fill_f32_has_expected_moments() {
+    if common::require_devices(1) || common::require_lib("hiprand") {
+        return;
+    }
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+    let mut values = stream.alloc_zeros::<f32>(4096).expect("alloc");
+
+    let rng = HipRand::new(99, stream.clone()).expect("rng");
+    rng.fill_with_normal(&mut values, 0.0, 1.0).expect("fill");
+
+    let host = stream.clone_dtoh(&values).expect("dtoh");
+    assert!(host.iter().all(|value| value.is_finite()));
+    let mean = host.iter().sum::<f32>() / host.len() as f32;
+    let variance = host.iter().map(|value| (value - mean).powi(2)).sum::<f32>() / host.len() as f32;
+    assert!(mean.abs() < 0.2, "normal mean was {mean}");
+    assert!(
+        (0.7..1.3).contains(&variance),
+        "normal variance was {variance}"
+    );
+    ctx.check_err().expect("deferred errors");
+}

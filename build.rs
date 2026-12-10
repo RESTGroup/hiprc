@@ -37,16 +37,17 @@ fn parse_version(text: &str) -> Option<(u32, u32, u32)> {
     Some((major, minor, patch))
 }
 
+fn root_from_env() -> Option<PathBuf> {
+    ["HIPRC_ROCM_ROOT", "HIP_PATH", "ROCM_PATH"]
+        .iter()
+        .find_map(|var| std::env::var(var).ok().map(PathBuf::from))
+}
+
 fn version_from_env() -> Option<((u32, u32, u32), Option<PathBuf>)> {
     for var in ["HIPRC_ROCM_VERSION", "HIP_VERSION", "ROCM_VERSION"] {
         if let Ok(value) = std::env::var(var) {
             if let Some(version) = parse_version(&value) {
-                let root = std::env::var("HIPRC_ROCM_ROOT")
-                    .or_else(|_| std::env::var("HIP_PATH"))
-                    .or_else(|_| std::env::var("ROCM_PATH"))
-                    .ok()
-                    .map(PathBuf::from);
-                return Some((version, root));
+                return Some((version, root_from_env()));
             }
             panic!("hiprc: unable to parse ${var}={value} as a ROCm version");
         }
@@ -166,6 +167,19 @@ fn detect_installation() -> Option<((u32, u32, u32), PathBuf)> {
 fn main() {
     require_linking_mode();
 
+    let enabled_nodes: Vec<_> = ABI_NODES.iter().filter(|node| node_enabled(node)).collect();
+    if enabled_nodes.len() > 1 {
+        let names = enabled_nodes
+            .iter()
+            .map(|node| node.feature)
+            .collect::<Vec<_>>()
+            .join(", ");
+        panic!(
+            "hiprc: enable exactly one `rocm-*` ABI feature; got {names}. \
+             Use the feature for the desired ABI node only."
+        );
+    }
+
     if cfg!(feature = "fallback-dynamic-loading")
         && !cfg!(any(
             feature = "dynamic-loading",
@@ -189,8 +203,17 @@ fn main() {
         println!("cargo:rerun-if-env-changed={var}");
     }
 
-    // Resolve the ABI node: explicit env override > explicit feature > detection.
-    let (node, detected, detected_root) = if let Some((version, root)) = version_from_env() {
+    // Resolve the ABI node: an explicit feature is authoritative because it
+    // also selects the generated cfg gates; otherwise env, then detection.
+    let explicit_node = ABI_NODES.iter().rev().find(|n| node_enabled(n));
+    let env_version = if explicit_node.is_none() {
+        version_from_env()
+    } else {
+        None
+    };
+    let (node, detected, detected_root) = if let Some(node) = explicit_node {
+        (node, None, root_from_env())
+    } else if let Some((version, root)) = env_version {
         let node = node_for_version(version.0, version.1).unwrap_or_else(|| {
             panic!(
                 "hiprc: ROCm {}.{} is below the supported floor (6.4)",
@@ -198,8 +221,6 @@ fn main() {
             )
         });
         (node, Some(version), root)
-    } else if let Some(node) = ABI_NODES.iter().rev().find(|n| node_enabled(n)) {
-        (node, None, None)
     } else if let Some((version, root)) = version_from_hipconfig().or_else(detect_installation) {
         let node = node_for_version(version.0, version.1).unwrap_or_else(|| {
             panic!(
@@ -291,7 +312,19 @@ fn require_linking_mode() {
         || cfg!(feature = "hiprtc")
         || cfg!(feature = "hipblas")
         || cfg!(feature = "hipblaslt")
-        || cfg!(feature = "hiprand");
+        || cfg!(feature = "hipfft")
+        || cfg!(feature = "hiprand")
+        || cfg!(feature = "hiptensor")
+        || cfg!(feature = "hipsolver")
+        || cfg!(feature = "hipsparse")
+        || cfg!(feature = "hipsparselt")
+        || cfg!(feature = "rocblas")
+        || cfg!(feature = "rocsolver")
+        || cfg!(feature = "miopen")
+        || cfg!(feature = "rccl")
+        || cfg!(feature = "hipfile")
+        || cfg!(feature = "rocprofiler")
+        || cfg!(feature = "roctx");
     if !any_module {
         return;
     }

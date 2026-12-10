@@ -123,10 +123,15 @@ impl From<HipblasError> for HipError {
             Status::HIPBLAS_STATUS_NOT_INITIALIZED => hipsys::hipError_t::hipErrorNotInitialized,
             Status::HIPBLAS_STATUS_ALLOC_FAILED => hipsys::hipError_t::hipErrorOutOfMemory,
             Status::HIPBLAS_STATUS_INVALID_VALUE => hipsys::hipError_t::hipErrorInvalidValue,
+            Status::HIPBLAS_STATUS_MAPPING_ERROR => hipsys::hipError_t::hipErrorMapFailed,
+            Status::HIPBLAS_STATUS_EXECUTION_FAILED => hipsys::hipError_t::hipErrorLaunchFailure,
+            Status::HIPBLAS_STATUS_INTERNAL_ERROR => hipsys::hipError_t::hipErrorUnknown,
             Status::HIPBLAS_STATUS_ARCH_MISMATCH => hipsys::hipError_t::hipErrorNoBinaryForGpu,
             Status::HIPBLAS_STATUS_HANDLE_IS_NULLPTR => hipsys::hipError_t::hipErrorInvalidHandle,
             Status::HIPBLAS_STATUS_NOT_SUPPORTED => hipsys::hipError_t::hipErrorNotSupported,
-            _ => hipsys::hipError_t::hipErrorUnknown,
+            Status::HIPBLAS_STATUS_INVALID_ENUM => hipsys::hipError_t::hipErrorInvalidValue,
+            Status::HIPBLAS_STATUS_SUCCESS => hipsys::hipError_t::hipSuccess,
+            Status::HIPBLAS_STATUS_UNKNOWN => hipsys::hipError_t::hipErrorUnknown,
         };
         HipError(code)
     }

@@ -96,7 +96,7 @@ impl StatusExt for crate::hipsparselt::sys::hipsparseStatus_t {
         HipsparseError(self).result()
     }
 }
-///Thin wrapper over [`sys::hipsparseAxpby`].
+/// Thin wrapper over [`sys::hipsparseAxpby`].
 pub unsafe fn hipsparseAxpby(
     handle: hipsparseHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -106,7 +106,7 @@ pub unsafe fn hipsparseAxpby(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseAxpby(handle, alpha, vecX, beta, vecY) }.result()
 }
-///Thin wrapper over [`sys::hipsparseBlockedEllGet`].
+/// Thin wrapper over [`sys::hipsparseBlockedEllGet`].
 pub unsafe fn hipsparseBlockedEllGet(
     spMatDescr: hipsparseSpMatDescr_t,
     rows: *mut i64,
@@ -136,7 +136,7 @@ pub unsafe fn hipsparseBlockedEllGet(
     .result()
 }
 #[cfg(any(feature = "rocm-10000", feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseBlockedEllSetPointers`].
+/// Thin wrapper over [`sys::hipsparseBlockedEllSetPointers`].
 pub unsafe fn hipsparseBlockedEllSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
     ellColInd: *mut ::std::os::raw::c_void,
@@ -144,7 +144,7 @@ pub unsafe fn hipsparseBlockedEllSetPointers(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseBlockedEllSetPointers(spMatDescr, ellColInd, ellValue) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCaxpyi`].
+/// Thin wrapper over [`sys::hipsparseCaxpyi`].
 pub unsafe fn hipsparseCaxpyi(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -156,7 +156,7 @@ pub unsafe fn hipsparseCaxpyi(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCaxpyi(handle, nnz, alpha, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCbsr2csr`].
+/// Thin wrapper over [`sys::hipsparseCbsr2csr`].
 pub unsafe fn hipsparseCbsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -180,7 +180,7 @@ pub unsafe fn hipsparseCbsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsric02`].
+/// Thin wrapper over [`sys::hipsparseCbsric02`].
 pub unsafe fn hipsparseCbsric02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -203,7 +203,7 @@ pub unsafe fn hipsparseCbsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseCbsric02_analysis`].
 pub unsafe fn hipsparseCbsric02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -226,7 +226,7 @@ pub unsafe fn hipsparseCbsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCbsric02_bufferSize`].
 pub unsafe fn hipsparseCbsric02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -257,7 +257,7 @@ pub unsafe fn hipsparseCbsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrilu02`].
+/// Thin wrapper over [`sys::hipsparseCbsrilu02`].
 pub unsafe fn hipsparseCbsrilu02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -290,7 +290,7 @@ pub unsafe fn hipsparseCbsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseCbsrilu02_analysis`].
 pub unsafe fn hipsparseCbsrilu02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -323,7 +323,7 @@ pub unsafe fn hipsparseCbsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCbsrilu02_bufferSize`].
 pub unsafe fn hipsparseCbsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -354,7 +354,7 @@ pub unsafe fn hipsparseCbsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseCbsrilu02_numericBoost`].
 pub unsafe fn hipsparseCbsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: bsrilu02Info_t,
@@ -365,7 +365,7 @@ pub unsafe fn hipsparseCbsrilu02_numericBoost(
     unsafe { sys::hipsparseCbsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrmm`].
+/// Thin wrapper over [`sys::hipsparseCbsrmm`].
 pub unsafe fn hipsparseCbsrmm(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -395,7 +395,7 @@ pub unsafe fn hipsparseCbsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrmv`].
+/// Thin wrapper over [`sys::hipsparseCbsrmv`].
 pub unsafe fn hipsparseCbsrmv(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -434,7 +434,7 @@ pub unsafe fn hipsparseCbsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseCbsrsm2_analysis`].
 pub unsafe fn hipsparseCbsrsm2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -473,7 +473,7 @@ pub unsafe fn hipsparseCbsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsm2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCbsrsm2_bufferSize`].
 pub unsafe fn hipsparseCbsrsm2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -510,7 +510,7 @@ pub unsafe fn hipsparseCbsrsm2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseCbsrsm2_solve`].
 pub unsafe fn hipsparseCbsrsm2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -559,7 +559,7 @@ pub unsafe fn hipsparseCbsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseCbsrsv2_analysis`].
 pub unsafe fn hipsparseCbsrsv2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -594,7 +594,7 @@ pub unsafe fn hipsparseCbsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCbsrsv2_bufferSize`].
 pub unsafe fn hipsparseCbsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -627,7 +627,7 @@ pub unsafe fn hipsparseCbsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCbsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseCbsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -660,7 +660,7 @@ pub unsafe fn hipsparseCbsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseCbsrsv2_solve`].
 pub unsafe fn hipsparseCbsrsv2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -701,7 +701,7 @@ pub unsafe fn hipsparseCbsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCbsrxmv`].
+/// Thin wrapper over [`sys::hipsparseCbsrxmv`].
 pub unsafe fn hipsparseCbsrxmv(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -730,7 +730,7 @@ pub unsafe fn hipsparseCbsrxmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsc2dense`].
+/// Thin wrapper over [`sys::hipsparseCcsc2dense`].
 pub unsafe fn hipsparseCcsc2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -745,7 +745,7 @@ pub unsafe fn hipsparseCcsc2dense(
     unsafe { sys::hipsparseCcsc2dense(handle, m, n, descr, cscVal, cscRowInd, cscColPtr, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2bsr`].
+/// Thin wrapper over [`sys::hipsparseCcsr2bsr`].
 pub unsafe fn hipsparseCcsr2bsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -769,7 +769,7 @@ pub unsafe fn hipsparseCcsr2bsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2csc`].
+/// Thin wrapper over [`sys::hipsparseCcsr2csc`].
 pub unsafe fn hipsparseCcsr2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -802,7 +802,7 @@ pub unsafe fn hipsparseCcsr2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2csr_compress`].
+/// Thin wrapper over [`sys::hipsparseCcsr2csr_compress`].
 pub unsafe fn hipsparseCcsr2csr_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -826,7 +826,7 @@ pub unsafe fn hipsparseCcsr2csr_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2csru`].
+/// Thin wrapper over [`sys::hipsparseCcsr2csru`].
 pub unsafe fn hipsparseCcsr2csru(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -846,7 +846,7 @@ pub unsafe fn hipsparseCcsr2csru(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2dense`].
+/// Thin wrapper over [`sys::hipsparseCcsr2dense`].
 pub unsafe fn hipsparseCcsr2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -861,7 +861,7 @@ pub unsafe fn hipsparseCcsr2dense(
     unsafe { sys::hipsparseCcsr2dense(handle, m, n, descr, csrVal, csrRowPtr, csrColInd, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseCcsr2gebsr`].
 pub unsafe fn hipsparseCcsr2gebsr(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -900,7 +900,7 @@ pub unsafe fn hipsparseCcsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCcsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseCcsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -931,7 +931,7 @@ pub unsafe fn hipsparseCcsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsr2hyb`].
+/// Thin wrapper over [`sys::hipsparseCcsr2hyb`].
 pub unsafe fn hipsparseCcsr2hyb(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -960,7 +960,7 @@ pub unsafe fn hipsparseCcsr2hyb(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrcolor`].
+/// Thin wrapper over [`sys::hipsparseCcsrcolor`].
 pub unsafe fn hipsparseCcsrcolor(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -993,7 +993,7 @@ pub unsafe fn hipsparseCcsrcolor(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgeam`].
+/// Thin wrapper over [`sys::hipsparseCcsrgeam`].
 pub unsafe fn hipsparseCcsrgeam(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1023,7 +1023,7 @@ pub unsafe fn hipsparseCcsrgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgeam2`].
+/// Thin wrapper over [`sys::hipsparseCcsrgeam2`].
 pub unsafe fn hipsparseCcsrgeam2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1072,7 +1072,7 @@ pub unsafe fn hipsparseCcsrgeam2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgeam2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsrgeam2_bufferSizeExt`].
 pub unsafe fn hipsparseCcsrgeam2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1121,7 +1121,7 @@ pub unsafe fn hipsparseCcsrgeam2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgemm`].
+/// Thin wrapper over [`sys::hipsparseCcsrgemm`].
 pub unsafe fn hipsparseCcsrgemm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1152,7 +1152,7 @@ pub unsafe fn hipsparseCcsrgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgemm2`].
+/// Thin wrapper over [`sys::hipsparseCcsrgemm2`].
 pub unsafe fn hipsparseCcsrgemm2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1191,7 +1191,7 @@ pub unsafe fn hipsparseCcsrgemm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrgemm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsrgemm2_bufferSizeExt`].
 pub unsafe fn hipsparseCcsrgemm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1240,7 +1240,7 @@ pub unsafe fn hipsparseCcsrgemm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsric02`].
+/// Thin wrapper over [`sys::hipsparseCcsric02`].
 pub unsafe fn hipsparseCcsric02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1269,7 +1269,7 @@ pub unsafe fn hipsparseCcsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseCcsric02_analysis`].
 pub unsafe fn hipsparseCcsric02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1298,7 +1298,7 @@ pub unsafe fn hipsparseCcsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCcsric02_bufferSize`].
 pub unsafe fn hipsparseCcsric02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1325,7 +1325,7 @@ pub unsafe fn hipsparseCcsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsric02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsric02_bufferSizeExt`].
 pub unsafe fn hipsparseCcsric02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1352,7 +1352,7 @@ pub unsafe fn hipsparseCcsric02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrilu02`].
+/// Thin wrapper over [`sys::hipsparseCcsrilu02`].
 pub unsafe fn hipsparseCcsrilu02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1381,7 +1381,7 @@ pub unsafe fn hipsparseCcsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseCcsrilu02_analysis`].
 pub unsafe fn hipsparseCcsrilu02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1410,7 +1410,7 @@ pub unsafe fn hipsparseCcsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCcsrilu02_bufferSize`].
 pub unsafe fn hipsparseCcsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1437,7 +1437,7 @@ pub unsafe fn hipsparseCcsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrilu02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsrilu02_bufferSizeExt`].
 pub unsafe fn hipsparseCcsrilu02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1464,7 +1464,7 @@ pub unsafe fn hipsparseCcsrilu02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseCcsrilu02_numericBoost`].
 pub unsafe fn hipsparseCcsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: csrilu02Info_t,
@@ -1475,7 +1475,7 @@ pub unsafe fn hipsparseCcsrilu02_numericBoost(
     unsafe { sys::hipsparseCcsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrmm`].
+/// Thin wrapper over [`sys::hipsparseCcsrmm`].
 pub unsafe fn hipsparseCcsrmm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1516,7 +1516,7 @@ pub unsafe fn hipsparseCcsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrmm2`].
+/// Thin wrapper over [`sys::hipsparseCcsrmm2`].
 pub unsafe fn hipsparseCcsrmm2(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1559,7 +1559,7 @@ pub unsafe fn hipsparseCcsrmm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrmv`].
+/// Thin wrapper over [`sys::hipsparseCcsrmv`].
 pub unsafe fn hipsparseCcsrmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1594,7 +1594,7 @@ pub unsafe fn hipsparseCcsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseCcsrsm2_analysis`].
 pub unsafe fn hipsparseCcsrsm2_analysis(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -1637,7 +1637,7 @@ pub unsafe fn hipsparseCcsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsrsm2_bufferSizeExt`].
 pub unsafe fn hipsparseCcsrsm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -1680,7 +1680,7 @@ pub unsafe fn hipsparseCcsrsm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseCcsrsm2_solve`].
 pub unsafe fn hipsparseCcsrsm2_solve(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -1723,7 +1723,7 @@ pub unsafe fn hipsparseCcsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseCcsrsv2_analysis`].
 pub unsafe fn hipsparseCcsrsv2_analysis(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1754,7 +1754,7 @@ pub unsafe fn hipsparseCcsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCcsrsv2_bufferSize`].
 pub unsafe fn hipsparseCcsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1783,7 +1783,7 @@ pub unsafe fn hipsparseCcsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseCcsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1812,7 +1812,7 @@ pub unsafe fn hipsparseCcsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseCcsrsv2_solve`].
 pub unsafe fn hipsparseCcsrsv2_solve(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -1849,7 +1849,7 @@ pub unsafe fn hipsparseCcsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsru2csr`].
+/// Thin wrapper over [`sys::hipsparseCcsru2csr`].
 pub unsafe fn hipsparseCcsru2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1869,7 +1869,7 @@ pub unsafe fn hipsparseCcsru2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCcsru2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCcsru2csr_bufferSizeExt`].
 pub unsafe fn hipsparseCcsru2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1896,7 +1896,7 @@ pub unsafe fn hipsparseCcsru2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCdense2csc`].
+/// Thin wrapper over [`sys::hipsparseCdense2csc`].
 pub unsafe fn hipsparseCdense2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1925,7 +1925,7 @@ pub unsafe fn hipsparseCdense2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCdense2csr`].
+/// Thin wrapper over [`sys::hipsparseCdense2csr`].
 pub unsafe fn hipsparseCdense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -1945,7 +1945,7 @@ pub unsafe fn hipsparseCdense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCdotci`].
+/// Thin wrapper over [`sys::hipsparseCdotci`].
 pub unsafe fn hipsparseCdotci(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -1957,7 +1957,7 @@ pub unsafe fn hipsparseCdotci(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCdotci(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCdoti`].
+/// Thin wrapper over [`sys::hipsparseCdoti`].
 pub unsafe fn hipsparseCdoti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -1969,7 +1969,7 @@ pub unsafe fn hipsparseCdoti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCdoti(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCgebsr2csr`].
+/// Thin wrapper over [`sys::hipsparseCgebsr2csr`].
 pub unsafe fn hipsparseCgebsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -2006,7 +2006,7 @@ pub unsafe fn hipsparseCgebsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgebsr2gebsc`].
+/// Thin wrapper over [`sys::hipsparseCgebsr2gebsc`].
 pub unsafe fn hipsparseCgebsr2gebsc(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -2045,7 +2045,7 @@ pub unsafe fn hipsparseCgebsr2gebsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgebsr2gebsc_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCgebsr2gebsc_bufferSize`].
 pub unsafe fn hipsparseCgebsr2gebsc_bufferSize(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -2074,7 +2074,7 @@ pub unsafe fn hipsparseCgebsr2gebsc_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgebsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseCgebsr2gebsr`].
 pub unsafe fn hipsparseCgebsr2gebsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -2119,7 +2119,7 @@ pub unsafe fn hipsparseCgebsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgebsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCgebsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseCgebsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -2156,7 +2156,7 @@ pub unsafe fn hipsparseCgebsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgemmi`].
+/// Thin wrapper over [`sys::hipsparseCgemmi`].
 pub unsafe fn hipsparseCgemmi(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2180,7 +2180,7 @@ pub unsafe fn hipsparseCgemmi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgemvi`].
+/// Thin wrapper over [`sys::hipsparseCgemvi`].
 pub unsafe fn hipsparseCgemvi(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -2204,7 +2204,7 @@ pub unsafe fn hipsparseCgemvi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgemvi_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCgemvi_bufferSize`].
 pub unsafe fn hipsparseCgemvi_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -2216,7 +2216,7 @@ pub unsafe fn hipsparseCgemvi_bufferSize(
     unsafe { sys::hipsparseCgemvi_bufferSize(handle, transA, m, n, nnz, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCgpsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseCgpsvInterleavedBatch`].
 pub unsafe fn hipsparseCgpsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -2237,7 +2237,7 @@ pub unsafe fn hipsparseCgpsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgpsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCgpsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseCgpsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -2268,7 +2268,7 @@ pub unsafe fn hipsparseCgpsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgthr`].
+/// Thin wrapper over [`sys::hipsparseCgthr`].
 pub unsafe fn hipsparseCgthr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -2279,7 +2279,7 @@ pub unsafe fn hipsparseCgthr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCgthr(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCgthrz`].
+/// Thin wrapper over [`sys::hipsparseCgthrz`].
 pub unsafe fn hipsparseCgthrz(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -2290,7 +2290,7 @@ pub unsafe fn hipsparseCgthrz(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCgthrz(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2`].
 pub unsafe fn hipsparseCgtsv2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2304,7 +2304,7 @@ pub unsafe fn hipsparseCgtsv2(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCgtsv2(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2StridedBatch`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2StridedBatch`].
 pub unsafe fn hipsparseCgtsv2StridedBatch(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2321,7 +2321,7 @@ pub unsafe fn hipsparseCgtsv2StridedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2StridedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2StridedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseCgtsv2StridedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2348,7 +2348,7 @@ pub unsafe fn hipsparseCgtsv2StridedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseCgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2365,7 +2365,7 @@ pub unsafe fn hipsparseCgtsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2_nopivot`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2_nopivot`].
 pub unsafe fn hipsparseCgtsv2_nopivot(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2379,7 +2379,7 @@ pub unsafe fn hipsparseCgtsv2_nopivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCgtsv2_nopivot(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsv2_nopivot_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCgtsv2_nopivot_bufferSizeExt`].
 pub unsafe fn hipsparseCgtsv2_nopivot_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2406,7 +2406,7 @@ pub unsafe fn hipsparseCgtsv2_nopivot_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseCgtsvInterleavedBatch`].
 pub unsafe fn hipsparseCgtsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -2423,7 +2423,7 @@ pub unsafe fn hipsparseCgtsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCgtsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseCgtsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseCgtsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -2450,7 +2450,7 @@ pub unsafe fn hipsparseCgtsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseChyb2csr`].
+/// Thin wrapper over [`sys::hipsparseChyb2csr`].
 pub unsafe fn hipsparseChyb2csr(
     handle: hipsparseHandle_t,
     descrA: hipsparseMatDescr_t,
@@ -2471,7 +2471,7 @@ pub unsafe fn hipsparseChyb2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseChybmv`].
+/// Thin wrapper over [`sys::hipsparseChybmv`].
 pub unsafe fn hipsparseChybmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -2484,7 +2484,7 @@ pub unsafe fn hipsparseChybmv(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseChybmv(handle, transA, alpha, descrA, hybA, x, beta, y) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCnnz`].
+/// Thin wrapper over [`sys::hipsparseCnnz`].
 pub unsafe fn hipsparseCnnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -2511,7 +2511,7 @@ pub unsafe fn hipsparseCnnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCnnz_compress`].
+/// Thin wrapper over [`sys::hipsparseCnnz_compress`].
 pub unsafe fn hipsparseCnnz_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -2527,7 +2527,7 @@ pub unsafe fn hipsparseCnnz_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstBlockedEllGet`].
+/// Thin wrapper over [`sys::hipsparseConstBlockedEllGet`].
 pub unsafe fn hipsparseConstBlockedEllGet(
     spMatDescr: hipsparseConstSpMatDescr_t,
     rows: *mut i64,
@@ -2556,7 +2556,7 @@ pub unsafe fn hipsparseConstBlockedEllGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstCooGet`].
+/// Thin wrapper over [`sys::hipsparseConstCooGet`].
 pub unsafe fn hipsparseConstCooGet(
     spMatDescr: hipsparseConstSpMatDescr_t,
     rows: *mut i64,
@@ -2577,7 +2577,7 @@ pub unsafe fn hipsparseConstCooGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstCscGet`].
+/// Thin wrapper over [`sys::hipsparseConstCscGet`].
 pub unsafe fn hipsparseConstCscGet(
     spMatDescr: hipsparseConstSpMatDescr_t,
     rows: *mut i64,
@@ -2608,7 +2608,7 @@ pub unsafe fn hipsparseConstCscGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstCsrGet`].
+/// Thin wrapper over [`sys::hipsparseConstCsrGet`].
 pub unsafe fn hipsparseConstCsrGet(
     spMatDescr: hipsparseConstSpMatDescr_t,
     rows: *mut i64,
@@ -2639,7 +2639,7 @@ pub unsafe fn hipsparseConstCsrGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstDnMatGet`].
+/// Thin wrapper over [`sys::hipsparseConstDnMatGet`].
 pub unsafe fn hipsparseConstDnMatGet(
     dnMatDescr: hipsparseConstDnMatDescr_t,
     rows: *mut i64,
@@ -2652,14 +2652,14 @@ pub unsafe fn hipsparseConstDnMatGet(
     unsafe { sys::hipsparseConstDnMatGet(dnMatDescr, rows, cols, ld, values, valueType, order) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseConstDnMatGetValues`].
+/// Thin wrapper over [`sys::hipsparseConstDnMatGetValues`].
 pub unsafe fn hipsparseConstDnMatGetValues(
     dnMatDescr: hipsparseConstDnMatDescr_t,
     values: *mut *const ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstDnMatGetValues(dnMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseConstDnVecGet`].
+/// Thin wrapper over [`sys::hipsparseConstDnVecGet`].
 pub unsafe fn hipsparseConstDnVecGet(
     dnVecDescr: hipsparseConstDnVecDescr_t,
     size: *mut i64,
@@ -2668,21 +2668,21 @@ pub unsafe fn hipsparseConstDnVecGet(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstDnVecGet(dnVecDescr, size, values, valueType) }.result()
 }
-///Thin wrapper over [`sys::hipsparseConstDnVecGetValues`].
+/// Thin wrapper over [`sys::hipsparseConstDnVecGetValues`].
 pub unsafe fn hipsparseConstDnVecGetValues(
     dnVecDescr: hipsparseConstDnVecDescr_t,
     values: *mut *const ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstDnVecGetValues(dnVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseConstSpMatGetValues`].
+/// Thin wrapper over [`sys::hipsparseConstSpMatGetValues`].
 pub unsafe fn hipsparseConstSpMatGetValues(
     spMatDescr: hipsparseConstSpMatDescr_t,
     values: *mut *const ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstSpMatGetValues(spMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseConstSpVecGet`].
+/// Thin wrapper over [`sys::hipsparseConstSpVecGet`].
 pub unsafe fn hipsparseConstSpVecGet(
     spVecDescr: hipsparseConstSpVecDescr_t,
     size: *mut i64,
@@ -2700,14 +2700,14 @@ pub unsafe fn hipsparseConstSpVecGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseConstSpVecGetValues`].
+/// Thin wrapper over [`sys::hipsparseConstSpVecGetValues`].
 pub unsafe fn hipsparseConstSpVecGetValues(
     spVecDescr: hipsparseConstSpVecDescr_t,
     values: *mut *const ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstSpVecGetValues(spVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCooAoSGet`].
+/// Thin wrapper over [`sys::hipsparseCooAoSGet`].
 pub unsafe fn hipsparseCooAoSGet(
     spMatDescr: hipsparseSpMatDescr_t,
     rows: *mut i64,
@@ -2726,7 +2726,7 @@ pub unsafe fn hipsparseCooAoSGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCooGet`].
+/// Thin wrapper over [`sys::hipsparseCooGet`].
 pub unsafe fn hipsparseCooGet(
     spMatDescr: hipsparseSpMatDescr_t,
     rows: *mut i64,
@@ -2747,7 +2747,7 @@ pub unsafe fn hipsparseCooGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCooSetPointers`].
+/// Thin wrapper over [`sys::hipsparseCooSetPointers`].
 pub unsafe fn hipsparseCooSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
     cooRowInd: *mut ::std::os::raw::c_void,
@@ -2756,7 +2756,7 @@ pub unsafe fn hipsparseCooSetPointers(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCooSetPointers(spMatDescr, cooRowInd, cooColInd, cooValues) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCooSetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseCooSetStridedBatch`].
 pub unsafe fn hipsparseCooSetStridedBatch(
     spMatDescr: hipsparseSpMatDescr_t,
     batchCount: ::std::os::raw::c_int,
@@ -2764,18 +2764,18 @@ pub unsafe fn hipsparseCooSetStridedBatch(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCooSetStridedBatch(spMatDescr, batchCount, batchStride) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCopyMatDescr`].
+/// Thin wrapper over [`sys::hipsparseCopyMatDescr`].
 pub unsafe fn hipsparseCopyMatDescr(
     dest: hipsparseMatDescr_t,
     src: hipsparseMatDescr_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCopyMatDescr(dest, src) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreate`].
+/// Thin wrapper over [`sys::hipsparseCreate`].
 pub unsafe fn hipsparseCreate(handle: *mut hipsparseHandle_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateBlockedEll`].
+/// Thin wrapper over [`sys::hipsparseCreateBlockedEll`].
 pub unsafe fn hipsparseCreateBlockedEll(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -2810,7 +2810,7 @@ pub unsafe fn hipsparseCreateBlockedEll(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseCreateBsr`].
+/// Thin wrapper over [`sys::hipsparseCreateBsr`].
 pub unsafe fn hipsparseCreateBsr(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     mb: i64,
@@ -2847,27 +2847,27 @@ pub unsafe fn hipsparseCreateBsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateBsric02Info`].
+/// Thin wrapper over [`sys::hipsparseCreateBsric02Info`].
 pub unsafe fn hipsparseCreateBsric02Info(info: *mut bsric02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateBsric02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateBsrilu02Info`].
+/// Thin wrapper over [`sys::hipsparseCreateBsrilu02Info`].
 pub unsafe fn hipsparseCreateBsrilu02Info(info: *mut bsrilu02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateBsrilu02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateBsrsm2Info`].
+/// Thin wrapper over [`sys::hipsparseCreateBsrsm2Info`].
 pub unsafe fn hipsparseCreateBsrsm2Info(info: *mut bsrsm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateBsrsm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateBsrsv2Info`].
+/// Thin wrapper over [`sys::hipsparseCreateBsrsv2Info`].
 pub unsafe fn hipsparseCreateBsrsv2Info(info: *mut bsrsv2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateBsrsv2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateColorInfo`].
+/// Thin wrapper over [`sys::hipsparseCreateColorInfo`].
 pub unsafe fn hipsparseCreateColorInfo(info: *mut hipsparseColorInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateColorInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstBlockedEll`].
+/// Thin wrapper over [`sys::hipsparseCreateConstBlockedEll`].
 pub unsafe fn hipsparseCreateConstBlockedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     rows: i64,
@@ -2902,7 +2902,7 @@ pub unsafe fn hipsparseCreateConstBlockedEll(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseCreateConstBsr`].
+/// Thin wrapper over [`sys::hipsparseCreateConstBsr`].
 pub unsafe fn hipsparseCreateConstBsr(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     mb: i64,
@@ -2939,7 +2939,7 @@ pub unsafe fn hipsparseCreateConstBsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstCoo`].
+/// Thin wrapper over [`sys::hipsparseCreateConstCoo`].
 pub unsafe fn hipsparseCreateConstCoo(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     rows: i64,
@@ -2960,7 +2960,7 @@ pub unsafe fn hipsparseCreateConstCoo(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstCsc`].
+/// Thin wrapper over [`sys::hipsparseCreateConstCsc`].
 pub unsafe fn hipsparseCreateConstCsc(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     rows: i64,
@@ -2991,7 +2991,7 @@ pub unsafe fn hipsparseCreateConstCsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstCsr`].
+/// Thin wrapper over [`sys::hipsparseCreateConstCsr`].
 pub unsafe fn hipsparseCreateConstCsr(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     rows: i64,
@@ -3022,7 +3022,7 @@ pub unsafe fn hipsparseCreateConstCsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstDnMat`].
+/// Thin wrapper over [`sys::hipsparseCreateConstDnMat`].
 pub unsafe fn hipsparseCreateConstDnMat(
     dnMatDescr: *mut hipsparseConstDnMatDescr_t,
     rows: i64,
@@ -3035,7 +3035,7 @@ pub unsafe fn hipsparseCreateConstDnMat(
     unsafe { sys::hipsparseCreateConstDnMat(dnMatDescr, rows, cols, ld, values, valueType, order) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstDnVec`].
+/// Thin wrapper over [`sys::hipsparseCreateConstDnVec`].
 pub unsafe fn hipsparseCreateConstDnVec(
     dnVecDescr: *mut hipsparseConstDnVecDescr_t,
     size: i64,
@@ -3050,7 +3050,7 @@ pub unsafe fn hipsparseCreateConstDnVec(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
+/// Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
 pub unsafe fn hipsparseCreateConstSlicedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
     rows: i64,
@@ -3085,7 +3085,7 @@ pub unsafe fn hipsparseCreateConstSlicedEll(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateConstSpVec`].
+/// Thin wrapper over [`sys::hipsparseCreateConstSpVec`].
 pub unsafe fn hipsparseCreateConstSpVec(
     spVecDescr: *mut hipsparseConstSpVecDescr_t,
     size: i64,
@@ -3103,7 +3103,7 @@ pub unsafe fn hipsparseCreateConstSpVec(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCoo`].
+/// Thin wrapper over [`sys::hipsparseCreateCoo`].
 pub unsafe fn hipsparseCreateCoo(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -3124,7 +3124,7 @@ pub unsafe fn hipsparseCreateCoo(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCooAoS`].
+/// Thin wrapper over [`sys::hipsparseCreateCooAoS`].
 pub unsafe fn hipsparseCreateCooAoS(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -3143,7 +3143,7 @@ pub unsafe fn hipsparseCreateCooAoS(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsc`].
+/// Thin wrapper over [`sys::hipsparseCreateCsc`].
 pub unsafe fn hipsparseCreateCsc(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -3174,7 +3174,7 @@ pub unsafe fn hipsparseCreateCsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsr`].
+/// Thin wrapper over [`sys::hipsparseCreateCsr`].
 pub unsafe fn hipsparseCreateCsr(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -3205,31 +3205,31 @@ pub unsafe fn hipsparseCreateCsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsrgemm2Info`].
+/// Thin wrapper over [`sys::hipsparseCreateCsrgemm2Info`].
 pub unsafe fn hipsparseCreateCsrgemm2Info(info: *mut csrgemm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsrgemm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsric02Info`].
+/// Thin wrapper over [`sys::hipsparseCreateCsric02Info`].
 pub unsafe fn hipsparseCreateCsric02Info(info: *mut csric02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsric02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsrilu02Info`].
+/// Thin wrapper over [`sys::hipsparseCreateCsrilu02Info`].
 pub unsafe fn hipsparseCreateCsrilu02Info(info: *mut csrilu02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsrilu02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsrsm2Info`].
+/// Thin wrapper over [`sys::hipsparseCreateCsrsm2Info`].
 pub unsafe fn hipsparseCreateCsrsm2Info(info: *mut csrsm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsrsm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsrsv2Info`].
+/// Thin wrapper over [`sys::hipsparseCreateCsrsv2Info`].
 pub unsafe fn hipsparseCreateCsrsv2Info(info: *mut csrsv2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsrsv2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateCsru2csrInfo`].
+/// Thin wrapper over [`sys::hipsparseCreateCsru2csrInfo`].
 pub unsafe fn hipsparseCreateCsru2csrInfo(info: *mut csru2csrInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateCsru2csrInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateDnMat`].
+/// Thin wrapper over [`sys::hipsparseCreateDnMat`].
 pub unsafe fn hipsparseCreateDnMat(
     dnMatDescr: *mut hipsparseDnMatDescr_t,
     rows: i64,
@@ -3242,7 +3242,7 @@ pub unsafe fn hipsparseCreateDnMat(
     unsafe { sys::hipsparseCreateDnMat(dnMatDescr, rows, cols, ld, values, valueType, order) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateDnVec`].
+/// Thin wrapper over [`sys::hipsparseCreateDnVec`].
 pub unsafe fn hipsparseCreateDnVec(
     dnVecDescr: *mut hipsparseDnVecDescr_t,
     size: i64,
@@ -3251,11 +3251,11 @@ pub unsafe fn hipsparseCreateDnVec(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateDnVec(dnVecDescr, size, values, valueType) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateHybMat`].
+/// Thin wrapper over [`sys::hipsparseCreateHybMat`].
 pub unsafe fn hipsparseCreateHybMat(hybA: *mut hipsparseHybMat_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateHybMat(hybA) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateIdentityPermutation`].
+/// Thin wrapper over [`sys::hipsparseCreateIdentityPermutation`].
 pub unsafe fn hipsparseCreateIdentityPermutation(
     handle: hipsparseHandle_t,
     n: ::std::os::raw::c_int,
@@ -3263,11 +3263,11 @@ pub unsafe fn hipsparseCreateIdentityPermutation(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateIdentityPermutation(handle, n, p) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreateMatDescr`].
+/// Thin wrapper over [`sys::hipsparseCreateMatDescr`].
 pub unsafe fn hipsparseCreateMatDescr(descrA: *mut hipsparseMatDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreateMatDescr(descrA) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCreatePruneInfo`].
+/// Thin wrapper over [`sys::hipsparseCreatePruneInfo`].
 pub unsafe fn hipsparseCreatePruneInfo(info: *mut pruneInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCreatePruneInfo(info) }.result()
 }
@@ -3277,7 +3277,7 @@ pub unsafe fn hipsparseCreatePruneInfo(info: *mut pruneInfo_t) -> HipsparseResul
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseCreateSlicedEll`].
+/// Thin wrapper over [`sys::hipsparseCreateSlicedEll`].
 pub unsafe fn hipsparseCreateSlicedEll(
     spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
@@ -3312,7 +3312,7 @@ pub unsafe fn hipsparseCreateSlicedEll(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCreateSpVec`].
+/// Thin wrapper over [`sys::hipsparseCreateSpVec`].
 pub unsafe fn hipsparseCreateSpVec(
     spVecDescr: *mut hipsparseSpVecDescr_t,
     size: i64,
@@ -3330,7 +3330,7 @@ pub unsafe fn hipsparseCreateSpVec(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCscGet`].
+/// Thin wrapper over [`sys::hipsparseCscGet`].
 pub unsafe fn hipsparseCscGet(
     spMatDescr: hipsparseSpMatDescr_t,
     rows: *mut i64,
@@ -3361,7 +3361,7 @@ pub unsafe fn hipsparseCscGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCscSetPointers`].
+/// Thin wrapper over [`sys::hipsparseCscSetPointers`].
 pub unsafe fn hipsparseCscSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
     cscColOffsets: *mut ::std::os::raw::c_void,
@@ -3371,7 +3371,7 @@ pub unsafe fn hipsparseCscSetPointers(
     unsafe { sys::hipsparseCscSetPointers(spMatDescr, cscColOffsets, cscRowInd, cscValues) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCsctr`].
+/// Thin wrapper over [`sys::hipsparseCsctr`].
 pub unsafe fn hipsparseCsctr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -3382,7 +3382,7 @@ pub unsafe fn hipsparseCsctr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseCsctr(handle, nnz, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseCsr2cscEx2`].
+/// Thin wrapper over [`sys::hipsparseCsr2cscEx2`].
 pub unsafe fn hipsparseCsr2cscEx2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -3408,7 +3408,7 @@ pub unsafe fn hipsparseCsr2cscEx2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCsr2cscEx2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseCsr2cscEx2_bufferSize`].
 pub unsafe fn hipsparseCsr2cscEx2_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -3447,7 +3447,7 @@ pub unsafe fn hipsparseCsr2cscEx2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCsrGet`].
+/// Thin wrapper over [`sys::hipsparseCsrGet`].
 pub unsafe fn hipsparseCsrGet(
     spMatDescr: hipsparseSpMatDescr_t,
     rows: *mut i64,
@@ -3478,7 +3478,7 @@ pub unsafe fn hipsparseCsrGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseCsrSetPointers`].
+/// Thin wrapper over [`sys::hipsparseCsrSetPointers`].
 pub unsafe fn hipsparseCsrSetPointers(
     spMatDescr: hipsparseSpMatDescr_t,
     csrRowOffsets: *mut ::std::os::raw::c_void,
@@ -3488,7 +3488,7 @@ pub unsafe fn hipsparseCsrSetPointers(
     unsafe { sys::hipsparseCsrSetPointers(spMatDescr, csrRowOffsets, csrColInd, csrValues) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseCsrSetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseCsrSetStridedBatch`].
 pub unsafe fn hipsparseCsrSetStridedBatch(
     spMatDescr: hipsparseSpMatDescr_t,
     batchCount: ::std::os::raw::c_int,
@@ -3505,7 +3505,7 @@ pub unsafe fn hipsparseCsrSetStridedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDaxpyi`].
+/// Thin wrapper over [`sys::hipsparseDaxpyi`].
 pub unsafe fn hipsparseDaxpyi(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -3517,7 +3517,7 @@ pub unsafe fn hipsparseDaxpyi(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDaxpyi(handle, nnz, alpha, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDbsr2csr`].
+/// Thin wrapper over [`sys::hipsparseDbsr2csr`].
 pub unsafe fn hipsparseDbsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3541,7 +3541,7 @@ pub unsafe fn hipsparseDbsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsric02`].
+/// Thin wrapper over [`sys::hipsparseDbsric02`].
 pub unsafe fn hipsparseDbsric02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3564,7 +3564,7 @@ pub unsafe fn hipsparseDbsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseDbsric02_analysis`].
 pub unsafe fn hipsparseDbsric02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3587,7 +3587,7 @@ pub unsafe fn hipsparseDbsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDbsric02_bufferSize`].
 pub unsafe fn hipsparseDbsric02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3618,7 +3618,7 @@ pub unsafe fn hipsparseDbsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrilu02`].
+/// Thin wrapper over [`sys::hipsparseDbsrilu02`].
 pub unsafe fn hipsparseDbsrilu02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3651,7 +3651,7 @@ pub unsafe fn hipsparseDbsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseDbsrilu02_analysis`].
 pub unsafe fn hipsparseDbsrilu02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3684,7 +3684,7 @@ pub unsafe fn hipsparseDbsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDbsrilu02_bufferSize`].
 pub unsafe fn hipsparseDbsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3715,7 +3715,7 @@ pub unsafe fn hipsparseDbsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseDbsrilu02_numericBoost`].
 pub unsafe fn hipsparseDbsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: bsrilu02Info_t,
@@ -3726,7 +3726,7 @@ pub unsafe fn hipsparseDbsrilu02_numericBoost(
     unsafe { sys::hipsparseDbsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrmm`].
+/// Thin wrapper over [`sys::hipsparseDbsrmm`].
 pub unsafe fn hipsparseDbsrmm(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3756,7 +3756,7 @@ pub unsafe fn hipsparseDbsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrmv`].
+/// Thin wrapper over [`sys::hipsparseDbsrmv`].
 pub unsafe fn hipsparseDbsrmv(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3795,7 +3795,7 @@ pub unsafe fn hipsparseDbsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseDbsrsm2_analysis`].
 pub unsafe fn hipsparseDbsrsm2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3834,7 +3834,7 @@ pub unsafe fn hipsparseDbsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsm2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDbsrsm2_bufferSize`].
 pub unsafe fn hipsparseDbsrsm2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3871,7 +3871,7 @@ pub unsafe fn hipsparseDbsrsm2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseDbsrsm2_solve`].
 pub unsafe fn hipsparseDbsrsm2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3920,7 +3920,7 @@ pub unsafe fn hipsparseDbsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseDbsrsv2_analysis`].
 pub unsafe fn hipsparseDbsrsv2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3955,7 +3955,7 @@ pub unsafe fn hipsparseDbsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDbsrsv2_bufferSize`].
 pub unsafe fn hipsparseDbsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -3988,7 +3988,7 @@ pub unsafe fn hipsparseDbsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDbsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDbsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -4021,7 +4021,7 @@ pub unsafe fn hipsparseDbsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseDbsrsv2_solve`].
 pub unsafe fn hipsparseDbsrsv2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -4062,7 +4062,7 @@ pub unsafe fn hipsparseDbsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDbsrxmv`].
+/// Thin wrapper over [`sys::hipsparseDbsrxmv`].
 pub unsafe fn hipsparseDbsrxmv(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -4091,7 +4091,7 @@ pub unsafe fn hipsparseDbsrxmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsc2dense`].
+/// Thin wrapper over [`sys::hipsparseDcsc2dense`].
 pub unsafe fn hipsparseDcsc2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4106,7 +4106,7 @@ pub unsafe fn hipsparseDcsc2dense(
     unsafe { sys::hipsparseDcsc2dense(handle, m, n, descr, cscVal, cscRowInd, cscColPtr, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2bsr`].
+/// Thin wrapper over [`sys::hipsparseDcsr2bsr`].
 pub unsafe fn hipsparseDcsr2bsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -4130,7 +4130,7 @@ pub unsafe fn hipsparseDcsr2bsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2csc`].
+/// Thin wrapper over [`sys::hipsparseDcsr2csc`].
 pub unsafe fn hipsparseDcsr2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4163,7 +4163,7 @@ pub unsafe fn hipsparseDcsr2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2csr_compress`].
+/// Thin wrapper over [`sys::hipsparseDcsr2csr_compress`].
 pub unsafe fn hipsparseDcsr2csr_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4187,7 +4187,7 @@ pub unsafe fn hipsparseDcsr2csr_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2csru`].
+/// Thin wrapper over [`sys::hipsparseDcsr2csru`].
 pub unsafe fn hipsparseDcsr2csru(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4207,7 +4207,7 @@ pub unsafe fn hipsparseDcsr2csru(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2dense`].
+/// Thin wrapper over [`sys::hipsparseDcsr2dense`].
 pub unsafe fn hipsparseDcsr2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4222,7 +4222,7 @@ pub unsafe fn hipsparseDcsr2dense(
     unsafe { sys::hipsparseDcsr2dense(handle, m, n, descr, csrVal, csrRowPtr, csrColInd, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseDcsr2gebsr`].
 pub unsafe fn hipsparseDcsr2gebsr(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -4261,7 +4261,7 @@ pub unsafe fn hipsparseDcsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDcsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseDcsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -4292,7 +4292,7 @@ pub unsafe fn hipsparseDcsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsr2hyb`].
+/// Thin wrapper over [`sys::hipsparseDcsr2hyb`].
 pub unsafe fn hipsparseDcsr2hyb(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4321,7 +4321,7 @@ pub unsafe fn hipsparseDcsr2hyb(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrcolor`].
+/// Thin wrapper over [`sys::hipsparseDcsrcolor`].
 pub unsafe fn hipsparseDcsrcolor(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4354,7 +4354,7 @@ pub unsafe fn hipsparseDcsrcolor(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgeam`].
+/// Thin wrapper over [`sys::hipsparseDcsrgeam`].
 pub unsafe fn hipsparseDcsrgeam(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4384,7 +4384,7 @@ pub unsafe fn hipsparseDcsrgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgeam2`].
+/// Thin wrapper over [`sys::hipsparseDcsrgeam2`].
 pub unsafe fn hipsparseDcsrgeam2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4433,7 +4433,7 @@ pub unsafe fn hipsparseDcsrgeam2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgeam2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsrgeam2_bufferSizeExt`].
 pub unsafe fn hipsparseDcsrgeam2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4482,7 +4482,7 @@ pub unsafe fn hipsparseDcsrgeam2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgemm`].
+/// Thin wrapper over [`sys::hipsparseDcsrgemm`].
 pub unsafe fn hipsparseDcsrgemm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -4513,7 +4513,7 @@ pub unsafe fn hipsparseDcsrgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgemm2`].
+/// Thin wrapper over [`sys::hipsparseDcsrgemm2`].
 pub unsafe fn hipsparseDcsrgemm2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4552,7 +4552,7 @@ pub unsafe fn hipsparseDcsrgemm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrgemm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsrgemm2_bufferSizeExt`].
 pub unsafe fn hipsparseDcsrgemm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4601,7 +4601,7 @@ pub unsafe fn hipsparseDcsrgemm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsric02`].
+/// Thin wrapper over [`sys::hipsparseDcsric02`].
 pub unsafe fn hipsparseDcsric02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4630,7 +4630,7 @@ pub unsafe fn hipsparseDcsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseDcsric02_analysis`].
 pub unsafe fn hipsparseDcsric02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4659,7 +4659,7 @@ pub unsafe fn hipsparseDcsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDcsric02_bufferSize`].
 pub unsafe fn hipsparseDcsric02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4686,7 +4686,7 @@ pub unsafe fn hipsparseDcsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsric02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsric02_bufferSizeExt`].
 pub unsafe fn hipsparseDcsric02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4713,7 +4713,7 @@ pub unsafe fn hipsparseDcsric02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrilu02`].
+/// Thin wrapper over [`sys::hipsparseDcsrilu02`].
 pub unsafe fn hipsparseDcsrilu02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4742,7 +4742,7 @@ pub unsafe fn hipsparseDcsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseDcsrilu02_analysis`].
 pub unsafe fn hipsparseDcsrilu02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4771,7 +4771,7 @@ pub unsafe fn hipsparseDcsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDcsrilu02_bufferSize`].
 pub unsafe fn hipsparseDcsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4798,7 +4798,7 @@ pub unsafe fn hipsparseDcsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrilu02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsrilu02_bufferSizeExt`].
 pub unsafe fn hipsparseDcsrilu02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -4825,7 +4825,7 @@ pub unsafe fn hipsparseDcsrilu02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseDcsrilu02_numericBoost`].
 pub unsafe fn hipsparseDcsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: csrilu02Info_t,
@@ -4836,7 +4836,7 @@ pub unsafe fn hipsparseDcsrilu02_numericBoost(
     unsafe { sys::hipsparseDcsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrmm`].
+/// Thin wrapper over [`sys::hipsparseDcsrmm`].
 pub unsafe fn hipsparseDcsrmm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -4877,7 +4877,7 @@ pub unsafe fn hipsparseDcsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrmm2`].
+/// Thin wrapper over [`sys::hipsparseDcsrmm2`].
 pub unsafe fn hipsparseDcsrmm2(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -4920,7 +4920,7 @@ pub unsafe fn hipsparseDcsrmm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrmv`].
+/// Thin wrapper over [`sys::hipsparseDcsrmv`].
 pub unsafe fn hipsparseDcsrmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -4955,7 +4955,7 @@ pub unsafe fn hipsparseDcsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseDcsrsm2_analysis`].
 pub unsafe fn hipsparseDcsrsm2_analysis(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -4998,7 +4998,7 @@ pub unsafe fn hipsparseDcsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsrsm2_bufferSizeExt`].
 pub unsafe fn hipsparseDcsrsm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5041,7 +5041,7 @@ pub unsafe fn hipsparseDcsrsm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseDcsrsm2_solve`].
 pub unsafe fn hipsparseDcsrsm2_solve(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5084,7 +5084,7 @@ pub unsafe fn hipsparseDcsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseDcsrsv2_analysis`].
 pub unsafe fn hipsparseDcsrsv2_analysis(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5115,7 +5115,7 @@ pub unsafe fn hipsparseDcsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDcsrsv2_bufferSize`].
 pub unsafe fn hipsparseDcsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5144,7 +5144,7 @@ pub unsafe fn hipsparseDcsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDcsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5173,7 +5173,7 @@ pub unsafe fn hipsparseDcsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseDcsrsv2_solve`].
 pub unsafe fn hipsparseDcsrsv2_solve(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5210,7 +5210,7 @@ pub unsafe fn hipsparseDcsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsru2csr`].
+/// Thin wrapper over [`sys::hipsparseDcsru2csr`].
 pub unsafe fn hipsparseDcsru2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5230,7 +5230,7 @@ pub unsafe fn hipsparseDcsru2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDcsru2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDcsru2csr_bufferSizeExt`].
 pub unsafe fn hipsparseDcsru2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5257,7 +5257,7 @@ pub unsafe fn hipsparseDcsru2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDdense2csc`].
+/// Thin wrapper over [`sys::hipsparseDdense2csc`].
 pub unsafe fn hipsparseDdense2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5286,7 +5286,7 @@ pub unsafe fn hipsparseDdense2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDdense2csr`].
+/// Thin wrapper over [`sys::hipsparseDdense2csr`].
 pub unsafe fn hipsparseDdense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5306,7 +5306,7 @@ pub unsafe fn hipsparseDdense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDdoti`].
+/// Thin wrapper over [`sys::hipsparseDdoti`].
 pub unsafe fn hipsparseDdoti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -5318,7 +5318,7 @@ pub unsafe fn hipsparseDdoti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDdoti(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDenseToSparse_analysis`].
+/// Thin wrapper over [`sys::hipsparseDenseToSparse_analysis`].
 pub unsafe fn hipsparseDenseToSparse_analysis(
     handle: hipsparseHandle_t,
     matA: hipsparseConstDnMatDescr_t,
@@ -5329,7 +5329,7 @@ pub unsafe fn hipsparseDenseToSparse_analysis(
     unsafe { sys::hipsparseDenseToSparse_analysis(handle, matA, matB, alg, externalBuffer) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDenseToSparse_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDenseToSparse_bufferSize`].
 pub unsafe fn hipsparseDenseToSparse_bufferSize(
     handle: hipsparseHandle_t,
     matA: hipsparseConstDnMatDescr_t,
@@ -5340,7 +5340,7 @@ pub unsafe fn hipsparseDenseToSparse_bufferSize(
     unsafe { sys::hipsparseDenseToSparse_bufferSize(handle, matA, matB, alg, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDenseToSparse_convert`].
+/// Thin wrapper over [`sys::hipsparseDenseToSparse_convert`].
 pub unsafe fn hipsparseDenseToSparse_convert(
     handle: hipsparseHandle_t,
     matA: hipsparseConstDnMatDescr_t,
@@ -5350,83 +5350,83 @@ pub unsafe fn hipsparseDenseToSparse_convert(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDenseToSparse_convert(handle, matA, matB, alg, externalBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroy`].
+/// Thin wrapper over [`sys::hipsparseDestroy`].
 pub unsafe fn hipsparseDestroy(handle: hipsparseHandle_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyBsric02Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyBsric02Info`].
 pub unsafe fn hipsparseDestroyBsric02Info(info: bsric02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyBsric02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyBsrilu02Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyBsrilu02Info`].
 pub unsafe fn hipsparseDestroyBsrilu02Info(info: bsrilu02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyBsrilu02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyBsrsm2Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyBsrsm2Info`].
 pub unsafe fn hipsparseDestroyBsrsm2Info(info: bsrsm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyBsrsm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyBsrsv2Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyBsrsv2Info`].
 pub unsafe fn hipsparseDestroyBsrsv2Info(info: bsrsv2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyBsrsv2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyColorInfo`].
+/// Thin wrapper over [`sys::hipsparseDestroyColorInfo`].
 pub unsafe fn hipsparseDestroyColorInfo(info: hipsparseColorInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyColorInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsrgemm2Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsrgemm2Info`].
 pub unsafe fn hipsparseDestroyCsrgemm2Info(info: csrgemm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsrgemm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsric02Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsric02Info`].
 pub unsafe fn hipsparseDestroyCsric02Info(info: csric02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsric02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsrilu02Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsrilu02Info`].
 pub unsafe fn hipsparseDestroyCsrilu02Info(info: csrilu02Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsrilu02Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsrsm2Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsrsm2Info`].
 pub unsafe fn hipsparseDestroyCsrsm2Info(info: csrsm2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsrsm2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsrsv2Info`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsrsv2Info`].
 pub unsafe fn hipsparseDestroyCsrsv2Info(info: csrsv2Info_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsrsv2Info(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyCsru2csrInfo`].
+/// Thin wrapper over [`sys::hipsparseDestroyCsru2csrInfo`].
 pub unsafe fn hipsparseDestroyCsru2csrInfo(info: csru2csrInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyCsru2csrInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyDnMat`].
+/// Thin wrapper over [`sys::hipsparseDestroyDnMat`].
 pub unsafe fn hipsparseDestroyDnMat(dnMatDescr: hipsparseConstDnMatDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyDnMat(dnMatDescr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyDnVec`].
+/// Thin wrapper over [`sys::hipsparseDestroyDnVec`].
 pub unsafe fn hipsparseDestroyDnVec(dnVecDescr: hipsparseConstDnVecDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyDnVec(dnVecDescr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyHybMat`].
+/// Thin wrapper over [`sys::hipsparseDestroyHybMat`].
 pub unsafe fn hipsparseDestroyHybMat(hybA: hipsparseHybMat_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyHybMat(hybA) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyMatDescr`].
+/// Thin wrapper over [`sys::hipsparseDestroyMatDescr`].
 pub unsafe fn hipsparseDestroyMatDescr(descrA: hipsparseMatDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyMatDescr(descrA) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroyPruneInfo`].
+/// Thin wrapper over [`sys::hipsparseDestroyPruneInfo`].
 pub unsafe fn hipsparseDestroyPruneInfo(info: pruneInfo_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroyPruneInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroySpMat`].
+/// Thin wrapper over [`sys::hipsparseDestroySpMat`].
 pub unsafe fn hipsparseDestroySpMat(spMatDescr: hipsparseConstSpMatDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroySpMat(spMatDescr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDestroySpVec`].
+/// Thin wrapper over [`sys::hipsparseDestroySpVec`].
 pub unsafe fn hipsparseDestroySpVec(spVecDescr: hipsparseConstSpVecDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDestroySpVec(spVecDescr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDgebsr2csr`].
+/// Thin wrapper over [`sys::hipsparseDgebsr2csr`].
 pub unsafe fn hipsparseDgebsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -5463,7 +5463,7 @@ pub unsafe fn hipsparseDgebsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgebsr2gebsc`].
+/// Thin wrapper over [`sys::hipsparseDgebsr2gebsc`].
 pub unsafe fn hipsparseDgebsr2gebsc(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -5502,7 +5502,7 @@ pub unsafe fn hipsparseDgebsr2gebsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgebsr2gebsc_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDgebsr2gebsc_bufferSize`].
 pub unsafe fn hipsparseDgebsr2gebsc_bufferSize(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -5531,7 +5531,7 @@ pub unsafe fn hipsparseDgebsr2gebsc_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgebsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseDgebsr2gebsr`].
 pub unsafe fn hipsparseDgebsr2gebsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -5576,7 +5576,7 @@ pub unsafe fn hipsparseDgebsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgebsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDgebsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseDgebsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -5613,7 +5613,7 @@ pub unsafe fn hipsparseDgebsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgemmi`].
+/// Thin wrapper over [`sys::hipsparseDgemmi`].
 pub unsafe fn hipsparseDgemmi(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5637,7 +5637,7 @@ pub unsafe fn hipsparseDgemmi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgemvi`].
+/// Thin wrapper over [`sys::hipsparseDgemvi`].
 pub unsafe fn hipsparseDgemvi(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5661,7 +5661,7 @@ pub unsafe fn hipsparseDgemvi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgemvi_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDgemvi_bufferSize`].
 pub unsafe fn hipsparseDgemvi_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5673,7 +5673,7 @@ pub unsafe fn hipsparseDgemvi_bufferSize(
     unsafe { sys::hipsparseDgemvi_bufferSize(handle, transA, m, n, nnz, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseDgpsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseDgpsvInterleavedBatch`].
 pub unsafe fn hipsparseDgpsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5694,7 +5694,7 @@ pub unsafe fn hipsparseDgpsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgpsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgpsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseDgpsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5725,7 +5725,7 @@ pub unsafe fn hipsparseDgpsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgthr`].
+/// Thin wrapper over [`sys::hipsparseDgthr`].
 pub unsafe fn hipsparseDgthr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -5736,7 +5736,7 @@ pub unsafe fn hipsparseDgthr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDgthr(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDgthrz`].
+/// Thin wrapper over [`sys::hipsparseDgthrz`].
 pub unsafe fn hipsparseDgthrz(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -5747,7 +5747,7 @@ pub unsafe fn hipsparseDgthrz(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDgthrz(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsv2`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2`].
 pub unsafe fn hipsparseDgtsv2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5761,7 +5761,7 @@ pub unsafe fn hipsparseDgtsv2(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDgtsv2(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsv2StridedBatch`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2StridedBatch`].
 pub unsafe fn hipsparseDgtsv2StridedBatch(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5778,7 +5778,7 @@ pub unsafe fn hipsparseDgtsv2StridedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsv2StridedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2StridedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2StridedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5806,7 +5806,7 @@ pub unsafe fn hipsparseDgtsv2StridedBatch_bufferSizeExt(
     .result()
 }
 #[cfg(any(feature = "rocm-06040"))]
-///Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5831,7 +5831,7 @@ pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5848,7 +5848,7 @@ pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsv2_nopivot`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2_nopivot`].
 pub unsafe fn hipsparseDgtsv2_nopivot(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5862,7 +5862,7 @@ pub unsafe fn hipsparseDgtsv2_nopivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDgtsv2_nopivot(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsv2_nopivot_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgtsv2_nopivot_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2_nopivot_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -5889,7 +5889,7 @@ pub unsafe fn hipsparseDgtsv2_nopivot_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseDgtsvInterleavedBatch`].
 pub unsafe fn hipsparseDgtsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5906,7 +5906,7 @@ pub unsafe fn hipsparseDgtsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDgtsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDgtsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -5933,7 +5933,7 @@ pub unsafe fn hipsparseDgtsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDhyb2csr`].
+/// Thin wrapper over [`sys::hipsparseDhyb2csr`].
 pub unsafe fn hipsparseDhyb2csr(
     handle: hipsparseHandle_t,
     descrA: hipsparseMatDescr_t,
@@ -5954,7 +5954,7 @@ pub unsafe fn hipsparseDhyb2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDhybmv`].
+/// Thin wrapper over [`sys::hipsparseDhybmv`].
 pub unsafe fn hipsparseDhybmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -5967,7 +5967,7 @@ pub unsafe fn hipsparseDhybmv(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDhybmv(handle, transA, alpha, descrA, hybA, x, beta, y) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnMatGet`].
+/// Thin wrapper over [`sys::hipsparseDnMatGet`].
 pub unsafe fn hipsparseDnMatGet(
     dnMatDescr: hipsparseDnMatDescr_t,
     rows: *mut i64,
@@ -5979,7 +5979,7 @@ pub unsafe fn hipsparseDnMatGet(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnMatGet(dnMatDescr, rows, cols, ld, values, valueType, order) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnMatGetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseDnMatGetStridedBatch`].
 pub unsafe fn hipsparseDnMatGetStridedBatch(
     dnMatDescr: hipsparseConstDnMatDescr_t,
     batchCount: *mut ::std::os::raw::c_int,
@@ -5987,14 +5987,14 @@ pub unsafe fn hipsparseDnMatGetStridedBatch(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnMatGetStridedBatch(dnMatDescr, batchCount, batchStride) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnMatGetValues`].
+/// Thin wrapper over [`sys::hipsparseDnMatGetValues`].
 pub unsafe fn hipsparseDnMatGetValues(
     dnMatDescr: hipsparseDnMatDescr_t,
     values: *mut *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnMatGetValues(dnMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnMatSetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseDnMatSetStridedBatch`].
 pub unsafe fn hipsparseDnMatSetStridedBatch(
     dnMatDescr: hipsparseDnMatDescr_t,
     batchCount: ::std::os::raw::c_int,
@@ -6002,14 +6002,14 @@ pub unsafe fn hipsparseDnMatSetStridedBatch(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnMatSetStridedBatch(dnMatDescr, batchCount, batchStride) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnMatSetValues`].
+/// Thin wrapper over [`sys::hipsparseDnMatSetValues`].
 pub unsafe fn hipsparseDnMatSetValues(
     dnMatDescr: hipsparseDnMatDescr_t,
     values: *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnMatSetValues(dnMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnVecGet`].
+/// Thin wrapper over [`sys::hipsparseDnVecGet`].
 pub unsafe fn hipsparseDnVecGet(
     dnVecDescr: hipsparseDnVecDescr_t,
     size: *mut i64,
@@ -6018,21 +6018,21 @@ pub unsafe fn hipsparseDnVecGet(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnVecGet(dnVecDescr, size, values, valueType) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnVecGetValues`].
+/// Thin wrapper over [`sys::hipsparseDnVecGetValues`].
 pub unsafe fn hipsparseDnVecGetValues(
     dnVecDescr: hipsparseDnVecDescr_t,
     values: *mut *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnVecGetValues(dnVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnVecSetValues`].
+/// Thin wrapper over [`sys::hipsparseDnVecSetValues`].
 pub unsafe fn hipsparseDnVecSetValues(
     dnVecDescr: hipsparseDnVecDescr_t,
     values: *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDnVecSetValues(dnVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDnnz`].
+/// Thin wrapper over [`sys::hipsparseDnnz`].
 pub unsafe fn hipsparseDnnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6059,7 +6059,7 @@ pub unsafe fn hipsparseDnnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDnnz_compress`].
+/// Thin wrapper over [`sys::hipsparseDnnz_compress`].
 pub unsafe fn hipsparseDnnz_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6075,7 +6075,7 @@ pub unsafe fn hipsparseDnnz_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csr`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csr`].
 pub unsafe fn hipsparseDpruneCsr2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6100,7 +6100,7 @@ pub unsafe fn hipsparseDpruneCsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage`].
 pub unsafe fn hipsparseDpruneCsr2csrByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6126,7 +6126,7 @@ pub unsafe fn hipsparseDpruneCsr2csrByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage_bufferSize`].
 pub unsafe fn hipsparseDpruneCsr2csrByPercentage_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6165,7 +6165,7 @@ pub unsafe fn hipsparseDpruneCsr2csrByPercentage_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csrByPercentage_bufferSizeExt`].
 pub unsafe fn hipsparseDpruneCsr2csrByPercentage_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6204,7 +6204,7 @@ pub unsafe fn hipsparseDpruneCsr2csrByPercentage_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csrNnz`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csrNnz`].
 pub unsafe fn hipsparseDpruneCsr2csrNnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6239,7 +6239,7 @@ pub unsafe fn hipsparseDpruneCsr2csrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csrNnzByPercentage`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csrNnzByPercentage`].
 pub unsafe fn hipsparseDpruneCsr2csrNnzByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6276,7 +6276,7 @@ pub unsafe fn hipsparseDpruneCsr2csrNnzByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csr_bufferSize`].
 pub unsafe fn hipsparseDpruneCsr2csr_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6313,7 +6313,7 @@ pub unsafe fn hipsparseDpruneCsr2csr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneCsr2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDpruneCsr2csr_bufferSizeExt`].
 pub unsafe fn hipsparseDpruneCsr2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6350,7 +6350,7 @@ pub unsafe fn hipsparseDpruneCsr2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csr`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csr`].
 pub unsafe fn hipsparseDpruneDense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6371,7 +6371,7 @@ pub unsafe fn hipsparseDpruneDense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage`].
 pub unsafe fn hipsparseDpruneDense2csrByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6393,7 +6393,7 @@ pub unsafe fn hipsparseDpruneDense2csrByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage_bufferSize`].
 pub unsafe fn hipsparseDpruneDense2csrByPercentage_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6426,7 +6426,7 @@ pub unsafe fn hipsparseDpruneDense2csrByPercentage_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csrByPercentage_bufferSizeExt`].
 pub unsafe fn hipsparseDpruneDense2csrByPercentage_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6459,7 +6459,7 @@ pub unsafe fn hipsparseDpruneDense2csrByPercentage_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csrNnz`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csrNnz`].
 pub unsafe fn hipsparseDpruneDense2csrNnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6488,7 +6488,7 @@ pub unsafe fn hipsparseDpruneDense2csrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csrNnzByPercentage`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csrNnzByPercentage`].
 pub unsafe fn hipsparseDpruneDense2csrNnzByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6519,7 +6519,7 @@ pub unsafe fn hipsparseDpruneDense2csrNnzByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csr_bufferSize`].
 pub unsafe fn hipsparseDpruneDense2csr_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6550,7 +6550,7 @@ pub unsafe fn hipsparseDpruneDense2csr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDpruneDense2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseDpruneDense2csr_bufferSizeExt`].
 pub unsafe fn hipsparseDpruneDense2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -6581,7 +6581,7 @@ pub unsafe fn hipsparseDpruneDense2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseDroti`].
+/// Thin wrapper over [`sys::hipsparseDroti`].
 pub unsafe fn hipsparseDroti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -6594,7 +6594,7 @@ pub unsafe fn hipsparseDroti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDroti(handle, nnz, xVal, xInd, y, c, s, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseDsctr`].
+/// Thin wrapper over [`sys::hipsparseDsctr`].
 pub unsafe fn hipsparseDsctr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -6605,7 +6605,7 @@ pub unsafe fn hipsparseDsctr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseDsctr(handle, nnz, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseGather`].
+/// Thin wrapper over [`sys::hipsparseGather`].
 pub unsafe fn hipsparseGather(
     handle: hipsparseHandle_t,
     vecY: hipsparseConstDnVecDescr_t,
@@ -6613,59 +6613,59 @@ pub unsafe fn hipsparseGather(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGather(handle, vecY, vecX) }.result()
 }
-///Thin wrapper over [`sys::hipsparseGetErrorName`].
+/// Thin wrapper over [`sys::hipsparseGetErrorName`].
 pub unsafe fn hipsparseGetErrorName(status: hipsparseStatus_t) -> *const ::std::os::raw::c_char {
     unsafe { sys::hipsparseGetErrorName(status) }
 }
-///Thin wrapper over [`sys::hipsparseGetErrorString`].
+/// Thin wrapper over [`sys::hipsparseGetErrorString`].
 pub unsafe fn hipsparseGetErrorString(status: hipsparseStatus_t) -> *const ::std::os::raw::c_char {
     unsafe { sys::hipsparseGetErrorString(status) }
 }
-///Thin wrapper over [`sys::hipsparseGetGitRevision`].
+/// Thin wrapper over [`sys::hipsparseGetGitRevision`].
 pub unsafe fn hipsparseGetGitRevision(
     handle: hipsparseHandle_t,
     rev: *mut ::std::os::raw::c_char,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGetGitRevision(handle, rev) }.result()
 }
-///Thin wrapper over [`sys::hipsparseGetMatDiagType`].
+/// Thin wrapper over [`sys::hipsparseGetMatDiagType`].
 pub unsafe fn hipsparseGetMatDiagType(descrA: hipsparseMatDescr_t) -> hipsparseDiagType_t {
     unsafe { sys::hipsparseGetMatDiagType(descrA) }
 }
-///Thin wrapper over [`sys::hipsparseGetMatFillMode`].
+/// Thin wrapper over [`sys::hipsparseGetMatFillMode`].
 pub unsafe fn hipsparseGetMatFillMode(descrA: hipsparseMatDescr_t) -> hipsparseFillMode_t {
     unsafe { sys::hipsparseGetMatFillMode(descrA) }
 }
-///Thin wrapper over [`sys::hipsparseGetMatIndexBase`].
+/// Thin wrapper over [`sys::hipsparseGetMatIndexBase`].
 pub unsafe fn hipsparseGetMatIndexBase(descrA: hipsparseMatDescr_t) -> hipsparseIndexBase_t {
     unsafe { sys::hipsparseGetMatIndexBase(descrA) }
 }
-///Thin wrapper over [`sys::hipsparseGetMatType`].
+/// Thin wrapper over [`sys::hipsparseGetMatType`].
 pub unsafe fn hipsparseGetMatType(descrA: hipsparseMatDescr_t) -> hipsparseMatrixType_t {
     unsafe { sys::hipsparseGetMatType(descrA) }
 }
-///Thin wrapper over [`sys::hipsparseGetPointerMode`].
+/// Thin wrapper over [`sys::hipsparseGetPointerMode`].
 pub unsafe fn hipsparseGetPointerMode(
     handle: hipsparseHandle_t,
     mode: *mut hipsparsePointerMode_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGetPointerMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsparseGetStream`].
+/// Thin wrapper over [`sys::hipsparseGetStream`].
 pub unsafe fn hipsparseGetStream(
     handle: hipsparseHandle_t,
     streamId: *mut hipStream_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsparseGetVersion`].
+/// Thin wrapper over [`sys::hipsparseGetVersion`].
 pub unsafe fn hipsparseGetVersion(
     handle: hipsparseHandle_t,
     version: *mut ::std::os::raw::c_int,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGetVersion(handle, version) }.result()
 }
-///Thin wrapper over [`sys::hipsparseRot`].
+/// Thin wrapper over [`sys::hipsparseRot`].
 pub unsafe fn hipsparseRot(
     handle: hipsparseHandle_t,
     c_coeff: *const ::std::os::raw::c_void,
@@ -6675,7 +6675,7 @@ pub unsafe fn hipsparseRot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseRot(handle, c_coeff, s_coeff, vecX, vecY) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSDDMM`].
+/// Thin wrapper over [`sys::hipsparseSDDMM`].
 pub unsafe fn hipsparseSDDMM(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -6706,7 +6706,7 @@ pub unsafe fn hipsparseSDDMM(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSDDMM_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSDDMM_bufferSize`].
 pub unsafe fn hipsparseSDDMM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -6737,7 +6737,7 @@ pub unsafe fn hipsparseSDDMM_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSDDMM_preprocess`].
+/// Thin wrapper over [`sys::hipsparseSDDMM_preprocess`].
 pub unsafe fn hipsparseSDDMM_preprocess(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -6768,7 +6768,7 @@ pub unsafe fn hipsparseSDDMM_preprocess(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSaxpyi`].
+/// Thin wrapper over [`sys::hipsparseSaxpyi`].
 pub unsafe fn hipsparseSaxpyi(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -6780,7 +6780,7 @@ pub unsafe fn hipsparseSaxpyi(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSaxpyi(handle, nnz, alpha, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSbsr2csr`].
+/// Thin wrapper over [`sys::hipsparseSbsr2csr`].
 pub unsafe fn hipsparseSbsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6804,7 +6804,7 @@ pub unsafe fn hipsparseSbsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsric02`].
+/// Thin wrapper over [`sys::hipsparseSbsric02`].
 pub unsafe fn hipsparseSbsric02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6827,7 +6827,7 @@ pub unsafe fn hipsparseSbsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseSbsric02_analysis`].
 pub unsafe fn hipsparseSbsric02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6850,7 +6850,7 @@ pub unsafe fn hipsparseSbsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSbsric02_bufferSize`].
 pub unsafe fn hipsparseSbsric02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6881,7 +6881,7 @@ pub unsafe fn hipsparseSbsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrilu02`].
+/// Thin wrapper over [`sys::hipsparseSbsrilu02`].
 pub unsafe fn hipsparseSbsrilu02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6914,7 +6914,7 @@ pub unsafe fn hipsparseSbsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseSbsrilu02_analysis`].
 pub unsafe fn hipsparseSbsrilu02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6947,7 +6947,7 @@ pub unsafe fn hipsparseSbsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSbsrilu02_bufferSize`].
 pub unsafe fn hipsparseSbsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -6978,7 +6978,7 @@ pub unsafe fn hipsparseSbsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseSbsrilu02_numericBoost`].
 pub unsafe fn hipsparseSbsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: bsrilu02Info_t,
@@ -6989,7 +6989,7 @@ pub unsafe fn hipsparseSbsrilu02_numericBoost(
     unsafe { sys::hipsparseSbsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrmm`].
+/// Thin wrapper over [`sys::hipsparseSbsrmm`].
 pub unsafe fn hipsparseSbsrmm(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7019,7 +7019,7 @@ pub unsafe fn hipsparseSbsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrmv`].
+/// Thin wrapper over [`sys::hipsparseSbsrmv`].
 pub unsafe fn hipsparseSbsrmv(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7058,7 +7058,7 @@ pub unsafe fn hipsparseSbsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseSbsrsm2_analysis`].
 pub unsafe fn hipsparseSbsrsm2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7097,7 +7097,7 @@ pub unsafe fn hipsparseSbsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsm2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSbsrsm2_bufferSize`].
 pub unsafe fn hipsparseSbsrsm2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7134,7 +7134,7 @@ pub unsafe fn hipsparseSbsrsm2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseSbsrsm2_solve`].
 pub unsafe fn hipsparseSbsrsm2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7183,7 +7183,7 @@ pub unsafe fn hipsparseSbsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseSbsrsv2_analysis`].
 pub unsafe fn hipsparseSbsrsv2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7218,7 +7218,7 @@ pub unsafe fn hipsparseSbsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSbsrsv2_bufferSize`].
 pub unsafe fn hipsparseSbsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7251,7 +7251,7 @@ pub unsafe fn hipsparseSbsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSbsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseSbsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7284,7 +7284,7 @@ pub unsafe fn hipsparseSbsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseSbsrsv2_solve`].
 pub unsafe fn hipsparseSbsrsv2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7325,7 +7325,7 @@ pub unsafe fn hipsparseSbsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSbsrxmv`].
+/// Thin wrapper over [`sys::hipsparseSbsrxmv`].
 pub unsafe fn hipsparseSbsrxmv(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -7354,7 +7354,7 @@ pub unsafe fn hipsparseSbsrxmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScatter`].
+/// Thin wrapper over [`sys::hipsparseScatter`].
 pub unsafe fn hipsparseScatter(
     handle: hipsparseHandle_t,
     vecX: hipsparseConstSpVecDescr_t,
@@ -7362,7 +7362,7 @@ pub unsafe fn hipsparseScatter(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseScatter(handle, vecX, vecY) }.result()
 }
-///Thin wrapper over [`sys::hipsparseScsc2dense`].
+/// Thin wrapper over [`sys::hipsparseScsc2dense`].
 pub unsafe fn hipsparseScsc2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7377,7 +7377,7 @@ pub unsafe fn hipsparseScsc2dense(
     unsafe { sys::hipsparseScsc2dense(handle, m, n, descr, cscVal, cscRowInd, cscColPtr, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2bsr`].
+/// Thin wrapper over [`sys::hipsparseScsr2bsr`].
 pub unsafe fn hipsparseScsr2bsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -7401,7 +7401,7 @@ pub unsafe fn hipsparseScsr2bsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2csc`].
+/// Thin wrapper over [`sys::hipsparseScsr2csc`].
 pub unsafe fn hipsparseScsr2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7434,7 +7434,7 @@ pub unsafe fn hipsparseScsr2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2csr_compress`].
+/// Thin wrapper over [`sys::hipsparseScsr2csr_compress`].
 pub unsafe fn hipsparseScsr2csr_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7458,7 +7458,7 @@ pub unsafe fn hipsparseScsr2csr_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2csru`].
+/// Thin wrapper over [`sys::hipsparseScsr2csru`].
 pub unsafe fn hipsparseScsr2csru(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7478,7 +7478,7 @@ pub unsafe fn hipsparseScsr2csru(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2dense`].
+/// Thin wrapper over [`sys::hipsparseScsr2dense`].
 pub unsafe fn hipsparseScsr2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7493,7 +7493,7 @@ pub unsafe fn hipsparseScsr2dense(
     unsafe { sys::hipsparseScsr2dense(handle, m, n, descr, csrVal, csrRowPtr, csrColInd, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseScsr2gebsr`].
 pub unsafe fn hipsparseScsr2gebsr(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -7532,7 +7532,7 @@ pub unsafe fn hipsparseScsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseScsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseScsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -7563,7 +7563,7 @@ pub unsafe fn hipsparseScsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsr2hyb`].
+/// Thin wrapper over [`sys::hipsparseScsr2hyb`].
 pub unsafe fn hipsparseScsr2hyb(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7592,7 +7592,7 @@ pub unsafe fn hipsparseScsr2hyb(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrcolor`].
+/// Thin wrapper over [`sys::hipsparseScsrcolor`].
 pub unsafe fn hipsparseScsrcolor(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7625,7 +7625,7 @@ pub unsafe fn hipsparseScsrcolor(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgeam`].
+/// Thin wrapper over [`sys::hipsparseScsrgeam`].
 pub unsafe fn hipsparseScsrgeam(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7655,7 +7655,7 @@ pub unsafe fn hipsparseScsrgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgeam2`].
+/// Thin wrapper over [`sys::hipsparseScsrgeam2`].
 pub unsafe fn hipsparseScsrgeam2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7704,7 +7704,7 @@ pub unsafe fn hipsparseScsrgeam2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgeam2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsrgeam2_bufferSizeExt`].
 pub unsafe fn hipsparseScsrgeam2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7753,7 +7753,7 @@ pub unsafe fn hipsparseScsrgeam2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgemm`].
+/// Thin wrapper over [`sys::hipsparseScsrgemm`].
 pub unsafe fn hipsparseScsrgemm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -7784,7 +7784,7 @@ pub unsafe fn hipsparseScsrgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgemm2`].
+/// Thin wrapper over [`sys::hipsparseScsrgemm2`].
 pub unsafe fn hipsparseScsrgemm2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7823,7 +7823,7 @@ pub unsafe fn hipsparseScsrgemm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrgemm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsrgemm2_bufferSizeExt`].
 pub unsafe fn hipsparseScsrgemm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7872,7 +7872,7 @@ pub unsafe fn hipsparseScsrgemm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsric02`].
+/// Thin wrapper over [`sys::hipsparseScsric02`].
 pub unsafe fn hipsparseScsric02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7901,7 +7901,7 @@ pub unsafe fn hipsparseScsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseScsric02_analysis`].
 pub unsafe fn hipsparseScsric02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7930,7 +7930,7 @@ pub unsafe fn hipsparseScsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseScsric02_bufferSize`].
 pub unsafe fn hipsparseScsric02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7957,7 +7957,7 @@ pub unsafe fn hipsparseScsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsric02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsric02_bufferSizeExt`].
 pub unsafe fn hipsparseScsric02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -7984,7 +7984,7 @@ pub unsafe fn hipsparseScsric02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrilu02`].
+/// Thin wrapper over [`sys::hipsparseScsrilu02`].
 pub unsafe fn hipsparseScsrilu02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8013,7 +8013,7 @@ pub unsafe fn hipsparseScsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseScsrilu02_analysis`].
 pub unsafe fn hipsparseScsrilu02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8042,7 +8042,7 @@ pub unsafe fn hipsparseScsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseScsrilu02_bufferSize`].
 pub unsafe fn hipsparseScsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8069,7 +8069,7 @@ pub unsafe fn hipsparseScsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrilu02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsrilu02_bufferSizeExt`].
 pub unsafe fn hipsparseScsrilu02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8096,7 +8096,7 @@ pub unsafe fn hipsparseScsrilu02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseScsrilu02_numericBoost`].
 pub unsafe fn hipsparseScsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: csrilu02Info_t,
@@ -8107,7 +8107,7 @@ pub unsafe fn hipsparseScsrilu02_numericBoost(
     unsafe { sys::hipsparseScsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrmm`].
+/// Thin wrapper over [`sys::hipsparseScsrmm`].
 pub unsafe fn hipsparseScsrmm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8148,7 +8148,7 @@ pub unsafe fn hipsparseScsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrmm2`].
+/// Thin wrapper over [`sys::hipsparseScsrmm2`].
 pub unsafe fn hipsparseScsrmm2(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8191,7 +8191,7 @@ pub unsafe fn hipsparseScsrmm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrmv`].
+/// Thin wrapper over [`sys::hipsparseScsrmv`].
 pub unsafe fn hipsparseScsrmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8226,7 +8226,7 @@ pub unsafe fn hipsparseScsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseScsrsm2_analysis`].
 pub unsafe fn hipsparseScsrsm2_analysis(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -8269,7 +8269,7 @@ pub unsafe fn hipsparseScsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsrsm2_bufferSizeExt`].
 pub unsafe fn hipsparseScsrsm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -8312,7 +8312,7 @@ pub unsafe fn hipsparseScsrsm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseScsrsm2_solve`].
 pub unsafe fn hipsparseScsrsm2_solve(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -8355,7 +8355,7 @@ pub unsafe fn hipsparseScsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseScsrsv2_analysis`].
 pub unsafe fn hipsparseScsrsv2_analysis(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8386,7 +8386,7 @@ pub unsafe fn hipsparseScsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseScsrsv2_bufferSize`].
 pub unsafe fn hipsparseScsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8415,7 +8415,7 @@ pub unsafe fn hipsparseScsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseScsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8444,7 +8444,7 @@ pub unsafe fn hipsparseScsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseScsrsv2_solve`].
 pub unsafe fn hipsparseScsrsv2_solve(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8481,7 +8481,7 @@ pub unsafe fn hipsparseScsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsru2csr`].
+/// Thin wrapper over [`sys::hipsparseScsru2csr`].
 pub unsafe fn hipsparseScsru2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8501,7 +8501,7 @@ pub unsafe fn hipsparseScsru2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseScsru2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseScsru2csr_bufferSizeExt`].
 pub unsafe fn hipsparseScsru2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8528,7 +8528,7 @@ pub unsafe fn hipsparseScsru2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSdense2csc`].
+/// Thin wrapper over [`sys::hipsparseSdense2csc`].
 pub unsafe fn hipsparseSdense2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8557,7 +8557,7 @@ pub unsafe fn hipsparseSdense2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSdense2csr`].
+/// Thin wrapper over [`sys::hipsparseSdense2csr`].
 pub unsafe fn hipsparseSdense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8577,7 +8577,7 @@ pub unsafe fn hipsparseSdense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSdoti`].
+/// Thin wrapper over [`sys::hipsparseSdoti`].
 pub unsafe fn hipsparseSdoti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -8589,49 +8589,49 @@ pub unsafe fn hipsparseSdoti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSdoti(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetMatDiagType`].
+/// Thin wrapper over [`sys::hipsparseSetMatDiagType`].
 pub unsafe fn hipsparseSetMatDiagType(
     descrA: hipsparseMatDescr_t,
     diagType: hipsparseDiagType_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetMatDiagType(descrA, diagType) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetMatFillMode`].
+/// Thin wrapper over [`sys::hipsparseSetMatFillMode`].
 pub unsafe fn hipsparseSetMatFillMode(
     descrA: hipsparseMatDescr_t,
     fillMode: hipsparseFillMode_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetMatFillMode(descrA, fillMode) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetMatIndexBase`].
+/// Thin wrapper over [`sys::hipsparseSetMatIndexBase`].
 pub unsafe fn hipsparseSetMatIndexBase(
     descrA: hipsparseMatDescr_t,
     base: hipsparseIndexBase_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetMatIndexBase(descrA, base) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetMatType`].
+/// Thin wrapper over [`sys::hipsparseSetMatType`].
 pub unsafe fn hipsparseSetMatType(
     descrA: hipsparseMatDescr_t,
     type_: hipsparseMatrixType_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetMatType(descrA, type_) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetPointerMode`].
+/// Thin wrapper over [`sys::hipsparseSetPointerMode`].
 pub unsafe fn hipsparseSetPointerMode(
     handle: hipsparseHandle_t,
     mode: hipsparsePointerMode_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetPointerMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSetStream`].
+/// Thin wrapper over [`sys::hipsparseSetStream`].
 pub unsafe fn hipsparseSetStream(
     handle: hipsparseHandle_t,
     streamId: hipStream_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSgebsr2csr`].
+/// Thin wrapper over [`sys::hipsparseSgebsr2csr`].
 pub unsafe fn hipsparseSgebsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -8668,7 +8668,7 @@ pub unsafe fn hipsparseSgebsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgebsr2gebsc`].
+/// Thin wrapper over [`sys::hipsparseSgebsr2gebsc`].
 pub unsafe fn hipsparseSgebsr2gebsc(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -8707,7 +8707,7 @@ pub unsafe fn hipsparseSgebsr2gebsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgebsr2gebsc_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSgebsr2gebsc_bufferSize`].
 pub unsafe fn hipsparseSgebsr2gebsc_bufferSize(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -8736,7 +8736,7 @@ pub unsafe fn hipsparseSgebsr2gebsc_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgebsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseSgebsr2gebsr`].
 pub unsafe fn hipsparseSgebsr2gebsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -8781,7 +8781,7 @@ pub unsafe fn hipsparseSgebsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgebsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSgebsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseSgebsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -8818,7 +8818,7 @@ pub unsafe fn hipsparseSgebsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgemmi`].
+/// Thin wrapper over [`sys::hipsparseSgemmi`].
 pub unsafe fn hipsparseSgemmi(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8842,7 +8842,7 @@ pub unsafe fn hipsparseSgemmi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgemvi`].
+/// Thin wrapper over [`sys::hipsparseSgemvi`].
 pub unsafe fn hipsparseSgemvi(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8866,7 +8866,7 @@ pub unsafe fn hipsparseSgemvi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgemvi_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSgemvi_bufferSize`].
 pub unsafe fn hipsparseSgemvi_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -8878,7 +8878,7 @@ pub unsafe fn hipsparseSgemvi_bufferSize(
     unsafe { sys::hipsparseSgemvi_bufferSize(handle, transA, m, n, nnz, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseSgpsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseSgpsvInterleavedBatch`].
 pub unsafe fn hipsparseSgpsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -8899,7 +8899,7 @@ pub unsafe fn hipsparseSgpsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgpsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSgpsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseSgpsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -8930,7 +8930,7 @@ pub unsafe fn hipsparseSgpsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgthr`].
+/// Thin wrapper over [`sys::hipsparseSgthr`].
 pub unsafe fn hipsparseSgthr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -8941,7 +8941,7 @@ pub unsafe fn hipsparseSgthr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSgthr(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSgthrz`].
+/// Thin wrapper over [`sys::hipsparseSgthrz`].
 pub unsafe fn hipsparseSgthrz(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -8952,7 +8952,7 @@ pub unsafe fn hipsparseSgthrz(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSgthrz(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2`].
 pub unsafe fn hipsparseSgtsv2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8966,7 +8966,7 @@ pub unsafe fn hipsparseSgtsv2(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSgtsv2(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2StridedBatch`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2StridedBatch`].
 pub unsafe fn hipsparseSgtsv2StridedBatch(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -8983,7 +8983,7 @@ pub unsafe fn hipsparseSgtsv2StridedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2StridedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2StridedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseSgtsv2StridedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -9010,7 +9010,7 @@ pub unsafe fn hipsparseSgtsv2StridedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseSgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -9027,7 +9027,7 @@ pub unsafe fn hipsparseSgtsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2_nopivot`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2_nopivot`].
 pub unsafe fn hipsparseSgtsv2_nopivot(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -9041,7 +9041,7 @@ pub unsafe fn hipsparseSgtsv2_nopivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSgtsv2_nopivot(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsv2_nopivot_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSgtsv2_nopivot_bufferSizeExt`].
 pub unsafe fn hipsparseSgtsv2_nopivot_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -9068,7 +9068,7 @@ pub unsafe fn hipsparseSgtsv2_nopivot_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseSgtsvInterleavedBatch`].
 pub unsafe fn hipsparseSgtsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -9085,7 +9085,7 @@ pub unsafe fn hipsparseSgtsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSgtsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSgtsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseSgtsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -9112,7 +9112,7 @@ pub unsafe fn hipsparseSgtsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseShyb2csr`].
+/// Thin wrapper over [`sys::hipsparseShyb2csr`].
 pub unsafe fn hipsparseShyb2csr(
     handle: hipsparseHandle_t,
     descrA: hipsparseMatDescr_t,
@@ -9133,7 +9133,7 @@ pub unsafe fn hipsparseShyb2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseShybmv`].
+/// Thin wrapper over [`sys::hipsparseShybmv`].
 pub unsafe fn hipsparseShybmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -9146,7 +9146,7 @@ pub unsafe fn hipsparseShybmv(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseShybmv(handle, transA, alpha, descrA, hybA, x, beta, y) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSnnz`].
+/// Thin wrapper over [`sys::hipsparseSnnz`].
 pub unsafe fn hipsparseSnnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -9173,7 +9173,7 @@ pub unsafe fn hipsparseSnnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSnnz_compress`].
+/// Thin wrapper over [`sys::hipsparseSnnz_compress`].
 pub unsafe fn hipsparseSnnz_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -9190,7 +9190,7 @@ pub unsafe fn hipsparseSnnz_compress(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseSpGEAM`].
+/// Thin wrapper over [`sys::hipsparseSpGEAM`].
 pub unsafe fn hipsparseSpGEAM(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9224,7 +9224,7 @@ pub unsafe fn hipsparseSpGEAM(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseSpGEAM_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpGEAM_bufferSize`].
 pub unsafe fn hipsparseSpGEAM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9258,19 +9258,19 @@ pub unsafe fn hipsparseSpGEAM_bufferSize(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseSpGEAM_createDescr`].
+/// Thin wrapper over [`sys::hipsparseSpGEAM_createDescr`].
 pub unsafe fn hipsparseSpGEAM_createDescr(
     descr: *mut hipsparseSpGEAMDescr_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEAM_createDescr(descr) }.result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseSpGEAM_destroyDescr`].
+/// Thin wrapper over [`sys::hipsparseSpGEAM_destroyDescr`].
 pub unsafe fn hipsparseSpGEAM_destroyDescr(descr: hipsparseSpGEAMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEAM_destroyDescr(descr) }.result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsparseSpGEAM_nnz`].
+/// Thin wrapper over [`sys::hipsparseSpGEAM_nnz`].
 pub unsafe fn hipsparseSpGEAM_nnz(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9303,7 +9303,7 @@ pub unsafe fn hipsparseSpGEAM_nnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMM_compute`].
+/// Thin wrapper over [`sys::hipsparseSpGEMM_compute`].
 pub unsafe fn hipsparseSpGEMM_compute(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9338,7 +9338,7 @@ pub unsafe fn hipsparseSpGEMM_compute(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMM_copy`].
+/// Thin wrapper over [`sys::hipsparseSpGEMM_copy`].
 pub unsafe fn hipsparseSpGEMM_copy(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9369,17 +9369,17 @@ pub unsafe fn hipsparseSpGEMM_copy(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMM_createDescr`].
+/// Thin wrapper over [`sys::hipsparseSpGEMM_createDescr`].
 pub unsafe fn hipsparseSpGEMM_createDescr(
     descr: *mut hipsparseSpGEMMDescr_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEMM_createDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMM_destroyDescr`].
+/// Thin wrapper over [`sys::hipsparseSpGEMM_destroyDescr`].
 pub unsafe fn hipsparseSpGEMM_destroyDescr(descr: hipsparseSpGEMMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEMM_destroyDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMM_workEstimation`].
+/// Thin wrapper over [`sys::hipsparseSpGEMM_workEstimation`].
 pub unsafe fn hipsparseSpGEMM_workEstimation(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9414,7 +9414,7 @@ pub unsafe fn hipsparseSpGEMM_workEstimation(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMMreuse_compute`].
+/// Thin wrapper over [`sys::hipsparseSpGEMMreuse_compute`].
 pub unsafe fn hipsparseSpGEMMreuse_compute(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9445,7 +9445,7 @@ pub unsafe fn hipsparseSpGEMMreuse_compute(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMMreuse_copy`].
+/// Thin wrapper over [`sys::hipsparseSpGEMMreuse_copy`].
 pub unsafe fn hipsparseSpGEMMreuse_copy(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9474,7 +9474,7 @@ pub unsafe fn hipsparseSpGEMMreuse_copy(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMMreuse_nnz`].
+/// Thin wrapper over [`sys::hipsparseSpGEMMreuse_nnz`].
 pub unsafe fn hipsparseSpGEMMreuse_nnz(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9511,7 +9511,7 @@ pub unsafe fn hipsparseSpGEMMreuse_nnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpGEMMreuse_workEstimation`].
+/// Thin wrapper over [`sys::hipsparseSpGEMMreuse_workEstimation`].
 pub unsafe fn hipsparseSpGEMMreuse_workEstimation(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9540,7 +9540,7 @@ pub unsafe fn hipsparseSpGEMMreuse_workEstimation(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMM`].
+/// Thin wrapper over [`sys::hipsparseSpMM`].
 pub unsafe fn hipsparseSpMM(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9571,7 +9571,7 @@ pub unsafe fn hipsparseSpMM(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMM_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpMM_bufferSize`].
 pub unsafe fn hipsparseSpMM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9602,7 +9602,7 @@ pub unsafe fn hipsparseSpMM_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMM_preprocess`].
+/// Thin wrapper over [`sys::hipsparseSpMM_preprocess`].
 pub unsafe fn hipsparseSpMM_preprocess(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9633,7 +9633,7 @@ pub unsafe fn hipsparseSpMM_preprocess(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMV`].
+/// Thin wrapper over [`sys::hipsparseSpMV`].
 pub unsafe fn hipsparseSpMV(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9662,7 +9662,7 @@ pub unsafe fn hipsparseSpMV(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMV_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpMV_bufferSize`].
 pub unsafe fn hipsparseSpMV_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9691,7 +9691,7 @@ pub unsafe fn hipsparseSpMV_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMV_preprocess`].
+/// Thin wrapper over [`sys::hipsparseSpMV_preprocess`].
 pub unsafe fn hipsparseSpMV_preprocess(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9720,7 +9720,7 @@ pub unsafe fn hipsparseSpMV_preprocess(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetAttribute`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetAttribute`].
 pub unsafe fn hipsparseSpMatGetAttribute(
     spMatDescr: hipsparseConstSpMatDescr_t,
     attribute: hipsparseSpMatAttribute_t,
@@ -9729,21 +9729,21 @@ pub unsafe fn hipsparseSpMatGetAttribute(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetAttribute(spMatDescr, attribute, data, dataSize) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetFormat`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetFormat`].
 pub unsafe fn hipsparseSpMatGetFormat(
     spMatDescr: hipsparseConstSpMatDescr_t,
     format: *mut hipsparseFormat_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetFormat(spMatDescr, format) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetIndexBase`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetIndexBase`].
 pub unsafe fn hipsparseSpMatGetIndexBase(
     spMatDescr: hipsparseConstSpMatDescr_t,
     idxBase: *mut hipsparseIndexBase_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetIndexBase(spMatDescr, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetSize`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetSize`].
 pub unsafe fn hipsparseSpMatGetSize(
     spMatDescr: hipsparseConstSpMatDescr_t,
     rows: *mut i64,
@@ -9752,21 +9752,21 @@ pub unsafe fn hipsparseSpMatGetSize(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetSize(spMatDescr, rows, cols, nnz) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetStridedBatch`].
 pub unsafe fn hipsparseSpMatGetStridedBatch(
     spMatDescr: hipsparseConstSpMatDescr_t,
     batchCount: *mut ::std::os::raw::c_int,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetStridedBatch(spMatDescr, batchCount) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatGetValues`].
+/// Thin wrapper over [`sys::hipsparseSpMatGetValues`].
 pub unsafe fn hipsparseSpMatGetValues(
     spMatDescr: hipsparseSpMatDescr_t,
     values: *mut *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatGetValues(spMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatSetAttribute`].
+/// Thin wrapper over [`sys::hipsparseSpMatSetAttribute`].
 pub unsafe fn hipsparseSpMatSetAttribute(
     spMatDescr: hipsparseSpMatDescr_t,
     attribute: hipsparseSpMatAttribute_t,
@@ -9775,21 +9775,21 @@ pub unsafe fn hipsparseSpMatSetAttribute(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatSetAttribute(spMatDescr, attribute, data, dataSize) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatSetStridedBatch`].
+/// Thin wrapper over [`sys::hipsparseSpMatSetStridedBatch`].
 pub unsafe fn hipsparseSpMatSetStridedBatch(
     spMatDescr: hipsparseSpMatDescr_t,
     batchCount: ::std::os::raw::c_int,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatSetStridedBatch(spMatDescr, batchCount) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpMatSetValues`].
+/// Thin wrapper over [`sys::hipsparseSpMatSetValues`].
 pub unsafe fn hipsparseSpMatSetValues(
     spMatDescr: hipsparseSpMatDescr_t,
     values: *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpMatSetValues(spMatDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpSM_analysis`].
+/// Thin wrapper over [`sys::hipsparseSpSM_analysis`].
 pub unsafe fn hipsparseSpSM_analysis(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9820,7 +9820,7 @@ pub unsafe fn hipsparseSpSM_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpSM_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpSM_bufferSize`].
 pub unsafe fn hipsparseSpSM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9851,15 +9851,15 @@ pub unsafe fn hipsparseSpSM_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpSM_createDescr`].
+/// Thin wrapper over [`sys::hipsparseSpSM_createDescr`].
 pub unsafe fn hipsparseSpSM_createDescr(descr: *mut hipsparseSpSMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpSM_createDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpSM_destroyDescr`].
+/// Thin wrapper over [`sys::hipsparseSpSM_destroyDescr`].
 pub unsafe fn hipsparseSpSM_destroyDescr(descr: hipsparseSpSMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpSM_destroyDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpSM_solve`].
+/// Thin wrapper over [`sys::hipsparseSpSM_solve`].
 pub unsafe fn hipsparseSpSM_solve(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9896,7 +9896,7 @@ pub unsafe fn hipsparseSpSM_solve(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsparseSpSM_solve_ex`].
+/// Thin wrapper over [`sys::hipsparseSpSM_solve_ex`].
 pub unsafe fn hipsparseSpSM_solve_ex(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9925,7 +9925,7 @@ pub unsafe fn hipsparseSpSM_solve_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpSV_analysis`].
+/// Thin wrapper over [`sys::hipsparseSpSV_analysis`].
 pub unsafe fn hipsparseSpSV_analysis(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9954,7 +9954,7 @@ pub unsafe fn hipsparseSpSV_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpSV_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpSV_bufferSize`].
 pub unsafe fn hipsparseSpSV_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -9983,15 +9983,15 @@ pub unsafe fn hipsparseSpSV_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpSV_createDescr`].
+/// Thin wrapper over [`sys::hipsparseSpSV_createDescr`].
 pub unsafe fn hipsparseSpSV_createDescr(descr: *mut hipsparseSpSVDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpSV_createDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpSV_destroyDescr`].
+/// Thin wrapper over [`sys::hipsparseSpSV_destroyDescr`].
 pub unsafe fn hipsparseSpSV_destroyDescr(descr: hipsparseSpSVDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpSV_destroyDescr(descr) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpSV_solve`].
+/// Thin wrapper over [`sys::hipsparseSpSV_solve`].
 pub unsafe fn hipsparseSpSV_solve(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -10006,7 +10006,7 @@ pub unsafe fn hipsparseSpSV_solve(
     unsafe { sys::hipsparseSpSV_solve(handle, opA, alpha, matA, x, y, computeType, alg, spsvDescr) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseSpVV`].
+/// Thin wrapper over [`sys::hipsparseSpVV`].
 pub unsafe fn hipsparseSpVV(
     handle: hipsparseHandle_t,
     opX: hipsparseOperation_t,
@@ -10019,7 +10019,7 @@ pub unsafe fn hipsparseSpVV(
     unsafe { sys::hipsparseSpVV(handle, opX, vecX, vecY, result, computeType, externalBuffer) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseSpVV_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpVV_bufferSize`].
 pub unsafe fn hipsparseSpVV_bufferSize(
     handle: hipsparseHandle_t,
     opX: hipsparseOperation_t,
@@ -10042,7 +10042,7 @@ pub unsafe fn hipsparseSpVV_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpVecGet`].
+/// Thin wrapper over [`sys::hipsparseSpVecGet`].
 pub unsafe fn hipsparseSpVecGet(
     spVecDescr: hipsparseSpVecDescr_t,
     size: *mut i64,
@@ -10060,28 +10060,28 @@ pub unsafe fn hipsparseSpVecGet(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpVecGetIndexBase`].
+/// Thin wrapper over [`sys::hipsparseSpVecGetIndexBase`].
 pub unsafe fn hipsparseSpVecGetIndexBase(
     spVecDescr: hipsparseConstSpVecDescr_t,
     idxBase: *mut hipsparseIndexBase_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpVecGetIndexBase(spVecDescr, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpVecGetValues`].
+/// Thin wrapper over [`sys::hipsparseSpVecGetValues`].
 pub unsafe fn hipsparseSpVecGetValues(
     spVecDescr: hipsparseSpVecDescr_t,
     values: *mut *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpVecGetValues(spVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSpVecSetValues`].
+/// Thin wrapper over [`sys::hipsparseSpVecSetValues`].
 pub unsafe fn hipsparseSpVecSetValues(
     spVecDescr: hipsparseSpVecDescr_t,
     values: *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpVecSetValues(spVecDescr, values) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSparseToDense`].
+/// Thin wrapper over [`sys::hipsparseSparseToDense`].
 pub unsafe fn hipsparseSparseToDense(
     handle: hipsparseHandle_t,
     matA: hipsparseConstSpMatDescr_t,
@@ -10091,7 +10091,7 @@ pub unsafe fn hipsparseSparseToDense(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSparseToDense(handle, matA, matB, alg, externalBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSparseToDense_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSparseToDense_bufferSize`].
 pub unsafe fn hipsparseSparseToDense_bufferSize(
     handle: hipsparseHandle_t,
     matA: hipsparseConstSpMatDescr_t,
@@ -10102,7 +10102,7 @@ pub unsafe fn hipsparseSparseToDense_bufferSize(
     unsafe { sys::hipsparseSparseToDense_bufferSize(handle, matA, matB, alg, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csr`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csr`].
 pub unsafe fn hipsparseSpruneCsr2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10127,7 +10127,7 @@ pub unsafe fn hipsparseSpruneCsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage`].
 pub unsafe fn hipsparseSpruneCsr2csrByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10153,7 +10153,7 @@ pub unsafe fn hipsparseSpruneCsr2csrByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage_bufferSize`].
 pub unsafe fn hipsparseSpruneCsr2csrByPercentage_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10192,7 +10192,7 @@ pub unsafe fn hipsparseSpruneCsr2csrByPercentage_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csrByPercentage_bufferSizeExt`].
 pub unsafe fn hipsparseSpruneCsr2csrByPercentage_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10231,7 +10231,7 @@ pub unsafe fn hipsparseSpruneCsr2csrByPercentage_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csrNnz`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csrNnz`].
 pub unsafe fn hipsparseSpruneCsr2csrNnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10266,7 +10266,7 @@ pub unsafe fn hipsparseSpruneCsr2csrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csrNnzByPercentage`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csrNnzByPercentage`].
 pub unsafe fn hipsparseSpruneCsr2csrNnzByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10303,7 +10303,7 @@ pub unsafe fn hipsparseSpruneCsr2csrNnzByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csr_bufferSize`].
 pub unsafe fn hipsparseSpruneCsr2csr_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10340,7 +10340,7 @@ pub unsafe fn hipsparseSpruneCsr2csr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneCsr2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSpruneCsr2csr_bufferSizeExt`].
 pub unsafe fn hipsparseSpruneCsr2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10377,7 +10377,7 @@ pub unsafe fn hipsparseSpruneCsr2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csr`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csr`].
 pub unsafe fn hipsparseSpruneDense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10398,7 +10398,7 @@ pub unsafe fn hipsparseSpruneDense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage`].
 pub unsafe fn hipsparseSpruneDense2csrByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10420,7 +10420,7 @@ pub unsafe fn hipsparseSpruneDense2csrByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage_bufferSize`].
 pub unsafe fn hipsparseSpruneDense2csrByPercentage_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10453,7 +10453,7 @@ pub unsafe fn hipsparseSpruneDense2csrByPercentage_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csrByPercentage_bufferSizeExt`].
 pub unsafe fn hipsparseSpruneDense2csrByPercentage_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10486,7 +10486,7 @@ pub unsafe fn hipsparseSpruneDense2csrByPercentage_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csrNnz`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csrNnz`].
 pub unsafe fn hipsparseSpruneDense2csrNnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10515,7 +10515,7 @@ pub unsafe fn hipsparseSpruneDense2csrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csrNnzByPercentage`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csrNnzByPercentage`].
 pub unsafe fn hipsparseSpruneDense2csrNnzByPercentage(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10546,7 +10546,7 @@ pub unsafe fn hipsparseSpruneDense2csrNnzByPercentage(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csr_bufferSize`].
 pub unsafe fn hipsparseSpruneDense2csr_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10577,7 +10577,7 @@ pub unsafe fn hipsparseSpruneDense2csr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSpruneDense2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseSpruneDense2csr_bufferSizeExt`].
 pub unsafe fn hipsparseSpruneDense2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10608,7 +10608,7 @@ pub unsafe fn hipsparseSpruneDense2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseSroti`].
+/// Thin wrapper over [`sys::hipsparseSroti`].
 pub unsafe fn hipsparseSroti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -10621,7 +10621,7 @@ pub unsafe fn hipsparseSroti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSroti(handle, nnz, xVal, xInd, y, c, s, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseSsctr`].
+/// Thin wrapper over [`sys::hipsparseSsctr`].
 pub unsafe fn hipsparseSsctr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -10632,7 +10632,7 @@ pub unsafe fn hipsparseSsctr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSsctr(handle, nnz, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXbsric02_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXbsric02_zeroPivot`].
 pub unsafe fn hipsparseXbsric02_zeroPivot(
     handle: hipsparseHandle_t,
     info: bsric02Info_t,
@@ -10640,7 +10640,7 @@ pub unsafe fn hipsparseXbsric02_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXbsric02_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXbsrilu02_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXbsrilu02_zeroPivot`].
 pub unsafe fn hipsparseXbsrilu02_zeroPivot(
     handle: hipsparseHandle_t,
     info: bsrilu02Info_t,
@@ -10648,7 +10648,7 @@ pub unsafe fn hipsparseXbsrilu02_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXbsrilu02_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXbsrsm2_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXbsrsm2_zeroPivot`].
 pub unsafe fn hipsparseXbsrsm2_zeroPivot(
     handle: hipsparseHandle_t,
     info: bsrsm2Info_t,
@@ -10656,7 +10656,7 @@ pub unsafe fn hipsparseXbsrsm2_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXbsrsm2_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXbsrsv2_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXbsrsv2_zeroPivot`].
 pub unsafe fn hipsparseXbsrsv2_zeroPivot(
     handle: hipsparseHandle_t,
     info: bsrsv2Info_t,
@@ -10664,7 +10664,7 @@ pub unsafe fn hipsparseXbsrsv2_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXbsrsv2_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcoo2csr`].
+/// Thin wrapper over [`sys::hipsparseXcoo2csr`].
 pub unsafe fn hipsparseXcoo2csr(
     handle: hipsparseHandle_t,
     cooRowInd: *const ::std::os::raw::c_int,
@@ -10675,7 +10675,7 @@ pub unsafe fn hipsparseXcoo2csr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcoo2csr(handle, cooRowInd, nnz, m, csrRowPtr, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcoosortByColumn`].
+/// Thin wrapper over [`sys::hipsparseXcoosortByColumn`].
 pub unsafe fn hipsparseXcoosortByColumn(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10689,7 +10689,7 @@ pub unsafe fn hipsparseXcoosortByColumn(
     unsafe { sys::hipsparseXcoosortByColumn(handle, m, n, nnz, cooRows, cooCols, P, pBuffer) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseXcoosortByRow`].
+/// Thin wrapper over [`sys::hipsparseXcoosortByRow`].
 pub unsafe fn hipsparseXcoosortByRow(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10702,7 +10702,7 @@ pub unsafe fn hipsparseXcoosortByRow(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcoosortByRow(handle, m, n, nnz, cooRows, cooCols, P, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcoosort_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseXcoosort_bufferSizeExt`].
 pub unsafe fn hipsparseXcoosort_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10725,7 +10725,7 @@ pub unsafe fn hipsparseXcoosort_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcscsort`].
+/// Thin wrapper over [`sys::hipsparseXcscsort`].
 pub unsafe fn hipsparseXcscsort(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10740,7 +10740,7 @@ pub unsafe fn hipsparseXcscsort(
     unsafe { sys::hipsparseXcscsort(handle, m, n, nnz, descrA, cscColPtr, cscRowInd, P, pBuffer) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseXcscsort_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseXcscsort_bufferSizeExt`].
 pub unsafe fn hipsparseXcscsort_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10763,7 +10763,7 @@ pub unsafe fn hipsparseXcscsort_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsr2bsrNnz`].
+/// Thin wrapper over [`sys::hipsparseXcsr2bsrNnz`].
 pub unsafe fn hipsparseXcsr2bsrNnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -10785,7 +10785,7 @@ pub unsafe fn hipsparseXcsr2bsrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsr2coo`].
+/// Thin wrapper over [`sys::hipsparseXcsr2coo`].
 pub unsafe fn hipsparseXcsr2coo(
     handle: hipsparseHandle_t,
     csrRowPtr: *const ::std::os::raw::c_int,
@@ -10796,7 +10796,7 @@ pub unsafe fn hipsparseXcsr2coo(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcsr2coo(handle, csrRowPtr, nnz, m, cooRowInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcsr2gebsrNnz`].
+/// Thin wrapper over [`sys::hipsparseXcsr2gebsrNnz`].
 pub unsafe fn hipsparseXcsr2gebsrNnz(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -10831,7 +10831,7 @@ pub unsafe fn hipsparseXcsr2gebsrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrgeam2Nnz`].
+/// Thin wrapper over [`sys::hipsparseXcsrgeam2Nnz`].
 pub unsafe fn hipsparseXcsrgeam2Nnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10870,7 +10870,7 @@ pub unsafe fn hipsparseXcsrgeam2Nnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrgeamNnz`].
+/// Thin wrapper over [`sys::hipsparseXcsrgeamNnz`].
 pub unsafe fn hipsparseXcsrgeamNnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10907,7 +10907,7 @@ pub unsafe fn hipsparseXcsrgeamNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrgemm2Nnz`].
+/// Thin wrapper over [`sys::hipsparseXcsrgemm2Nnz`].
 pub unsafe fn hipsparseXcsrgemm2Nnz(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -10958,7 +10958,7 @@ pub unsafe fn hipsparseXcsrgemm2Nnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrgemmNnz`].
+/// Thin wrapper over [`sys::hipsparseXcsrgemmNnz`].
 pub unsafe fn hipsparseXcsrgemmNnz(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -11001,7 +11001,7 @@ pub unsafe fn hipsparseXcsrgemmNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsric02_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXcsric02_zeroPivot`].
 pub unsafe fn hipsparseXcsric02_zeroPivot(
     handle: hipsparseHandle_t,
     info: csric02Info_t,
@@ -11009,7 +11009,7 @@ pub unsafe fn hipsparseXcsric02_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcsric02_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrilu02_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXcsrilu02_zeroPivot`].
 pub unsafe fn hipsparseXcsrilu02_zeroPivot(
     handle: hipsparseHandle_t,
     info: csrilu02Info_t,
@@ -11017,7 +11017,7 @@ pub unsafe fn hipsparseXcsrilu02_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcsrilu02_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrsm2_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXcsrsm2_zeroPivot`].
 pub unsafe fn hipsparseXcsrsm2_zeroPivot(
     handle: hipsparseHandle_t,
     info: csrsm2Info_t,
@@ -11025,7 +11025,7 @@ pub unsafe fn hipsparseXcsrsm2_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcsrsm2_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrsort`].
+/// Thin wrapper over [`sys::hipsparseXcsrsort`].
 pub unsafe fn hipsparseXcsrsort(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11040,7 +11040,7 @@ pub unsafe fn hipsparseXcsrsort(
     unsafe { sys::hipsparseXcsrsort(handle, m, n, nnz, descrA, csrRowPtr, csrColInd, P, pBuffer) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrsort_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseXcsrsort_bufferSizeExt`].
 pub unsafe fn hipsparseXcsrsort_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11063,7 +11063,7 @@ pub unsafe fn hipsparseXcsrsort_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseXcsrsv2_zeroPivot`].
+/// Thin wrapper over [`sys::hipsparseXcsrsv2_zeroPivot`].
 pub unsafe fn hipsparseXcsrsv2_zeroPivot(
     handle: hipsparseHandle_t,
     info: csrsv2Info_t,
@@ -11071,7 +11071,7 @@ pub unsafe fn hipsparseXcsrsv2_zeroPivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseXcsrsv2_zeroPivot(handle, info, position) }.result()
 }
-///Thin wrapper over [`sys::hipsparseXgebsr2gebsrNnz`].
+/// Thin wrapper over [`sys::hipsparseXgebsr2gebsrNnz`].
 pub unsafe fn hipsparseXgebsr2gebsrNnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11112,7 +11112,7 @@ pub unsafe fn hipsparseXgebsr2gebsrNnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZaxpyi`].
+/// Thin wrapper over [`sys::hipsparseZaxpyi`].
 pub unsafe fn hipsparseZaxpyi(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -11124,7 +11124,7 @@ pub unsafe fn hipsparseZaxpyi(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZaxpyi(handle, nnz, alpha, xVal, xInd, y, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZbsr2csr`].
+/// Thin wrapper over [`sys::hipsparseZbsr2csr`].
 pub unsafe fn hipsparseZbsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11148,7 +11148,7 @@ pub unsafe fn hipsparseZbsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsric02`].
+/// Thin wrapper over [`sys::hipsparseZbsric02`].
 pub unsafe fn hipsparseZbsric02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11171,7 +11171,7 @@ pub unsafe fn hipsparseZbsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseZbsric02_analysis`].
 pub unsafe fn hipsparseZbsric02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11194,7 +11194,7 @@ pub unsafe fn hipsparseZbsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZbsric02_bufferSize`].
 pub unsafe fn hipsparseZbsric02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11225,7 +11225,7 @@ pub unsafe fn hipsparseZbsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrilu02`].
+/// Thin wrapper over [`sys::hipsparseZbsrilu02`].
 pub unsafe fn hipsparseZbsrilu02(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11258,7 +11258,7 @@ pub unsafe fn hipsparseZbsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseZbsrilu02_analysis`].
 pub unsafe fn hipsparseZbsrilu02_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11291,7 +11291,7 @@ pub unsafe fn hipsparseZbsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZbsrilu02_bufferSize`].
 pub unsafe fn hipsparseZbsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11322,7 +11322,7 @@ pub unsafe fn hipsparseZbsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseZbsrilu02_numericBoost`].
 pub unsafe fn hipsparseZbsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: bsrilu02Info_t,
@@ -11333,7 +11333,7 @@ pub unsafe fn hipsparseZbsrilu02_numericBoost(
     unsafe { sys::hipsparseZbsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrmm`].
+/// Thin wrapper over [`sys::hipsparseZbsrmm`].
 pub unsafe fn hipsparseZbsrmm(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11363,7 +11363,7 @@ pub unsafe fn hipsparseZbsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrmv`].
+/// Thin wrapper over [`sys::hipsparseZbsrmv`].
 pub unsafe fn hipsparseZbsrmv(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11402,7 +11402,7 @@ pub unsafe fn hipsparseZbsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseZbsrsm2_analysis`].
 pub unsafe fn hipsparseZbsrsm2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11441,7 +11441,7 @@ pub unsafe fn hipsparseZbsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsm2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZbsrsm2_bufferSize`].
 pub unsafe fn hipsparseZbsrsm2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11478,7 +11478,7 @@ pub unsafe fn hipsparseZbsrsm2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseZbsrsm2_solve`].
 pub unsafe fn hipsparseZbsrsm2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11527,7 +11527,7 @@ pub unsafe fn hipsparseZbsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseZbsrsv2_analysis`].
 pub unsafe fn hipsparseZbsrsv2_analysis(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11562,7 +11562,7 @@ pub unsafe fn hipsparseZbsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZbsrsv2_bufferSize`].
 pub unsafe fn hipsparseZbsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11595,7 +11595,7 @@ pub unsafe fn hipsparseZbsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZbsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseZbsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11628,7 +11628,7 @@ pub unsafe fn hipsparseZbsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseZbsrsv2_solve`].
 pub unsafe fn hipsparseZbsrsv2_solve(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11669,7 +11669,7 @@ pub unsafe fn hipsparseZbsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZbsrxmv`].
+/// Thin wrapper over [`sys::hipsparseZbsrxmv`].
 pub unsafe fn hipsparseZbsrxmv(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -11698,7 +11698,7 @@ pub unsafe fn hipsparseZbsrxmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsc2dense`].
+/// Thin wrapper over [`sys::hipsparseZcsc2dense`].
 pub unsafe fn hipsparseZcsc2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11713,7 +11713,7 @@ pub unsafe fn hipsparseZcsc2dense(
     unsafe { sys::hipsparseZcsc2dense(handle, m, n, descr, cscVal, cscRowInd, cscColPtr, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2bsr`].
+/// Thin wrapper over [`sys::hipsparseZcsr2bsr`].
 pub unsafe fn hipsparseZcsr2bsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -11737,7 +11737,7 @@ pub unsafe fn hipsparseZcsr2bsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2csc`].
+/// Thin wrapper over [`sys::hipsparseZcsr2csc`].
 pub unsafe fn hipsparseZcsr2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11770,7 +11770,7 @@ pub unsafe fn hipsparseZcsr2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2csr_compress`].
+/// Thin wrapper over [`sys::hipsparseZcsr2csr_compress`].
 pub unsafe fn hipsparseZcsr2csr_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11794,7 +11794,7 @@ pub unsafe fn hipsparseZcsr2csr_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2csru`].
+/// Thin wrapper over [`sys::hipsparseZcsr2csru`].
 pub unsafe fn hipsparseZcsr2csru(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11814,7 +11814,7 @@ pub unsafe fn hipsparseZcsr2csru(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2dense`].
+/// Thin wrapper over [`sys::hipsparseZcsr2dense`].
 pub unsafe fn hipsparseZcsr2dense(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11829,7 +11829,7 @@ pub unsafe fn hipsparseZcsr2dense(
     unsafe { sys::hipsparseZcsr2dense(handle, m, n, descr, csrVal, csrRowPtr, csrColInd, A, ld) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseZcsr2gebsr`].
 pub unsafe fn hipsparseZcsr2gebsr(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -11868,7 +11868,7 @@ pub unsafe fn hipsparseZcsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZcsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseZcsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dir: hipsparseDirection_t,
@@ -11899,7 +11899,7 @@ pub unsafe fn hipsparseZcsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsr2hyb`].
+/// Thin wrapper over [`sys::hipsparseZcsr2hyb`].
 pub unsafe fn hipsparseZcsr2hyb(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11928,7 +11928,7 @@ pub unsafe fn hipsparseZcsr2hyb(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrcolor`].
+/// Thin wrapper over [`sys::hipsparseZcsrcolor`].
 pub unsafe fn hipsparseZcsrcolor(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11961,7 +11961,7 @@ pub unsafe fn hipsparseZcsrcolor(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgeam`].
+/// Thin wrapper over [`sys::hipsparseZcsrgeam`].
 pub unsafe fn hipsparseZcsrgeam(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -11991,7 +11991,7 @@ pub unsafe fn hipsparseZcsrgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgeam2`].
+/// Thin wrapper over [`sys::hipsparseZcsrgeam2`].
 pub unsafe fn hipsparseZcsrgeam2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12040,7 +12040,7 @@ pub unsafe fn hipsparseZcsrgeam2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgeam2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsrgeam2_bufferSizeExt`].
 pub unsafe fn hipsparseZcsrgeam2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12089,7 +12089,7 @@ pub unsafe fn hipsparseZcsrgeam2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgemm`].
+/// Thin wrapper over [`sys::hipsparseZcsrgemm`].
 pub unsafe fn hipsparseZcsrgemm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12120,7 +12120,7 @@ pub unsafe fn hipsparseZcsrgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgemm2`].
+/// Thin wrapper over [`sys::hipsparseZcsrgemm2`].
 pub unsafe fn hipsparseZcsrgemm2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12159,7 +12159,7 @@ pub unsafe fn hipsparseZcsrgemm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrgemm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsrgemm2_bufferSizeExt`].
 pub unsafe fn hipsparseZcsrgemm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12208,7 +12208,7 @@ pub unsafe fn hipsparseZcsrgemm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsric02`].
+/// Thin wrapper over [`sys::hipsparseZcsric02`].
 pub unsafe fn hipsparseZcsric02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12237,7 +12237,7 @@ pub unsafe fn hipsparseZcsric02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsric02_analysis`].
+/// Thin wrapper over [`sys::hipsparseZcsric02_analysis`].
 pub unsafe fn hipsparseZcsric02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12266,7 +12266,7 @@ pub unsafe fn hipsparseZcsric02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsric02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZcsric02_bufferSize`].
 pub unsafe fn hipsparseZcsric02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12293,7 +12293,7 @@ pub unsafe fn hipsparseZcsric02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsric02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsric02_bufferSizeExt`].
 pub unsafe fn hipsparseZcsric02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12320,7 +12320,7 @@ pub unsafe fn hipsparseZcsric02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrilu02`].
+/// Thin wrapper over [`sys::hipsparseZcsrilu02`].
 pub unsafe fn hipsparseZcsrilu02(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12349,7 +12349,7 @@ pub unsafe fn hipsparseZcsrilu02(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrilu02_analysis`].
+/// Thin wrapper over [`sys::hipsparseZcsrilu02_analysis`].
 pub unsafe fn hipsparseZcsrilu02_analysis(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12378,7 +12378,7 @@ pub unsafe fn hipsparseZcsrilu02_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrilu02_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZcsrilu02_bufferSize`].
 pub unsafe fn hipsparseZcsrilu02_bufferSize(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12405,7 +12405,7 @@ pub unsafe fn hipsparseZcsrilu02_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrilu02_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsrilu02_bufferSizeExt`].
 pub unsafe fn hipsparseZcsrilu02_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12432,7 +12432,7 @@ pub unsafe fn hipsparseZcsrilu02_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrilu02_numericBoost`].
+/// Thin wrapper over [`sys::hipsparseZcsrilu02_numericBoost`].
 pub unsafe fn hipsparseZcsrilu02_numericBoost(
     handle: hipsparseHandle_t,
     info: csrilu02Info_t,
@@ -12443,7 +12443,7 @@ pub unsafe fn hipsparseZcsrilu02_numericBoost(
     unsafe { sys::hipsparseZcsrilu02_numericBoost(handle, info, enable_boost, tol, boost_val) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrmm`].
+/// Thin wrapper over [`sys::hipsparseZcsrmm`].
 pub unsafe fn hipsparseZcsrmm(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12484,7 +12484,7 @@ pub unsafe fn hipsparseZcsrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrmm2`].
+/// Thin wrapper over [`sys::hipsparseZcsrmm2`].
 pub unsafe fn hipsparseZcsrmm2(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12527,7 +12527,7 @@ pub unsafe fn hipsparseZcsrmm2(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrmv`].
+/// Thin wrapper over [`sys::hipsparseZcsrmv`].
 pub unsafe fn hipsparseZcsrmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12562,7 +12562,7 @@ pub unsafe fn hipsparseZcsrmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsm2_analysis`].
+/// Thin wrapper over [`sys::hipsparseZcsrsm2_analysis`].
 pub unsafe fn hipsparseZcsrsm2_analysis(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -12605,7 +12605,7 @@ pub unsafe fn hipsparseZcsrsm2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsm2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsrsm2_bufferSizeExt`].
 pub unsafe fn hipsparseZcsrsm2_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -12648,7 +12648,7 @@ pub unsafe fn hipsparseZcsrsm2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsm2_solve`].
+/// Thin wrapper over [`sys::hipsparseZcsrsm2_solve`].
 pub unsafe fn hipsparseZcsrsm2_solve(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -12691,7 +12691,7 @@ pub unsafe fn hipsparseZcsrsm2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsv2_analysis`].
+/// Thin wrapper over [`sys::hipsparseZcsrsv2_analysis`].
 pub unsafe fn hipsparseZcsrsv2_analysis(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12722,7 +12722,7 @@ pub unsafe fn hipsparseZcsrsv2_analysis(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsv2_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZcsrsv2_bufferSize`].
 pub unsafe fn hipsparseZcsrsv2_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12751,7 +12751,7 @@ pub unsafe fn hipsparseZcsrsv2_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsrsv2_bufferSizeExt`].
 pub unsafe fn hipsparseZcsrsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12780,7 +12780,7 @@ pub unsafe fn hipsparseZcsrsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsrsv2_solve`].
+/// Thin wrapper over [`sys::hipsparseZcsrsv2_solve`].
 pub unsafe fn hipsparseZcsrsv2_solve(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -12817,7 +12817,7 @@ pub unsafe fn hipsparseZcsrsv2_solve(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsru2csr`].
+/// Thin wrapper over [`sys::hipsparseZcsru2csr`].
 pub unsafe fn hipsparseZcsru2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12837,7 +12837,7 @@ pub unsafe fn hipsparseZcsru2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZcsru2csr_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZcsru2csr_bufferSizeExt`].
 pub unsafe fn hipsparseZcsru2csr_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12864,7 +12864,7 @@ pub unsafe fn hipsparseZcsru2csr_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZdense2csc`].
+/// Thin wrapper over [`sys::hipsparseZdense2csc`].
 pub unsafe fn hipsparseZdense2csc(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12893,7 +12893,7 @@ pub unsafe fn hipsparseZdense2csc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZdense2csr`].
+/// Thin wrapper over [`sys::hipsparseZdense2csr`].
 pub unsafe fn hipsparseZdense2csr(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -12913,7 +12913,7 @@ pub unsafe fn hipsparseZdense2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZdotci`].
+/// Thin wrapper over [`sys::hipsparseZdotci`].
 pub unsafe fn hipsparseZdotci(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -12925,7 +12925,7 @@ pub unsafe fn hipsparseZdotci(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZdotci(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZdoti`].
+/// Thin wrapper over [`sys::hipsparseZdoti`].
 pub unsafe fn hipsparseZdoti(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -12937,7 +12937,7 @@ pub unsafe fn hipsparseZdoti(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZdoti(handle, nnz, xVal, xInd, y, result, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZgebsr2csr`].
+/// Thin wrapper over [`sys::hipsparseZgebsr2csr`].
 pub unsafe fn hipsparseZgebsr2csr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -12974,7 +12974,7 @@ pub unsafe fn hipsparseZgebsr2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgebsr2gebsc`].
+/// Thin wrapper over [`sys::hipsparseZgebsr2gebsc`].
 pub unsafe fn hipsparseZgebsr2gebsc(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -13013,7 +13013,7 @@ pub unsafe fn hipsparseZgebsr2gebsc(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgebsr2gebsc_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZgebsr2gebsc_bufferSize`].
 pub unsafe fn hipsparseZgebsr2gebsc_bufferSize(
     handle: hipsparseHandle_t,
     mb: ::std::os::raw::c_int,
@@ -13042,7 +13042,7 @@ pub unsafe fn hipsparseZgebsr2gebsc_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgebsr2gebsr`].
+/// Thin wrapper over [`sys::hipsparseZgebsr2gebsr`].
 pub unsafe fn hipsparseZgebsr2gebsr(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -13087,7 +13087,7 @@ pub unsafe fn hipsparseZgebsr2gebsr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgebsr2gebsr_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZgebsr2gebsr_bufferSize`].
 pub unsafe fn hipsparseZgebsr2gebsr_bufferSize(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -13124,7 +13124,7 @@ pub unsafe fn hipsparseZgebsr2gebsr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgemmi`].
+/// Thin wrapper over [`sys::hipsparseZgemmi`].
 pub unsafe fn hipsparseZgemmi(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13148,7 +13148,7 @@ pub unsafe fn hipsparseZgemmi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgemvi`].
+/// Thin wrapper over [`sys::hipsparseZgemvi`].
 pub unsafe fn hipsparseZgemvi(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -13172,7 +13172,7 @@ pub unsafe fn hipsparseZgemvi(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgemvi_bufferSize`].
+/// Thin wrapper over [`sys::hipsparseZgemvi_bufferSize`].
 pub unsafe fn hipsparseZgemvi_bufferSize(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -13184,7 +13184,7 @@ pub unsafe fn hipsparseZgemvi_bufferSize(
     unsafe { sys::hipsparseZgemvi_bufferSize(handle, transA, m, n, nnz, pBufferSizeInBytes) }
         .result()
 }
-///Thin wrapper over [`sys::hipsparseZgpsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseZgpsvInterleavedBatch`].
 pub unsafe fn hipsparseZgpsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -13205,7 +13205,7 @@ pub unsafe fn hipsparseZgpsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgpsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZgpsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseZgpsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -13236,7 +13236,7 @@ pub unsafe fn hipsparseZgpsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgthr`].
+/// Thin wrapper over [`sys::hipsparseZgthr`].
 pub unsafe fn hipsparseZgthr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -13247,7 +13247,7 @@ pub unsafe fn hipsparseZgthr(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZgthr(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZgthrz`].
+/// Thin wrapper over [`sys::hipsparseZgthrz`].
 pub unsafe fn hipsparseZgthrz(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,
@@ -13258,7 +13258,7 @@ pub unsafe fn hipsparseZgthrz(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZgthrz(handle, nnz, y, xVal, xInd, idxBase) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2`].
 pub unsafe fn hipsparseZgtsv2(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13272,7 +13272,7 @@ pub unsafe fn hipsparseZgtsv2(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZgtsv2(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2StridedBatch`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2StridedBatch`].
 pub unsafe fn hipsparseZgtsv2StridedBatch(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13289,7 +13289,7 @@ pub unsafe fn hipsparseZgtsv2StridedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2StridedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2StridedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseZgtsv2StridedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13316,7 +13316,7 @@ pub unsafe fn hipsparseZgtsv2StridedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseZgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13333,7 +13333,7 @@ pub unsafe fn hipsparseZgtsv2_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2_nopivot`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2_nopivot`].
 pub unsafe fn hipsparseZgtsv2_nopivot(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13347,7 +13347,7 @@ pub unsafe fn hipsparseZgtsv2_nopivot(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZgtsv2_nopivot(handle, m, n, dl, d, du, B, ldb, pBuffer) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsv2_nopivot_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZgtsv2_nopivot_bufferSizeExt`].
 pub unsafe fn hipsparseZgtsv2_nopivot_bufferSizeExt(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13374,7 +13374,7 @@ pub unsafe fn hipsparseZgtsv2_nopivot_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsvInterleavedBatch`].
+/// Thin wrapper over [`sys::hipsparseZgtsvInterleavedBatch`].
 pub unsafe fn hipsparseZgtsvInterleavedBatch(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -13391,7 +13391,7 @@ pub unsafe fn hipsparseZgtsvInterleavedBatch(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZgtsvInterleavedBatch_bufferSizeExt`].
+/// Thin wrapper over [`sys::hipsparseZgtsvInterleavedBatch_bufferSizeExt`].
 pub unsafe fn hipsparseZgtsvInterleavedBatch_bufferSizeExt(
     handle: hipsparseHandle_t,
     algo: ::std::os::raw::c_int,
@@ -13418,7 +13418,7 @@ pub unsafe fn hipsparseZgtsvInterleavedBatch_bufferSizeExt(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZhyb2csr`].
+/// Thin wrapper over [`sys::hipsparseZhyb2csr`].
 pub unsafe fn hipsparseZhyb2csr(
     handle: hipsparseHandle_t,
     descrA: hipsparseMatDescr_t,
@@ -13439,7 +13439,7 @@ pub unsafe fn hipsparseZhyb2csr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZhybmv`].
+/// Thin wrapper over [`sys::hipsparseZhybmv`].
 pub unsafe fn hipsparseZhybmv(
     handle: hipsparseHandle_t,
     transA: hipsparseOperation_t,
@@ -13452,7 +13452,7 @@ pub unsafe fn hipsparseZhybmv(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseZhybmv(handle, transA, alpha, descrA, hybA, x, beta, y) }.result()
 }
-///Thin wrapper over [`sys::hipsparseZnnz`].
+/// Thin wrapper over [`sys::hipsparseZnnz`].
 pub unsafe fn hipsparseZnnz(
     handle: hipsparseHandle_t,
     dirA: hipsparseDirection_t,
@@ -13479,7 +13479,7 @@ pub unsafe fn hipsparseZnnz(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZnnz_compress`].
+/// Thin wrapper over [`sys::hipsparseZnnz_compress`].
 pub unsafe fn hipsparseZnnz_compress(
     handle: hipsparseHandle_t,
     m: ::std::os::raw::c_int,
@@ -13495,7 +13495,7 @@ pub unsafe fn hipsparseZnnz_compress(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsparseZsctr`].
+/// Thin wrapper over [`sys::hipsparseZsctr`].
 pub unsafe fn hipsparseZsctr(
     handle: hipsparseHandle_t,
     nnz: ::std::os::raw::c_int,

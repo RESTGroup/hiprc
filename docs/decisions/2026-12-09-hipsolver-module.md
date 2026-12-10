@@ -8,11 +8,11 @@ Status: accepted. Implements the `hipsolver` row of the
 
 - hipSOLVER ships in every supported ROCm release: `hipsolver-dev` (mainline)
   and `amdrocm-solver-dev` (Radeon channels). The header splits into types,
-  dense, dense-64 (`*64_` suffixed 64-bit-integer entry points), refactor,
-  and sparse surfaces, added at different ROCm versions — the generator's
+  dense, 64-bit-integer (`hipsolverDnX*`), refactor, and sparse surfaces,
+  added at different ROCm versions — the generator's
   header-history gating covers them (63 items gate to ROCm 10.2, 19 to 10.1,
   11 to 7.14, and so on).
-- 346 entry points, all returning `hipsolverStatus_t`; the cusolver-shaped
+- 580 result wrappers, all returning `hipsolverStatus_t`; the cusolver-shaped
   workspace-query + supplied-workspace idiom means callers keep allocation
   control, so a safe layer above the routine surface would only hide knobs.
 - The header reuses hipBLAS enums (fill/diag/side/operation) and hip complex
@@ -31,5 +31,5 @@ Status: accepted. Implements the `hipsolver` row of the
 - rstsr's CUDA cusolver usage (potrf/syevd/sygvd) can translate against
   `hipsolver::result` mechanically; the cuSOLVER machine-layer idioms (info
   on device, workspace queries) map one to one.
-- The dense-64 and sparse surfaces are bound but unwrapped at a higher level;
+- The 64-bit-integer and sparse surfaces are wrapped at the result level only;
   higher-level wrappers come later with consumer demand.

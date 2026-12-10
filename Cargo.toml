@@ -56,8 +56,8 @@ default = [
 
 # ABI-node features, encoded arithmetically from the introducing ROCm release:
 # `rocm-` + zero-padded `major * 1000 + minor * 10` (7.2 -> rocm-07020).
-# Exactly one is active after build.rs resolution (the newest enabled by
-# default, or the one required by the detected installation).
+# Enable at most one explicitly; with none, build.rs selects the newest node
+# or the one required by the detected installation.
 rocm-06040 = []
 rocm-07000 = []
 rocm-07020 = []
@@ -101,8 +101,28 @@ rocprofiler = ["hip", "hipfile", "rccl", "roctx"]
 f16 = ["dep:half"]
 
 [[example]]
+name = "alloc"
+required-features = ["hip"]
+
+[[example]]
 name = "fft"
 required-features = ["hipfft"]
+
+[[example]]
+name = "saxpy"
+required-features = ["hiprtc"]
+
+[[example]]
+name = "streams"
+required-features = ["hip"]
+
+[[example]]
+name = "threading"
+required-features = ["hip"]
+
+[[example]]
+name = "unified_memory"
+required-features = ["hip"]
 
 [dependencies]
 half = { version = "2", optional = true }

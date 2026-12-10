@@ -29,11 +29,7 @@ pub fn range_pop() -> i32 {
 
 /// Starts a range identified by `message` and returns its id; stop it with
 /// [`range_stop`], in any nesting order.
-///
-/// # Safety
-///
-/// `id` must not have been stopped already.
-pub unsafe fn range_start(message: &CStr) -> sys::roctx_range_id_t {
+pub fn range_start(message: &CStr) -> sys::roctx_range_id_t {
     unsafe { sys::roctxRangeStartA(message.as_ptr()) }
 }
 

@@ -26,6 +26,7 @@ pub struct HipContext {
     pub(crate) num_streams: AtomicUsize,
     pub(crate) event_tracking: AtomicBool,
     pub(crate) error_state: AtomicU32,
+    compile_log: Mutex<Option<String>>,
     default_stream: Mutex<Option<Weak<HipStream>>>,
     per_thread_stream: Mutex<Option<Weak<HipStream>>>,
 }
@@ -62,6 +63,7 @@ impl HipContext {
             num_streams: AtomicUsize::new(0),
             event_tracking: AtomicBool::new(true),
             error_state: AtomicU32::new(0),
+            compile_log: Mutex::new(None),
             default_stream: Mutex::new(None),
             per_thread_stream: Mutex::new(None),
         }))
@@ -235,6 +237,21 @@ impl HipContext {
         }
     }
 
+    /// Takes the most recent hipRTC compilation log, if one was recorded.
+    ///
+    /// [`HipContext::load_module`] stores the full compiler diagnostic here
+    /// when source compilation fails.
+    pub fn take_last_compile_log(&self) -> Option<String> {
+        self.compile_log.lock().ok().and_then(|mut log| log.take())
+    }
+
+    #[cfg(feature = "hiprtc")]
+    pub(crate) fn record_compile_log(&self, log: String) {
+        if let Ok(mut slot) = self.compile_log.lock() {
+            *slot = Some(log);
+        }
+    }
+
     /// The null (default) stream.
     pub fn default_stream(self: &Arc<Self>) -> Arc<HipStream> {
         self.cached_stream(&self.default_stream, std::ptr::null_mut())
@@ -264,6 +281,21 @@ impl HipContext {
         created
     }
 
+    /// Reserves a slot for a new owned stream and synchronizes the device
+    /// when this is the first one; rolls back on failure.
+    fn begin_owned_stream(&self) -> Result<(), HipError> {
+        let first = self.num_streams.fetch_add(1, Ordering::Relaxed) == 0;
+        if first && let Err(error) = result::device::synchronize() {
+            self.num_streams.fetch_sub(1, Ordering::Relaxed);
+            return Err(error);
+        }
+        Ok(())
+    }
+
+    fn abort_owned_stream(&self) {
+        self.num_streams.fetch_sub(1, Ordering::Relaxed);
+    }
+
     /// Creates a non-blocking stream.
     ///
     /// The first owned stream synchronizes the device, so slices allocated
@@ -275,10 +307,14 @@ impl HipContext {
     /// Creates a stream with the given `hipStreamCreateWithFlags` flags.
     pub fn new_stream_with_flags(self: &Arc<Self>, flags: u32) -> Result<Arc<HipStream>, HipError> {
         self.bind_to_thread()?;
-        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 && self.is_event_tracking() {
-            result::device::synchronize()?;
-        }
-        let stream = result::stream::create_with_flags(flags)?;
+        self.begin_owned_stream()?;
+        let stream = match result::stream::create_with_flags(flags) {
+            Ok(stream) => stream,
+            Err(error) => {
+                self.abort_owned_stream();
+                return Err(error);
+            }
+        };
         Ok(Arc::new(HipStream {
             stream,
             ctx: self.clone(),
@@ -293,10 +329,14 @@ impl HipContext {
         priority: i32,
     ) -> Result<Arc<HipStream>, HipError> {
         self.bind_to_thread()?;
-        if self.num_streams.fetch_add(1, Ordering::Relaxed) == 0 && self.is_event_tracking() {
-            result::device::synchronize()?;
-        }
-        let stream = result::stream::create_with_priority(flags, priority)?;
+        self.begin_owned_stream()?;
+        let stream = match result::stream::create_with_priority(flags, priority) {
+            Ok(stream) => stream,
+            Err(error) => {
+                self.abort_owned_stream();
+                return Err(error);
+            }
+        };
         Ok(Arc::new(HipStream {
             stream,
             ctx: self.clone(),
@@ -371,6 +411,11 @@ impl HipContext {
     }
 
     /// Loads a code object as a module.
+    ///
+    /// When `code` is source and hipRTC compilation fails, this returns
+    /// [`hipError_t::hipErrorInvalidValue`](sys::hipError_t::hipErrorInvalidValue)
+    /// and stores the compiler diagnostic for
+    /// [`HipContext::take_last_compile_log`].
     pub fn load_module(
         self: &Arc<Self>,
         code: impl Into<CodeObject>,
@@ -447,8 +492,12 @@ impl HipContext {
     fn load_module_from_src(self: &Arc<Self>, src: String) -> Result<Arc<HipModule>, HipError> {
         #[cfg(feature = "hiprtc")]
         {
-            let object = crate::hiprtc::safe::compile_for_device(self, src.as_str(), &[])
-                .map_err(|_| HipError(sys::hipError_t::hipErrorInvalidValue))?;
+            let object = crate::hiprtc::safe::compile_for_device(self, src.as_str(), &[]).map_err(
+                |error| {
+                    self.record_compile_log(error.to_string());
+                    HipError(sys::hipError_t::hipErrorInvalidValue)
+                },
+            )?;
             self.load_module(object)
         }
         #[cfg(not(feature = "hiprtc"))]
@@ -575,8 +624,14 @@ impl HipStream {
     /// Creates a new stream and makes it wait for work already queued on `self`.
     pub fn fork(&self) -> Result<Arc<Self>, HipError> {
         self.ctx.bind_to_thread()?;
-        self.ctx.num_streams.fetch_add(1, Ordering::Relaxed);
-        let stream = result::stream::create_with_flags(sys::hipStreamNonBlocking)?;
+        self.ctx.begin_owned_stream()?;
+        let stream = match result::stream::create_with_flags(sys::hipStreamNonBlocking) {
+            Ok(stream) => stream,
+            Err(error) => {
+                self.ctx.abort_owned_stream();
+                return Err(error);
+            }
+        };
         let stream = Arc::new(HipStream {
             stream,
             ctx: self.ctx.clone(),
@@ -616,6 +671,10 @@ impl HipStream {
     /// `ptr` must point to an allocation of at least
     /// `len * std::mem::size_of::<T>()` bytes that remains valid until the
     /// returned slice is dropped or [`HipSlice::leak`] is called.
+    ///
+    /// # Panics
+    ///
+    /// Panics if event tracking is enabled and event creation fails.
     pub unsafe fn upgrade_device_ptr<T>(
         self: &Arc<Self>,
         ptr: *mut std::ffi::c_void,
@@ -652,11 +711,6 @@ impl HipStream {
         let bytes = len
             .checked_mul(std::mem::size_of::<T>())
             .ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
-        let ptr = if self.ctx.has_async_alloc {
-            unsafe { result::malloc_async(self.stream, bytes) }?
-        } else {
-            unsafe { result::malloc(bytes) }?
-        };
         let (read, write) = if self.ctx.is_event_tracking() {
             (
                 Some(self.ctx.new_event(None)?),
@@ -664,6 +718,11 @@ impl HipStream {
             )
         } else {
             (None, None)
+        };
+        let ptr = if self.ctx.has_async_alloc {
+            unsafe { result::malloc_async(self.stream, bytes) }?
+        } else {
+            unsafe { result::malloc(bytes) }?
         };
         Ok(HipSlice {
             ptr,
@@ -1824,13 +1883,24 @@ impl<T: ValidAsZeroBits> PinnedHostSlice<T> {
     }
 
     /// Waits for scheduled work, then returns the host slice.
-    pub fn as_slice(&self) -> Result<&[T], HipError> {
+    ///
+    /// # Safety
+    ///
+    /// Every element must already be initialized. A fresh allocation from
+    /// [`HipContext::alloc_pinned`] is uninitialized; use [`Self::uninit_bytes`]
+    /// for raw initialization.
+    pub unsafe fn as_slice(&self) -> Result<&[T], HipError> {
         self.event.synchronize()?;
         Ok(unsafe { std::slice::from_raw_parts(self.ptr, self.len) })
     }
 
     /// Waits for scheduled work, then returns the mutable host slice.
-    pub fn as_mut_slice(&mut self) -> Result<&mut [T], HipError> {
+    ///
+    /// # Safety
+    ///
+    /// Every element must already be initialized. A fresh allocation from
+    /// [`HipContext::alloc_pinned`] is uninitialized.
+    pub unsafe fn as_mut_slice(&mut self) -> Result<&mut [T], HipError> {
         self.event.synchronize()?;
         Ok(unsafe { std::slice::from_raw_parts_mut(self.ptr, self.len) })
     }

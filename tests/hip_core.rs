@@ -359,6 +359,27 @@ extern "C" __global__ void fill(float* out) {
 
 #[cfg(feature = "hiprtc")]
 #[test]
+fn compile_error_log_is_retained() {
+    if common::require_devices(1) || common::require_lib("hiprtc") {
+        return;
+    }
+    let ctx = HipContext::new(0).expect("context");
+    let error = ctx
+        .load_module(hiprc::hip::CodeObject::Src(
+            r#"extern "C" __global__ void broken( {"#.to_string(),
+        ))
+        .expect_err("source must fail to compile");
+    assert_eq!(error.0, hiprc::hip::sys::hipError_t::hipErrorInvalidValue);
+    let log = ctx.take_last_compile_log().expect("compile log");
+    assert!(
+        log.to_ascii_lowercase().contains("error"),
+        "unexpected compile log: {log}"
+    );
+    assert!(ctx.take_last_compile_log().is_none());
+}
+
+#[cfg(feature = "hiprtc")]
+#[test]
 fn hiprtc_saxpy() {
     if common::require_devices(1) || common::require_lib("hiprtc") {
         return;

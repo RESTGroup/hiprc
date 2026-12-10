@@ -57,7 +57,7 @@ fn explicit_stop_and_raw_result_layer() {
         return;
     }
     let message = CString::new("hiprc: explicit").unwrap();
-    let id = unsafe { hiprc::roctx::result::range_start(&message) };
+    let id = hiprc::roctx::result::range_start(&message);
     assert!(id != 0);
     unsafe { hiprc::roctx::result::range_stop(id) };
     safe::mark("hiprc: after stop");

@@ -36,8 +36,8 @@ Initial v0.1 development; the crate is not published yet.
 - RCCL collectives (`rccl`, opt-in): communicator ids, per-rank communicators
   (`from_rank`, and `from_devices` through `ncclCommInitAll` to avoid the
   sequential-init deadlock), broadcast/reduce/reduce-scatter/all-gather/
-  all-reduce/send/recv, custom reduction operators, and group batching,
-  matching cudarc's `nccl` tier.
+  all-reduce/send/recv, custom reduction operators, and group guards, in
+  cudarc's `nccl` shape.
 - hipFile (`hipfile`, opt-in, ROCm 7.14+): result-level wrappers over the
   GPU IO driver, file-handle and buffer registration, stream registration,
   synchronous and asynchronous reads/writes, batch IO queues, configuration
@@ -49,16 +49,16 @@ Initial v0.1 development; the crate is not published yet.
   SpMMA pipeline is CDNA-only upstream; unsupported GPUs report
   `HIPSPARSE_STATUS_NOT_SUPPORTED`.
 - hipSOLVER (`hipsolver`, opt-in): generated result wrappers over the full
-  dense, dense-64, refactor, and sparse surfaces (status mapped to `Result`,
-  version-gated per ROCm release), plus a thin safe `HipsolverHandle` with
-  stream binding. `hipsolver` implies `hipblas` for the shared enums.
+  dense, 64-bit-integer (`hipsolverDnX*`), refactor, and sparse surfaces
+  (status mapped to `Result`, version-gated per ROCm release), plus a thin
+  safe `HipsolverHandle` with stream binding. `hipsolver` implies `hipblas` for the shared enums.
 - hipSPARSE (`hipsparse`, opt-in): generated result wrappers over the full
   sparse surface (generic SpMM/SpMV, conversions, preconditioners, dense-to-
   sparse and sparse-to-dense), matching cudarc's sys + result tier. No safe
   layer.
 - rocBLAS (`rocblas`, opt-in) and rocSOLVER (`rocsolver`, opt-in, depends on
   `rocblas`): generated result wrappers over the native backend surfaces
-  (~1180 and ~1050 entry points); rocSOLVER reuses the rocBLAS handle and
+  (~1220 and ~1053 result wrappers); rocSOLVER reuses the rocBLAS handle and
   status types via the reuse table's prefix patterns.
 - MIOpen (`miopen`, opt-in): generated result wrappers over the deep-learning
   primitive surface (~226 entry points: handles, tensor/convolution

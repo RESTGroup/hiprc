@@ -46,18 +46,18 @@ The initial design's module survey predates the current ROCm libraries:
 | `hipblas` | `cublas` | safe | implemented |
 | `hipblaslt` | `cublaslt` | safe | implemented |
 | `hiprand` | `curand` | safe | implemented |
-| `hipfft` | `cufft` | safe | planned |
-| `hipsparse` | `cusparse` | result | planned |
-| `hipsparselt` | — | result | planned |
-| `hipsolver` | `cusolver` | result + thin safe handles | planned |
-| `hiptensor` | `cutensor` | result | planned |
-| `miopen` | `cudnn` | safe | planned |
-| `rccl` | `nccl` | safe | planned |
-| `roctx` | `nvtx` | safe | planned |
+| `hipfft` | `cufft` | safe | implemented |
+| `hipsparse` | `cusparse` | result | implemented |
+| `hipsparselt` | — | result | implemented |
+| `hipsolver` | `cusolver` | result + thin safe handles | implemented |
+| `hiptensor` | `cutensor` | result | implemented |
+| `miopen` | `cudnn` | safe | result implemented |
+| `rccl` | `nccl` | safe | implemented |
+| `roctx` | `nvtx` | safe | implemented |
 | `rocprofiler` | `cupti` | sys + result | planned |
-| `hipfile` | `cufile` | sys + result | planned |
-| `rocblas` | — (native under `hipblas`) | result | planned |
-| `rocsolver` | — (native under `hipsolver`) | result | planned |
+| `hipfile` | `cufile` | sys + result | implemented |
+| `rocblas` | — (native under `hipblas`) | result | implemented |
+| `rocsolver` | — (native under `hipsolver`) | result | implemented |
 
 - `cusolverMg` remains permanently out: HIP has no counterpart.
 

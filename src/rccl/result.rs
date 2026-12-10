@@ -38,7 +38,7 @@ impl NcclError {
     pub fn description(&self) -> String {
         let text = unsafe { sys::ncclGetErrorString(self.0) };
         if text.is_null() {
-            return format!("{self:?}");
+            return format!("{:?}", self.0);
         }
         unsafe { CStr::from_ptr(text.cast()) }
             .to_string_lossy()
@@ -91,18 +91,15 @@ impl StatusExt for sys::ncclResult_t {
 }
 
 /// The library version as `(major, minor, patch)`.
-#[must_use]
-pub fn version() -> (u32, u32, u32) {
+pub fn version() -> NcclResult<(u32, u32, u32)> {
     let mut raw = MaybeUninit::uninit();
-    unsafe { sys::ncclGetVersion(raw.as_mut_ptr()) }
-        .result()
-        .expect("ncclGetVersion");
+    unsafe { sys::ncclGetVersion(raw.as_mut_ptr()) }.result()?;
     let raw = unsafe { raw.assume_init() };
-    (
+    Ok((
         (raw / 10_000) as u32,
         ((raw % 10_000) / 100) as u32,
         (raw % 100) as u32,
-    )
+    ))
 }
 
 /// The library's last error message for `comm`.

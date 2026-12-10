@@ -6,7 +6,7 @@ Status: accepted. Amends the three-level module structure in
 
 ## Context
 
-- hipSOLVER exposes 346 entry points, and every one returns the same status
+- hipSOLVER exposes 580 result wrappers, and every one returns the same status
   code; hipSPARSE and the native roc* layers follow the same shape. Hand
   writing thousands of one-line wrappers that map a status to `Result` adds
   no information and cannot stay in sync with the generated `sys`.

@@ -44,8 +44,15 @@ impl HipsolverHandle {
 
     /// The raw handle.
     #[must_use]
-    pub fn cu_handle(&self) -> sys::hipsolverHandle_t {
+    pub fn raw_handle(&self) -> sys::hipsolverHandle_t {
         self.handle
+    }
+
+    /// The raw handle.
+    #[deprecated(note = "use raw_handle")]
+    #[must_use]
+    pub fn cu_handle(&self) -> sys::hipsolverHandle_t {
+        self.raw_handle()
     }
 
     /// The bound stream.

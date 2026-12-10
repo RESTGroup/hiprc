@@ -58,7 +58,7 @@ fn potrf_potrs_solve_matches_reference() {
     let mut lwork = 0i32;
     unsafe {
         hiprc::hipsolver::result::hipsolverDpotrf_bufferSize(
-            handle.cu_handle(),
+            handle.raw_handle(),
             uplo,
             n as i32,
             a.device_ptr_raw().cast(),
@@ -74,7 +74,7 @@ fn potrf_potrs_solve_matches_reference() {
     let info = stream.alloc_zeros::<i32>(1).expect("info");
     unsafe {
         hiprc::hipsolver::result::hipsolverDpotrf(
-            handle.cu_handle(),
+            handle.raw_handle(),
             uplo,
             n as i32,
             a.device_ptr_raw().cast(),
@@ -87,7 +87,7 @@ fn potrf_potrs_solve_matches_reference() {
     .expect("potrf");
     unsafe {
         hiprc::hipsolver::result::hipsolverDpotrs(
-            handle.cu_handle(),
+            handle.raw_handle(),
             uplo,
             n as i32,
             1,

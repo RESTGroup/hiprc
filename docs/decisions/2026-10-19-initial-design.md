@@ -15,6 +15,15 @@ Amended by [2026-12-10 ABI-node features use arithmetic version codes](2026-12-1
 the `rocm-*` labels are arithmetic ROCm version codes (`major * 1000 + minor *
 10`, zero-padded; ROCm 7.2 is `rocm-07020`), not ad-hoc five-digit names.
 
+Amended 2026-12-10: the explicit-path load API and the null-stream
+environment-knob docs were not implemented in v0.1. `HIPRC_ROCM_LIB_PATH`
+remains the supported runtime lookup override, and an explicit `rocm-*`
+feature takes precedence over version environment variables. The crate now
+declares Rust 1.88 as MSRV, and the docs.rs metadata selects one ABI node
+(`rocm-10020`); multiple `rocm-*` features are rejected because their
+declarations collide. The `hiprtcLink*` entry points are bound at `sys` level;
+the JIT-link/fatbin helper remains deferred.
+
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 
 ## Positioning
@@ -60,7 +69,7 @@ Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cuda
 
 ## Testing / CI / meta
 - Local GPU testing (2× gfx1201: RX 9070 56 CU + 9950X3D iGPU 32 CU; local 7.14 install ships gfx1201 code objects). CI compile-only, ubuntu: rocm-* features × link modes + clippy(-D warnings)/fmt/publish-dry-run + one no-default-features job. Windows = README note only.
-- Edition 2024; MIT OR Apache-2.0; no MSRV commitment yet; docs.rs builds with all rocm-* features; README carries support table (feature ↔ ROCm release ↔ ABI-node content, with "ROCm 10.x = HIP 7.15+" note).
+- Edition 2024; MIT OR Apache-2.0; MSRV 1.88 (amended 2026-12-10); docs.rs selects `rocm-10020`; README carries support table (feature ↔ ROCm release ↔ ABI-node content, with "ROCm 10.x = HIP 7.15+" note).
 - Release staging: user-controlled; semver assumed. Suggested (not binding): 0.1 = core + BLAS trio, then fft/sparse/solver/roctx, then miopen/rccl, then hipfile/rocprofiler/rocblas/rocsolver, 1.0 when hip module API stabilizes.
 - Examples: subset matching implemented modules, as many as map; includes hip-specific auto-arch compile example; grows with each stage. Build-workflow demo deferred.
 

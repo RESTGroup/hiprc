@@ -80,7 +80,7 @@ impl StatusExt for sys::hipsolverStatus_t {
         HipsolverError(self).result()
     }
 }
-///Thin wrapper over [`sys::hipsolverCCgels`].
+/// Thin wrapper over [`sys::hipsolverCCgels`].
 pub unsafe fn hipsolverCCgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -104,7 +104,7 @@ pub unsafe fn hipsolverCCgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCCgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCCgels_bufferSize`].
 pub unsafe fn hipsolverCCgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -121,7 +121,7 @@ pub unsafe fn hipsolverCCgels_bufferSize(
     unsafe { sys::hipsolverCCgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCCgesv`].
+/// Thin wrapper over [`sys::hipsolverCCgesv`].
 pub unsafe fn hipsolverCCgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -145,7 +145,7 @@ pub unsafe fn hipsolverCCgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCCgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCCgesv_bufferSize`].
 pub unsafe fn hipsolverCCgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -164,7 +164,7 @@ pub unsafe fn hipsolverCCgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgebrd`].
+/// Thin wrapper over [`sys::hipsolverCgebrd`].
 pub unsafe fn hipsolverCgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -182,7 +182,7 @@ pub unsafe fn hipsolverCgebrd(
     unsafe { sys::hipsolverCgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgebrd_bufferSize`].
 pub unsafe fn hipsolverCgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -192,7 +192,7 @@ pub unsafe fn hipsolverCgebrd_bufferSize(
     unsafe { sys::hipsolverCgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgelsBatched`].
+/// Thin wrapper over [`sys::hipsolverCgelsBatched`].
 pub unsafe fn hipsolverCgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -230,7 +230,7 @@ pub unsafe fn hipsolverCgelsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgelsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgelsBatched_bufferSize`].
 pub unsafe fn hipsolverCgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -261,7 +261,7 @@ pub unsafe fn hipsolverCgelsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgeqrf`].
+/// Thin wrapper over [`sys::hipsolverCgeqrf`].
 pub unsafe fn hipsolverCgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -276,7 +276,7 @@ pub unsafe fn hipsolverCgeqrf(
     unsafe { sys::hipsolverCgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgeqrfBatched`].
+/// Thin wrapper over [`sys::hipsolverCgeqrfBatched`].
 pub unsafe fn hipsolverCgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -295,7 +295,7 @@ pub unsafe fn hipsolverCgeqrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgeqrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverCgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -308,7 +308,7 @@ pub unsafe fn hipsolverCgeqrfBatched_bufferSize(
     unsafe { sys::hipsolverCgeqrfBatched_bufferSize(handle, m, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgeqrf_bufferSize`].
 pub unsafe fn hipsolverCgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -319,7 +319,7 @@ pub unsafe fn hipsolverCgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvd`].
+/// Thin wrapper over [`sys::hipsolverCgesvd`].
 pub unsafe fn hipsolverCgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -345,7 +345,7 @@ pub unsafe fn hipsolverCgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgesvd_bufferSize`].
 pub unsafe fn hipsolverCgesvd_bufferSize(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -356,7 +356,7 @@ pub unsafe fn hipsolverCgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCgesvd_bufferSize(handle, jobu, jobv, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvdj`].
+/// Thin wrapper over [`sys::hipsolverCgesvdj`].
 pub unsafe fn hipsolverCgesvdj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -382,7 +382,7 @@ pub unsafe fn hipsolverCgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverCgesvdjBatched`].
 pub unsafe fn hipsolverCgesvdjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -423,7 +423,7 @@ pub unsafe fn hipsolverCgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverCgesvdjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -460,7 +460,7 @@ pub unsafe fn hipsolverCgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgesvdj_bufferSize`].
 pub unsafe fn hipsolverCgesvdj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -484,7 +484,7 @@ pub unsafe fn hipsolverCgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgetrf`].
+/// Thin wrapper over [`sys::hipsolverCgetrf`].
 pub unsafe fn hipsolverCgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -499,7 +499,7 @@ pub unsafe fn hipsolverCgetrf(
     unsafe { sys::hipsolverCgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetrfBatched`].
+/// Thin wrapper over [`sys::hipsolverCgetrfBatched`].
 pub unsafe fn hipsolverCgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -531,7 +531,7 @@ pub unsafe fn hipsolverCgetrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverCgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -547,7 +547,7 @@ pub unsafe fn hipsolverCgetrfBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgetrf_bufferSize`].
 pub unsafe fn hipsolverCgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -559,7 +559,7 @@ pub unsafe fn hipsolverCgetrf_bufferSize(
     unsafe { sys::hipsolverCgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetriBatched`].
+/// Thin wrapper over [`sys::hipsolverCgetriBatched`].
 pub unsafe fn hipsolverCgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -593,7 +593,7 @@ pub unsafe fn hipsolverCgetriBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetriBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgetriBatched_bufferSize`].
 pub unsafe fn hipsolverCgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -622,7 +622,7 @@ pub unsafe fn hipsolverCgetriBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgetrs`].
+/// Thin wrapper over [`sys::hipsolverCgetrs`].
 pub unsafe fn hipsolverCgetrs(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -645,7 +645,7 @@ pub unsafe fn hipsolverCgetrs(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetrsBatched`].
+/// Thin wrapper over [`sys::hipsolverCgetrsBatched`].
 pub unsafe fn hipsolverCgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -683,7 +683,7 @@ pub unsafe fn hipsolverCgetrsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverCgetrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverCgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -716,7 +716,7 @@ pub unsafe fn hipsolverCgetrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCgetrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCgetrs_bufferSize`].
 pub unsafe fn hipsolverCgetrs_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -734,7 +734,7 @@ pub unsafe fn hipsolverCgetrs_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevd`].
+/// Thin wrapper over [`sys::hipsolverCheevd`].
 pub unsafe fn hipsolverCheevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -749,7 +749,7 @@ pub unsafe fn hipsolverCheevd(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCheevd(handle, jobz, uplo, n, A, lda, D, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCheevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCheevd_bufferSize`].
 pub unsafe fn hipsolverCheevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -762,7 +762,7 @@ pub unsafe fn hipsolverCheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCheevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCheevdx`].
+/// Thin wrapper over [`sys::hipsolverCheevdx`].
 pub unsafe fn hipsolverCheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -788,7 +788,7 @@ pub unsafe fn hipsolverCheevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCheevdx_bufferSize`].
 pub unsafe fn hipsolverCheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -812,7 +812,7 @@ pub unsafe fn hipsolverCheevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevj`].
+/// Thin wrapper over [`sys::hipsolverCheevj`].
 pub unsafe fn hipsolverCheevj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -833,7 +833,7 @@ pub unsafe fn hipsolverCheevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevjBatched`].
+/// Thin wrapper over [`sys::hipsolverCheevjBatched`].
 pub unsafe fn hipsolverCheevjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -866,7 +866,7 @@ pub unsafe fn hipsolverCheevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCheevjBatched_bufferSize`].
 pub unsafe fn hipsolverCheevjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -895,7 +895,7 @@ pub unsafe fn hipsolverCheevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCheevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCheevj_bufferSize`].
 pub unsafe fn hipsolverCheevj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -910,7 +910,7 @@ pub unsafe fn hipsolverCheevj_bufferSize(
     unsafe { sys::hipsolverCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvd`].
+/// Thin wrapper over [`sys::hipsolverChegvd`].
 pub unsafe fn hipsolverChegvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -933,7 +933,7 @@ pub unsafe fn hipsolverChegvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverChegvd_bufferSize`].
 pub unsafe fn hipsolverChegvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -952,7 +952,7 @@ pub unsafe fn hipsolverChegvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvdx`].
+/// Thin wrapper over [`sys::hipsolverChegvdx`].
 pub unsafe fn hipsolverChegvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -982,7 +982,7 @@ pub unsafe fn hipsolverChegvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverChegvdx_bufferSize`].
 pub unsafe fn hipsolverChegvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -1009,7 +1009,7 @@ pub unsafe fn hipsolverChegvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvj`].
+/// Thin wrapper over [`sys::hipsolverChegvj`].
 pub unsafe fn hipsolverChegvj(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -1033,7 +1033,7 @@ pub unsafe fn hipsolverChegvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChegvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverChegvj_bufferSize`].
 pub unsafe fn hipsolverChegvj_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -1055,7 +1055,7 @@ pub unsafe fn hipsolverChegvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverChetrd`].
+/// Thin wrapper over [`sys::hipsolverChetrd`].
 pub unsafe fn hipsolverChetrd(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1072,7 +1072,7 @@ pub unsafe fn hipsolverChetrd(
     unsafe { sys::hipsolverChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverChetrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverChetrd_bufferSize`].
 pub unsafe fn hipsolverChetrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1086,7 +1086,7 @@ pub unsafe fn hipsolverChetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrf`].
+/// Thin wrapper over [`sys::hipsolverCpotrf`].
 pub unsafe fn hipsolverCpotrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1099,7 +1099,7 @@ pub unsafe fn hipsolverCpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverCpotrfBatched`].
 pub unsafe fn hipsolverCpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1116,7 +1116,7 @@ pub unsafe fn hipsolverCpotrfBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCpotrfBatched_bufferSize`].
 pub unsafe fn hipsolverCpotrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1129,7 +1129,7 @@ pub unsafe fn hipsolverCpotrfBatched_bufferSize(
     unsafe { sys::hipsolverCpotrfBatched_bufferSize(handle, uplo, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCpotrf_bufferSize`].
 pub unsafe fn hipsolverCpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1140,7 +1140,7 @@ pub unsafe fn hipsolverCpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCpotri`].
+/// Thin wrapper over [`sys::hipsolverCpotri`].
 pub unsafe fn hipsolverCpotri(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1153,7 +1153,7 @@ pub unsafe fn hipsolverCpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCpotri_bufferSize`].
 pub unsafe fn hipsolverCpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1164,7 +1164,7 @@ pub unsafe fn hipsolverCpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrs`].
+/// Thin wrapper over [`sys::hipsolverCpotrs`].
 pub unsafe fn hipsolverCpotrs(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1181,7 +1181,7 @@ pub unsafe fn hipsolverCpotrs(
     unsafe { sys::hipsolverCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverCpotrsBatched`].
 pub unsafe fn hipsolverCpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1214,7 +1214,7 @@ pub unsafe fn hipsolverCpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCpotrsBatched_bufferSize`].
 pub unsafe fn hipsolverCpotrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1243,7 +1243,7 @@ pub unsafe fn hipsolverCpotrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCpotrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCpotrs_bufferSize`].
 pub unsafe fn hipsolverCpotrs_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1258,19 +1258,19 @@ pub unsafe fn hipsolverCpotrs_bufferSize(
     unsafe { sys::hipsolverCpotrs_bufferSize(handle, uplo, n, nrhs, A, lda, B, ldb, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCreate`].
+/// Thin wrapper over [`sys::hipsolverCreate`].
 pub unsafe fn hipsolverCreate(handle: *mut hipsolverHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCreateGesvdjInfo`].
+/// Thin wrapper over [`sys::hipsolverCreateGesvdjInfo`].
 pub unsafe fn hipsolverCreateGesvdjInfo(info: *mut hipsolverGesvdjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCreateGesvdjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCreateSyevjInfo`].
+/// Thin wrapper over [`sys::hipsolverCreateSyevjInfo`].
 pub unsafe fn hipsolverCreateSyevjInfo(info: *mut hipsolverSyevjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCreateSyevjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCsytrf`].
+/// Thin wrapper over [`sys::hipsolverCsytrf`].
 pub unsafe fn hipsolverCsytrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1284,7 +1284,7 @@ pub unsafe fn hipsolverCsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCsytrf_bufferSize`].
 pub unsafe fn hipsolverCsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1294,7 +1294,7 @@ pub unsafe fn hipsolverCsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCungbr`].
+/// Thin wrapper over [`sys::hipsolverCungbr`].
 pub unsafe fn hipsolverCungbr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1311,7 +1311,7 @@ pub unsafe fn hipsolverCungbr(
     unsafe { sys::hipsolverCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverCungbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCungbr_bufferSize`].
 pub unsafe fn hipsolverCungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1325,7 +1325,7 @@ pub unsafe fn hipsolverCungbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCungqr`].
+/// Thin wrapper over [`sys::hipsolverCungqr`].
 pub unsafe fn hipsolverCungqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1340,7 +1340,7 @@ pub unsafe fn hipsolverCungqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCungqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCungqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCungqr_bufferSize`].
 pub unsafe fn hipsolverCungqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1353,7 +1353,7 @@ pub unsafe fn hipsolverCungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCungtr`].
+/// Thin wrapper over [`sys::hipsolverCungtr`].
 pub unsafe fn hipsolverCungtr(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1367,7 +1367,7 @@ pub unsafe fn hipsolverCungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCungtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCungtr_bufferSize`].
 pub unsafe fn hipsolverCungtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -1379,7 +1379,7 @@ pub unsafe fn hipsolverCungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverCunmqr`].
+/// Thin wrapper over [`sys::hipsolverCunmqr`].
 pub unsafe fn hipsolverCunmqr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1403,7 +1403,7 @@ pub unsafe fn hipsolverCunmqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCunmqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCunmqr_bufferSize`].
 pub unsafe fn hipsolverCunmqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1423,7 +1423,7 @@ pub unsafe fn hipsolverCunmqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCunmtr`].
+/// Thin wrapper over [`sys::hipsolverCunmtr`].
 pub unsafe fn hipsolverCunmtr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1447,7 +1447,7 @@ pub unsafe fn hipsolverCunmtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverCunmtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverCunmtr_bufferSize`].
 pub unsafe fn hipsolverCunmtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -1467,7 +1467,7 @@ pub unsafe fn hipsolverCunmtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDDgels`].
+/// Thin wrapper over [`sys::hipsolverDDgels`].
 pub unsafe fn hipsolverDDgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1491,7 +1491,7 @@ pub unsafe fn hipsolverDDgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDDgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDDgels_bufferSize`].
 pub unsafe fn hipsolverDDgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1508,7 +1508,7 @@ pub unsafe fn hipsolverDDgels_bufferSize(
     unsafe { sys::hipsolverDDgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDDgesv`].
+/// Thin wrapper over [`sys::hipsolverDDgesv`].
 pub unsafe fn hipsolverDDgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1532,7 +1532,7 @@ pub unsafe fn hipsolverDDgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDDgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDDgesv_bufferSize`].
 pub unsafe fn hipsolverDDgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1551,19 +1551,19 @@ pub unsafe fn hipsolverDDgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDestroy`].
+/// Thin wrapper over [`sys::hipsolverDestroy`].
 pub unsafe fn hipsolverDestroy(handle: hipsolverHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDestroyGesvdjInfo`].
+/// Thin wrapper over [`sys::hipsolverDestroyGesvdjInfo`].
 pub unsafe fn hipsolverDestroyGesvdjInfo(info: hipsolverGesvdjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDestroyGesvdjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDestroySyevjInfo`].
+/// Thin wrapper over [`sys::hipsolverDestroySyevjInfo`].
 pub unsafe fn hipsolverDestroySyevjInfo(info: hipsolverSyevjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDestroySyevjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDgebrd`].
+/// Thin wrapper over [`sys::hipsolverDgebrd`].
 pub unsafe fn hipsolverDgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1581,7 +1581,7 @@ pub unsafe fn hipsolverDgebrd(
     unsafe { sys::hipsolverDgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgebrd_bufferSize`].
 pub unsafe fn hipsolverDgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1591,7 +1591,7 @@ pub unsafe fn hipsolverDgebrd_bufferSize(
     unsafe { sys::hipsolverDgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgelsBatched`].
+/// Thin wrapper over [`sys::hipsolverDgelsBatched`].
 pub unsafe fn hipsolverDgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -1629,7 +1629,7 @@ pub unsafe fn hipsolverDgelsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgelsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgelsBatched_bufferSize`].
 pub unsafe fn hipsolverDgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -1660,7 +1660,7 @@ pub unsafe fn hipsolverDgelsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDgeqrf`].
 pub unsafe fn hipsolverDgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1675,7 +1675,7 @@ pub unsafe fn hipsolverDgeqrf(
     unsafe { sys::hipsolverDgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgeqrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDgeqrfBatched`].
 pub unsafe fn hipsolverDgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1694,7 +1694,7 @@ pub unsafe fn hipsolverDgeqrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgeqrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverDgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1707,7 +1707,7 @@ pub unsafe fn hipsolverDgeqrfBatched_bufferSize(
     unsafe { sys::hipsolverDgeqrfBatched_bufferSize(handle, m, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgeqrf_bufferSize`].
 pub unsafe fn hipsolverDgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1718,7 +1718,7 @@ pub unsafe fn hipsolverDgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvd`].
+/// Thin wrapper over [`sys::hipsolverDgesvd`].
 pub unsafe fn hipsolverDgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -1744,7 +1744,7 @@ pub unsafe fn hipsolverDgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgesvd_bufferSize`].
 pub unsafe fn hipsolverDgesvd_bufferSize(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -1755,7 +1755,7 @@ pub unsafe fn hipsolverDgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDgesvd_bufferSize(handle, jobu, jobv, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvdj`].
+/// Thin wrapper over [`sys::hipsolverDgesvdj`].
 pub unsafe fn hipsolverDgesvdj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -1781,7 +1781,7 @@ pub unsafe fn hipsolverDgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverDgesvdjBatched`].
 pub unsafe fn hipsolverDgesvdjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -1822,7 +1822,7 @@ pub unsafe fn hipsolverDgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverDgesvdjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -1859,7 +1859,7 @@ pub unsafe fn hipsolverDgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgesvdj_bufferSize`].
 pub unsafe fn hipsolverDgesvdj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -1883,7 +1883,7 @@ pub unsafe fn hipsolverDgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgetrf`].
+/// Thin wrapper over [`sys::hipsolverDgetrf`].
 pub unsafe fn hipsolverDgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1898,7 +1898,7 @@ pub unsafe fn hipsolverDgetrf(
     unsafe { sys::hipsolverDgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDgetrfBatched`].
 pub unsafe fn hipsolverDgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1930,7 +1930,7 @@ pub unsafe fn hipsolverDgetrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverDgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1946,7 +1946,7 @@ pub unsafe fn hipsolverDgetrfBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgetrf_bufferSize`].
 pub unsafe fn hipsolverDgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -1958,7 +1958,7 @@ pub unsafe fn hipsolverDgetrf_bufferSize(
     unsafe { sys::hipsolverDgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetriBatched`].
+/// Thin wrapper over [`sys::hipsolverDgetriBatched`].
 pub unsafe fn hipsolverDgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -1992,7 +1992,7 @@ pub unsafe fn hipsolverDgetriBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetriBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgetriBatched_bufferSize`].
 pub unsafe fn hipsolverDgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -2021,7 +2021,7 @@ pub unsafe fn hipsolverDgetriBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgetrs`].
+/// Thin wrapper over [`sys::hipsolverDgetrs`].
 pub unsafe fn hipsolverDgetrs(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -2044,7 +2044,7 @@ pub unsafe fn hipsolverDgetrs(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDgetrsBatched`].
 pub unsafe fn hipsolverDgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -2082,7 +2082,7 @@ pub unsafe fn hipsolverDgetrsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDgetrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverDgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -2115,7 +2115,7 @@ pub unsafe fn hipsolverDgetrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDgetrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDgetrs_bufferSize`].
 pub unsafe fn hipsolverDgetrs_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -2133,7 +2133,7 @@ pub unsafe fn hipsolverDgetrs_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCCgels`].
+/// Thin wrapper over [`sys::hipsolverDnCCgels`].
 pub unsafe fn hipsolverDnCCgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2157,7 +2157,7 @@ pub unsafe fn hipsolverDnCCgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCCgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCCgels_bufferSize`].
 pub unsafe fn hipsolverDnCCgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2177,7 +2177,7 @@ pub unsafe fn hipsolverDnCCgels_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCCgesv`].
+/// Thin wrapper over [`sys::hipsolverDnCCgesv`].
 pub unsafe fn hipsolverDnCCgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -2201,7 +2201,7 @@ pub unsafe fn hipsolverDnCCgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCCgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCCgesv_bufferSize`].
 pub unsafe fn hipsolverDnCCgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -2223,7 +2223,7 @@ pub unsafe fn hipsolverDnCCgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgebrd`].
+/// Thin wrapper over [`sys::hipsolverDnCgebrd`].
 pub unsafe fn hipsolverDnCgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2241,7 +2241,7 @@ pub unsafe fn hipsolverDnCgebrd(
     unsafe { sys::hipsolverDnCgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgebrd_bufferSize`].
 pub unsafe fn hipsolverDnCgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2250,7 +2250,7 @@ pub unsafe fn hipsolverDnCgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDnCgeqrf`].
 pub unsafe fn hipsolverDnCgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2264,7 +2264,7 @@ pub unsafe fn hipsolverDnCgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnCgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2275,7 +2275,7 @@ pub unsafe fn hipsolverDnCgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvd`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvd`].
 pub unsafe fn hipsolverDnCgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -2301,7 +2301,7 @@ pub unsafe fn hipsolverDnCgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvd_bufferSize`].
 pub unsafe fn hipsolverDnCgesvd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2310,7 +2310,7 @@ pub unsafe fn hipsolverDnCgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgesvd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdaStridedBatched`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdaStridedBatched`].
 pub unsafe fn hipsolverDnCgesvdaStridedBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2361,7 +2361,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdaStridedBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdaStridedBatched_bufferSize`].
 pub unsafe fn hipsolverDnCgesvdaStridedBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2406,7 +2406,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdj`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdj`].
 pub unsafe fn hipsolverDnCgesvdj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2432,7 +2432,7 @@ pub unsafe fn hipsolverDnCgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdjBatched`].
 pub unsafe fn hipsolverDnCgesvdjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2473,7 +2473,7 @@ pub unsafe fn hipsolverDnCgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverDnCgesvdjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2510,7 +2510,7 @@ pub unsafe fn hipsolverDnCgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgesvdj_bufferSize`].
 pub unsafe fn hipsolverDnCgesvdj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2534,7 +2534,7 @@ pub unsafe fn hipsolverDnCgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgetrf`].
+/// Thin wrapper over [`sys::hipsolverDnCgetrf`].
 pub unsafe fn hipsolverDnCgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2547,7 +2547,7 @@ pub unsafe fn hipsolverDnCgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgetrf(handle, m, n, A, lda, work, devIpiv, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCgetrf_bufferSize`].
 pub unsafe fn hipsolverDnCgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -2558,7 +2558,7 @@ pub unsafe fn hipsolverDnCgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCgetrs`].
+/// Thin wrapper over [`sys::hipsolverDnCgetrs`].
 pub unsafe fn hipsolverDnCgetrs(
     handle: hipsolverHandle_t,
     trans: hipblasOperation_t,
@@ -2574,7 +2574,7 @@ pub unsafe fn hipsolverDnCgetrs(
     unsafe { sys::hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevd`].
+/// Thin wrapper over [`sys::hipsolverDnCheevd`].
 pub unsafe fn hipsolverDnCheevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2590,7 +2590,7 @@ pub unsafe fn hipsolverDnCheevd(
     unsafe { sys::hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCheevd_bufferSize`].
 pub unsafe fn hipsolverDnCheevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2603,7 +2603,7 @@ pub unsafe fn hipsolverDnCheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevdx`].
+/// Thin wrapper over [`sys::hipsolverDnCheevdx`].
 pub unsafe fn hipsolverDnCheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2629,7 +2629,7 @@ pub unsafe fn hipsolverDnCheevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCheevdx_bufferSize`].
 pub unsafe fn hipsolverDnCheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2653,7 +2653,7 @@ pub unsafe fn hipsolverDnCheevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevj`].
+/// Thin wrapper over [`sys::hipsolverDnCheevj`].
 pub unsafe fn hipsolverDnCheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2674,7 +2674,7 @@ pub unsafe fn hipsolverDnCheevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnCheevjBatched`].
 pub unsafe fn hipsolverDnCheevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2707,7 +2707,7 @@ pub unsafe fn hipsolverDnCheevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCheevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2736,7 +2736,7 @@ pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCheevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCheevj_bufferSize`].
 pub unsafe fn hipsolverDnCheevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -2751,7 +2751,7 @@ pub unsafe fn hipsolverDnCheevj_bufferSize(
     unsafe { sys::hipsolverDnCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvd`].
+/// Thin wrapper over [`sys::hipsolverDnChegvd`].
 pub unsafe fn hipsolverDnChegvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -2774,7 +2774,7 @@ pub unsafe fn hipsolverDnChegvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnChegvd_bufferSize`].
 pub unsafe fn hipsolverDnChegvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -2793,7 +2793,7 @@ pub unsafe fn hipsolverDnChegvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvdx`].
+/// Thin wrapper over [`sys::hipsolverDnChegvdx`].
 pub unsafe fn hipsolverDnChegvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -2823,7 +2823,7 @@ pub unsafe fn hipsolverDnChegvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnChegvdx_bufferSize`].
 pub unsafe fn hipsolverDnChegvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -2850,7 +2850,7 @@ pub unsafe fn hipsolverDnChegvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvj`].
+/// Thin wrapper over [`sys::hipsolverDnChegvj`].
 pub unsafe fn hipsolverDnChegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -2874,7 +2874,7 @@ pub unsafe fn hipsolverDnChegvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChegvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnChegvj_bufferSize`].
 pub unsafe fn hipsolverDnChegvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -2896,7 +2896,7 @@ pub unsafe fn hipsolverDnChegvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChetrd`].
+/// Thin wrapper over [`sys::hipsolverDnChetrd`].
 pub unsafe fn hipsolverDnChetrd(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2913,7 +2913,7 @@ pub unsafe fn hipsolverDnChetrd(
     unsafe { sys::hipsolverDnChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnChetrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnChetrd_bufferSize`].
 pub unsafe fn hipsolverDnChetrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2927,7 +2927,7 @@ pub unsafe fn hipsolverDnChetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotrf`].
+/// Thin wrapper over [`sys::hipsolverDnCpotrf`].
 pub unsafe fn hipsolverDnCpotrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2940,7 +2940,7 @@ pub unsafe fn hipsolverDnCpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDnCpotrfBatched`].
 pub unsafe fn hipsolverDnCpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2952,7 +2952,7 @@ pub unsafe fn hipsolverDnCpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCpotrf_bufferSize`].
 pub unsafe fn hipsolverDnCpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2963,7 +2963,7 @@ pub unsafe fn hipsolverDnCpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotri`].
+/// Thin wrapper over [`sys::hipsolverDnCpotri`].
 pub unsafe fn hipsolverDnCpotri(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2976,7 +2976,7 @@ pub unsafe fn hipsolverDnCpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCpotri_bufferSize`].
 pub unsafe fn hipsolverDnCpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -2987,7 +2987,7 @@ pub unsafe fn hipsolverDnCpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotrs`].
+/// Thin wrapper over [`sys::hipsolverDnCpotrs`].
 pub unsafe fn hipsolverDnCpotrs(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3001,7 +3001,7 @@ pub unsafe fn hipsolverDnCpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDnCpotrsBatched`].
 pub unsafe fn hipsolverDnCpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3019,23 +3019,23 @@ pub unsafe fn hipsolverDnCpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCreate`].
+/// Thin wrapper over [`sys::hipsolverDnCreate`].
 pub unsafe fn hipsolverDnCreate(handle: *mut hipsolverHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCreateGesvdjInfo`].
+/// Thin wrapper over [`sys::hipsolverDnCreateGesvdjInfo`].
 pub unsafe fn hipsolverDnCreateGesvdjInfo(info: *mut hipsolverGesvdjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCreateGesvdjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCreateParams`].
+/// Thin wrapper over [`sys::hipsolverDnCreateParams`].
 pub unsafe fn hipsolverDnCreateParams(params: *mut hipsolverDnParams_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCreateParams(params) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCreateSyevjInfo`].
+/// Thin wrapper over [`sys::hipsolverDnCreateSyevjInfo`].
 pub unsafe fn hipsolverDnCreateSyevjInfo(info: *mut hipsolverSyevjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCreateSyevjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCsytrf`].
+/// Thin wrapper over [`sys::hipsolverDnCsytrf`].
 pub unsafe fn hipsolverDnCsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3049,7 +3049,7 @@ pub unsafe fn hipsolverDnCsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCsytrf_bufferSize`].
 pub unsafe fn hipsolverDnCsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -3059,7 +3059,7 @@ pub unsafe fn hipsolverDnCsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungbr`].
+/// Thin wrapper over [`sys::hipsolverDnCungbr`].
 pub unsafe fn hipsolverDnCungbr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3076,7 +3076,7 @@ pub unsafe fn hipsolverDnCungbr(
     unsafe { sys::hipsolverDnCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCungbr_bufferSize`].
 pub unsafe fn hipsolverDnCungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3090,7 +3090,7 @@ pub unsafe fn hipsolverDnCungbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungqr`].
+/// Thin wrapper over [`sys::hipsolverDnCungqr`].
 pub unsafe fn hipsolverDnCungqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3105,7 +3105,7 @@ pub unsafe fn hipsolverDnCungqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCungqr_bufferSize`].
 pub unsafe fn hipsolverDnCungqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3118,7 +3118,7 @@ pub unsafe fn hipsolverDnCungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungtr`].
+/// Thin wrapper over [`sys::hipsolverDnCungtr`].
 pub unsafe fn hipsolverDnCungtr(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3132,7 +3132,7 @@ pub unsafe fn hipsolverDnCungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCungtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCungtr_bufferSize`].
 pub unsafe fn hipsolverDnCungtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3144,7 +3144,7 @@ pub unsafe fn hipsolverDnCungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnCunmqr`].
+/// Thin wrapper over [`sys::hipsolverDnCunmqr`].
 pub unsafe fn hipsolverDnCunmqr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3168,7 +3168,7 @@ pub unsafe fn hipsolverDnCunmqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCunmqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCunmqr_bufferSize`].
 pub unsafe fn hipsolverDnCunmqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3188,7 +3188,7 @@ pub unsafe fn hipsolverDnCunmqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCunmtr`].
+/// Thin wrapper over [`sys::hipsolverDnCunmtr`].
 pub unsafe fn hipsolverDnCunmtr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3212,7 +3212,7 @@ pub unsafe fn hipsolverDnCunmtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnCunmtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnCunmtr_bufferSize`].
 pub unsafe fn hipsolverDnCunmtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3234,7 +3234,7 @@ pub unsafe fn hipsolverDnCunmtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDDgels`].
+/// Thin wrapper over [`sys::hipsolverDnDDgels`].
 pub unsafe fn hipsolverDnDDgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3258,7 +3258,7 @@ pub unsafe fn hipsolverDnDDgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDDgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDDgels_bufferSize`].
 pub unsafe fn hipsolverDnDDgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3278,7 +3278,7 @@ pub unsafe fn hipsolverDnDDgels_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDDgesv`].
+/// Thin wrapper over [`sys::hipsolverDnDDgesv`].
 pub unsafe fn hipsolverDnDDgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -3302,7 +3302,7 @@ pub unsafe fn hipsolverDnDDgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDDgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDDgesv_bufferSize`].
 pub unsafe fn hipsolverDnDDgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -3324,23 +3324,23 @@ pub unsafe fn hipsolverDnDDgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDestroy`].
+/// Thin wrapper over [`sys::hipsolverDnDestroy`].
 pub unsafe fn hipsolverDnDestroy(handle: hipsolverHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDestroyGesvdjInfo`].
+/// Thin wrapper over [`sys::hipsolverDnDestroyGesvdjInfo`].
 pub unsafe fn hipsolverDnDestroyGesvdjInfo(info: hipsolverGesvdjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDestroyGesvdjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDestroyParams`].
+/// Thin wrapper over [`sys::hipsolverDnDestroyParams`].
 pub unsafe fn hipsolverDnDestroyParams(params: hipsolverDnParams_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDestroyParams(params) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDestroySyevjInfo`].
+/// Thin wrapper over [`sys::hipsolverDnDestroySyevjInfo`].
 pub unsafe fn hipsolverDnDestroySyevjInfo(info: hipsolverSyevjInfo_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDestroySyevjInfo(info) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgebrd`].
+/// Thin wrapper over [`sys::hipsolverDnDgebrd`].
 pub unsafe fn hipsolverDnDgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3358,7 +3358,7 @@ pub unsafe fn hipsolverDnDgebrd(
     unsafe { sys::hipsolverDnDgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgebrd_bufferSize`].
 pub unsafe fn hipsolverDnDgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3367,7 +3367,7 @@ pub unsafe fn hipsolverDnDgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDnDgeqrf`].
 pub unsafe fn hipsolverDnDgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3381,7 +3381,7 @@ pub unsafe fn hipsolverDnDgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnDgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3392,7 +3392,7 @@ pub unsafe fn hipsolverDnDgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvd`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvd`].
 pub unsafe fn hipsolverDnDgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -3418,7 +3418,7 @@ pub unsafe fn hipsolverDnDgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvd_bufferSize`].
 pub unsafe fn hipsolverDnDgesvd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3427,7 +3427,7 @@ pub unsafe fn hipsolverDnDgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgesvd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdaStridedBatched`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdaStridedBatched`].
 pub unsafe fn hipsolverDnDgesvdaStridedBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3478,7 +3478,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdaStridedBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdaStridedBatched_bufferSize`].
 pub unsafe fn hipsolverDnDgesvdaStridedBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3523,7 +3523,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdj`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdj`].
 pub unsafe fn hipsolverDnDgesvdj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3549,7 +3549,7 @@ pub unsafe fn hipsolverDnDgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdjBatched`].
 pub unsafe fn hipsolverDnDgesvdjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3590,7 +3590,7 @@ pub unsafe fn hipsolverDnDgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverDnDgesvdjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3627,7 +3627,7 @@ pub unsafe fn hipsolverDnDgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgesvdj_bufferSize`].
 pub unsafe fn hipsolverDnDgesvdj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3651,7 +3651,7 @@ pub unsafe fn hipsolverDnDgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgetrf`].
+/// Thin wrapper over [`sys::hipsolverDnDgetrf`].
 pub unsafe fn hipsolverDnDgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3664,7 +3664,7 @@ pub unsafe fn hipsolverDnDgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgetrf(handle, m, n, A, lda, work, devIpiv, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDgetrf_bufferSize`].
 pub unsafe fn hipsolverDnDgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3675,7 +3675,7 @@ pub unsafe fn hipsolverDnDgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDgetrs`].
+/// Thin wrapper over [`sys::hipsolverDnDgetrs`].
 pub unsafe fn hipsolverDnDgetrs(
     handle: hipsolverHandle_t,
     trans: hipblasOperation_t,
@@ -3691,7 +3691,7 @@ pub unsafe fn hipsolverDnDgetrs(
     unsafe { sys::hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgbr`].
+/// Thin wrapper over [`sys::hipsolverDnDorgbr`].
 pub unsafe fn hipsolverDnDorgbr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3708,7 +3708,7 @@ pub unsafe fn hipsolverDnDorgbr(
     unsafe { sys::hipsolverDnDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDorgbr_bufferSize`].
 pub unsafe fn hipsolverDnDorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3722,7 +3722,7 @@ pub unsafe fn hipsolverDnDorgbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgqr`].
+/// Thin wrapper over [`sys::hipsolverDnDorgqr`].
 pub unsafe fn hipsolverDnDorgqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3737,7 +3737,7 @@ pub unsafe fn hipsolverDnDorgqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDorgqr_bufferSize`].
 pub unsafe fn hipsolverDnDorgqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -3750,7 +3750,7 @@ pub unsafe fn hipsolverDnDorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgtr`].
+/// Thin wrapper over [`sys::hipsolverDnDorgtr`].
 pub unsafe fn hipsolverDnDorgtr(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3764,7 +3764,7 @@ pub unsafe fn hipsolverDnDorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDorgtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDorgtr_bufferSize`].
 pub unsafe fn hipsolverDnDorgtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3776,7 +3776,7 @@ pub unsafe fn hipsolverDnDorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDormqr`].
+/// Thin wrapper over [`sys::hipsolverDnDormqr`].
 pub unsafe fn hipsolverDnDormqr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3800,7 +3800,7 @@ pub unsafe fn hipsolverDnDormqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDormqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDormqr_bufferSize`].
 pub unsafe fn hipsolverDnDormqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3820,7 +3820,7 @@ pub unsafe fn hipsolverDnDormqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDormtr`].
+/// Thin wrapper over [`sys::hipsolverDnDormtr`].
 pub unsafe fn hipsolverDnDormtr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3844,7 +3844,7 @@ pub unsafe fn hipsolverDnDormtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDormtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDormtr_bufferSize`].
 pub unsafe fn hipsolverDnDormtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -3866,7 +3866,7 @@ pub unsafe fn hipsolverDnDormtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotrf`].
+/// Thin wrapper over [`sys::hipsolverDnDpotrf`].
 pub unsafe fn hipsolverDnDpotrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3879,7 +3879,7 @@ pub unsafe fn hipsolverDnDpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDnDpotrfBatched`].
 pub unsafe fn hipsolverDnDpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3891,7 +3891,7 @@ pub unsafe fn hipsolverDnDpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDpotrf_bufferSize`].
 pub unsafe fn hipsolverDnDpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3902,7 +3902,7 @@ pub unsafe fn hipsolverDnDpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotri`].
+/// Thin wrapper over [`sys::hipsolverDnDpotri`].
 pub unsafe fn hipsolverDnDpotri(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3915,7 +3915,7 @@ pub unsafe fn hipsolverDnDpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDpotri_bufferSize`].
 pub unsafe fn hipsolverDnDpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3926,7 +3926,7 @@ pub unsafe fn hipsolverDnDpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotrs`].
+/// Thin wrapper over [`sys::hipsolverDnDpotrs`].
 pub unsafe fn hipsolverDnDpotrs(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3940,7 +3940,7 @@ pub unsafe fn hipsolverDnDpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDnDpotrsBatched`].
 pub unsafe fn hipsolverDnDpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -3958,7 +3958,7 @@ pub unsafe fn hipsolverDnDpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevd`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevd`].
 pub unsafe fn hipsolverDnDsyevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3974,7 +3974,7 @@ pub unsafe fn hipsolverDnDsyevd(
     unsafe { sys::hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevd_bufferSize`].
 pub unsafe fn hipsolverDnDsyevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -3987,7 +3987,7 @@ pub unsafe fn hipsolverDnDsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevdx`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx`].
 pub unsafe fn hipsolverDnDsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4013,7 +4013,7 @@ pub unsafe fn hipsolverDnDsyevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevdx_bufferSize`].
 pub unsafe fn hipsolverDnDsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4037,7 +4037,7 @@ pub unsafe fn hipsolverDnDsyevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevj`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevj`].
 pub unsafe fn hipsolverDnDsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4058,7 +4058,7 @@ pub unsafe fn hipsolverDnDsyevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevjBatched`].
 pub unsafe fn hipsolverDnDsyevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4091,7 +4091,7 @@ pub unsafe fn hipsolverDnDsyevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4120,7 +4120,7 @@ pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsyevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsyevj_bufferSize`].
 pub unsafe fn hipsolverDnDsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4135,7 +4135,7 @@ pub unsafe fn hipsolverDnDsyevj_bufferSize(
     unsafe { sys::hipsolverDnDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvd`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvd`].
 pub unsafe fn hipsolverDnDsygvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -4158,7 +4158,7 @@ pub unsafe fn hipsolverDnDsygvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvd_bufferSize`].
 pub unsafe fn hipsolverDnDsygvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -4177,7 +4177,7 @@ pub unsafe fn hipsolverDnDsygvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvdx`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx`].
 pub unsafe fn hipsolverDnDsygvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -4207,7 +4207,7 @@ pub unsafe fn hipsolverDnDsygvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvdx_bufferSize`].
 pub unsafe fn hipsolverDnDsygvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -4234,7 +4234,7 @@ pub unsafe fn hipsolverDnDsygvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvj`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvj`].
 pub unsafe fn hipsolverDnDsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -4258,7 +4258,7 @@ pub unsafe fn hipsolverDnDsygvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsygvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsygvj_bufferSize`].
 pub unsafe fn hipsolverDnDsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -4280,7 +4280,7 @@ pub unsafe fn hipsolverDnDsygvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsytrd`].
+/// Thin wrapper over [`sys::hipsolverDnDsytrd`].
 pub unsafe fn hipsolverDnDsytrd(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -4297,7 +4297,7 @@ pub unsafe fn hipsolverDnDsytrd(
     unsafe { sys::hipsolverDnDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsytrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsytrd_bufferSize`].
 pub unsafe fn hipsolverDnDsytrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -4311,7 +4311,7 @@ pub unsafe fn hipsolverDnDsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsytrf`].
+/// Thin wrapper over [`sys::hipsolverDnDsytrf`].
 pub unsafe fn hipsolverDnDsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -4325,7 +4325,7 @@ pub unsafe fn hipsolverDnDsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnDsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnDsytrf_bufferSize`].
 pub unsafe fn hipsolverDnDsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -4335,21 +4335,21 @@ pub unsafe fn hipsolverDnDsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnDsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnGetDeterministicMode`].
+/// Thin wrapper over [`sys::hipsolverDnGetDeterministicMode`].
 pub unsafe fn hipsolverDnGetDeterministicMode(
     handle: hipsolverHandle_t,
     mode: *mut hipsolverDeterministicMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnGetDeterministicMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnGetStream`].
+/// Thin wrapper over [`sys::hipsolverDnGetStream`].
 pub unsafe fn hipsolverDnGetStream(
     handle: hipsolverHandle_t,
     streamId: *mut hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnGetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSSgels`].
+/// Thin wrapper over [`sys::hipsolverDnSSgels`].
 pub unsafe fn hipsolverDnSSgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4373,7 +4373,7 @@ pub unsafe fn hipsolverDnSSgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSSgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSSgels_bufferSize`].
 pub unsafe fn hipsolverDnSSgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4393,7 +4393,7 @@ pub unsafe fn hipsolverDnSSgels_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSSgesv`].
+/// Thin wrapper over [`sys::hipsolverDnSSgesv`].
 pub unsafe fn hipsolverDnSSgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -4417,7 +4417,7 @@ pub unsafe fn hipsolverDnSSgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSSgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSSgesv_bufferSize`].
 pub unsafe fn hipsolverDnSSgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -4439,7 +4439,7 @@ pub unsafe fn hipsolverDnSSgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSetAdvOptions`].
+/// Thin wrapper over [`sys::hipsolverDnSetAdvOptions`].
 pub unsafe fn hipsolverDnSetAdvOptions(
     params: hipsolverDnParams_t,
     func: hipsolverDnFunction_t,
@@ -4447,21 +4447,21 @@ pub unsafe fn hipsolverDnSetAdvOptions(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSetAdvOptions(params, func, alg) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSetDeterministicMode`].
+/// Thin wrapper over [`sys::hipsolverDnSetDeterministicMode`].
 pub unsafe fn hipsolverDnSetDeterministicMode(
     handle: hipsolverHandle_t,
     mode: hipsolverDeterministicMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSetDeterministicMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSetStream`].
+/// Thin wrapper over [`sys::hipsolverDnSetStream`].
 pub unsafe fn hipsolverDnSetStream(
     handle: hipsolverHandle_t,
     streamId: hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgebrd`].
+/// Thin wrapper over [`sys::hipsolverDnSgebrd`].
 pub unsafe fn hipsolverDnSgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4479,7 +4479,7 @@ pub unsafe fn hipsolverDnSgebrd(
     unsafe { sys::hipsolverDnSgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgebrd_bufferSize`].
 pub unsafe fn hipsolverDnSgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4488,7 +4488,7 @@ pub unsafe fn hipsolverDnSgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDnSgeqrf`].
 pub unsafe fn hipsolverDnSgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4502,7 +4502,7 @@ pub unsafe fn hipsolverDnSgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnSgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4513,7 +4513,7 @@ pub unsafe fn hipsolverDnSgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvd`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvd`].
 pub unsafe fn hipsolverDnSgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -4539,7 +4539,7 @@ pub unsafe fn hipsolverDnSgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvd_bufferSize`].
 pub unsafe fn hipsolverDnSgesvd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4548,7 +4548,7 @@ pub unsafe fn hipsolverDnSgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgesvd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdaStridedBatched`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdaStridedBatched`].
 pub unsafe fn hipsolverDnSgesvdaStridedBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4599,7 +4599,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdaStridedBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdaStridedBatched_bufferSize`].
 pub unsafe fn hipsolverDnSgesvdaStridedBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4644,7 +4644,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdj`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdj`].
 pub unsafe fn hipsolverDnSgesvdj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4670,7 +4670,7 @@ pub unsafe fn hipsolverDnSgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdjBatched`].
 pub unsafe fn hipsolverDnSgesvdjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4711,7 +4711,7 @@ pub unsafe fn hipsolverDnSgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverDnSgesvdjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4748,7 +4748,7 @@ pub unsafe fn hipsolverDnSgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgesvdj_bufferSize`].
 pub unsafe fn hipsolverDnSgesvdj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -4772,7 +4772,7 @@ pub unsafe fn hipsolverDnSgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgetrf`].
+/// Thin wrapper over [`sys::hipsolverDnSgetrf`].
 pub unsafe fn hipsolverDnSgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4785,7 +4785,7 @@ pub unsafe fn hipsolverDnSgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgetrf(handle, m, n, A, lda, work, devIpiv, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSgetrf_bufferSize`].
 pub unsafe fn hipsolverDnSgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4796,7 +4796,7 @@ pub unsafe fn hipsolverDnSgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSgetrs`].
+/// Thin wrapper over [`sys::hipsolverDnSgetrs`].
 pub unsafe fn hipsolverDnSgetrs(
     handle: hipsolverHandle_t,
     trans: hipblasOperation_t,
@@ -4812,7 +4812,7 @@ pub unsafe fn hipsolverDnSgetrs(
     unsafe { sys::hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgbr`].
+/// Thin wrapper over [`sys::hipsolverDnSorgbr`].
 pub unsafe fn hipsolverDnSorgbr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4829,7 +4829,7 @@ pub unsafe fn hipsolverDnSorgbr(
     unsafe { sys::hipsolverDnSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSorgbr_bufferSize`].
 pub unsafe fn hipsolverDnSorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4843,7 +4843,7 @@ pub unsafe fn hipsolverDnSorgbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgqr`].
+/// Thin wrapper over [`sys::hipsolverDnSorgqr`].
 pub unsafe fn hipsolverDnSorgqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4858,7 +4858,7 @@ pub unsafe fn hipsolverDnSorgqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSorgqr_bufferSize`].
 pub unsafe fn hipsolverDnSorgqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -4871,7 +4871,7 @@ pub unsafe fn hipsolverDnSorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgtr`].
+/// Thin wrapper over [`sys::hipsolverDnSorgtr`].
 pub unsafe fn hipsolverDnSorgtr(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -4885,7 +4885,7 @@ pub unsafe fn hipsolverDnSorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSorgtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSorgtr_bufferSize`].
 pub unsafe fn hipsolverDnSorgtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -4897,7 +4897,7 @@ pub unsafe fn hipsolverDnSorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSormqr`].
+/// Thin wrapper over [`sys::hipsolverDnSormqr`].
 pub unsafe fn hipsolverDnSormqr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4921,7 +4921,7 @@ pub unsafe fn hipsolverDnSormqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSormqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSormqr_bufferSize`].
 pub unsafe fn hipsolverDnSormqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4941,7 +4941,7 @@ pub unsafe fn hipsolverDnSormqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSormtr`].
+/// Thin wrapper over [`sys::hipsolverDnSormtr`].
 pub unsafe fn hipsolverDnSormtr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4965,7 +4965,7 @@ pub unsafe fn hipsolverDnSormtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSormtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSormtr_bufferSize`].
 pub unsafe fn hipsolverDnSormtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -4987,7 +4987,7 @@ pub unsafe fn hipsolverDnSormtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotrf`].
+/// Thin wrapper over [`sys::hipsolverDnSpotrf`].
 pub unsafe fn hipsolverDnSpotrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5000,7 +5000,7 @@ pub unsafe fn hipsolverDnSpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDnSpotrfBatched`].
 pub unsafe fn hipsolverDnSpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5012,7 +5012,7 @@ pub unsafe fn hipsolverDnSpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSpotrf_bufferSize`].
 pub unsafe fn hipsolverDnSpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5023,7 +5023,7 @@ pub unsafe fn hipsolverDnSpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotri`].
+/// Thin wrapper over [`sys::hipsolverDnSpotri`].
 pub unsafe fn hipsolverDnSpotri(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5036,7 +5036,7 @@ pub unsafe fn hipsolverDnSpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSpotri_bufferSize`].
 pub unsafe fn hipsolverDnSpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5047,7 +5047,7 @@ pub unsafe fn hipsolverDnSpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotrs`].
+/// Thin wrapper over [`sys::hipsolverDnSpotrs`].
 pub unsafe fn hipsolverDnSpotrs(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5061,7 +5061,7 @@ pub unsafe fn hipsolverDnSpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDnSpotrsBatched`].
 pub unsafe fn hipsolverDnSpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5079,7 +5079,7 @@ pub unsafe fn hipsolverDnSpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevd`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevd`].
 pub unsafe fn hipsolverDnSsyevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5095,7 +5095,7 @@ pub unsafe fn hipsolverDnSsyevd(
     unsafe { sys::hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevd_bufferSize`].
 pub unsafe fn hipsolverDnSsyevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5108,7 +5108,7 @@ pub unsafe fn hipsolverDnSsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevdx`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx`].
 pub unsafe fn hipsolverDnSsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5134,7 +5134,7 @@ pub unsafe fn hipsolverDnSsyevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevdx_bufferSize`].
 pub unsafe fn hipsolverDnSsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5158,7 +5158,7 @@ pub unsafe fn hipsolverDnSsyevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevj`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevj`].
 pub unsafe fn hipsolverDnSsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5179,7 +5179,7 @@ pub unsafe fn hipsolverDnSsyevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevjBatched`].
 pub unsafe fn hipsolverDnSsyevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5212,7 +5212,7 @@ pub unsafe fn hipsolverDnSsyevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5241,7 +5241,7 @@ pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsyevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsyevj_bufferSize`].
 pub unsafe fn hipsolverDnSsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -5256,7 +5256,7 @@ pub unsafe fn hipsolverDnSsyevj_bufferSize(
     unsafe { sys::hipsolverDnSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvd`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvd`].
 pub unsafe fn hipsolverDnSsygvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -5279,7 +5279,7 @@ pub unsafe fn hipsolverDnSsygvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvd_bufferSize`].
 pub unsafe fn hipsolverDnSsygvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -5298,7 +5298,7 @@ pub unsafe fn hipsolverDnSsygvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvdx`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx`].
 pub unsafe fn hipsolverDnSsygvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -5328,7 +5328,7 @@ pub unsafe fn hipsolverDnSsygvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvdx_bufferSize`].
 pub unsafe fn hipsolverDnSsygvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -5355,7 +5355,7 @@ pub unsafe fn hipsolverDnSsygvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvj`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvj`].
 pub unsafe fn hipsolverDnSsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -5379,7 +5379,7 @@ pub unsafe fn hipsolverDnSsygvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsygvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsygvj_bufferSize`].
 pub unsafe fn hipsolverDnSsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -5401,7 +5401,7 @@ pub unsafe fn hipsolverDnSsygvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsytrd`].
+/// Thin wrapper over [`sys::hipsolverDnSsytrd`].
 pub unsafe fn hipsolverDnSsytrd(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5418,7 +5418,7 @@ pub unsafe fn hipsolverDnSsytrd(
     unsafe { sys::hipsolverDnSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsytrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsytrd_bufferSize`].
 pub unsafe fn hipsolverDnSsytrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5432,7 +5432,7 @@ pub unsafe fn hipsolverDnSsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsytrf`].
+/// Thin wrapper over [`sys::hipsolverDnSsytrf`].
 pub unsafe fn hipsolverDnSsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -5446,7 +5446,7 @@ pub unsafe fn hipsolverDnSsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnSsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnSsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnSsytrf_bufferSize`].
 pub unsafe fn hipsolverDnSsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -5462,7 +5462,7 @@ pub unsafe fn hipsolverDnSsytrf_bufferSize(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXgeev`].
+/// Thin wrapper over [`sys::hipsolverDnXgeev`].
 pub unsafe fn hipsolverDnXgeev(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5521,7 +5521,7 @@ pub unsafe fn hipsolverDnXgeev(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXgeev_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXgeev_bufferSize`].
 pub unsafe fn hipsolverDnXgeev_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5568,7 +5568,7 @@ pub unsafe fn hipsolverDnXgeev_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf`].
 pub unsafe fn hipsolverDnXgeqrf(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5607,7 +5607,7 @@ pub unsafe fn hipsolverDnXgeqrf(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnXgeqrf_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5640,7 +5640,7 @@ pub unsafe fn hipsolverDnXgeqrf_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgesvdjGetResidual`].
+/// Thin wrapper over [`sys::hipsolverDnXgesvdjGetResidual`].
 pub unsafe fn hipsolverDnXgesvdjGetResidual(
     handle: hipsolverDnHandle_t,
     info: hipsolverGesvdjInfo_t,
@@ -5648,7 +5648,7 @@ pub unsafe fn hipsolverDnXgesvdjGetResidual(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjGetResidual(handle, info, residual) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgesvdjGetSweeps`].
+/// Thin wrapper over [`sys::hipsolverDnXgesvdjGetSweeps`].
 pub unsafe fn hipsolverDnXgesvdjGetSweeps(
     handle: hipsolverDnHandle_t,
     info: hipsolverGesvdjInfo_t,
@@ -5656,28 +5656,28 @@ pub unsafe fn hipsolverDnXgesvdjGetSweeps(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjGetSweeps(handle, info, executed_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgesvdjSetMaxSweeps`].
+/// Thin wrapper over [`sys::hipsolverDnXgesvdjSetMaxSweeps`].
 pub unsafe fn hipsolverDnXgesvdjSetMaxSweeps(
     info: hipsolverGesvdjInfo_t,
     max_sweeps: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjSetMaxSweeps(info, max_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgesvdjSetSortEig`].
+/// Thin wrapper over [`sys::hipsolverDnXgesvdjSetSortEig`].
 pub unsafe fn hipsolverDnXgesvdjSetSortEig(
     info: hipsolverGesvdjInfo_t,
     sort_eig: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjSetSortEig(info, sort_eig) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgesvdjSetTolerance`].
+/// Thin wrapper over [`sys::hipsolverDnXgesvdjSetTolerance`].
 pub unsafe fn hipsolverDnXgesvdjSetTolerance(
     info: hipsolverGesvdjInfo_t,
     tolerance: f64,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXgesvdjSetTolerance(info, tolerance) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgetrf`].
+/// Thin wrapper over [`sys::hipsolverDnXgetrf`].
 pub unsafe fn hipsolverDnXgetrf(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5714,7 +5714,7 @@ pub unsafe fn hipsolverDnXgetrf(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXgetrf_bufferSize`].
 pub unsafe fn hipsolverDnXgetrf_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5743,7 +5743,7 @@ pub unsafe fn hipsolverDnXgetrf_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXgetrs`].
+/// Thin wrapper over [`sys::hipsolverDnXgetrs`].
 pub unsafe fn hipsolverDnXgetrs(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5767,7 +5767,7 @@ pub unsafe fn hipsolverDnXgetrs(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDnXlarft`].
+/// Thin wrapper over [`sys::hipsolverDnXlarft`].
 pub unsafe fn hipsolverDnXlarft(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5815,7 +5815,7 @@ pub unsafe fn hipsolverDnXlarft(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDnXlarft_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXlarft_bufferSize`].
 pub unsafe fn hipsolverDnXlarft_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5858,7 +5858,7 @@ pub unsafe fn hipsolverDnXlarft_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXpotrf`].
+/// Thin wrapper over [`sys::hipsolverDnXpotrf`].
 pub unsafe fn hipsolverDnXpotrf(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5893,7 +5893,7 @@ pub unsafe fn hipsolverDnXpotrf(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXpotrf_bufferSize`].
 pub unsafe fn hipsolverDnXpotrf_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5922,7 +5922,7 @@ pub unsafe fn hipsolverDnXpotrf_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXpotrs`].
+/// Thin wrapper over [`sys::hipsolverDnXpotrs`].
 pub unsafe fn hipsolverDnXpotrs(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5950,7 +5950,7 @@ pub unsafe fn hipsolverDnXpotrs(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsyevBatched`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevBatched`].
 pub unsafe fn hipsolverDnXsyevBatched(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -5999,7 +5999,7 @@ pub unsafe fn hipsolverDnXsyevBatched(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsyevBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevBatched_bufferSize`].
 pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -6042,7 +6042,7 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsyevd`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevd`].
 pub unsafe fn hipsolverDnXsyevd(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -6089,7 +6089,7 @@ pub unsafe fn hipsolverDnXsyevd(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsyevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevd_bufferSize`].
 pub unsafe fn hipsolverDnXsyevd_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -6124,7 +6124,7 @@ pub unsafe fn hipsolverDnXsyevd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnXsyevjGetResidual`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevjGetResidual`].
 pub unsafe fn hipsolverDnXsyevjGetResidual(
     handle: hipsolverDnHandle_t,
     info: hipsolverSyevjInfo_t,
@@ -6132,7 +6132,7 @@ pub unsafe fn hipsolverDnXsyevjGetResidual(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXsyevjGetResidual(handle, info, residual) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXsyevjGetSweeps`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevjGetSweeps`].
 pub unsafe fn hipsolverDnXsyevjGetSweeps(
     handle: hipsolverDnHandle_t,
     info: hipsolverSyevjInfo_t,
@@ -6140,21 +6140,21 @@ pub unsafe fn hipsolverDnXsyevjGetSweeps(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXsyevjGetSweeps(handle, info, executed_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXsyevjSetMaxSweeps`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevjSetMaxSweeps`].
 pub unsafe fn hipsolverDnXsyevjSetMaxSweeps(
     info: hipsolverSyevjInfo_t,
     max_sweeps: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXsyevjSetMaxSweeps(info, max_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXsyevjSetSortEig`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevjSetSortEig`].
 pub unsafe fn hipsolverDnXsyevjSetSortEig(
     info: hipsolverSyevjInfo_t,
     sort_eig: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnXsyevjSetSortEig(info, sort_eig) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnXsyevjSetTolerance`].
+/// Thin wrapper over [`sys::hipsolverDnXsyevjSetTolerance`].
 pub unsafe fn hipsolverDnXsyevjSetTolerance(
     info: hipsolverSyevjInfo_t,
     tolerance: f64,
@@ -6167,7 +6167,7 @@ pub unsafe fn hipsolverDnXsyevjSetTolerance(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsytrs`].
+/// Thin wrapper over [`sys::hipsolverDnXsytrs`].
 pub unsafe fn hipsolverDnXsytrs(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -6214,7 +6214,7 @@ pub unsafe fn hipsolverDnXsytrs(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverDnXsytrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXsytrs_bufferSize`].
 pub unsafe fn hipsolverDnXsytrs_bufferSize(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -6250,7 +6250,7 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDnXtrtri`].
+/// Thin wrapper over [`sys::hipsolverDnXtrtri`].
 pub unsafe fn hipsolverDnXtrtri(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -6284,7 +6284,7 @@ pub unsafe fn hipsolverDnXtrtri(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverDnXtrtri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnXtrtri_bufferSize`].
 pub unsafe fn hipsolverDnXtrtri_bufferSize(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -6311,7 +6311,7 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZZgels`].
+/// Thin wrapper over [`sys::hipsolverDnZZgels`].
 pub unsafe fn hipsolverDnZZgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6335,7 +6335,7 @@ pub unsafe fn hipsolverDnZZgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZZgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZZgels_bufferSize`].
 pub unsafe fn hipsolverDnZZgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6355,7 +6355,7 @@ pub unsafe fn hipsolverDnZZgels_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZZgesv`].
+/// Thin wrapper over [`sys::hipsolverDnZZgesv`].
 pub unsafe fn hipsolverDnZZgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -6379,7 +6379,7 @@ pub unsafe fn hipsolverDnZZgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZZgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZZgesv_bufferSize`].
 pub unsafe fn hipsolverDnZZgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -6401,7 +6401,7 @@ pub unsafe fn hipsolverDnZZgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgebrd`].
+/// Thin wrapper over [`sys::hipsolverDnZgebrd`].
 pub unsafe fn hipsolverDnZgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6419,7 +6419,7 @@ pub unsafe fn hipsolverDnZgebrd(
     unsafe { sys::hipsolverDnZgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgebrd_bufferSize`].
 pub unsafe fn hipsolverDnZgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6428,7 +6428,7 @@ pub unsafe fn hipsolverDnZgebrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgeqrf`].
+/// Thin wrapper over [`sys::hipsolverDnZgeqrf`].
 pub unsafe fn hipsolverDnZgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6442,7 +6442,7 @@ pub unsafe fn hipsolverDnZgeqrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgeqrf_bufferSize`].
 pub unsafe fn hipsolverDnZgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6453,7 +6453,7 @@ pub unsafe fn hipsolverDnZgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvd`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvd`].
 pub unsafe fn hipsolverDnZgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -6479,7 +6479,7 @@ pub unsafe fn hipsolverDnZgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvd_bufferSize`].
 pub unsafe fn hipsolverDnZgesvd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6488,7 +6488,7 @@ pub unsafe fn hipsolverDnZgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgesvd_bufferSize(handle, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdaStridedBatched`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdaStridedBatched`].
 pub unsafe fn hipsolverDnZgesvdaStridedBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6539,7 +6539,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdaStridedBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdaStridedBatched_bufferSize`].
 pub unsafe fn hipsolverDnZgesvdaStridedBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6584,7 +6584,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdj`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdj`].
 pub unsafe fn hipsolverDnZgesvdj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6610,7 +6610,7 @@ pub unsafe fn hipsolverDnZgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdjBatched`].
 pub unsafe fn hipsolverDnZgesvdjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6651,7 +6651,7 @@ pub unsafe fn hipsolverDnZgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverDnZgesvdjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6688,7 +6688,7 @@ pub unsafe fn hipsolverDnZgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgesvdj_bufferSize`].
 pub unsafe fn hipsolverDnZgesvdj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6712,7 +6712,7 @@ pub unsafe fn hipsolverDnZgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgetrf`].
+/// Thin wrapper over [`sys::hipsolverDnZgetrf`].
 pub unsafe fn hipsolverDnZgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6725,7 +6725,7 @@ pub unsafe fn hipsolverDnZgetrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgetrf(handle, m, n, A, lda, work, devIpiv, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZgetrf_bufferSize`].
 pub unsafe fn hipsolverDnZgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -6736,7 +6736,7 @@ pub unsafe fn hipsolverDnZgetrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZgetrs`].
+/// Thin wrapper over [`sys::hipsolverDnZgetrs`].
 pub unsafe fn hipsolverDnZgetrs(
     handle: hipsolverHandle_t,
     trans: hipblasOperation_t,
@@ -6752,7 +6752,7 @@ pub unsafe fn hipsolverDnZgetrs(
     unsafe { sys::hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevd`].
+/// Thin wrapper over [`sys::hipsolverDnZheevd`].
 pub unsafe fn hipsolverDnZheevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6768,7 +6768,7 @@ pub unsafe fn hipsolverDnZheevd(
     unsafe { sys::hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZheevd_bufferSize`].
 pub unsafe fn hipsolverDnZheevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6781,7 +6781,7 @@ pub unsafe fn hipsolverDnZheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevdx`].
+/// Thin wrapper over [`sys::hipsolverDnZheevdx`].
 pub unsafe fn hipsolverDnZheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6807,7 +6807,7 @@ pub unsafe fn hipsolverDnZheevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZheevdx_bufferSize`].
 pub unsafe fn hipsolverDnZheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6831,7 +6831,7 @@ pub unsafe fn hipsolverDnZheevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevj`].
+/// Thin wrapper over [`sys::hipsolverDnZheevj`].
 pub unsafe fn hipsolverDnZheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6852,7 +6852,7 @@ pub unsafe fn hipsolverDnZheevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevjBatched`].
+/// Thin wrapper over [`sys::hipsolverDnZheevjBatched`].
 pub unsafe fn hipsolverDnZheevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6885,7 +6885,7 @@ pub unsafe fn hipsolverDnZheevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZheevjBatched_bufferSize`].
 pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6914,7 +6914,7 @@ pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZheevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZheevj_bufferSize`].
 pub unsafe fn hipsolverDnZheevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -6929,7 +6929,7 @@ pub unsafe fn hipsolverDnZheevj_bufferSize(
     unsafe { sys::hipsolverDnZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvd`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvd`].
 pub unsafe fn hipsolverDnZhegvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -6952,7 +6952,7 @@ pub unsafe fn hipsolverDnZhegvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvd_bufferSize`].
 pub unsafe fn hipsolverDnZhegvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -6971,7 +6971,7 @@ pub unsafe fn hipsolverDnZhegvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvdx`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx`].
 pub unsafe fn hipsolverDnZhegvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -7001,7 +7001,7 @@ pub unsafe fn hipsolverDnZhegvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvdx_bufferSize`].
 pub unsafe fn hipsolverDnZhegvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -7028,7 +7028,7 @@ pub unsafe fn hipsolverDnZhegvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvj`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvj`].
 pub unsafe fn hipsolverDnZhegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -7052,7 +7052,7 @@ pub unsafe fn hipsolverDnZhegvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhegvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZhegvj_bufferSize`].
 pub unsafe fn hipsolverDnZhegvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -7074,7 +7074,7 @@ pub unsafe fn hipsolverDnZhegvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhetrd`].
+/// Thin wrapper over [`sys::hipsolverDnZhetrd`].
 pub unsafe fn hipsolverDnZhetrd(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7091,7 +7091,7 @@ pub unsafe fn hipsolverDnZhetrd(
     unsafe { sys::hipsolverDnZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZhetrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZhetrd_bufferSize`].
 pub unsafe fn hipsolverDnZhetrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7105,7 +7105,7 @@ pub unsafe fn hipsolverDnZhetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotrf`].
+/// Thin wrapper over [`sys::hipsolverDnZpotrf`].
 pub unsafe fn hipsolverDnZpotrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7118,7 +7118,7 @@ pub unsafe fn hipsolverDnZpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDnZpotrfBatched`].
 pub unsafe fn hipsolverDnZpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7130,7 +7130,7 @@ pub unsafe fn hipsolverDnZpotrfBatched(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZpotrf_bufferSize`].
 pub unsafe fn hipsolverDnZpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7141,7 +7141,7 @@ pub unsafe fn hipsolverDnZpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotri`].
+/// Thin wrapper over [`sys::hipsolverDnZpotri`].
 pub unsafe fn hipsolverDnZpotri(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7154,7 +7154,7 @@ pub unsafe fn hipsolverDnZpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZpotri_bufferSize`].
 pub unsafe fn hipsolverDnZpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7165,7 +7165,7 @@ pub unsafe fn hipsolverDnZpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotrs`].
+/// Thin wrapper over [`sys::hipsolverDnZpotrs`].
 pub unsafe fn hipsolverDnZpotrs(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7179,7 +7179,7 @@ pub unsafe fn hipsolverDnZpotrs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDnZpotrsBatched`].
 pub unsafe fn hipsolverDnZpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7197,7 +7197,7 @@ pub unsafe fn hipsolverDnZpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZsytrf`].
+/// Thin wrapper over [`sys::hipsolverDnZsytrf`].
 pub unsafe fn hipsolverDnZsytrf(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7211,7 +7211,7 @@ pub unsafe fn hipsolverDnZsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZsytrf_bufferSize`].
 pub unsafe fn hipsolverDnZsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -7221,7 +7221,7 @@ pub unsafe fn hipsolverDnZsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungbr`].
+/// Thin wrapper over [`sys::hipsolverDnZungbr`].
 pub unsafe fn hipsolverDnZungbr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7238,7 +7238,7 @@ pub unsafe fn hipsolverDnZungbr(
     unsafe { sys::hipsolverDnZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZungbr_bufferSize`].
 pub unsafe fn hipsolverDnZungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7252,7 +7252,7 @@ pub unsafe fn hipsolverDnZungbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungqr`].
+/// Thin wrapper over [`sys::hipsolverDnZungqr`].
 pub unsafe fn hipsolverDnZungqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -7267,7 +7267,7 @@ pub unsafe fn hipsolverDnZungqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZungqr_bufferSize`].
 pub unsafe fn hipsolverDnZungqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -7280,7 +7280,7 @@ pub unsafe fn hipsolverDnZungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungtr`].
+/// Thin wrapper over [`sys::hipsolverDnZungtr`].
 pub unsafe fn hipsolverDnZungtr(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7294,7 +7294,7 @@ pub unsafe fn hipsolverDnZungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZungtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZungtr_bufferSize`].
 pub unsafe fn hipsolverDnZungtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipblasFillMode_t,
@@ -7306,7 +7306,7 @@ pub unsafe fn hipsolverDnZungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDnZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDnZunmqr`].
+/// Thin wrapper over [`sys::hipsolverDnZunmqr`].
 pub unsafe fn hipsolverDnZunmqr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7330,7 +7330,7 @@ pub unsafe fn hipsolverDnZunmqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZunmqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZunmqr_bufferSize`].
 pub unsafe fn hipsolverDnZunmqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7350,7 +7350,7 @@ pub unsafe fn hipsolverDnZunmqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZunmtr`].
+/// Thin wrapper over [`sys::hipsolverDnZunmtr`].
 pub unsafe fn hipsolverDnZunmtr(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7374,7 +7374,7 @@ pub unsafe fn hipsolverDnZunmtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDnZunmtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDnZunmtr_bufferSize`].
 pub unsafe fn hipsolverDnZunmtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipblasSideMode_t,
@@ -7396,7 +7396,7 @@ pub unsafe fn hipsolverDnZunmtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDorgbr`].
+/// Thin wrapper over [`sys::hipsolverDorgbr`].
 pub unsafe fn hipsolverDorgbr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7413,7 +7413,7 @@ pub unsafe fn hipsolverDorgbr(
     unsafe { sys::hipsolverDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDorgbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDorgbr_bufferSize`].
 pub unsafe fn hipsolverDorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7427,7 +7427,7 @@ pub unsafe fn hipsolverDorgbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDorgqr`].
+/// Thin wrapper over [`sys::hipsolverDorgqr`].
 pub unsafe fn hipsolverDorgqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -7442,7 +7442,7 @@ pub unsafe fn hipsolverDorgqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDorgqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDorgqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDorgqr_bufferSize`].
 pub unsafe fn hipsolverDorgqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -7455,7 +7455,7 @@ pub unsafe fn hipsolverDorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDorgtr`].
+/// Thin wrapper over [`sys::hipsolverDorgtr`].
 pub unsafe fn hipsolverDorgtr(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7469,7 +7469,7 @@ pub unsafe fn hipsolverDorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDorgtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDorgtr_bufferSize`].
 pub unsafe fn hipsolverDorgtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7481,7 +7481,7 @@ pub unsafe fn hipsolverDorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDormqr`].
+/// Thin wrapper over [`sys::hipsolverDormqr`].
 pub unsafe fn hipsolverDormqr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7505,7 +7505,7 @@ pub unsafe fn hipsolverDormqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDormqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDormqr_bufferSize`].
 pub unsafe fn hipsolverDormqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7525,7 +7525,7 @@ pub unsafe fn hipsolverDormqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDormtr`].
+/// Thin wrapper over [`sys::hipsolverDormtr`].
 pub unsafe fn hipsolverDormtr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7549,7 +7549,7 @@ pub unsafe fn hipsolverDormtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDormtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDormtr_bufferSize`].
 pub unsafe fn hipsolverDormtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -7569,7 +7569,7 @@ pub unsafe fn hipsolverDormtr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrf`].
+/// Thin wrapper over [`sys::hipsolverDpotrf`].
 pub unsafe fn hipsolverDpotrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7582,7 +7582,7 @@ pub unsafe fn hipsolverDpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverDpotrfBatched`].
 pub unsafe fn hipsolverDpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7599,7 +7599,7 @@ pub unsafe fn hipsolverDpotrfBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDpotrfBatched_bufferSize`].
 pub unsafe fn hipsolverDpotrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7612,7 +7612,7 @@ pub unsafe fn hipsolverDpotrfBatched_bufferSize(
     unsafe { sys::hipsolverDpotrfBatched_bufferSize(handle, uplo, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDpotrf_bufferSize`].
 pub unsafe fn hipsolverDpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7623,7 +7623,7 @@ pub unsafe fn hipsolverDpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDpotri`].
+/// Thin wrapper over [`sys::hipsolverDpotri`].
 pub unsafe fn hipsolverDpotri(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7636,7 +7636,7 @@ pub unsafe fn hipsolverDpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDpotri_bufferSize`].
 pub unsafe fn hipsolverDpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7647,7 +7647,7 @@ pub unsafe fn hipsolverDpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrs`].
+/// Thin wrapper over [`sys::hipsolverDpotrs`].
 pub unsafe fn hipsolverDpotrs(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7664,7 +7664,7 @@ pub unsafe fn hipsolverDpotrs(
     unsafe { sys::hipsolverDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverDpotrsBatched`].
 pub unsafe fn hipsolverDpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7697,7 +7697,7 @@ pub unsafe fn hipsolverDpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDpotrsBatched_bufferSize`].
 pub unsafe fn hipsolverDpotrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7726,7 +7726,7 @@ pub unsafe fn hipsolverDpotrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDpotrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDpotrs_bufferSize`].
 pub unsafe fn hipsolverDpotrs_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -7741,7 +7741,7 @@ pub unsafe fn hipsolverDpotrs_bufferSize(
     unsafe { sys::hipsolverDpotrs_bufferSize(handle, uplo, n, nrhs, A, lda, B, ldb, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevd`].
+/// Thin wrapper over [`sys::hipsolverDsyevd`].
 pub unsafe fn hipsolverDsyevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7756,7 +7756,7 @@ pub unsafe fn hipsolverDsyevd(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsyevd(handle, jobz, uplo, n, A, lda, D, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsyevd_bufferSize`].
 pub unsafe fn hipsolverDsyevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7769,7 +7769,7 @@ pub unsafe fn hipsolverDsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevdx`].
+/// Thin wrapper over [`sys::hipsolverDsyevdx`].
 pub unsafe fn hipsolverDsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7795,7 +7795,7 @@ pub unsafe fn hipsolverDsyevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsyevdx_bufferSize`].
 pub unsafe fn hipsolverDsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7819,7 +7819,7 @@ pub unsafe fn hipsolverDsyevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevj`].
+/// Thin wrapper over [`sys::hipsolverDsyevj`].
 pub unsafe fn hipsolverDsyevj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7840,7 +7840,7 @@ pub unsafe fn hipsolverDsyevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevjBatched`].
+/// Thin wrapper over [`sys::hipsolverDsyevjBatched`].
 pub unsafe fn hipsolverDsyevjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7873,7 +7873,7 @@ pub unsafe fn hipsolverDsyevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverDsyevjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7902,7 +7902,7 @@ pub unsafe fn hipsolverDsyevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsyevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsyevj_bufferSize`].
 pub unsafe fn hipsolverDsyevj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -7917,7 +7917,7 @@ pub unsafe fn hipsolverDsyevj_bufferSize(
     unsafe { sys::hipsolverDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvd`].
+/// Thin wrapper over [`sys::hipsolverDsygvd`].
 pub unsafe fn hipsolverDsygvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -7940,7 +7940,7 @@ pub unsafe fn hipsolverDsygvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsygvd_bufferSize`].
 pub unsafe fn hipsolverDsygvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -7959,7 +7959,7 @@ pub unsafe fn hipsolverDsygvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvdx`].
+/// Thin wrapper over [`sys::hipsolverDsygvdx`].
 pub unsafe fn hipsolverDsygvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -7989,7 +7989,7 @@ pub unsafe fn hipsolverDsygvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsygvdx_bufferSize`].
 pub unsafe fn hipsolverDsygvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -8016,7 +8016,7 @@ pub unsafe fn hipsolverDsygvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvj`].
+/// Thin wrapper over [`sys::hipsolverDsygvj`].
 pub unsafe fn hipsolverDsygvj(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -8040,7 +8040,7 @@ pub unsafe fn hipsolverDsygvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsygvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsygvj_bufferSize`].
 pub unsafe fn hipsolverDsygvj_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -8062,7 +8062,7 @@ pub unsafe fn hipsolverDsygvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverDsytrd`].
+/// Thin wrapper over [`sys::hipsolverDsytrd`].
 pub unsafe fn hipsolverDsytrd(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -8079,7 +8079,7 @@ pub unsafe fn hipsolverDsytrd(
     unsafe { sys::hipsolverDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverDsytrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsytrd_bufferSize`].
 pub unsafe fn hipsolverDsytrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -8093,7 +8093,7 @@ pub unsafe fn hipsolverDsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDsytrf`].
+/// Thin wrapper over [`sys::hipsolverDsytrf`].
 pub unsafe fn hipsolverDsytrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -8107,7 +8107,7 @@ pub unsafe fn hipsolverDsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverDsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverDsytrf_bufferSize`].
 pub unsafe fn hipsolverDsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -8117,21 +8117,21 @@ pub unsafe fn hipsolverDsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverDsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverGetDeterministicMode`].
+/// Thin wrapper over [`sys::hipsolverGetDeterministicMode`].
 pub unsafe fn hipsolverGetDeterministicMode(
     handle: hipsolverHandle_t,
     mode: *mut hipsolverDeterministicMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverGetDeterministicMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverGetStream`].
+/// Thin wrapper over [`sys::hipsolverGetStream`].
 pub unsafe fn hipsolverGetStream(
     handle: hipsolverHandle_t,
     streamId: *mut hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverGetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfAccessBundledFactorsDevice`].
+/// Thin wrapper over [`sys::hipsolverRfAccessBundledFactorsDevice`].
 pub unsafe fn hipsolverRfAccessBundledFactorsDevice(
     handle: hipsolverRfHandle_t,
     nnzM: *mut ::std::os::raw::c_int,
@@ -8141,19 +8141,19 @@ pub unsafe fn hipsolverRfAccessBundledFactorsDevice(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfAccessBundledFactorsDevice(handle, nnzM, Mp, Mi, Mx) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfAnalyze`].
+/// Thin wrapper over [`sys::hipsolverRfAnalyze`].
 pub unsafe fn hipsolverRfAnalyze(handle: hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfAnalyze(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchAnalyze`].
+/// Thin wrapper over [`sys::hipsolverRfBatchAnalyze`].
 pub unsafe fn hipsolverRfBatchAnalyze(handle: hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfBatchAnalyze(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchRefactor`].
+/// Thin wrapper over [`sys::hipsolverRfBatchRefactor`].
 pub unsafe fn hipsolverRfBatchRefactor(handle: hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfBatchRefactor(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchResetValues`].
+/// Thin wrapper over [`sys::hipsolverRfBatchResetValues`].
 pub unsafe fn hipsolverRfBatchResetValues(
     batchSize: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -8180,7 +8180,7 @@ pub unsafe fn hipsolverRfBatchResetValues(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchSetupHost`].
+/// Thin wrapper over [`sys::hipsolverRfBatchSetupHost`].
 pub unsafe fn hipsolverRfBatchSetupHost(
     batchSize: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -8223,7 +8223,7 @@ pub unsafe fn hipsolverRfBatchSetupHost(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchSolve`].
+/// Thin wrapper over [`sys::hipsolverRfBatchSolve`].
 pub unsafe fn hipsolverRfBatchSolve(
     handle: hipsolverRfHandle_t,
     P: *mut ::std::os::raw::c_int,
@@ -8236,22 +8236,22 @@ pub unsafe fn hipsolverRfBatchSolve(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfBatchSolve(handle, P, Q, nrhs, Temp, ldt, XF_array, ldxf) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfBatchZeroPivot`].
+/// Thin wrapper over [`sys::hipsolverRfBatchZeroPivot`].
 pub unsafe fn hipsolverRfBatchZeroPivot(
     handle: hipsolverRfHandle_t,
     position: *mut ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfBatchZeroPivot(handle, position) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfCreate`].
+/// Thin wrapper over [`sys::hipsolverRfCreate`].
 pub unsafe fn hipsolverRfCreate(handle: *mut hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfDestroy`].
+/// Thin wrapper over [`sys::hipsolverRfDestroy`].
 pub unsafe fn hipsolverRfDestroy(handle: hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfExtractBundledFactorsHost`].
+/// Thin wrapper over [`sys::hipsolverRfExtractBundledFactorsHost`].
 pub unsafe fn hipsolverRfExtractBundledFactorsHost(
     handle: hipsolverRfHandle_t,
     h_nnzM: *mut ::std::os::raw::c_int,
@@ -8261,7 +8261,7 @@ pub unsafe fn hipsolverRfExtractBundledFactorsHost(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfExtractBundledFactorsHost(handle, h_nnzM, h_Mp, h_Mi, h_Mx) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfExtractSplitFactorsHost`].
+/// Thin wrapper over [`sys::hipsolverRfExtractSplitFactorsHost`].
 pub unsafe fn hipsolverRfExtractSplitFactorsHost(
     handle: hipsolverRfHandle_t,
     h_nnzL: *mut ::std::os::raw::c_int,
@@ -8280,7 +8280,7 @@ pub unsafe fn hipsolverRfExtractSplitFactorsHost(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverRfGetMatrixFormat`].
+/// Thin wrapper over [`sys::hipsolverRfGetMatrixFormat`].
 pub unsafe fn hipsolverRfGetMatrixFormat(
     handle: hipsolverRfHandle_t,
     format: *mut hipsolverRfMatrixFormat_t,
@@ -8288,14 +8288,14 @@ pub unsafe fn hipsolverRfGetMatrixFormat(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfGetMatrixFormat(handle, format, diag) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfGetNumericBoostReport`].
+/// Thin wrapper over [`sys::hipsolverRfGetNumericBoostReport`].
 pub unsafe fn hipsolverRfGetNumericBoostReport(
     handle: hipsolverRfHandle_t,
     report: *mut hipsolverRfNumericBoostReport_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfGetNumericBoostReport(handle, report) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfGetNumericProperties`].
+/// Thin wrapper over [`sys::hipsolverRfGetNumericProperties`].
 pub unsafe fn hipsolverRfGetNumericProperties(
     handle: hipsolverRfHandle_t,
     zero: *mut f64,
@@ -8303,14 +8303,14 @@ pub unsafe fn hipsolverRfGetNumericProperties(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfGetNumericProperties(handle, zero, boost) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfGetResetValuesFastMode`].
+/// Thin wrapper over [`sys::hipsolverRfGetResetValuesFastMode`].
 pub unsafe fn hipsolverRfGetResetValuesFastMode(
     handle: hipsolverRfHandle_t,
     fastMode: *mut hipsolverRfResetValuesFastMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfGetResetValuesFastMode(handle, fastMode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfGet_Algs`].
+/// Thin wrapper over [`sys::hipsolverRfGet_Algs`].
 pub unsafe fn hipsolverRfGet_Algs(
     handle: hipsolverRfHandle_t,
     fact_alg: *mut hipsolverRfFactorization_t,
@@ -8318,11 +8318,11 @@ pub unsafe fn hipsolverRfGet_Algs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfGet_Algs(handle, fact_alg, solve_alg) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfRefactor`].
+/// Thin wrapper over [`sys::hipsolverRfRefactor`].
 pub unsafe fn hipsolverRfRefactor(handle: hipsolverRfHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfRefactor(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfResetValues`].
+/// Thin wrapper over [`sys::hipsolverRfResetValues`].
 pub unsafe fn hipsolverRfResetValues(
     n: ::std::os::raw::c_int,
     nnzA: ::std::os::raw::c_int,
@@ -8336,7 +8336,7 @@ pub unsafe fn hipsolverRfResetValues(
     unsafe { sys::hipsolverRfResetValues(n, nnzA, csrRowPtrA, csrColIndA, csrValA, P, Q, handle) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetAlgs`].
+/// Thin wrapper over [`sys::hipsolverRfSetAlgs`].
 pub unsafe fn hipsolverRfSetAlgs(
     handle: hipsolverRfHandle_t,
     fact_alg: hipsolverRfFactorization_t,
@@ -8344,7 +8344,7 @@ pub unsafe fn hipsolverRfSetAlgs(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSetAlgs(handle, fact_alg, solve_alg) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetMatrixFormat`].
+/// Thin wrapper over [`sys::hipsolverRfSetMatrixFormat`].
 pub unsafe fn hipsolverRfSetMatrixFormat(
     handle: hipsolverRfHandle_t,
     format: hipsolverRfMatrixFormat_t,
@@ -8352,7 +8352,7 @@ pub unsafe fn hipsolverRfSetMatrixFormat(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSetMatrixFormat(handle, format, diag) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetNumericProperties`].
+/// Thin wrapper over [`sys::hipsolverRfSetNumericProperties`].
 pub unsafe fn hipsolverRfSetNumericProperties(
     handle: hipsolverRfHandle_t,
     effective_zero: f64,
@@ -8360,14 +8360,14 @@ pub unsafe fn hipsolverRfSetNumericProperties(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSetNumericProperties(handle, effective_zero, boost_val) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetResetValuesFastMode`].
+/// Thin wrapper over [`sys::hipsolverRfSetResetValuesFastMode`].
 pub unsafe fn hipsolverRfSetResetValuesFastMode(
     handle: hipsolverRfHandle_t,
     fastMode: hipsolverRfResetValuesFastMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSetResetValuesFastMode(handle, fastMode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetupDevice`].
+/// Thin wrapper over [`sys::hipsolverRfSetupDevice`].
 pub unsafe fn hipsolverRfSetupDevice(
     n: ::std::os::raw::c_int,
     nnzA: ::std::os::raw::c_int,
@@ -8394,7 +8394,7 @@ pub unsafe fn hipsolverRfSetupDevice(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverRfSetupHost`].
+/// Thin wrapper over [`sys::hipsolverRfSetupHost`].
 pub unsafe fn hipsolverRfSetupHost(
     n: ::std::os::raw::c_int,
     nnzA: ::std::os::raw::c_int,
@@ -8435,7 +8435,7 @@ pub unsafe fn hipsolverRfSetupHost(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverRfSolve`].
+/// Thin wrapper over [`sys::hipsolverRfSolve`].
 pub unsafe fn hipsolverRfSolve(
     handle: hipsolverRfHandle_t,
     P: *mut ::std::os::raw::c_int,
@@ -8448,7 +8448,7 @@ pub unsafe fn hipsolverRfSolve(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverRfSolve(handle, P, Q, nrhs, Temp, ldt, XF, ldxf) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSSgels`].
+/// Thin wrapper over [`sys::hipsolverSSgels`].
 pub unsafe fn hipsolverSSgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8472,7 +8472,7 @@ pub unsafe fn hipsolverSSgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSSgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSSgels_bufferSize`].
 pub unsafe fn hipsolverSSgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8489,7 +8489,7 @@ pub unsafe fn hipsolverSSgels_bufferSize(
     unsafe { sys::hipsolverSSgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSSgesv`].
+/// Thin wrapper over [`sys::hipsolverSSgesv`].
 pub unsafe fn hipsolverSSgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -8513,7 +8513,7 @@ pub unsafe fn hipsolverSSgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSSgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSSgesv_bufferSize`].
 pub unsafe fn hipsolverSSgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -8532,21 +8532,21 @@ pub unsafe fn hipsolverSSgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSetDeterministicMode`].
+/// Thin wrapper over [`sys::hipsolverSetDeterministicMode`].
 pub unsafe fn hipsolverSetDeterministicMode(
     handle: hipsolverHandle_t,
     mode: hipsolverDeterministicMode_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSetDeterministicMode(handle, mode) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSetStream`].
+/// Thin wrapper over [`sys::hipsolverSetStream`].
 pub unsafe fn hipsolverSetStream(
     handle: hipsolverHandle_t,
     streamId: hipStream_t,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSetStream(handle, streamId) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSgebrd`].
+/// Thin wrapper over [`sys::hipsolverSgebrd`].
 pub unsafe fn hipsolverSgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8564,7 +8564,7 @@ pub unsafe fn hipsolverSgebrd(
     unsafe { sys::hipsolverSgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgebrd_bufferSize`].
 pub unsafe fn hipsolverSgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8574,7 +8574,7 @@ pub unsafe fn hipsolverSgebrd_bufferSize(
     unsafe { sys::hipsolverSgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgelsBatched`].
+/// Thin wrapper over [`sys::hipsolverSgelsBatched`].
 pub unsafe fn hipsolverSgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -8612,7 +8612,7 @@ pub unsafe fn hipsolverSgelsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgelsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgelsBatched_bufferSize`].
 pub unsafe fn hipsolverSgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -8643,7 +8643,7 @@ pub unsafe fn hipsolverSgelsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgeqrf`].
+/// Thin wrapper over [`sys::hipsolverSgeqrf`].
 pub unsafe fn hipsolverSgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8658,7 +8658,7 @@ pub unsafe fn hipsolverSgeqrf(
     unsafe { sys::hipsolverSgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgeqrfBatched`].
+/// Thin wrapper over [`sys::hipsolverSgeqrfBatched`].
 pub unsafe fn hipsolverSgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8677,7 +8677,7 @@ pub unsafe fn hipsolverSgeqrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgeqrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverSgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8690,7 +8690,7 @@ pub unsafe fn hipsolverSgeqrfBatched_bufferSize(
     unsafe { sys::hipsolverSgeqrfBatched_bufferSize(handle, m, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgeqrf_bufferSize`].
 pub unsafe fn hipsolverSgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8701,7 +8701,7 @@ pub unsafe fn hipsolverSgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvd`].
+/// Thin wrapper over [`sys::hipsolverSgesvd`].
 pub unsafe fn hipsolverSgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -8727,7 +8727,7 @@ pub unsafe fn hipsolverSgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgesvd_bufferSize`].
 pub unsafe fn hipsolverSgesvd_bufferSize(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -8738,7 +8738,7 @@ pub unsafe fn hipsolverSgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSgesvd_bufferSize(handle, jobu, jobv, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvdj`].
+/// Thin wrapper over [`sys::hipsolverSgesvdj`].
 pub unsafe fn hipsolverSgesvdj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -8764,7 +8764,7 @@ pub unsafe fn hipsolverSgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverSgesvdjBatched`].
 pub unsafe fn hipsolverSgesvdjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -8805,7 +8805,7 @@ pub unsafe fn hipsolverSgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverSgesvdjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -8842,7 +8842,7 @@ pub unsafe fn hipsolverSgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgesvdj_bufferSize`].
 pub unsafe fn hipsolverSgesvdj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -8866,7 +8866,7 @@ pub unsafe fn hipsolverSgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgetrf`].
+/// Thin wrapper over [`sys::hipsolverSgetrf`].
 pub unsafe fn hipsolverSgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8881,7 +8881,7 @@ pub unsafe fn hipsolverSgetrf(
     unsafe { sys::hipsolverSgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetrfBatched`].
+/// Thin wrapper over [`sys::hipsolverSgetrfBatched`].
 pub unsafe fn hipsolverSgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8913,7 +8913,7 @@ pub unsafe fn hipsolverSgetrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverSgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8929,7 +8929,7 @@ pub unsafe fn hipsolverSgetrfBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgetrf_bufferSize`].
 pub unsafe fn hipsolverSgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -8941,7 +8941,7 @@ pub unsafe fn hipsolverSgetrf_bufferSize(
     unsafe { sys::hipsolverSgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetriBatched`].
+/// Thin wrapper over [`sys::hipsolverSgetriBatched`].
 pub unsafe fn hipsolverSgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -8975,7 +8975,7 @@ pub unsafe fn hipsolverSgetriBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetriBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgetriBatched_bufferSize`].
 pub unsafe fn hipsolverSgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -9004,7 +9004,7 @@ pub unsafe fn hipsolverSgetriBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgetrs`].
+/// Thin wrapper over [`sys::hipsolverSgetrs`].
 pub unsafe fn hipsolverSgetrs(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -9027,7 +9027,7 @@ pub unsafe fn hipsolverSgetrs(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetrsBatched`].
+/// Thin wrapper over [`sys::hipsolverSgetrsBatched`].
 pub unsafe fn hipsolverSgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -9065,7 +9065,7 @@ pub unsafe fn hipsolverSgetrsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverSgetrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverSgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -9098,7 +9098,7 @@ pub unsafe fn hipsolverSgetrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSgetrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSgetrs_bufferSize`].
 pub unsafe fn hipsolverSgetrs_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -9116,7 +9116,7 @@ pub unsafe fn hipsolverSgetrs_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSorgbr`].
+/// Thin wrapper over [`sys::hipsolverSorgbr`].
 pub unsafe fn hipsolverSorgbr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9133,7 +9133,7 @@ pub unsafe fn hipsolverSorgbr(
     unsafe { sys::hipsolverSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSorgbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSorgbr_bufferSize`].
 pub unsafe fn hipsolverSorgbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9147,7 +9147,7 @@ pub unsafe fn hipsolverSorgbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSorgqr`].
+/// Thin wrapper over [`sys::hipsolverSorgqr`].
 pub unsafe fn hipsolverSorgqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -9162,7 +9162,7 @@ pub unsafe fn hipsolverSorgqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSorgqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSorgqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSorgqr_bufferSize`].
 pub unsafe fn hipsolverSorgqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -9175,7 +9175,7 @@ pub unsafe fn hipsolverSorgqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSorgtr`].
+/// Thin wrapper over [`sys::hipsolverSorgtr`].
 pub unsafe fn hipsolverSorgtr(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9189,7 +9189,7 @@ pub unsafe fn hipsolverSorgtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSorgtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSorgtr_bufferSize`].
 pub unsafe fn hipsolverSorgtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9201,7 +9201,7 @@ pub unsafe fn hipsolverSorgtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSormqr`].
+/// Thin wrapper over [`sys::hipsolverSormqr`].
 pub unsafe fn hipsolverSormqr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9225,7 +9225,7 @@ pub unsafe fn hipsolverSormqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSormqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSormqr_bufferSize`].
 pub unsafe fn hipsolverSormqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9245,7 +9245,7 @@ pub unsafe fn hipsolverSormqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSormtr`].
+/// Thin wrapper over [`sys::hipsolverSormtr`].
 pub unsafe fn hipsolverSormtr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9269,7 +9269,7 @@ pub unsafe fn hipsolverSormtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSormtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSormtr_bufferSize`].
 pub unsafe fn hipsolverSormtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -9297,7 +9297,7 @@ pub unsafe fn hipsolverSormtr_bufferSize(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverSpCcsrlsvqr`].
+/// Thin wrapper over [`sys::hipsolverSpCcsrlsvqr`].
 pub unsafe fn hipsolverSpCcsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9330,11 +9330,11 @@ pub unsafe fn hipsolverSpCcsrlsvqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpCreate`].
+/// Thin wrapper over [`sys::hipsolverSpCreate`].
 pub unsafe fn hipsolverSpCreate(handle: *mut hipsolverSpHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpDcsrlsvchol`].
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsvchol`].
 pub unsafe fn hipsolverSpDcsrlsvchol(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9367,7 +9367,7 @@ pub unsafe fn hipsolverSpDcsrlsvchol(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpDcsrlsvcholHost`].
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsvcholHost`].
 pub unsafe fn hipsolverSpDcsrlsvcholHost(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9400,7 +9400,7 @@ pub unsafe fn hipsolverSpDcsrlsvcholHost(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpDcsrlsvqr`].
+/// Thin wrapper over [`sys::hipsolverSpDcsrlsvqr`].
 pub unsafe fn hipsolverSpDcsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9433,11 +9433,11 @@ pub unsafe fn hipsolverSpDcsrlsvqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpDestroy`].
+/// Thin wrapper over [`sys::hipsolverSpDestroy`].
 pub unsafe fn hipsolverSpDestroy(handle: hipsolverSpHandle_t) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpScsrlsvchol`].
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvchol`].
 pub unsafe fn hipsolverSpScsrlsvchol(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9470,7 +9470,7 @@ pub unsafe fn hipsolverSpScsrlsvchol(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpScsrlsvcholHost`].
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvcholHost`].
 pub unsafe fn hipsolverSpScsrlsvcholHost(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9503,7 +9503,7 @@ pub unsafe fn hipsolverSpScsrlsvcholHost(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpScsrlsvqr`].
+/// Thin wrapper over [`sys::hipsolverSpScsrlsvqr`].
 pub unsafe fn hipsolverSpScsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9536,7 +9536,7 @@ pub unsafe fn hipsolverSpScsrlsvqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpSetStream`].
+/// Thin wrapper over [`sys::hipsolverSpSetStream`].
 pub unsafe fn hipsolverSpSetStream(
     handle: hipsolverSpHandle_t,
     streamId: hipStream_t,
@@ -9551,7 +9551,7 @@ pub unsafe fn hipsolverSpSetStream(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::hipsolverSpZcsrlsvqr`].
+/// Thin wrapper over [`sys::hipsolverSpZcsrlsvqr`].
 pub unsafe fn hipsolverSpZcsrlsvqr(
     handle: hipsolverSpHandle_t,
     n: ::std::os::raw::c_int,
@@ -9584,7 +9584,7 @@ pub unsafe fn hipsolverSpZcsrlsvqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrf`].
+/// Thin wrapper over [`sys::hipsolverSpotrf`].
 pub unsafe fn hipsolverSpotrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9597,7 +9597,7 @@ pub unsafe fn hipsolverSpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverSpotrfBatched`].
 pub unsafe fn hipsolverSpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9614,7 +9614,7 @@ pub unsafe fn hipsolverSpotrfBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSpotrfBatched_bufferSize`].
 pub unsafe fn hipsolverSpotrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9627,7 +9627,7 @@ pub unsafe fn hipsolverSpotrfBatched_bufferSize(
     unsafe { sys::hipsolverSpotrfBatched_bufferSize(handle, uplo, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSpotrf_bufferSize`].
 pub unsafe fn hipsolverSpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9638,7 +9638,7 @@ pub unsafe fn hipsolverSpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpotri`].
+/// Thin wrapper over [`sys::hipsolverSpotri`].
 pub unsafe fn hipsolverSpotri(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9651,7 +9651,7 @@ pub unsafe fn hipsolverSpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSpotri_bufferSize`].
 pub unsafe fn hipsolverSpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9662,7 +9662,7 @@ pub unsafe fn hipsolverSpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrs`].
+/// Thin wrapper over [`sys::hipsolverSpotrs`].
 pub unsafe fn hipsolverSpotrs(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9679,7 +9679,7 @@ pub unsafe fn hipsolverSpotrs(
     unsafe { sys::hipsolverSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverSpotrsBatched`].
 pub unsafe fn hipsolverSpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9712,7 +9712,7 @@ pub unsafe fn hipsolverSpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSpotrsBatched_bufferSize`].
 pub unsafe fn hipsolverSpotrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9741,7 +9741,7 @@ pub unsafe fn hipsolverSpotrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSpotrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSpotrs_bufferSize`].
 pub unsafe fn hipsolverSpotrs_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -9756,7 +9756,7 @@ pub unsafe fn hipsolverSpotrs_bufferSize(
     unsafe { sys::hipsolverSpotrs_bufferSize(handle, uplo, n, nrhs, A, lda, B, ldb, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevd`].
+/// Thin wrapper over [`sys::hipsolverSsyevd`].
 pub unsafe fn hipsolverSsyevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9771,7 +9771,7 @@ pub unsafe fn hipsolverSsyevd(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsyevd(handle, jobz, uplo, n, A, lda, D, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsyevd_bufferSize`].
 pub unsafe fn hipsolverSsyevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9784,7 +9784,7 @@ pub unsafe fn hipsolverSsyevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevdx`].
+/// Thin wrapper over [`sys::hipsolverSsyevdx`].
 pub unsafe fn hipsolverSsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9810,7 +9810,7 @@ pub unsafe fn hipsolverSsyevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsyevdx_bufferSize`].
 pub unsafe fn hipsolverSsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9834,7 +9834,7 @@ pub unsafe fn hipsolverSsyevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevj`].
+/// Thin wrapper over [`sys::hipsolverSsyevj`].
 pub unsafe fn hipsolverSsyevj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9855,7 +9855,7 @@ pub unsafe fn hipsolverSsyevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevjBatched`].
+/// Thin wrapper over [`sys::hipsolverSsyevjBatched`].
 pub unsafe fn hipsolverSsyevjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9888,7 +9888,7 @@ pub unsafe fn hipsolverSsyevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsyevjBatched_bufferSize`].
 pub unsafe fn hipsolverSsyevjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9917,7 +9917,7 @@ pub unsafe fn hipsolverSsyevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsyevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsyevj_bufferSize`].
 pub unsafe fn hipsolverSsyevj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -9932,7 +9932,7 @@ pub unsafe fn hipsolverSsyevj_bufferSize(
     unsafe { sys::hipsolverSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvd`].
+/// Thin wrapper over [`sys::hipsolverSsygvd`].
 pub unsafe fn hipsolverSsygvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -9955,7 +9955,7 @@ pub unsafe fn hipsolverSsygvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsygvd_bufferSize`].
 pub unsafe fn hipsolverSsygvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -9974,7 +9974,7 @@ pub unsafe fn hipsolverSsygvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvdx`].
+/// Thin wrapper over [`sys::hipsolverSsygvdx`].
 pub unsafe fn hipsolverSsygvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -10004,7 +10004,7 @@ pub unsafe fn hipsolverSsygvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsygvdx_bufferSize`].
 pub unsafe fn hipsolverSsygvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -10031,7 +10031,7 @@ pub unsafe fn hipsolverSsygvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvj`].
+/// Thin wrapper over [`sys::hipsolverSsygvj`].
 pub unsafe fn hipsolverSsygvj(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -10055,7 +10055,7 @@ pub unsafe fn hipsolverSsygvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsygvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsygvj_bufferSize`].
 pub unsafe fn hipsolverSsygvj_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -10077,7 +10077,7 @@ pub unsafe fn hipsolverSsygvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverSsytrd`].
+/// Thin wrapper over [`sys::hipsolverSsytrd`].
 pub unsafe fn hipsolverSsytrd(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -10094,7 +10094,7 @@ pub unsafe fn hipsolverSsytrd(
     unsafe { sys::hipsolverSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverSsytrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsytrd_bufferSize`].
 pub unsafe fn hipsolverSsytrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -10108,7 +10108,7 @@ pub unsafe fn hipsolverSsytrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSsytrf`].
+/// Thin wrapper over [`sys::hipsolverSsytrf`].
 pub unsafe fn hipsolverSsytrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -10122,7 +10122,7 @@ pub unsafe fn hipsolverSsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverSsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverSsytrf_bufferSize`].
 pub unsafe fn hipsolverSsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -10132,7 +10132,7 @@ pub unsafe fn hipsolverSsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverSsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXgesvdjGetResidual`].
+/// Thin wrapper over [`sys::hipsolverXgesvdjGetResidual`].
 pub unsafe fn hipsolverXgesvdjGetResidual(
     handle: hipsolverHandle_t,
     info: hipsolverGesvdjInfo_t,
@@ -10140,7 +10140,7 @@ pub unsafe fn hipsolverXgesvdjGetResidual(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjGetResidual(handle, info, residual) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXgesvdjGetSweeps`].
+/// Thin wrapper over [`sys::hipsolverXgesvdjGetSweeps`].
 pub unsafe fn hipsolverXgesvdjGetSweeps(
     handle: hipsolverHandle_t,
     info: hipsolverGesvdjInfo_t,
@@ -10148,28 +10148,28 @@ pub unsafe fn hipsolverXgesvdjGetSweeps(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjGetSweeps(handle, info, executed_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXgesvdjSetMaxSweeps`].
+/// Thin wrapper over [`sys::hipsolverXgesvdjSetMaxSweeps`].
 pub unsafe fn hipsolverXgesvdjSetMaxSweeps(
     info: hipsolverGesvdjInfo_t,
     max_sweeps: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjSetMaxSweeps(info, max_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXgesvdjSetSortEig`].
+/// Thin wrapper over [`sys::hipsolverXgesvdjSetSortEig`].
 pub unsafe fn hipsolverXgesvdjSetSortEig(
     info: hipsolverGesvdjInfo_t,
     sort_eig: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjSetSortEig(info, sort_eig) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXgesvdjSetTolerance`].
+/// Thin wrapper over [`sys::hipsolverXgesvdjSetTolerance`].
 pub unsafe fn hipsolverXgesvdjSetTolerance(
     info: hipsolverGesvdjInfo_t,
     tolerance: f64,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXgesvdjSetTolerance(info, tolerance) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXsyevjGetResidual`].
+/// Thin wrapper over [`sys::hipsolverXsyevjGetResidual`].
 pub unsafe fn hipsolverXsyevjGetResidual(
     handle: hipsolverHandle_t,
     info: hipsolverSyevjInfo_t,
@@ -10177,7 +10177,7 @@ pub unsafe fn hipsolverXsyevjGetResidual(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjGetResidual(handle, info, residual) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXsyevjGetSweeps`].
+/// Thin wrapper over [`sys::hipsolverXsyevjGetSweeps`].
 pub unsafe fn hipsolverXsyevjGetSweeps(
     handle: hipsolverHandle_t,
     info: hipsolverSyevjInfo_t,
@@ -10185,28 +10185,28 @@ pub unsafe fn hipsolverXsyevjGetSweeps(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjGetSweeps(handle, info, executed_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXsyevjSetMaxSweeps`].
+/// Thin wrapper over [`sys::hipsolverXsyevjSetMaxSweeps`].
 pub unsafe fn hipsolverXsyevjSetMaxSweeps(
     info: hipsolverSyevjInfo_t,
     max_sweeps: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjSetMaxSweeps(info, max_sweeps) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXsyevjSetSortEig`].
+/// Thin wrapper over [`sys::hipsolverXsyevjSetSortEig`].
 pub unsafe fn hipsolverXsyevjSetSortEig(
     info: hipsolverSyevjInfo_t,
     sort_eig: ::std::os::raw::c_int,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjSetSortEig(info, sort_eig) }.result()
 }
-///Thin wrapper over [`sys::hipsolverXsyevjSetTolerance`].
+/// Thin wrapper over [`sys::hipsolverXsyevjSetTolerance`].
 pub unsafe fn hipsolverXsyevjSetTolerance(
     info: hipsolverSyevjInfo_t,
     tolerance: f64,
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverXsyevjSetTolerance(info, tolerance) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZZgels`].
+/// Thin wrapper over [`sys::hipsolverZZgels`].
 pub unsafe fn hipsolverZZgels(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10230,7 +10230,7 @@ pub unsafe fn hipsolverZZgels(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZZgels_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZZgels_bufferSize`].
 pub unsafe fn hipsolverZZgels_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10247,7 +10247,7 @@ pub unsafe fn hipsolverZZgels_bufferSize(
     unsafe { sys::hipsolverZZgels_bufferSize(handle, m, n, nrhs, A, lda, B, ldb, X, ldx, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZZgesv`].
+/// Thin wrapper over [`sys::hipsolverZZgesv`].
 pub unsafe fn hipsolverZZgesv(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -10271,7 +10271,7 @@ pub unsafe fn hipsolverZZgesv(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZZgesv_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZZgesv_bufferSize`].
 pub unsafe fn hipsolverZZgesv_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -10290,7 +10290,7 @@ pub unsafe fn hipsolverZZgesv_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgebrd`].
+/// Thin wrapper over [`sys::hipsolverZgebrd`].
 pub unsafe fn hipsolverZgebrd(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10308,7 +10308,7 @@ pub unsafe fn hipsolverZgebrd(
     unsafe { sys::hipsolverZgebrd(handle, m, n, A, lda, D, E, tauq, taup, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZgebrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgebrd_bufferSize`].
 pub unsafe fn hipsolverZgebrd_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10318,7 +10318,7 @@ pub unsafe fn hipsolverZgebrd_bufferSize(
     unsafe { sys::hipsolverZgebrd_bufferSize(handle, m, n, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgelsBatched`].
+/// Thin wrapper over [`sys::hipsolverZgelsBatched`].
 pub unsafe fn hipsolverZgelsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10356,7 +10356,7 @@ pub unsafe fn hipsolverZgelsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgelsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgelsBatched_bufferSize`].
 pub unsafe fn hipsolverZgelsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10387,7 +10387,7 @@ pub unsafe fn hipsolverZgelsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgeqrf`].
+/// Thin wrapper over [`sys::hipsolverZgeqrf`].
 pub unsafe fn hipsolverZgeqrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10402,7 +10402,7 @@ pub unsafe fn hipsolverZgeqrf(
     unsafe { sys::hipsolverZgeqrf(handle, m, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgeqrfBatched`].
+/// Thin wrapper over [`sys::hipsolverZgeqrfBatched`].
 pub unsafe fn hipsolverZgeqrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10421,7 +10421,7 @@ pub unsafe fn hipsolverZgeqrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgeqrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgeqrfBatched_bufferSize`].
 pub unsafe fn hipsolverZgeqrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10434,7 +10434,7 @@ pub unsafe fn hipsolverZgeqrfBatched_bufferSize(
     unsafe { sys::hipsolverZgeqrfBatched_bufferSize(handle, m, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZgeqrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgeqrf_bufferSize`].
 pub unsafe fn hipsolverZgeqrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10445,7 +10445,7 @@ pub unsafe fn hipsolverZgeqrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgeqrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvd`].
+/// Thin wrapper over [`sys::hipsolverZgesvd`].
 pub unsafe fn hipsolverZgesvd(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -10471,7 +10471,7 @@ pub unsafe fn hipsolverZgesvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgesvd_bufferSize`].
 pub unsafe fn hipsolverZgesvd_bufferSize(
     handle: hipsolverHandle_t,
     jobu: ::std::os::raw::c_schar,
@@ -10482,7 +10482,7 @@ pub unsafe fn hipsolverZgesvd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZgesvd_bufferSize(handle, jobu, jobv, m, n, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvdj`].
+/// Thin wrapper over [`sys::hipsolverZgesvdj`].
 pub unsafe fn hipsolverZgesvdj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10508,7 +10508,7 @@ pub unsafe fn hipsolverZgesvdj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvdjBatched`].
+/// Thin wrapper over [`sys::hipsolverZgesvdjBatched`].
 pub unsafe fn hipsolverZgesvdjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10549,7 +10549,7 @@ pub unsafe fn hipsolverZgesvdjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvdjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgesvdjBatched_bufferSize`].
 pub unsafe fn hipsolverZgesvdjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10586,7 +10586,7 @@ pub unsafe fn hipsolverZgesvdjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgesvdj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgesvdj_bufferSize`].
 pub unsafe fn hipsolverZgesvdj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10610,7 +10610,7 @@ pub unsafe fn hipsolverZgesvdj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgetrf`].
+/// Thin wrapper over [`sys::hipsolverZgetrf`].
 pub unsafe fn hipsolverZgetrf(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10625,7 +10625,7 @@ pub unsafe fn hipsolverZgetrf(
     unsafe { sys::hipsolverZgetrf(handle, m, n, A, lda, work, lwork, devIpiv, devInfo) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetrfBatched`].
+/// Thin wrapper over [`sys::hipsolverZgetrfBatched`].
 pub unsafe fn hipsolverZgetrfBatched(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10657,7 +10657,7 @@ pub unsafe fn hipsolverZgetrfBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgetrfBatched_bufferSize`].
 pub unsafe fn hipsolverZgetrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10673,7 +10673,7 @@ pub unsafe fn hipsolverZgetrfBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgetrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgetrf_bufferSize`].
 pub unsafe fn hipsolverZgetrf_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -10685,7 +10685,7 @@ pub unsafe fn hipsolverZgetrf_bufferSize(
     unsafe { sys::hipsolverZgetrf_bufferSize(handle, m, n, A, lda, lwork) }.result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetriBatched`].
+/// Thin wrapper over [`sys::hipsolverZgetriBatched`].
 pub unsafe fn hipsolverZgetriBatched(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -10719,7 +10719,7 @@ pub unsafe fn hipsolverZgetriBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetriBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgetriBatched_bufferSize`].
 pub unsafe fn hipsolverZgetriBatched_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -10748,7 +10748,7 @@ pub unsafe fn hipsolverZgetriBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgetrs`].
+/// Thin wrapper over [`sys::hipsolverZgetrs`].
 pub unsafe fn hipsolverZgetrs(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10771,7 +10771,7 @@ pub unsafe fn hipsolverZgetrs(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetrsBatched`].
+/// Thin wrapper over [`sys::hipsolverZgetrsBatched`].
 pub unsafe fn hipsolverZgetrsBatched(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10809,7 +10809,7 @@ pub unsafe fn hipsolverZgetrsBatched(
     .result()
 }
 #[cfg(any(feature = "rocm-10020"))]
-///Thin wrapper over [`sys::hipsolverZgetrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgetrsBatched_bufferSize`].
 pub unsafe fn hipsolverZgetrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10842,7 +10842,7 @@ pub unsafe fn hipsolverZgetrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZgetrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZgetrs_bufferSize`].
 pub unsafe fn hipsolverZgetrs_bufferSize(
     handle: hipsolverHandle_t,
     trans: hipsolverOperation_t,
@@ -10860,7 +10860,7 @@ pub unsafe fn hipsolverZgetrs_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevd`].
+/// Thin wrapper over [`sys::hipsolverZheevd`].
 pub unsafe fn hipsolverZheevd(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10875,7 +10875,7 @@ pub unsafe fn hipsolverZheevd(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZheevd(handle, jobz, uplo, n, A, lda, D, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZheevd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZheevd_bufferSize`].
 pub unsafe fn hipsolverZheevd_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10888,7 +10888,7 @@ pub unsafe fn hipsolverZheevd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZheevd_bufferSize(handle, jobz, uplo, n, A, lda, D, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZheevdx`].
+/// Thin wrapper over [`sys::hipsolverZheevdx`].
 pub unsafe fn hipsolverZheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10914,7 +10914,7 @@ pub unsafe fn hipsolverZheevdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZheevdx_bufferSize`].
 pub unsafe fn hipsolverZheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10938,7 +10938,7 @@ pub unsafe fn hipsolverZheevdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevj`].
+/// Thin wrapper over [`sys::hipsolverZheevj`].
 pub unsafe fn hipsolverZheevj(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10959,7 +10959,7 @@ pub unsafe fn hipsolverZheevj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevjBatched`].
+/// Thin wrapper over [`sys::hipsolverZheevjBatched`].
 pub unsafe fn hipsolverZheevjBatched(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10992,7 +10992,7 @@ pub unsafe fn hipsolverZheevjBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevjBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZheevjBatched_bufferSize`].
 pub unsafe fn hipsolverZheevjBatched_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -11021,7 +11021,7 @@ pub unsafe fn hipsolverZheevjBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZheevj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZheevj_bufferSize`].
 pub unsafe fn hipsolverZheevj_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
@@ -11036,7 +11036,7 @@ pub unsafe fn hipsolverZheevj_bufferSize(
     unsafe { sys::hipsolverZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvd`].
+/// Thin wrapper over [`sys::hipsolverZhegvd`].
 pub unsafe fn hipsolverZhegvd(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11059,7 +11059,7 @@ pub unsafe fn hipsolverZhegvd(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZhegvd_bufferSize`].
 pub unsafe fn hipsolverZhegvd_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11078,7 +11078,7 @@ pub unsafe fn hipsolverZhegvd_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvdx`].
+/// Thin wrapper over [`sys::hipsolverZhegvdx`].
 pub unsafe fn hipsolverZhegvdx(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11108,7 +11108,7 @@ pub unsafe fn hipsolverZhegvdx(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvdx_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZhegvdx_bufferSize`].
 pub unsafe fn hipsolverZhegvdx_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11135,7 +11135,7 @@ pub unsafe fn hipsolverZhegvdx_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvj`].
+/// Thin wrapper over [`sys::hipsolverZhegvj`].
 pub unsafe fn hipsolverZhegvj(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11159,7 +11159,7 @@ pub unsafe fn hipsolverZhegvj(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhegvj_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZhegvj_bufferSize`].
 pub unsafe fn hipsolverZhegvj_bufferSize(
     handle: hipsolverHandle_t,
     itype: hipsolverEigType_t,
@@ -11181,7 +11181,7 @@ pub unsafe fn hipsolverZhegvj_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZhetrd`].
+/// Thin wrapper over [`sys::hipsolverZhetrd`].
 pub unsafe fn hipsolverZhetrd(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11198,7 +11198,7 @@ pub unsafe fn hipsolverZhetrd(
     unsafe { sys::hipsolverZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZhetrd_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZhetrd_bufferSize`].
 pub unsafe fn hipsolverZhetrd_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11212,7 +11212,7 @@ pub unsafe fn hipsolverZhetrd_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrf`].
+/// Thin wrapper over [`sys::hipsolverZpotrf`].
 pub unsafe fn hipsolverZpotrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11225,7 +11225,7 @@ pub unsafe fn hipsolverZpotrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrfBatched`].
+/// Thin wrapper over [`sys::hipsolverZpotrfBatched`].
 pub unsafe fn hipsolverZpotrfBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11242,7 +11242,7 @@ pub unsafe fn hipsolverZpotrfBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrfBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZpotrfBatched_bufferSize`].
 pub unsafe fn hipsolverZpotrfBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11255,7 +11255,7 @@ pub unsafe fn hipsolverZpotrfBatched_bufferSize(
     unsafe { sys::hipsolverZpotrfBatched_bufferSize(handle, uplo, n, A, lda, lwork, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZpotrf_bufferSize`].
 pub unsafe fn hipsolverZpotrf_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11266,7 +11266,7 @@ pub unsafe fn hipsolverZpotrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZpotri`].
+/// Thin wrapper over [`sys::hipsolverZpotri`].
 pub unsafe fn hipsolverZpotri(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11279,7 +11279,7 @@ pub unsafe fn hipsolverZpotri(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZpotri_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZpotri_bufferSize`].
 pub unsafe fn hipsolverZpotri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11290,7 +11290,7 @@ pub unsafe fn hipsolverZpotri_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrs`].
+/// Thin wrapper over [`sys::hipsolverZpotrs`].
 pub unsafe fn hipsolverZpotrs(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11307,7 +11307,7 @@ pub unsafe fn hipsolverZpotrs(
     unsafe { sys::hipsolverZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrsBatched`].
+/// Thin wrapper over [`sys::hipsolverZpotrsBatched`].
 pub unsafe fn hipsolverZpotrsBatched(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11340,7 +11340,7 @@ pub unsafe fn hipsolverZpotrsBatched(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrsBatched_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZpotrsBatched_bufferSize`].
 pub unsafe fn hipsolverZpotrsBatched_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11369,7 +11369,7 @@ pub unsafe fn hipsolverZpotrsBatched_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZpotrs_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZpotrs_bufferSize`].
 pub unsafe fn hipsolverZpotrs_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11384,7 +11384,7 @@ pub unsafe fn hipsolverZpotrs_bufferSize(
     unsafe { sys::hipsolverZpotrs_bufferSize(handle, uplo, n, nrhs, A, lda, B, ldb, lwork) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZsytrf`].
+/// Thin wrapper over [`sys::hipsolverZsytrf`].
 pub unsafe fn hipsolverZsytrf(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11398,7 +11398,7 @@ pub unsafe fn hipsolverZsytrf(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZsytrf_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZsytrf_bufferSize`].
 pub unsafe fn hipsolverZsytrf_bufferSize(
     handle: hipsolverHandle_t,
     n: ::std::os::raw::c_int,
@@ -11408,7 +11408,7 @@ pub unsafe fn hipsolverZsytrf_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZsytrf_bufferSize(handle, n, A, lda, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZungbr`].
+/// Thin wrapper over [`sys::hipsolverZungbr`].
 pub unsafe fn hipsolverZungbr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -11425,7 +11425,7 @@ pub unsafe fn hipsolverZungbr(
     unsafe { sys::hipsolverZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
         .result()
 }
-///Thin wrapper over [`sys::hipsolverZungbr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZungbr_bufferSize`].
 pub unsafe fn hipsolverZungbr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -11439,7 +11439,7 @@ pub unsafe fn hipsolverZungbr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZungqr`].
+/// Thin wrapper over [`sys::hipsolverZungqr`].
 pub unsafe fn hipsolverZungqr(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -11454,7 +11454,7 @@ pub unsafe fn hipsolverZungqr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZungqr(handle, m, n, k, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZungqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZungqr_bufferSize`].
 pub unsafe fn hipsolverZungqr_bufferSize(
     handle: hipsolverHandle_t,
     m: ::std::os::raw::c_int,
@@ -11467,7 +11467,7 @@ pub unsafe fn hipsolverZungqr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZungtr`].
+/// Thin wrapper over [`sys::hipsolverZungtr`].
 pub unsafe fn hipsolverZungtr(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11481,7 +11481,7 @@ pub unsafe fn hipsolverZungtr(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZungtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZungtr_bufferSize`].
 pub unsafe fn hipsolverZungtr_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
@@ -11493,7 +11493,7 @@ pub unsafe fn hipsolverZungtr_bufferSize(
 ) -> HipsolverResult<()> {
     unsafe { sys::hipsolverZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }.result()
 }
-///Thin wrapper over [`sys::hipsolverZunmqr`].
+/// Thin wrapper over [`sys::hipsolverZunmqr`].
 pub unsafe fn hipsolverZunmqr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -11517,7 +11517,7 @@ pub unsafe fn hipsolverZunmqr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZunmqr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZunmqr_bufferSize`].
 pub unsafe fn hipsolverZunmqr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -11537,7 +11537,7 @@ pub unsafe fn hipsolverZunmqr_bufferSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZunmtr`].
+/// Thin wrapper over [`sys::hipsolverZunmtr`].
 pub unsafe fn hipsolverZunmtr(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,
@@ -11561,7 +11561,7 @@ pub unsafe fn hipsolverZunmtr(
     }
     .result()
 }
-///Thin wrapper over [`sys::hipsolverZunmtr_bufferSize`].
+/// Thin wrapper over [`sys::hipsolverZunmtr_bufferSize`].
 pub unsafe fn hipsolverZunmtr_bufferSize(
     handle: hipsolverHandle_t,
     side: hipsolverSideMode_t,

@@ -86,11 +86,11 @@ impl StatusExt for sys::rocblas_status_ {
         RocblasError(self).result()
     }
 }
-///Thin wrapper over [`sys::rocblas_abort`].
+/// Thin wrapper over [`sys::rocblas_abort`].
 pub unsafe fn rocblas_abort() -> ! {
     unsafe { sys::rocblas_abort() }
 }
-///Thin wrapper over [`sys::rocblas_axpy_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_axpy_batched_ex`].
 pub unsafe fn rocblas_axpy_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -123,7 +123,7 @@ pub unsafe fn rocblas_axpy_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_axpy_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_axpy_batched_ex_64`].
 pub unsafe fn rocblas_axpy_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -156,7 +156,7 @@ pub unsafe fn rocblas_axpy_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_axpy_ex`].
+/// Thin wrapper over [`sys::rocblas_axpy_ex`].
 pub unsafe fn rocblas_axpy_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -187,7 +187,7 @@ pub unsafe fn rocblas_axpy_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_axpy_ex_64`].
+/// Thin wrapper over [`sys::rocblas_axpy_ex_64`].
 pub unsafe fn rocblas_axpy_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -218,7 +218,7 @@ pub unsafe fn rocblas_axpy_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_axpy_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_axpy_strided_batched_ex`].
 pub unsafe fn rocblas_axpy_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -255,7 +255,7 @@ pub unsafe fn rocblas_axpy_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_axpy_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_axpy_strided_batched_ex_64`].
 pub unsafe fn rocblas_axpy_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -292,7 +292,7 @@ pub unsafe fn rocblas_axpy_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot`].
+/// Thin wrapper over [`sys::rocblas_bfdot`].
 pub unsafe fn rocblas_bfdot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -304,7 +304,7 @@ pub unsafe fn rocblas_bfdot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_bfdot(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot_64`].
+/// Thin wrapper over [`sys::rocblas_bfdot_64`].
 pub unsafe fn rocblas_bfdot_64(
     handle: rocblas_handle,
     n: i64,
@@ -316,7 +316,7 @@ pub unsafe fn rocblas_bfdot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_bfdot_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot_batched`].
+/// Thin wrapper over [`sys::rocblas_bfdot_batched`].
 pub unsafe fn rocblas_bfdot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -329,7 +329,7 @@ pub unsafe fn rocblas_bfdot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_bfdot_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_bfdot_batched_64`].
 pub unsafe fn rocblas_bfdot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -343,7 +343,7 @@ pub unsafe fn rocblas_bfdot_batched_64(
     unsafe { sys::rocblas_bfdot_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_bfdot_strided_batched`].
 pub unsafe fn rocblas_bfdot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -372,7 +372,7 @@ pub unsafe fn rocblas_bfdot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_bfdot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_bfdot_strided_batched_64`].
 pub unsafe fn rocblas_bfdot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -401,7 +401,7 @@ pub unsafe fn rocblas_bfdot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy`].
+/// Thin wrapper over [`sys::rocblas_caxpy`].
 pub unsafe fn rocblas_caxpy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -413,7 +413,7 @@ pub unsafe fn rocblas_caxpy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_caxpy(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy_64`].
+/// Thin wrapper over [`sys::rocblas_caxpy_64`].
 pub unsafe fn rocblas_caxpy_64(
     handle: rocblas_handle,
     n: i64,
@@ -425,7 +425,7 @@ pub unsafe fn rocblas_caxpy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_caxpy_64(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy_batched`].
+/// Thin wrapper over [`sys::rocblas_caxpy_batched`].
 pub unsafe fn rocblas_caxpy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -438,7 +438,7 @@ pub unsafe fn rocblas_caxpy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_caxpy_batched(handle, n, alpha, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_caxpy_batched_64`].
 pub unsafe fn rocblas_caxpy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -452,7 +452,7 @@ pub unsafe fn rocblas_caxpy_batched_64(
     unsafe { sys::rocblas_caxpy_batched_64(handle, n, alpha, x, incx, y, incy, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_caxpy_strided_batched`].
 pub unsafe fn rocblas_caxpy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -481,7 +481,7 @@ pub unsafe fn rocblas_caxpy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_caxpy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_caxpy_strided_batched_64`].
 pub unsafe fn rocblas_caxpy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -510,7 +510,7 @@ pub unsafe fn rocblas_caxpy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy`].
+/// Thin wrapper over [`sys::rocblas_ccopy`].
 pub unsafe fn rocblas_ccopy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -521,7 +521,7 @@ pub unsafe fn rocblas_ccopy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ccopy(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy_64`].
+/// Thin wrapper over [`sys::rocblas_ccopy_64`].
 pub unsafe fn rocblas_ccopy_64(
     handle: rocblas_handle,
     n: i64,
@@ -532,7 +532,7 @@ pub unsafe fn rocblas_ccopy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ccopy_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy_batched`].
+/// Thin wrapper over [`sys::rocblas_ccopy_batched`].
 pub unsafe fn rocblas_ccopy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -544,7 +544,7 @@ pub unsafe fn rocblas_ccopy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ccopy_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ccopy_batched_64`].
 pub unsafe fn rocblas_ccopy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -556,7 +556,7 @@ pub unsafe fn rocblas_ccopy_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ccopy_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ccopy_strided_batched`].
 pub unsafe fn rocblas_ccopy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -583,7 +583,7 @@ pub unsafe fn rocblas_ccopy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ccopy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ccopy_strided_batched_64`].
 pub unsafe fn rocblas_ccopy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -610,7 +610,7 @@ pub unsafe fn rocblas_ccopy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm`].
+/// Thin wrapper over [`sys::rocblas_cdgmm`].
 pub unsafe fn rocblas_cdgmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -625,7 +625,7 @@ pub unsafe fn rocblas_cdgmm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdgmm(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm_64`].
+/// Thin wrapper over [`sys::rocblas_cdgmm_64`].
 pub unsafe fn rocblas_cdgmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -640,7 +640,7 @@ pub unsafe fn rocblas_cdgmm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdgmm_64(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm_batched`].
+/// Thin wrapper over [`sys::rocblas_cdgmm_batched`].
 pub unsafe fn rocblas_cdgmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -657,7 +657,7 @@ pub unsafe fn rocblas_cdgmm_batched(
     unsafe { sys::rocblas_cdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdgmm_batched_64`].
 pub unsafe fn rocblas_cdgmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -676,7 +676,7 @@ pub unsafe fn rocblas_cdgmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cdgmm_strided_batched`].
 pub unsafe fn rocblas_cdgmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -713,7 +713,7 @@ pub unsafe fn rocblas_cdgmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdgmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdgmm_strided_batched_64`].
 pub unsafe fn rocblas_cdgmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -750,7 +750,7 @@ pub unsafe fn rocblas_cdgmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc`].
+/// Thin wrapper over [`sys::rocblas_cdotc`].
 pub unsafe fn rocblas_cdotc(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -762,7 +762,7 @@ pub unsafe fn rocblas_cdotc(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotc(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc_64`].
+/// Thin wrapper over [`sys::rocblas_cdotc_64`].
 pub unsafe fn rocblas_cdotc_64(
     handle: rocblas_handle,
     n: i64,
@@ -774,7 +774,7 @@ pub unsafe fn rocblas_cdotc_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotc_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc_batched`].
+/// Thin wrapper over [`sys::rocblas_cdotc_batched`].
 pub unsafe fn rocblas_cdotc_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -787,7 +787,7 @@ pub unsafe fn rocblas_cdotc_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotc_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdotc_batched_64`].
 pub unsafe fn rocblas_cdotc_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -801,7 +801,7 @@ pub unsafe fn rocblas_cdotc_batched_64(
     unsafe { sys::rocblas_cdotc_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cdotc_strided_batched`].
 pub unsafe fn rocblas_cdotc_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -830,7 +830,7 @@ pub unsafe fn rocblas_cdotc_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotc_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdotc_strided_batched_64`].
 pub unsafe fn rocblas_cdotc_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -859,7 +859,7 @@ pub unsafe fn rocblas_cdotc_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu`].
+/// Thin wrapper over [`sys::rocblas_cdotu`].
 pub unsafe fn rocblas_cdotu(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -871,7 +871,7 @@ pub unsafe fn rocblas_cdotu(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotu(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu_64`].
+/// Thin wrapper over [`sys::rocblas_cdotu_64`].
 pub unsafe fn rocblas_cdotu_64(
     handle: rocblas_handle,
     n: i64,
@@ -883,7 +883,7 @@ pub unsafe fn rocblas_cdotu_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotu_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu_batched`].
+/// Thin wrapper over [`sys::rocblas_cdotu_batched`].
 pub unsafe fn rocblas_cdotu_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -896,7 +896,7 @@ pub unsafe fn rocblas_cdotu_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cdotu_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdotu_batched_64`].
 pub unsafe fn rocblas_cdotu_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -910,7 +910,7 @@ pub unsafe fn rocblas_cdotu_batched_64(
     unsafe { sys::rocblas_cdotu_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cdotu_strided_batched`].
 pub unsafe fn rocblas_cdotu_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -939,7 +939,7 @@ pub unsafe fn rocblas_cdotu_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cdotu_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cdotu_strided_batched_64`].
 pub unsafe fn rocblas_cdotu_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -968,7 +968,7 @@ pub unsafe fn rocblas_cdotu_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv`].
+/// Thin wrapper over [`sys::rocblas_cgbmv`].
 pub unsafe fn rocblas_cgbmv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -992,7 +992,7 @@ pub unsafe fn rocblas_cgbmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv_64`].
+/// Thin wrapper over [`sys::rocblas_cgbmv_64`].
 pub unsafe fn rocblas_cgbmv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1016,7 +1016,7 @@ pub unsafe fn rocblas_cgbmv_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_cgbmv_batched`].
 pub unsafe fn rocblas_cgbmv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1055,7 +1055,7 @@ pub unsafe fn rocblas_cgbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgbmv_batched_64`].
 pub unsafe fn rocblas_cgbmv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1094,7 +1094,7 @@ pub unsafe fn rocblas_cgbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgbmv_strided_batched`].
 pub unsafe fn rocblas_cgbmv_strided_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1139,7 +1139,7 @@ pub unsafe fn rocblas_cgbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgbmv_strided_batched_64`].
 pub unsafe fn rocblas_cgbmv_strided_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1184,7 +1184,7 @@ pub unsafe fn rocblas_cgbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam`].
+/// Thin wrapper over [`sys::rocblas_cgeam`].
 pub unsafe fn rocblas_cgeam(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1207,7 +1207,7 @@ pub unsafe fn rocblas_cgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam_64`].
+/// Thin wrapper over [`sys::rocblas_cgeam_64`].
 pub unsafe fn rocblas_cgeam_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1230,7 +1230,7 @@ pub unsafe fn rocblas_cgeam_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam_batched`].
+/// Thin wrapper over [`sys::rocblas_cgeam_batched`].
 pub unsafe fn rocblas_cgeam_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1267,7 +1267,7 @@ pub unsafe fn rocblas_cgeam_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgeam_batched_64`].
 pub unsafe fn rocblas_cgeam_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1304,7 +1304,7 @@ pub unsafe fn rocblas_cgeam_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgeam_strided_batched`].
 pub unsafe fn rocblas_cgeam_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1347,7 +1347,7 @@ pub unsafe fn rocblas_cgeam_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeam_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgeam_strided_batched_64`].
 pub unsafe fn rocblas_cgeam_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1390,7 +1390,7 @@ pub unsafe fn rocblas_cgeam_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm`].
+/// Thin wrapper over [`sys::rocblas_cgemm`].
 pub unsafe fn rocblas_cgemm(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1414,7 +1414,7 @@ pub unsafe fn rocblas_cgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm_64`].
+/// Thin wrapper over [`sys::rocblas_cgemm_64`].
 pub unsafe fn rocblas_cgemm_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1438,7 +1438,7 @@ pub unsafe fn rocblas_cgemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemm_batched`].
 pub unsafe fn rocblas_cgemm_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1477,7 +1477,7 @@ pub unsafe fn rocblas_cgemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemm_batched_64`].
 pub unsafe fn rocblas_cgemm_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1516,7 +1516,7 @@ pub unsafe fn rocblas_cgemm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemm_strided_batched`].
 pub unsafe fn rocblas_cgemm_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1561,7 +1561,7 @@ pub unsafe fn rocblas_cgemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemm_strided_batched_64`].
 pub unsafe fn rocblas_cgemm_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1606,7 +1606,7 @@ pub unsafe fn rocblas_cgemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt`].
+/// Thin wrapper over [`sys::rocblas_cgemmt`].
 pub unsafe fn rocblas_cgemmt(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1630,7 +1630,7 @@ pub unsafe fn rocblas_cgemmt(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt_64`].
+/// Thin wrapper over [`sys::rocblas_cgemmt_64`].
 pub unsafe fn rocblas_cgemmt_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1654,7 +1654,7 @@ pub unsafe fn rocblas_cgemmt_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemmt_batched`].
 pub unsafe fn rocblas_cgemmt_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1693,7 +1693,7 @@ pub unsafe fn rocblas_cgemmt_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemmt_batched_64`].
 pub unsafe fn rocblas_cgemmt_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1732,7 +1732,7 @@ pub unsafe fn rocblas_cgemmt_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemmt_strided_batched`].
 pub unsafe fn rocblas_cgemmt_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1777,7 +1777,7 @@ pub unsafe fn rocblas_cgemmt_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemmt_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemmt_strided_batched_64`].
 pub unsafe fn rocblas_cgemmt_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -1822,7 +1822,7 @@ pub unsafe fn rocblas_cgemmt_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv`].
+/// Thin wrapper over [`sys::rocblas_cgemv`].
 pub unsafe fn rocblas_cgemv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1840,7 +1840,7 @@ pub unsafe fn rocblas_cgemv(
     unsafe { sys::rocblas_cgemv(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv_64`].
+/// Thin wrapper over [`sys::rocblas_cgemv_64`].
 pub unsafe fn rocblas_cgemv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1858,7 +1858,7 @@ pub unsafe fn rocblas_cgemv_64(
     unsafe { sys::rocblas_cgemv_64(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemv_batched`].
 pub unsafe fn rocblas_cgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1893,7 +1893,7 @@ pub unsafe fn rocblas_cgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemv_batched_64`].
 pub unsafe fn rocblas_cgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -1928,7 +1928,7 @@ pub unsafe fn rocblas_cgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgemv_strided_batched`].
 pub unsafe fn rocblas_cgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -1969,7 +1969,7 @@ pub unsafe fn rocblas_cgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgemv_strided_batched_64`].
 pub unsafe fn rocblas_cgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -2010,7 +2010,7 @@ pub unsafe fn rocblas_cgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc`].
+/// Thin wrapper over [`sys::rocblas_cgerc`].
 pub unsafe fn rocblas_cgerc(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2025,7 +2025,7 @@ pub unsafe fn rocblas_cgerc(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cgerc(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc_64`].
+/// Thin wrapper over [`sys::rocblas_cgerc_64`].
 pub unsafe fn rocblas_cgerc_64(
     handle: rocblas_handle,
     m: i64,
@@ -2040,7 +2040,7 @@ pub unsafe fn rocblas_cgerc_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cgerc_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc_batched`].
+/// Thin wrapper over [`sys::rocblas_cgerc_batched`].
 pub unsafe fn rocblas_cgerc_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2059,7 +2059,7 @@ pub unsafe fn rocblas_cgerc_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgerc_batched_64`].
 pub unsafe fn rocblas_cgerc_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -2078,7 +2078,7 @@ pub unsafe fn rocblas_cgerc_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgerc_strided_batched`].
 pub unsafe fn rocblas_cgerc_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2115,7 +2115,7 @@ pub unsafe fn rocblas_cgerc_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgerc_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgerc_strided_batched_64`].
 pub unsafe fn rocblas_cgerc_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -2152,7 +2152,7 @@ pub unsafe fn rocblas_cgerc_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru`].
+/// Thin wrapper over [`sys::rocblas_cgeru`].
 pub unsafe fn rocblas_cgeru(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2167,7 +2167,7 @@ pub unsafe fn rocblas_cgeru(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cgeru(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru_64`].
+/// Thin wrapper over [`sys::rocblas_cgeru_64`].
 pub unsafe fn rocblas_cgeru_64(
     handle: rocblas_handle,
     m: i64,
@@ -2182,7 +2182,7 @@ pub unsafe fn rocblas_cgeru_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cgeru_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru_batched`].
+/// Thin wrapper over [`sys::rocblas_cgeru_batched`].
 pub unsafe fn rocblas_cgeru_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2201,7 +2201,7 @@ pub unsafe fn rocblas_cgeru_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgeru_batched_64`].
 pub unsafe fn rocblas_cgeru_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -2220,7 +2220,7 @@ pub unsafe fn rocblas_cgeru_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cgeru_strided_batched`].
 pub unsafe fn rocblas_cgeru_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -2257,7 +2257,7 @@ pub unsafe fn rocblas_cgeru_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cgeru_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cgeru_strided_batched_64`].
 pub unsafe fn rocblas_cgeru_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -2294,7 +2294,7 @@ pub unsafe fn rocblas_cgeru_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv`].
+/// Thin wrapper over [`sys::rocblas_chbmv`].
 pub unsafe fn rocblas_chbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2312,7 +2312,7 @@ pub unsafe fn rocblas_chbmv(
     unsafe { sys::rocblas_chbmv(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv_64`].
+/// Thin wrapper over [`sys::rocblas_chbmv_64`].
 pub unsafe fn rocblas_chbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2330,7 +2330,7 @@ pub unsafe fn rocblas_chbmv_64(
     unsafe { sys::rocblas_chbmv_64(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_chbmv_batched`].
 pub unsafe fn rocblas_chbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2365,7 +2365,7 @@ pub unsafe fn rocblas_chbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chbmv_batched_64`].
 pub unsafe fn rocblas_chbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2400,7 +2400,7 @@ pub unsafe fn rocblas_chbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chbmv_strided_batched`].
 pub unsafe fn rocblas_chbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2441,7 +2441,7 @@ pub unsafe fn rocblas_chbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chbmv_strided_batched_64`].
 pub unsafe fn rocblas_chbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2482,7 +2482,7 @@ pub unsafe fn rocblas_chbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm`].
+/// Thin wrapper over [`sys::rocblas_chemm`].
 pub unsafe fn rocblas_chemm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2505,7 +2505,7 @@ pub unsafe fn rocblas_chemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm_64`].
+/// Thin wrapper over [`sys::rocblas_chemm_64`].
 pub unsafe fn rocblas_chemm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2528,7 +2528,7 @@ pub unsafe fn rocblas_chemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm_batched`].
+/// Thin wrapper over [`sys::rocblas_chemm_batched`].
 pub unsafe fn rocblas_chemm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2565,7 +2565,7 @@ pub unsafe fn rocblas_chemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chemm_batched_64`].
 pub unsafe fn rocblas_chemm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2602,7 +2602,7 @@ pub unsafe fn rocblas_chemm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chemm_strided_batched`].
 pub unsafe fn rocblas_chemm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2645,7 +2645,7 @@ pub unsafe fn rocblas_chemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chemm_strided_batched_64`].
 pub unsafe fn rocblas_chemm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -2688,7 +2688,7 @@ pub unsafe fn rocblas_chemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemv`].
+/// Thin wrapper over [`sys::rocblas_chemv`].
 pub unsafe fn rocblas_chemv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2704,7 +2704,7 @@ pub unsafe fn rocblas_chemv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chemv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chemv_64`].
+/// Thin wrapper over [`sys::rocblas_chemv_64`].
 pub unsafe fn rocblas_chemv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2721,7 +2721,7 @@ pub unsafe fn rocblas_chemv_64(
     unsafe { sys::rocblas_chemv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_chemv_batched`].
+/// Thin wrapper over [`sys::rocblas_chemv_batched`].
 pub unsafe fn rocblas_chemv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2754,7 +2754,7 @@ pub unsafe fn rocblas_chemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chemv_batched_64`].
 pub unsafe fn rocblas_chemv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2787,7 +2787,7 @@ pub unsafe fn rocblas_chemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chemv_strided_batched`].
 pub unsafe fn rocblas_chemv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2826,7 +2826,7 @@ pub unsafe fn rocblas_chemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chemv_strided_batched_64`].
 pub unsafe fn rocblas_chemv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2865,7 +2865,7 @@ pub unsafe fn rocblas_chemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher`].
+/// Thin wrapper over [`sys::rocblas_cher`].
 pub unsafe fn rocblas_cher(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2878,7 +2878,7 @@ pub unsafe fn rocblas_cher(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cher(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cher2`].
+/// Thin wrapper over [`sys::rocblas_cher2`].
 pub unsafe fn rocblas_cher2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2893,7 +2893,7 @@ pub unsafe fn rocblas_cher2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cher2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cher2_64`].
+/// Thin wrapper over [`sys::rocblas_cher2_64`].
 pub unsafe fn rocblas_cher2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2908,7 +2908,7 @@ pub unsafe fn rocblas_cher2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cher2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cher2_batched`].
+/// Thin wrapper over [`sys::rocblas_cher2_batched`].
 pub unsafe fn rocblas_cher2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2939,7 +2939,7 @@ pub unsafe fn rocblas_cher2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher2_batched_64`].
 pub unsafe fn rocblas_cher2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -2970,7 +2970,7 @@ pub unsafe fn rocblas_cher2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cher2_strided_batched`].
 pub unsafe fn rocblas_cher2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3007,7 +3007,7 @@ pub unsafe fn rocblas_cher2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher2_strided_batched_64`].
 pub unsafe fn rocblas_cher2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3044,7 +3044,7 @@ pub unsafe fn rocblas_cher2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k`].
+/// Thin wrapper over [`sys::rocblas_cher2k`].
 pub unsafe fn rocblas_cher2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3067,7 +3067,7 @@ pub unsafe fn rocblas_cher2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k_64`].
+/// Thin wrapper over [`sys::rocblas_cher2k_64`].
 pub unsafe fn rocblas_cher2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3090,7 +3090,7 @@ pub unsafe fn rocblas_cher2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k_batched`].
+/// Thin wrapper over [`sys::rocblas_cher2k_batched`].
 pub unsafe fn rocblas_cher2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3127,7 +3127,7 @@ pub unsafe fn rocblas_cher2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher2k_batched_64`].
 pub unsafe fn rocblas_cher2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3164,7 +3164,7 @@ pub unsafe fn rocblas_cher2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cher2k_strided_batched`].
 pub unsafe fn rocblas_cher2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3207,7 +3207,7 @@ pub unsafe fn rocblas_cher2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher2k_strided_batched_64`].
 pub unsafe fn rocblas_cher2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3250,7 +3250,7 @@ pub unsafe fn rocblas_cher2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher_64`].
+/// Thin wrapper over [`sys::rocblas_cher_64`].
 pub unsafe fn rocblas_cher_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3263,7 +3263,7 @@ pub unsafe fn rocblas_cher_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cher_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cher_batched`].
+/// Thin wrapper over [`sys::rocblas_cher_batched`].
 pub unsafe fn rocblas_cher_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3278,7 +3278,7 @@ pub unsafe fn rocblas_cher_batched(
     unsafe { sys::rocblas_cher_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cher_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher_batched_64`].
 pub unsafe fn rocblas_cher_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3293,7 +3293,7 @@ pub unsafe fn rocblas_cher_batched_64(
     unsafe { sys::rocblas_cher_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cher_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cher_strided_batched`].
 pub unsafe fn rocblas_cher_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3324,7 +3324,7 @@ pub unsafe fn rocblas_cher_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cher_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cher_strided_batched_64`].
 pub unsafe fn rocblas_cher_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3355,7 +3355,7 @@ pub unsafe fn rocblas_cher_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherk`].
+/// Thin wrapper over [`sys::rocblas_cherk`].
 pub unsafe fn rocblas_cherk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3371,7 +3371,7 @@ pub unsafe fn rocblas_cherk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cherk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cherk_64`].
+/// Thin wrapper over [`sys::rocblas_cherk_64`].
 pub unsafe fn rocblas_cherk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3388,7 +3388,7 @@ pub unsafe fn rocblas_cherk_64(
     unsafe { sys::rocblas_cherk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cherk_batched`].
+/// Thin wrapper over [`sys::rocblas_cherk_batched`].
 pub unsafe fn rocblas_cherk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3421,7 +3421,7 @@ pub unsafe fn rocblas_cherk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cherk_batched_64`].
 pub unsafe fn rocblas_cherk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3454,7 +3454,7 @@ pub unsafe fn rocblas_cherk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cherk_strided_batched`].
 pub unsafe fn rocblas_cherk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3491,7 +3491,7 @@ pub unsafe fn rocblas_cherk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cherk_strided_batched_64`].
 pub unsafe fn rocblas_cherk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3528,7 +3528,7 @@ pub unsafe fn rocblas_cherk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx`].
+/// Thin wrapper over [`sys::rocblas_cherkx`].
 pub unsafe fn rocblas_cherkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3551,7 +3551,7 @@ pub unsafe fn rocblas_cherkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx_64`].
+/// Thin wrapper over [`sys::rocblas_cherkx_64`].
 pub unsafe fn rocblas_cherkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3574,7 +3574,7 @@ pub unsafe fn rocblas_cherkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx_batched`].
+/// Thin wrapper over [`sys::rocblas_cherkx_batched`].
 pub unsafe fn rocblas_cherkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3611,7 +3611,7 @@ pub unsafe fn rocblas_cherkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cherkx_batched_64`].
 pub unsafe fn rocblas_cherkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3648,7 +3648,7 @@ pub unsafe fn rocblas_cherkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cherkx_strided_batched`].
 pub unsafe fn rocblas_cherkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3691,7 +3691,7 @@ pub unsafe fn rocblas_cherkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cherkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cherkx_strided_batched_64`].
 pub unsafe fn rocblas_cherkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3734,7 +3734,7 @@ pub unsafe fn rocblas_cherkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv`].
+/// Thin wrapper over [`sys::rocblas_chpmv`].
 pub unsafe fn rocblas_chpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3749,7 +3749,7 @@ pub unsafe fn rocblas_chpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpmv(handle, uplo, n, alpha, AP, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv_64`].
+/// Thin wrapper over [`sys::rocblas_chpmv_64`].
 pub unsafe fn rocblas_chpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3764,7 +3764,7 @@ pub unsafe fn rocblas_chpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpmv_64(handle, uplo, n, alpha, AP, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_chpmv_batched`].
 pub unsafe fn rocblas_chpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3795,7 +3795,7 @@ pub unsafe fn rocblas_chpmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpmv_batched_64`].
 pub unsafe fn rocblas_chpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3826,7 +3826,7 @@ pub unsafe fn rocblas_chpmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chpmv_strided_batched`].
 pub unsafe fn rocblas_chpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3863,7 +3863,7 @@ pub unsafe fn rocblas_chpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpmv_strided_batched_64`].
 pub unsafe fn rocblas_chpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3900,7 +3900,7 @@ pub unsafe fn rocblas_chpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr`].
+/// Thin wrapper over [`sys::rocblas_chpr`].
 pub unsafe fn rocblas_chpr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3912,7 +3912,7 @@ pub unsafe fn rocblas_chpr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2`].
+/// Thin wrapper over [`sys::rocblas_chpr2`].
 pub unsafe fn rocblas_chpr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3926,7 +3926,7 @@ pub unsafe fn rocblas_chpr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr2(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2_64`].
+/// Thin wrapper over [`sys::rocblas_chpr2_64`].
 pub unsafe fn rocblas_chpr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3940,7 +3940,7 @@ pub unsafe fn rocblas_chpr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr2_64(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2_batched`].
+/// Thin wrapper over [`sys::rocblas_chpr2_batched`].
 pub unsafe fn rocblas_chpr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3956,7 +3956,7 @@ pub unsafe fn rocblas_chpr2_batched(
     unsafe { sys::rocblas_chpr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpr2_batched_64`].
 pub unsafe fn rocblas_chpr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -3974,7 +3974,7 @@ pub unsafe fn rocblas_chpr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chpr2_strided_batched`].
 pub unsafe fn rocblas_chpr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4009,7 +4009,7 @@ pub unsafe fn rocblas_chpr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpr2_strided_batched_64`].
 pub unsafe fn rocblas_chpr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4044,7 +4044,7 @@ pub unsafe fn rocblas_chpr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr_64`].
+/// Thin wrapper over [`sys::rocblas_chpr_64`].
 pub unsafe fn rocblas_chpr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4056,7 +4056,7 @@ pub unsafe fn rocblas_chpr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpr_batched`].
+/// Thin wrapper over [`sys::rocblas_chpr_batched`].
 pub unsafe fn rocblas_chpr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4069,7 +4069,7 @@ pub unsafe fn rocblas_chpr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_chpr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpr_batched_64`].
 pub unsafe fn rocblas_chpr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4083,7 +4083,7 @@ pub unsafe fn rocblas_chpr_batched_64(
     unsafe { sys::rocblas_chpr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_chpr_strided_batched`].
 pub unsafe fn rocblas_chpr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4112,7 +4112,7 @@ pub unsafe fn rocblas_chpr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_chpr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_chpr_strided_batched_64`].
 pub unsafe fn rocblas_chpr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4141,11 +4141,11 @@ pub unsafe fn rocblas_chpr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_create_handle`].
+/// Thin wrapper over [`sys::rocblas_create_handle`].
 pub unsafe fn rocblas_create_handle(handle: *mut rocblas_handle) -> RocblasResult<()> {
     unsafe { sys::rocblas_create_handle(handle) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crot`].
+/// Thin wrapper over [`sys::rocblas_crot`].
 pub unsafe fn rocblas_crot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4158,7 +4158,7 @@ pub unsafe fn rocblas_crot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crot_64`].
+/// Thin wrapper over [`sys::rocblas_crot_64`].
 pub unsafe fn rocblas_crot_64(
     handle: rocblas_handle,
     n: i64,
@@ -4171,7 +4171,7 @@ pub unsafe fn rocblas_crot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crot_batched`].
+/// Thin wrapper over [`sys::rocblas_crot_batched`].
 pub unsafe fn rocblas_crot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4185,7 +4185,7 @@ pub unsafe fn rocblas_crot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_crot_batched_64`].
 pub unsafe fn rocblas_crot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4199,7 +4199,7 @@ pub unsafe fn rocblas_crot_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_crot_strided_batched`].
 pub unsafe fn rocblas_crot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4230,7 +4230,7 @@ pub unsafe fn rocblas_crot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_crot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_crot_strided_batched_64`].
 pub unsafe fn rocblas_crot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4261,7 +4261,7 @@ pub unsafe fn rocblas_crot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_crotg`].
+/// Thin wrapper over [`sys::rocblas_crotg`].
 pub unsafe fn rocblas_crotg(
     handle: rocblas_handle,
     a: *mut rocblas_float_complex,
@@ -4271,7 +4271,7 @@ pub unsafe fn rocblas_crotg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crotg(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crotg_64`].
+/// Thin wrapper over [`sys::rocblas_crotg_64`].
 pub unsafe fn rocblas_crotg_64(
     handle: rocblas_handle,
     a: *mut rocblas_float_complex,
@@ -4281,7 +4281,7 @@ pub unsafe fn rocblas_crotg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crotg_64(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crotg_batched`].
+/// Thin wrapper over [`sys::rocblas_crotg_batched`].
 pub unsafe fn rocblas_crotg_batched(
     handle: rocblas_handle,
     a: *const *mut rocblas_float_complex,
@@ -4292,7 +4292,7 @@ pub unsafe fn rocblas_crotg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crotg_batched(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crotg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_crotg_batched_64`].
 pub unsafe fn rocblas_crotg_batched_64(
     handle: rocblas_handle,
     a: *const *mut rocblas_float_complex,
@@ -4303,7 +4303,7 @@ pub unsafe fn rocblas_crotg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_crotg_batched_64(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_crotg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_crotg_strided_batched`].
 pub unsafe fn rocblas_crotg_strided_batched(
     handle: rocblas_handle,
     a: *mut rocblas_float_complex,
@@ -4332,7 +4332,7 @@ pub unsafe fn rocblas_crotg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_crotg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_crotg_strided_batched_64`].
 pub unsafe fn rocblas_crotg_strided_batched_64(
     handle: rocblas_handle,
     a: *mut rocblas_float_complex,
@@ -4361,7 +4361,7 @@ pub unsafe fn rocblas_crotg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cscal`].
+/// Thin wrapper over [`sys::rocblas_cscal`].
 pub unsafe fn rocblas_cscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4371,7 +4371,7 @@ pub unsafe fn rocblas_cscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cscal_64`].
+/// Thin wrapper over [`sys::rocblas_cscal_64`].
 pub unsafe fn rocblas_cscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -4381,7 +4381,7 @@ pub unsafe fn rocblas_cscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cscal_batched`].
+/// Thin wrapper over [`sys::rocblas_cscal_batched`].
 pub unsafe fn rocblas_cscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4392,7 +4392,7 @@ pub unsafe fn rocblas_cscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cscal_batched_64`].
 pub unsafe fn rocblas_cscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4403,7 +4403,7 @@ pub unsafe fn rocblas_cscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cscal_strided_batched`].
 pub unsafe fn rocblas_cscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4416,7 +4416,7 @@ pub unsafe fn rocblas_cscal_strided_batched(
     unsafe { sys::rocblas_cscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cscal_strided_batched_64`].
 pub unsafe fn rocblas_cscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4431,7 +4431,7 @@ pub unsafe fn rocblas_cscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cspr`].
+/// Thin wrapper over [`sys::rocblas_cspr`].
 pub unsafe fn rocblas_cspr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4443,7 +4443,7 @@ pub unsafe fn rocblas_cspr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cspr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cspr_64`].
+/// Thin wrapper over [`sys::rocblas_cspr_64`].
 pub unsafe fn rocblas_cspr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4455,7 +4455,7 @@ pub unsafe fn rocblas_cspr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cspr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cspr_batched`].
+/// Thin wrapper over [`sys::rocblas_cspr_batched`].
 pub unsafe fn rocblas_cspr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4468,7 +4468,7 @@ pub unsafe fn rocblas_cspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cspr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cspr_batched_64`].
 pub unsafe fn rocblas_cspr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4482,7 +4482,7 @@ pub unsafe fn rocblas_cspr_batched_64(
     unsafe { sys::rocblas_cspr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_cspr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cspr_strided_batched`].
 pub unsafe fn rocblas_cspr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4511,7 +4511,7 @@ pub unsafe fn rocblas_cspr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cspr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cspr_strided_batched_64`].
 pub unsafe fn rocblas_cspr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -4540,7 +4540,7 @@ pub unsafe fn rocblas_cspr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csrot`].
+/// Thin wrapper over [`sys::rocblas_csrot`].
 pub unsafe fn rocblas_csrot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4553,7 +4553,7 @@ pub unsafe fn rocblas_csrot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csrot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csrot_64`].
+/// Thin wrapper over [`sys::rocblas_csrot_64`].
 pub unsafe fn rocblas_csrot_64(
     handle: rocblas_handle,
     n: i64,
@@ -4566,7 +4566,7 @@ pub unsafe fn rocblas_csrot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csrot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csrot_batched`].
+/// Thin wrapper over [`sys::rocblas_csrot_batched`].
 pub unsafe fn rocblas_csrot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4580,7 +4580,7 @@ pub unsafe fn rocblas_csrot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csrot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csrot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csrot_batched_64`].
 pub unsafe fn rocblas_csrot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4595,7 +4595,7 @@ pub unsafe fn rocblas_csrot_batched_64(
     unsafe { sys::rocblas_csrot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csrot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csrot_strided_batched`].
 pub unsafe fn rocblas_csrot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4626,7 +4626,7 @@ pub unsafe fn rocblas_csrot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csrot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csrot_strided_batched_64`].
 pub unsafe fn rocblas_csrot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4657,7 +4657,7 @@ pub unsafe fn rocblas_csrot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csscal`].
+/// Thin wrapper over [`sys::rocblas_csscal`].
 pub unsafe fn rocblas_csscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4667,7 +4667,7 @@ pub unsafe fn rocblas_csscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csscal_64`].
+/// Thin wrapper over [`sys::rocblas_csscal_64`].
 pub unsafe fn rocblas_csscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -4677,7 +4677,7 @@ pub unsafe fn rocblas_csscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csscal_batched`].
+/// Thin wrapper over [`sys::rocblas_csscal_batched`].
 pub unsafe fn rocblas_csscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4688,7 +4688,7 @@ pub unsafe fn rocblas_csscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csscal_batched_64`].
 pub unsafe fn rocblas_csscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4699,7 +4699,7 @@ pub unsafe fn rocblas_csscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csscal_strided_batched`].
 pub unsafe fn rocblas_csscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4712,7 +4712,7 @@ pub unsafe fn rocblas_csscal_strided_batched(
     unsafe { sys::rocblas_csscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csscal_strided_batched_64`].
 pub unsafe fn rocblas_csscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4727,7 +4727,7 @@ pub unsafe fn rocblas_csscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cswap`].
+/// Thin wrapper over [`sys::rocblas_cswap`].
 pub unsafe fn rocblas_cswap(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4738,7 +4738,7 @@ pub unsafe fn rocblas_cswap(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cswap(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cswap_64`].
+/// Thin wrapper over [`sys::rocblas_cswap_64`].
 pub unsafe fn rocblas_cswap_64(
     handle: rocblas_handle,
     n: i64,
@@ -4749,7 +4749,7 @@ pub unsafe fn rocblas_cswap_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cswap_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cswap_batched`].
+/// Thin wrapper over [`sys::rocblas_cswap_batched`].
 pub unsafe fn rocblas_cswap_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4761,7 +4761,7 @@ pub unsafe fn rocblas_cswap_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cswap_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cswap_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cswap_batched_64`].
 pub unsafe fn rocblas_cswap_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4773,7 +4773,7 @@ pub unsafe fn rocblas_cswap_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cswap_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_cswap_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_cswap_strided_batched`].
 pub unsafe fn rocblas_cswap_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -4800,7 +4800,7 @@ pub unsafe fn rocblas_cswap_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_cswap_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_cswap_strided_batched_64`].
 pub unsafe fn rocblas_cswap_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -4827,7 +4827,7 @@ pub unsafe fn rocblas_cswap_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm`].
+/// Thin wrapper over [`sys::rocblas_csymm`].
 pub unsafe fn rocblas_csymm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -4850,7 +4850,7 @@ pub unsafe fn rocblas_csymm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm_64`].
+/// Thin wrapper over [`sys::rocblas_csymm_64`].
 pub unsafe fn rocblas_csymm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -4873,7 +4873,7 @@ pub unsafe fn rocblas_csymm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm_batched`].
+/// Thin wrapper over [`sys::rocblas_csymm_batched`].
 pub unsafe fn rocblas_csymm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -4910,7 +4910,7 @@ pub unsafe fn rocblas_csymm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csymm_batched_64`].
 pub unsafe fn rocblas_csymm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -4947,7 +4947,7 @@ pub unsafe fn rocblas_csymm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csymm_strided_batched`].
 pub unsafe fn rocblas_csymm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -4990,7 +4990,7 @@ pub unsafe fn rocblas_csymm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csymm_strided_batched_64`].
 pub unsafe fn rocblas_csymm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -5033,7 +5033,7 @@ pub unsafe fn rocblas_csymm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymv`].
+/// Thin wrapper over [`sys::rocblas_csymv`].
 pub unsafe fn rocblas_csymv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5049,7 +5049,7 @@ pub unsafe fn rocblas_csymv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csymv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csymv_64`].
+/// Thin wrapper over [`sys::rocblas_csymv_64`].
 pub unsafe fn rocblas_csymv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5066,7 +5066,7 @@ pub unsafe fn rocblas_csymv_64(
     unsafe { sys::rocblas_csymv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csymv_batched`].
+/// Thin wrapper over [`sys::rocblas_csymv_batched`].
 pub unsafe fn rocblas_csymv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5099,7 +5099,7 @@ pub unsafe fn rocblas_csymv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csymv_batched_64`].
 pub unsafe fn rocblas_csymv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5132,7 +5132,7 @@ pub unsafe fn rocblas_csymv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csymv_strided_batched`].
 pub unsafe fn rocblas_csymv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5171,7 +5171,7 @@ pub unsafe fn rocblas_csymv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csymv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csymv_strided_batched_64`].
 pub unsafe fn rocblas_csymv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5210,7 +5210,7 @@ pub unsafe fn rocblas_csymv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr`].
+/// Thin wrapper over [`sys::rocblas_csyr`].
 pub unsafe fn rocblas_csyr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5223,7 +5223,7 @@ pub unsafe fn rocblas_csyr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyr(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2`].
+/// Thin wrapper over [`sys::rocblas_csyr2`].
 pub unsafe fn rocblas_csyr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5238,7 +5238,7 @@ pub unsafe fn rocblas_csyr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyr2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2_64`].
 pub unsafe fn rocblas_csyr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5253,7 +5253,7 @@ pub unsafe fn rocblas_csyr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyr2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr2_batched`].
 pub unsafe fn rocblas_csyr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5284,7 +5284,7 @@ pub unsafe fn rocblas_csyr2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2_batched_64`].
 pub unsafe fn rocblas_csyr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5315,7 +5315,7 @@ pub unsafe fn rocblas_csyr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr2_strided_batched`].
 pub unsafe fn rocblas_csyr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5352,7 +5352,7 @@ pub unsafe fn rocblas_csyr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2_strided_batched_64`].
 pub unsafe fn rocblas_csyr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5389,7 +5389,7 @@ pub unsafe fn rocblas_csyr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k`].
+/// Thin wrapper over [`sys::rocblas_csyr2k`].
 pub unsafe fn rocblas_csyr2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5412,7 +5412,7 @@ pub unsafe fn rocblas_csyr2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2k_64`].
 pub unsafe fn rocblas_csyr2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5435,7 +5435,7 @@ pub unsafe fn rocblas_csyr2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr2k_batched`].
 pub unsafe fn rocblas_csyr2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5472,7 +5472,7 @@ pub unsafe fn rocblas_csyr2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2k_batched_64`].
 pub unsafe fn rocblas_csyr2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5509,7 +5509,7 @@ pub unsafe fn rocblas_csyr2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr2k_strided_batched`].
 pub unsafe fn rocblas_csyr2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5552,7 +5552,7 @@ pub unsafe fn rocblas_csyr2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr2k_strided_batched_64`].
 pub unsafe fn rocblas_csyr2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5595,7 +5595,7 @@ pub unsafe fn rocblas_csyr2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr_64`].
+/// Thin wrapper over [`sys::rocblas_csyr_64`].
 pub unsafe fn rocblas_csyr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5608,7 +5608,7 @@ pub unsafe fn rocblas_csyr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyr_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csyr_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr_batched`].
 pub unsafe fn rocblas_csyr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5623,7 +5623,7 @@ pub unsafe fn rocblas_csyr_batched(
     unsafe { sys::rocblas_csyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr_batched_64`].
 pub unsafe fn rocblas_csyr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5638,7 +5638,7 @@ pub unsafe fn rocblas_csyr_batched_64(
     unsafe { sys::rocblas_csyr_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csyr_strided_batched`].
 pub unsafe fn rocblas_csyr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5669,7 +5669,7 @@ pub unsafe fn rocblas_csyr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyr_strided_batched_64`].
 pub unsafe fn rocblas_csyr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5700,7 +5700,7 @@ pub unsafe fn rocblas_csyr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk`].
+/// Thin wrapper over [`sys::rocblas_csyrk`].
 pub unsafe fn rocblas_csyrk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5716,7 +5716,7 @@ pub unsafe fn rocblas_csyrk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyrk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk_64`].
+/// Thin wrapper over [`sys::rocblas_csyrk_64`].
 pub unsafe fn rocblas_csyrk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5733,7 +5733,7 @@ pub unsafe fn rocblas_csyrk_64(
     unsafe { sys::rocblas_csyrk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk_batched`].
+/// Thin wrapper over [`sys::rocblas_csyrk_batched`].
 pub unsafe fn rocblas_csyrk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5766,7 +5766,7 @@ pub unsafe fn rocblas_csyrk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyrk_batched_64`].
 pub unsafe fn rocblas_csyrk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5799,7 +5799,7 @@ pub unsafe fn rocblas_csyrk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csyrk_strided_batched`].
 pub unsafe fn rocblas_csyrk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5836,7 +5836,7 @@ pub unsafe fn rocblas_csyrk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyrk_strided_batched_64`].
 pub unsafe fn rocblas_csyrk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5873,7 +5873,7 @@ pub unsafe fn rocblas_csyrk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx`].
+/// Thin wrapper over [`sys::rocblas_csyrkx`].
 pub unsafe fn rocblas_csyrkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5896,7 +5896,7 @@ pub unsafe fn rocblas_csyrkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx_64`].
+/// Thin wrapper over [`sys::rocblas_csyrkx_64`].
 pub unsafe fn rocblas_csyrkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5919,7 +5919,7 @@ pub unsafe fn rocblas_csyrkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx_batched`].
+/// Thin wrapper over [`sys::rocblas_csyrkx_batched`].
 pub unsafe fn rocblas_csyrkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5956,7 +5956,7 @@ pub unsafe fn rocblas_csyrkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyrkx_batched_64`].
 pub unsafe fn rocblas_csyrkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -5993,7 +5993,7 @@ pub unsafe fn rocblas_csyrkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_csyrkx_strided_batched`].
 pub unsafe fn rocblas_csyrkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6036,7 +6036,7 @@ pub unsafe fn rocblas_csyrkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_csyrkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_csyrkx_strided_batched_64`].
 pub unsafe fn rocblas_csyrkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6079,7 +6079,7 @@ pub unsafe fn rocblas_csyrkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv`].
+/// Thin wrapper over [`sys::rocblas_ctbmv`].
 pub unsafe fn rocblas_ctbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6094,7 +6094,7 @@ pub unsafe fn rocblas_ctbmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctbmv(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv_64`].
+/// Thin wrapper over [`sys::rocblas_ctbmv_64`].
 pub unsafe fn rocblas_ctbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6109,7 +6109,7 @@ pub unsafe fn rocblas_ctbmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctbmv_64(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctbmv_batched`].
 pub unsafe fn rocblas_ctbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6140,7 +6140,7 @@ pub unsafe fn rocblas_ctbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctbmv_batched_64`].
 pub unsafe fn rocblas_ctbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6171,7 +6171,7 @@ pub unsafe fn rocblas_ctbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctbmv_strided_batched`].
 pub unsafe fn rocblas_ctbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6206,7 +6206,7 @@ pub unsafe fn rocblas_ctbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctbmv_strided_batched_64`].
 pub unsafe fn rocblas_ctbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6241,7 +6241,7 @@ pub unsafe fn rocblas_ctbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv`].
+/// Thin wrapper over [`sys::rocblas_ctbsv`].
 pub unsafe fn rocblas_ctbsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6256,7 +6256,7 @@ pub unsafe fn rocblas_ctbsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctbsv(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv_64`].
+/// Thin wrapper over [`sys::rocblas_ctbsv_64`].
 pub unsafe fn rocblas_ctbsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6271,7 +6271,7 @@ pub unsafe fn rocblas_ctbsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctbsv_64(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctbsv_batched`].
 pub unsafe fn rocblas_ctbsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6302,7 +6302,7 @@ pub unsafe fn rocblas_ctbsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctbsv_batched_64`].
 pub unsafe fn rocblas_ctbsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6333,7 +6333,7 @@ pub unsafe fn rocblas_ctbsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctbsv_strided_batched`].
 pub unsafe fn rocblas_ctbsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6368,7 +6368,7 @@ pub unsafe fn rocblas_ctbsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctbsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctbsv_strided_batched_64`].
 pub unsafe fn rocblas_ctbsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6403,7 +6403,7 @@ pub unsafe fn rocblas_ctbsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv`].
+/// Thin wrapper over [`sys::rocblas_ctpmv`].
 pub unsafe fn rocblas_ctpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6416,7 +6416,7 @@ pub unsafe fn rocblas_ctpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctpmv(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv_64`].
+/// Thin wrapper over [`sys::rocblas_ctpmv_64`].
 pub unsafe fn rocblas_ctpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6429,7 +6429,7 @@ pub unsafe fn rocblas_ctpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctpmv_64(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctpmv_batched`].
 pub unsafe fn rocblas_ctpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6444,7 +6444,7 @@ pub unsafe fn rocblas_ctpmv_batched(
     unsafe { sys::rocblas_ctpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctpmv_batched_64`].
 pub unsafe fn rocblas_ctpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6459,7 +6459,7 @@ pub unsafe fn rocblas_ctpmv_batched_64(
     unsafe { sys::rocblas_ctpmv_batched_64(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctpmv_strided_batched`].
 pub unsafe fn rocblas_ctpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6490,7 +6490,7 @@ pub unsafe fn rocblas_ctpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctpmv_strided_batched_64`].
 pub unsafe fn rocblas_ctpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6521,7 +6521,7 @@ pub unsafe fn rocblas_ctpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv`].
+/// Thin wrapper over [`sys::rocblas_ctpsv`].
 pub unsafe fn rocblas_ctpsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6534,7 +6534,7 @@ pub unsafe fn rocblas_ctpsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctpsv(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv_64`].
+/// Thin wrapper over [`sys::rocblas_ctpsv_64`].
 pub unsafe fn rocblas_ctpsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6547,7 +6547,7 @@ pub unsafe fn rocblas_ctpsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctpsv_64(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctpsv_batched`].
 pub unsafe fn rocblas_ctpsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6562,7 +6562,7 @@ pub unsafe fn rocblas_ctpsv_batched(
     unsafe { sys::rocblas_ctpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctpsv_batched_64`].
 pub unsafe fn rocblas_ctpsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6579,7 +6579,7 @@ pub unsafe fn rocblas_ctpsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctpsv_strided_batched`].
 pub unsafe fn rocblas_ctpsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6610,7 +6610,7 @@ pub unsafe fn rocblas_ctpsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctpsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctpsv_strided_batched_64`].
 pub unsafe fn rocblas_ctpsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6641,7 +6641,7 @@ pub unsafe fn rocblas_ctpsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm`].
+/// Thin wrapper over [`sys::rocblas_ctrmm`].
 pub unsafe fn rocblas_ctrmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6665,7 +6665,7 @@ pub unsafe fn rocblas_ctrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmm_64`].
 pub unsafe fn rocblas_ctrmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6689,7 +6689,7 @@ pub unsafe fn rocblas_ctrmm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrmm_batched`].
 pub unsafe fn rocblas_ctrmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6728,7 +6728,7 @@ pub unsafe fn rocblas_ctrmm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmm_batched_64`].
 pub unsafe fn rocblas_ctrmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6767,7 +6767,7 @@ pub unsafe fn rocblas_ctrmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrmm_strided_batched`].
 pub unsafe fn rocblas_ctrmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6812,7 +6812,7 @@ pub unsafe fn rocblas_ctrmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmm_strided_batched_64`].
 pub unsafe fn rocblas_ctrmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -6857,7 +6857,7 @@ pub unsafe fn rocblas_ctrmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv`].
+/// Thin wrapper over [`sys::rocblas_ctrmv`].
 pub unsafe fn rocblas_ctrmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6871,7 +6871,7 @@ pub unsafe fn rocblas_ctrmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctrmv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmv_64`].
 pub unsafe fn rocblas_ctrmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6885,7 +6885,7 @@ pub unsafe fn rocblas_ctrmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctrmv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrmv_batched`].
 pub unsafe fn rocblas_ctrmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6903,7 +6903,7 @@ pub unsafe fn rocblas_ctrmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmv_batched_64`].
 pub unsafe fn rocblas_ctrmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6921,7 +6921,7 @@ pub unsafe fn rocblas_ctrmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrmv_strided_batched`].
 pub unsafe fn rocblas_ctrmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6954,7 +6954,7 @@ pub unsafe fn rocblas_ctrmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrmv_strided_batched_64`].
 pub unsafe fn rocblas_ctrmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -6987,7 +6987,7 @@ pub unsafe fn rocblas_ctrmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm`].
+/// Thin wrapper over [`sys::rocblas_ctrsm`].
 pub unsafe fn rocblas_ctrsm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7009,7 +7009,7 @@ pub unsafe fn rocblas_ctrsm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsm_64`].
 pub unsafe fn rocblas_ctrsm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7031,7 +7031,7 @@ pub unsafe fn rocblas_ctrsm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrsm_batched`].
 pub unsafe fn rocblas_ctrsm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7066,7 +7066,7 @@ pub unsafe fn rocblas_ctrsm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsm_batched_64`].
 pub unsafe fn rocblas_ctrsm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7101,7 +7101,7 @@ pub unsafe fn rocblas_ctrsm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrsm_strided_batched`].
 pub unsafe fn rocblas_ctrsm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7140,7 +7140,7 @@ pub unsafe fn rocblas_ctrsm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsm_strided_batched_64`].
 pub unsafe fn rocblas_ctrsm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7179,7 +7179,7 @@ pub unsafe fn rocblas_ctrsm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv`].
+/// Thin wrapper over [`sys::rocblas_ctrsv`].
 pub unsafe fn rocblas_ctrsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7193,7 +7193,7 @@ pub unsafe fn rocblas_ctrsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctrsv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsv_64`].
 pub unsafe fn rocblas_ctrsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7207,7 +7207,7 @@ pub unsafe fn rocblas_ctrsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctrsv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrsv_batched`].
 pub unsafe fn rocblas_ctrsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7225,7 +7225,7 @@ pub unsafe fn rocblas_ctrsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsv_batched_64`].
 pub unsafe fn rocblas_ctrsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7243,7 +7243,7 @@ pub unsafe fn rocblas_ctrsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrsv_strided_batched`].
 pub unsafe fn rocblas_ctrsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7276,7 +7276,7 @@ pub unsafe fn rocblas_ctrsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ctrsv_strided_batched_64`].
 pub unsafe fn rocblas_ctrsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7309,7 +7309,7 @@ pub unsafe fn rocblas_ctrsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrtri`].
+/// Thin wrapper over [`sys::rocblas_ctrtri`].
 pub unsafe fn rocblas_ctrtri(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7322,7 +7322,7 @@ pub unsafe fn rocblas_ctrtri(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ctrtri(handle, uplo, diag, n, A, lda, invA, ldinvA) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ctrtri_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrtri_batched`].
 pub unsafe fn rocblas_ctrtri_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7337,7 +7337,7 @@ pub unsafe fn rocblas_ctrtri_batched(
     unsafe { sys::rocblas_ctrtri_batched(handle, uplo, diag, n, A, lda, invA, ldinvA, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ctrtri_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ctrtri_strided_batched`].
 pub unsafe fn rocblas_ctrtri_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -7368,7 +7368,7 @@ pub unsafe fn rocblas_ctrtri_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dasum`].
+/// Thin wrapper over [`sys::rocblas_dasum`].
 pub unsafe fn rocblas_dasum(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7378,7 +7378,7 @@ pub unsafe fn rocblas_dasum(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dasum(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dasum_64`].
+/// Thin wrapper over [`sys::rocblas_dasum_64`].
 pub unsafe fn rocblas_dasum_64(
     handle: rocblas_handle,
     n: i64,
@@ -7388,7 +7388,7 @@ pub unsafe fn rocblas_dasum_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dasum_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dasum_batched`].
+/// Thin wrapper over [`sys::rocblas_dasum_batched`].
 pub unsafe fn rocblas_dasum_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7399,7 +7399,7 @@ pub unsafe fn rocblas_dasum_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dasum_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dasum_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dasum_batched_64`].
 pub unsafe fn rocblas_dasum_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7410,7 +7410,7 @@ pub unsafe fn rocblas_dasum_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dasum_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dasum_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dasum_strided_batched`].
 pub unsafe fn rocblas_dasum_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7423,7 +7423,7 @@ pub unsafe fn rocblas_dasum_strided_batched(
     unsafe { sys::rocblas_dasum_strided_batched(handle, n, x, incx, stridex, batch_count, results) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dasum_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dasum_strided_batched_64`].
 pub unsafe fn rocblas_dasum_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7438,7 +7438,7 @@ pub unsafe fn rocblas_dasum_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy`].
+/// Thin wrapper over [`sys::rocblas_daxpy`].
 pub unsafe fn rocblas_daxpy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7450,7 +7450,7 @@ pub unsafe fn rocblas_daxpy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_daxpy(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy_64`].
+/// Thin wrapper over [`sys::rocblas_daxpy_64`].
 pub unsafe fn rocblas_daxpy_64(
     handle: rocblas_handle,
     n: i64,
@@ -7462,7 +7462,7 @@ pub unsafe fn rocblas_daxpy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_daxpy_64(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy_batched`].
+/// Thin wrapper over [`sys::rocblas_daxpy_batched`].
 pub unsafe fn rocblas_daxpy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7475,7 +7475,7 @@ pub unsafe fn rocblas_daxpy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_daxpy_batched(handle, n, alpha, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_daxpy_batched_64`].
 pub unsafe fn rocblas_daxpy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7489,7 +7489,7 @@ pub unsafe fn rocblas_daxpy_batched_64(
     unsafe { sys::rocblas_daxpy_batched_64(handle, n, alpha, x, incx, y, incy, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_daxpy_strided_batched`].
 pub unsafe fn rocblas_daxpy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7518,7 +7518,7 @@ pub unsafe fn rocblas_daxpy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_daxpy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_daxpy_strided_batched_64`].
 pub unsafe fn rocblas_daxpy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7547,7 +7547,7 @@ pub unsafe fn rocblas_daxpy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy`].
+/// Thin wrapper over [`sys::rocblas_dcopy`].
 pub unsafe fn rocblas_dcopy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7558,7 +7558,7 @@ pub unsafe fn rocblas_dcopy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dcopy(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy_64`].
+/// Thin wrapper over [`sys::rocblas_dcopy_64`].
 pub unsafe fn rocblas_dcopy_64(
     handle: rocblas_handle,
     n: i64,
@@ -7569,7 +7569,7 @@ pub unsafe fn rocblas_dcopy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dcopy_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy_batched`].
+/// Thin wrapper over [`sys::rocblas_dcopy_batched`].
 pub unsafe fn rocblas_dcopy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7581,7 +7581,7 @@ pub unsafe fn rocblas_dcopy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dcopy_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dcopy_batched_64`].
 pub unsafe fn rocblas_dcopy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7593,7 +7593,7 @@ pub unsafe fn rocblas_dcopy_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dcopy_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dcopy_strided_batched`].
 pub unsafe fn rocblas_dcopy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7620,7 +7620,7 @@ pub unsafe fn rocblas_dcopy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dcopy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dcopy_strided_batched_64`].
 pub unsafe fn rocblas_dcopy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7647,7 +7647,7 @@ pub unsafe fn rocblas_dcopy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm`].
+/// Thin wrapper over [`sys::rocblas_ddgmm`].
 pub unsafe fn rocblas_ddgmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7662,7 +7662,7 @@ pub unsafe fn rocblas_ddgmm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ddgmm(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm_64`].
+/// Thin wrapper over [`sys::rocblas_ddgmm_64`].
 pub unsafe fn rocblas_ddgmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7677,7 +7677,7 @@ pub unsafe fn rocblas_ddgmm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ddgmm_64(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm_batched`].
+/// Thin wrapper over [`sys::rocblas_ddgmm_batched`].
 pub unsafe fn rocblas_ddgmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7694,7 +7694,7 @@ pub unsafe fn rocblas_ddgmm_batched(
     unsafe { sys::rocblas_ddgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ddgmm_batched_64`].
 pub unsafe fn rocblas_ddgmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7713,7 +7713,7 @@ pub unsafe fn rocblas_ddgmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ddgmm_strided_batched`].
 pub unsafe fn rocblas_ddgmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7750,7 +7750,7 @@ pub unsafe fn rocblas_ddgmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ddgmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ddgmm_strided_batched_64`].
 pub unsafe fn rocblas_ddgmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -7787,7 +7787,7 @@ pub unsafe fn rocblas_ddgmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ddot`].
+/// Thin wrapper over [`sys::rocblas_ddot`].
 pub unsafe fn rocblas_ddot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7799,7 +7799,7 @@ pub unsafe fn rocblas_ddot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ddot(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ddot_64`].
+/// Thin wrapper over [`sys::rocblas_ddot_64`].
 pub unsafe fn rocblas_ddot_64(
     handle: rocblas_handle,
     n: i64,
@@ -7811,7 +7811,7 @@ pub unsafe fn rocblas_ddot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ddot_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ddot_batched`].
+/// Thin wrapper over [`sys::rocblas_ddot_batched`].
 pub unsafe fn rocblas_ddot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7824,7 +7824,7 @@ pub unsafe fn rocblas_ddot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ddot_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ddot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ddot_batched_64`].
 pub unsafe fn rocblas_ddot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7838,7 +7838,7 @@ pub unsafe fn rocblas_ddot_batched_64(
     unsafe { sys::rocblas_ddot_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ddot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ddot_strided_batched`].
 pub unsafe fn rocblas_ddot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -7867,7 +7867,7 @@ pub unsafe fn rocblas_ddot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ddot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ddot_strided_batched_64`].
 pub unsafe fn rocblas_ddot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -7896,17 +7896,17 @@ pub unsafe fn rocblas_ddot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_destroy_handle`].
+/// Thin wrapper over [`sys::rocblas_destroy_handle`].
 pub unsafe fn rocblas_destroy_handle(handle: rocblas_handle) -> RocblasResult<()> {
     unsafe { sys::rocblas_destroy_handle(handle) }.result()
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_free`].
+/// Thin wrapper over [`sys::rocblas_device_malloc_free`].
 pub unsafe fn rocblas_device_malloc_free(
     ptr: *mut rocblas_device_malloc_base,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_device_malloc_free(ptr) }.result()
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_get`].
+/// Thin wrapper over [`sys::rocblas_device_malloc_get`].
 pub unsafe fn rocblas_device_malloc_get(
     ptr: *mut rocblas_device_malloc_base,
     index: usize,
@@ -7914,22 +7914,22 @@ pub unsafe fn rocblas_device_malloc_get(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_device_malloc_get(ptr, index, res) }.result()
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_ptr`].
+/// Thin wrapper over [`sys::rocblas_device_malloc_ptr`].
 pub unsafe fn rocblas_device_malloc_ptr(
     ptr: *mut rocblas_device_malloc_base,
     res: *mut *mut ::std::os::raw::c_void,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_device_malloc_ptr(ptr, res) }.result()
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_set_default_memory_size`].
+/// Thin wrapper over [`sys::rocblas_device_malloc_set_default_memory_size`].
 pub unsafe fn rocblas_device_malloc_set_default_memory_size(size: usize) {
     unsafe { sys::rocblas_device_malloc_set_default_memory_size(size) }
 }
-///Thin wrapper over [`sys::rocblas_device_malloc_success`].
+/// Thin wrapper over [`sys::rocblas_device_malloc_success`].
 pub unsafe fn rocblas_device_malloc_success(ptr: *mut rocblas_device_malloc_base) -> bool {
     unsafe { sys::rocblas_device_malloc_success(ptr) }
 }
-///Thin wrapper over [`sys::rocblas_dgbmv`].
+/// Thin wrapper over [`sys::rocblas_dgbmv`].
 pub unsafe fn rocblas_dgbmv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -7953,7 +7953,7 @@ pub unsafe fn rocblas_dgbmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgbmv_64`].
+/// Thin wrapper over [`sys::rocblas_dgbmv_64`].
 pub unsafe fn rocblas_dgbmv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -7977,7 +7977,7 @@ pub unsafe fn rocblas_dgbmv_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dgbmv_batched`].
 pub unsafe fn rocblas_dgbmv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8016,7 +8016,7 @@ pub unsafe fn rocblas_dgbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgbmv_batched_64`].
 pub unsafe fn rocblas_dgbmv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8055,7 +8055,7 @@ pub unsafe fn rocblas_dgbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dgbmv_strided_batched`].
 pub unsafe fn rocblas_dgbmv_strided_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8100,7 +8100,7 @@ pub unsafe fn rocblas_dgbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgbmv_strided_batched_64`].
 pub unsafe fn rocblas_dgbmv_strided_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8145,7 +8145,7 @@ pub unsafe fn rocblas_dgbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam`].
+/// Thin wrapper over [`sys::rocblas_dgeam`].
 pub unsafe fn rocblas_dgeam(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8168,7 +8168,7 @@ pub unsafe fn rocblas_dgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam_64`].
+/// Thin wrapper over [`sys::rocblas_dgeam_64`].
 pub unsafe fn rocblas_dgeam_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8191,7 +8191,7 @@ pub unsafe fn rocblas_dgeam_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam_batched`].
+/// Thin wrapper over [`sys::rocblas_dgeam_batched`].
 pub unsafe fn rocblas_dgeam_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8228,7 +8228,7 @@ pub unsafe fn rocblas_dgeam_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgeam_batched_64`].
 pub unsafe fn rocblas_dgeam_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8265,7 +8265,7 @@ pub unsafe fn rocblas_dgeam_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dgeam_strided_batched`].
 pub unsafe fn rocblas_dgeam_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8308,7 +8308,7 @@ pub unsafe fn rocblas_dgeam_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgeam_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgeam_strided_batched_64`].
 pub unsafe fn rocblas_dgeam_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8351,7 +8351,7 @@ pub unsafe fn rocblas_dgeam_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm`].
+/// Thin wrapper over [`sys::rocblas_dgemm`].
 pub unsafe fn rocblas_dgemm(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8375,7 +8375,7 @@ pub unsafe fn rocblas_dgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm_64`].
+/// Thin wrapper over [`sys::rocblas_dgemm_64`].
 pub unsafe fn rocblas_dgemm_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8399,7 +8399,7 @@ pub unsafe fn rocblas_dgemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemm_batched`].
 pub unsafe fn rocblas_dgemm_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8438,7 +8438,7 @@ pub unsafe fn rocblas_dgemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemm_batched_64`].
 pub unsafe fn rocblas_dgemm_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8478,7 +8478,7 @@ pub unsafe fn rocblas_dgemm_batched_64(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_dgemm_grouped_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemm_grouped_batched`].
 pub unsafe fn rocblas_dgemm_grouped_batched(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -8520,7 +8520,7 @@ pub unsafe fn rocblas_dgemm_grouped_batched(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_dgemm_grouped_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemm_grouped_batched_64`].
 pub unsafe fn rocblas_dgemm_grouped_batched_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -8562,7 +8562,7 @@ pub unsafe fn rocblas_dgemm_grouped_batched_64(
     .result()
 }
 #[cfg(any(feature = "rocm-06040"))]
-///Thin wrapper over [`sys::rocblas_dgemm_kernel_name`].
+/// Thin wrapper over [`sys::rocblas_dgemm_kernel_name`].
 pub unsafe fn rocblas_dgemm_kernel_name(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8607,7 +8607,7 @@ pub unsafe fn rocblas_dgemm_kernel_name(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemm_strided_batched`].
 pub unsafe fn rocblas_dgemm_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8652,7 +8652,7 @@ pub unsafe fn rocblas_dgemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemm_strided_batched_64`].
 pub unsafe fn rocblas_dgemm_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -8697,7 +8697,7 @@ pub unsafe fn rocblas_dgemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt`].
+/// Thin wrapper over [`sys::rocblas_dgemmt`].
 pub unsafe fn rocblas_dgemmt(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8721,7 +8721,7 @@ pub unsafe fn rocblas_dgemmt(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt_64`].
+/// Thin wrapper over [`sys::rocblas_dgemmt_64`].
 pub unsafe fn rocblas_dgemmt_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8745,7 +8745,7 @@ pub unsafe fn rocblas_dgemmt_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemmt_batched`].
 pub unsafe fn rocblas_dgemmt_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8784,7 +8784,7 @@ pub unsafe fn rocblas_dgemmt_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemmt_batched_64`].
 pub unsafe fn rocblas_dgemmt_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8823,7 +8823,7 @@ pub unsafe fn rocblas_dgemmt_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemmt_strided_batched`].
 pub unsafe fn rocblas_dgemmt_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8868,7 +8868,7 @@ pub unsafe fn rocblas_dgemmt_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemmt_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemmt_strided_batched_64`].
 pub unsafe fn rocblas_dgemmt_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -8913,7 +8913,7 @@ pub unsafe fn rocblas_dgemmt_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv`].
+/// Thin wrapper over [`sys::rocblas_dgemv`].
 pub unsafe fn rocblas_dgemv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8931,7 +8931,7 @@ pub unsafe fn rocblas_dgemv(
     unsafe { sys::rocblas_dgemv(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv_64`].
+/// Thin wrapper over [`sys::rocblas_dgemv_64`].
 pub unsafe fn rocblas_dgemv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8949,7 +8949,7 @@ pub unsafe fn rocblas_dgemv_64(
     unsafe { sys::rocblas_dgemv_64(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemv_batched`].
 pub unsafe fn rocblas_dgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -8984,7 +8984,7 @@ pub unsafe fn rocblas_dgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemv_batched_64`].
 pub unsafe fn rocblas_dgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -9019,7 +9019,7 @@ pub unsafe fn rocblas_dgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dgemv_strided_batched`].
 pub unsafe fn rocblas_dgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -9060,7 +9060,7 @@ pub unsafe fn rocblas_dgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dgemv_strided_batched_64`].
 pub unsafe fn rocblas_dgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -9101,7 +9101,7 @@ pub unsafe fn rocblas_dgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dger`].
+/// Thin wrapper over [`sys::rocblas_dger`].
 pub unsafe fn rocblas_dger(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -9116,7 +9116,7 @@ pub unsafe fn rocblas_dger(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dger(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dger_64`].
+/// Thin wrapper over [`sys::rocblas_dger_64`].
 pub unsafe fn rocblas_dger_64(
     handle: rocblas_handle,
     m: i64,
@@ -9131,7 +9131,7 @@ pub unsafe fn rocblas_dger_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dger_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dger_batched`].
+/// Thin wrapper over [`sys::rocblas_dger_batched`].
 pub unsafe fn rocblas_dger_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -9148,7 +9148,7 @@ pub unsafe fn rocblas_dger_batched(
     unsafe { sys::rocblas_dger_batched(handle, m, n, alpha, x, incx, y, incy, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dger_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dger_batched_64`].
 pub unsafe fn rocblas_dger_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -9167,7 +9167,7 @@ pub unsafe fn rocblas_dger_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dger_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dger_strided_batched`].
 pub unsafe fn rocblas_dger_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -9204,7 +9204,7 @@ pub unsafe fn rocblas_dger_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dger_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dger_strided_batched_64`].
 pub unsafe fn rocblas_dger_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -9241,7 +9241,7 @@ pub unsafe fn rocblas_dger_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2`].
+/// Thin wrapper over [`sys::rocblas_dnrm2`].
 pub unsafe fn rocblas_dnrm2(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9251,7 +9251,7 @@ pub unsafe fn rocblas_dnrm2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dnrm2(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2_64`].
+/// Thin wrapper over [`sys::rocblas_dnrm2_64`].
 pub unsafe fn rocblas_dnrm2_64(
     handle: rocblas_handle,
     n: i64,
@@ -9261,7 +9261,7 @@ pub unsafe fn rocblas_dnrm2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dnrm2_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2_batched`].
+/// Thin wrapper over [`sys::rocblas_dnrm2_batched`].
 pub unsafe fn rocblas_dnrm2_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9272,7 +9272,7 @@ pub unsafe fn rocblas_dnrm2_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dnrm2_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dnrm2_batched_64`].
 pub unsafe fn rocblas_dnrm2_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -9283,7 +9283,7 @@ pub unsafe fn rocblas_dnrm2_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dnrm2_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dnrm2_strided_batched`].
 pub unsafe fn rocblas_dnrm2_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9296,7 +9296,7 @@ pub unsafe fn rocblas_dnrm2_strided_batched(
     unsafe { sys::rocblas_dnrm2_strided_batched(handle, n, x, incx, stridex, batch_count, results) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dnrm2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dnrm2_strided_batched_64`].
 pub unsafe fn rocblas_dnrm2_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -9311,7 +9311,7 @@ pub unsafe fn rocblas_dnrm2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_dot_batched_ex`].
 pub unsafe fn rocblas_dot_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9344,7 +9344,7 @@ pub unsafe fn rocblas_dot_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dot_batched_ex_64`].
 pub unsafe fn rocblas_dot_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9377,7 +9377,7 @@ pub unsafe fn rocblas_dot_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_ex`].
+/// Thin wrapper over [`sys::rocblas_dot_ex`].
 pub unsafe fn rocblas_dot_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9408,7 +9408,7 @@ pub unsafe fn rocblas_dot_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dot_ex_64`].
 pub unsafe fn rocblas_dot_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9439,7 +9439,7 @@ pub unsafe fn rocblas_dot_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_dot_strided_batched_ex`].
 pub unsafe fn rocblas_dot_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9476,7 +9476,7 @@ pub unsafe fn rocblas_dot_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dot_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dot_strided_batched_ex_64`].
 pub unsafe fn rocblas_dot_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9513,7 +9513,7 @@ pub unsafe fn rocblas_dot_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_dotc_batched_ex`].
 pub unsafe fn rocblas_dotc_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9546,7 +9546,7 @@ pub unsafe fn rocblas_dotc_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dotc_batched_ex_64`].
 pub unsafe fn rocblas_dotc_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9579,7 +9579,7 @@ pub unsafe fn rocblas_dotc_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_ex`].
+/// Thin wrapper over [`sys::rocblas_dotc_ex`].
 pub unsafe fn rocblas_dotc_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9610,7 +9610,7 @@ pub unsafe fn rocblas_dotc_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dotc_ex_64`].
 pub unsafe fn rocblas_dotc_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9641,7 +9641,7 @@ pub unsafe fn rocblas_dotc_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_dotc_strided_batched_ex`].
 pub unsafe fn rocblas_dotc_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9678,7 +9678,7 @@ pub unsafe fn rocblas_dotc_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dotc_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_dotc_strided_batched_ex_64`].
 pub unsafe fn rocblas_dotc_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -9715,7 +9715,7 @@ pub unsafe fn rocblas_dotc_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drot`].
+/// Thin wrapper over [`sys::rocblas_drot`].
 pub unsafe fn rocblas_drot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9728,7 +9728,7 @@ pub unsafe fn rocblas_drot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drot_64`].
+/// Thin wrapper over [`sys::rocblas_drot_64`].
 pub unsafe fn rocblas_drot_64(
     handle: rocblas_handle,
     n: i64,
@@ -9741,7 +9741,7 @@ pub unsafe fn rocblas_drot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drot_batched`].
+/// Thin wrapper over [`sys::rocblas_drot_batched`].
 pub unsafe fn rocblas_drot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9755,7 +9755,7 @@ pub unsafe fn rocblas_drot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drot_batched_64`].
 pub unsafe fn rocblas_drot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -9769,7 +9769,7 @@ pub unsafe fn rocblas_drot_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_drot_strided_batched`].
 pub unsafe fn rocblas_drot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9800,7 +9800,7 @@ pub unsafe fn rocblas_drot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drot_strided_batched_64`].
 pub unsafe fn rocblas_drot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -9831,7 +9831,7 @@ pub unsafe fn rocblas_drot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotg`].
+/// Thin wrapper over [`sys::rocblas_drotg`].
 pub unsafe fn rocblas_drotg(
     handle: rocblas_handle,
     a: *mut f64,
@@ -9841,7 +9841,7 @@ pub unsafe fn rocblas_drotg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotg(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotg_64`].
+/// Thin wrapper over [`sys::rocblas_drotg_64`].
 pub unsafe fn rocblas_drotg_64(
     handle: rocblas_handle,
     a: *mut f64,
@@ -9851,7 +9851,7 @@ pub unsafe fn rocblas_drotg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotg_64(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotg_batched`].
+/// Thin wrapper over [`sys::rocblas_drotg_batched`].
 pub unsafe fn rocblas_drotg_batched(
     handle: rocblas_handle,
     a: *const *mut f64,
@@ -9862,7 +9862,7 @@ pub unsafe fn rocblas_drotg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotg_batched(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotg_batched_64`].
 pub unsafe fn rocblas_drotg_batched_64(
     handle: rocblas_handle,
     a: *const *mut f64,
@@ -9873,7 +9873,7 @@ pub unsafe fn rocblas_drotg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotg_batched_64(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_drotg_strided_batched`].
 pub unsafe fn rocblas_drotg_strided_batched(
     handle: rocblas_handle,
     a: *mut f64,
@@ -9902,7 +9902,7 @@ pub unsafe fn rocblas_drotg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotg_strided_batched_64`].
 pub unsafe fn rocblas_drotg_strided_batched_64(
     handle: rocblas_handle,
     a: *mut f64,
@@ -9931,7 +9931,7 @@ pub unsafe fn rocblas_drotg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotm`].
+/// Thin wrapper over [`sys::rocblas_drotm`].
 pub unsafe fn rocblas_drotm(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9943,7 +9943,7 @@ pub unsafe fn rocblas_drotm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotm(handle, n, x, incx, y, incy, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotm_64`].
+/// Thin wrapper over [`sys::rocblas_drotm_64`].
 pub unsafe fn rocblas_drotm_64(
     handle: rocblas_handle,
     n: i64,
@@ -9955,7 +9955,7 @@ pub unsafe fn rocblas_drotm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotm_64(handle, n, x, incx, y, incy, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotm_batched`].
+/// Thin wrapper over [`sys::rocblas_drotm_batched`].
 pub unsafe fn rocblas_drotm_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -9968,7 +9968,7 @@ pub unsafe fn rocblas_drotm_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotm_batched(handle, n, x, incx, y, incy, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotm_batched_64`].
 pub unsafe fn rocblas_drotm_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -9982,7 +9982,7 @@ pub unsafe fn rocblas_drotm_batched_64(
     unsafe { sys::rocblas_drotm_batched_64(handle, n, x, incx, y, incy, param, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_drotm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_drotm_strided_batched`].
 pub unsafe fn rocblas_drotm_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10013,7 +10013,7 @@ pub unsafe fn rocblas_drotm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotm_strided_batched_64`].
 pub unsafe fn rocblas_drotm_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -10044,7 +10044,7 @@ pub unsafe fn rocblas_drotm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg`].
+/// Thin wrapper over [`sys::rocblas_drotmg`].
 pub unsafe fn rocblas_drotmg(
     handle: rocblas_handle,
     d1: *mut f64,
@@ -10055,7 +10055,7 @@ pub unsafe fn rocblas_drotmg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotmg(handle, d1, d2, x1, y1, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg_64`].
+/// Thin wrapper over [`sys::rocblas_drotmg_64`].
 pub unsafe fn rocblas_drotmg_64(
     handle: rocblas_handle,
     d1: *mut f64,
@@ -10066,7 +10066,7 @@ pub unsafe fn rocblas_drotmg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotmg_64(handle, d1, d2, x1, y1, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg_batched`].
+/// Thin wrapper over [`sys::rocblas_drotmg_batched`].
 pub unsafe fn rocblas_drotmg_batched(
     handle: rocblas_handle,
     d1: *const *mut f64,
@@ -10078,7 +10078,7 @@ pub unsafe fn rocblas_drotmg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotmg_batched(handle, d1, d2, x1, y1, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotmg_batched_64`].
 pub unsafe fn rocblas_drotmg_batched_64(
     handle: rocblas_handle,
     d1: *const *mut f64,
@@ -10090,7 +10090,7 @@ pub unsafe fn rocblas_drotmg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_drotmg_batched_64(handle, d1, d2, x1, y1, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_drotmg_strided_batched`].
 pub unsafe fn rocblas_drotmg_strided_batched(
     handle: rocblas_handle,
     d1: *mut f64,
@@ -10123,7 +10123,7 @@ pub unsafe fn rocblas_drotmg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_drotmg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_drotmg_strided_batched_64`].
 pub unsafe fn rocblas_drotmg_strided_batched_64(
     handle: rocblas_handle,
     d1: *mut f64,
@@ -10156,7 +10156,7 @@ pub unsafe fn rocblas_drotmg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv`].
+/// Thin wrapper over [`sys::rocblas_dsbmv`].
 pub unsafe fn rocblas_dsbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10174,7 +10174,7 @@ pub unsafe fn rocblas_dsbmv(
     unsafe { sys::rocblas_dsbmv(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv_64`].
+/// Thin wrapper over [`sys::rocblas_dsbmv_64`].
 pub unsafe fn rocblas_dsbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10192,7 +10192,7 @@ pub unsafe fn rocblas_dsbmv_64(
     unsafe { sys::rocblas_dsbmv_64(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dsbmv_batched`].
 pub unsafe fn rocblas_dsbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10227,7 +10227,7 @@ pub unsafe fn rocblas_dsbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsbmv_batched_64`].
 pub unsafe fn rocblas_dsbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10262,7 +10262,7 @@ pub unsafe fn rocblas_dsbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsbmv_strided_batched`].
 pub unsafe fn rocblas_dsbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10303,7 +10303,7 @@ pub unsafe fn rocblas_dsbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsbmv_strided_batched_64`].
 pub unsafe fn rocblas_dsbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10344,7 +10344,7 @@ pub unsafe fn rocblas_dsbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dscal`].
+/// Thin wrapper over [`sys::rocblas_dscal`].
 pub unsafe fn rocblas_dscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10354,7 +10354,7 @@ pub unsafe fn rocblas_dscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dscal_64`].
+/// Thin wrapper over [`sys::rocblas_dscal_64`].
 pub unsafe fn rocblas_dscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -10364,7 +10364,7 @@ pub unsafe fn rocblas_dscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dscal_batched`].
+/// Thin wrapper over [`sys::rocblas_dscal_batched`].
 pub unsafe fn rocblas_dscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10375,7 +10375,7 @@ pub unsafe fn rocblas_dscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dscal_batched_64`].
 pub unsafe fn rocblas_dscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -10386,7 +10386,7 @@ pub unsafe fn rocblas_dscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dscal_strided_batched`].
 pub unsafe fn rocblas_dscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10399,7 +10399,7 @@ pub unsafe fn rocblas_dscal_strided_batched(
     unsafe { sys::rocblas_dscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dscal_strided_batched_64`].
 pub unsafe fn rocblas_dscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -10414,7 +10414,7 @@ pub unsafe fn rocblas_dscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv`].
+/// Thin wrapper over [`sys::rocblas_dspmv`].
 pub unsafe fn rocblas_dspmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10429,7 +10429,7 @@ pub unsafe fn rocblas_dspmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspmv(handle, uplo, n, alpha, A, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv_64`].
+/// Thin wrapper over [`sys::rocblas_dspmv_64`].
 pub unsafe fn rocblas_dspmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10444,7 +10444,7 @@ pub unsafe fn rocblas_dspmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspmv_64(handle, uplo, n, alpha, A, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dspmv_batched`].
 pub unsafe fn rocblas_dspmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10475,7 +10475,7 @@ pub unsafe fn rocblas_dspmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspmv_batched_64`].
 pub unsafe fn rocblas_dspmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10506,7 +10506,7 @@ pub unsafe fn rocblas_dspmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dspmv_strided_batched`].
 pub unsafe fn rocblas_dspmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10543,7 +10543,7 @@ pub unsafe fn rocblas_dspmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspmv_strided_batched_64`].
 pub unsafe fn rocblas_dspmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10580,7 +10580,7 @@ pub unsafe fn rocblas_dspmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr`].
+/// Thin wrapper over [`sys::rocblas_dspr`].
 pub unsafe fn rocblas_dspr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10592,7 +10592,7 @@ pub unsafe fn rocblas_dspr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2`].
+/// Thin wrapper over [`sys::rocblas_dspr2`].
 pub unsafe fn rocblas_dspr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10606,7 +10606,7 @@ pub unsafe fn rocblas_dspr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr2(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2_64`].
+/// Thin wrapper over [`sys::rocblas_dspr2_64`].
 pub unsafe fn rocblas_dspr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10620,7 +10620,7 @@ pub unsafe fn rocblas_dspr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr2_64(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2_batched`].
+/// Thin wrapper over [`sys::rocblas_dspr2_batched`].
 pub unsafe fn rocblas_dspr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10636,7 +10636,7 @@ pub unsafe fn rocblas_dspr2_batched(
     unsafe { sys::rocblas_dspr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspr2_batched_64`].
 pub unsafe fn rocblas_dspr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10654,7 +10654,7 @@ pub unsafe fn rocblas_dspr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dspr2_strided_batched`].
 pub unsafe fn rocblas_dspr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10689,7 +10689,7 @@ pub unsafe fn rocblas_dspr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspr2_strided_batched_64`].
 pub unsafe fn rocblas_dspr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10724,7 +10724,7 @@ pub unsafe fn rocblas_dspr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr_64`].
+/// Thin wrapper over [`sys::rocblas_dspr_64`].
 pub unsafe fn rocblas_dspr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10736,7 +10736,7 @@ pub unsafe fn rocblas_dspr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspr_batched`].
+/// Thin wrapper over [`sys::rocblas_dspr_batched`].
 pub unsafe fn rocblas_dspr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10749,7 +10749,7 @@ pub unsafe fn rocblas_dspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dspr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspr_batched_64`].
 pub unsafe fn rocblas_dspr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10763,7 +10763,7 @@ pub unsafe fn rocblas_dspr_batched_64(
     unsafe { sys::rocblas_dspr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dspr_strided_batched`].
 pub unsafe fn rocblas_dspr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10792,7 +10792,7 @@ pub unsafe fn rocblas_dspr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dspr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dspr_strided_batched_64`].
 pub unsafe fn rocblas_dspr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -10821,7 +10821,7 @@ pub unsafe fn rocblas_dspr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dswap`].
+/// Thin wrapper over [`sys::rocblas_dswap`].
 pub unsafe fn rocblas_dswap(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10832,7 +10832,7 @@ pub unsafe fn rocblas_dswap(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dswap(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dswap_64`].
+/// Thin wrapper over [`sys::rocblas_dswap_64`].
 pub unsafe fn rocblas_dswap_64(
     handle: rocblas_handle,
     n: i64,
@@ -10843,7 +10843,7 @@ pub unsafe fn rocblas_dswap_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dswap_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dswap_batched`].
+/// Thin wrapper over [`sys::rocblas_dswap_batched`].
 pub unsafe fn rocblas_dswap_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10855,7 +10855,7 @@ pub unsafe fn rocblas_dswap_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dswap_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dswap_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dswap_batched_64`].
 pub unsafe fn rocblas_dswap_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -10867,7 +10867,7 @@ pub unsafe fn rocblas_dswap_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dswap_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dswap_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dswap_strided_batched`].
 pub unsafe fn rocblas_dswap_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -10894,7 +10894,7 @@ pub unsafe fn rocblas_dswap_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dswap_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dswap_strided_batched_64`].
 pub unsafe fn rocblas_dswap_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -10921,7 +10921,7 @@ pub unsafe fn rocblas_dswap_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm`].
+/// Thin wrapper over [`sys::rocblas_dsymm`].
 pub unsafe fn rocblas_dsymm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -10944,7 +10944,7 @@ pub unsafe fn rocblas_dsymm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm_64`].
+/// Thin wrapper over [`sys::rocblas_dsymm_64`].
 pub unsafe fn rocblas_dsymm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -10967,7 +10967,7 @@ pub unsafe fn rocblas_dsymm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm_batched`].
+/// Thin wrapper over [`sys::rocblas_dsymm_batched`].
 pub unsafe fn rocblas_dsymm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -11004,7 +11004,7 @@ pub unsafe fn rocblas_dsymm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsymm_batched_64`].
 pub unsafe fn rocblas_dsymm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -11041,7 +11041,7 @@ pub unsafe fn rocblas_dsymm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsymm_strided_batched`].
 pub unsafe fn rocblas_dsymm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -11084,7 +11084,7 @@ pub unsafe fn rocblas_dsymm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsymm_strided_batched_64`].
 pub unsafe fn rocblas_dsymm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -11127,7 +11127,7 @@ pub unsafe fn rocblas_dsymm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv`].
+/// Thin wrapper over [`sys::rocblas_dsymv`].
 pub unsafe fn rocblas_dsymv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11143,7 +11143,7 @@ pub unsafe fn rocblas_dsymv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsymv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv_64`].
+/// Thin wrapper over [`sys::rocblas_dsymv_64`].
 pub unsafe fn rocblas_dsymv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11160,7 +11160,7 @@ pub unsafe fn rocblas_dsymv_64(
     unsafe { sys::rocblas_dsymv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv_batched`].
+/// Thin wrapper over [`sys::rocblas_dsymv_batched`].
 pub unsafe fn rocblas_dsymv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11193,7 +11193,7 @@ pub unsafe fn rocblas_dsymv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsymv_batched_64`].
 pub unsafe fn rocblas_dsymv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11226,7 +11226,7 @@ pub unsafe fn rocblas_dsymv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsymv_strided_batched`].
 pub unsafe fn rocblas_dsymv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11265,7 +11265,7 @@ pub unsafe fn rocblas_dsymv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsymv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsymv_strided_batched_64`].
 pub unsafe fn rocblas_dsymv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11304,7 +11304,7 @@ pub unsafe fn rocblas_dsymv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr`].
+/// Thin wrapper over [`sys::rocblas_dsyr`].
 pub unsafe fn rocblas_dsyr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11317,7 +11317,7 @@ pub unsafe fn rocblas_dsyr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsyr(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2`].
+/// Thin wrapper over [`sys::rocblas_dsyr2`].
 pub unsafe fn rocblas_dsyr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11332,7 +11332,7 @@ pub unsafe fn rocblas_dsyr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsyr2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2_64`].
 pub unsafe fn rocblas_dsyr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11347,7 +11347,7 @@ pub unsafe fn rocblas_dsyr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsyr2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr2_batched`].
 pub unsafe fn rocblas_dsyr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11378,7 +11378,7 @@ pub unsafe fn rocblas_dsyr2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2_batched_64`].
 pub unsafe fn rocblas_dsyr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11409,7 +11409,7 @@ pub unsafe fn rocblas_dsyr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr2_strided_batched`].
 pub unsafe fn rocblas_dsyr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11446,7 +11446,7 @@ pub unsafe fn rocblas_dsyr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2_strided_batched_64`].
 pub unsafe fn rocblas_dsyr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11483,7 +11483,7 @@ pub unsafe fn rocblas_dsyr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k`].
 pub unsafe fn rocblas_dsyr2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11506,7 +11506,7 @@ pub unsafe fn rocblas_dsyr2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k_64`].
 pub unsafe fn rocblas_dsyr2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11529,7 +11529,7 @@ pub unsafe fn rocblas_dsyr2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k_batched`].
 pub unsafe fn rocblas_dsyr2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11566,7 +11566,7 @@ pub unsafe fn rocblas_dsyr2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k_batched_64`].
 pub unsafe fn rocblas_dsyr2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11603,7 +11603,7 @@ pub unsafe fn rocblas_dsyr2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k_strided_batched`].
 pub unsafe fn rocblas_dsyr2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11646,7 +11646,7 @@ pub unsafe fn rocblas_dsyr2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr2k_strided_batched_64`].
 pub unsafe fn rocblas_dsyr2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11689,7 +11689,7 @@ pub unsafe fn rocblas_dsyr2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr_64`].
 pub unsafe fn rocblas_dsyr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11702,7 +11702,7 @@ pub unsafe fn rocblas_dsyr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsyr_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr_batched`].
 pub unsafe fn rocblas_dsyr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11717,7 +11717,7 @@ pub unsafe fn rocblas_dsyr_batched(
     unsafe { sys::rocblas_dsyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr_batched_64`].
 pub unsafe fn rocblas_dsyr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11732,7 +11732,7 @@ pub unsafe fn rocblas_dsyr_batched_64(
     unsafe { sys::rocblas_dsyr_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyr_strided_batched`].
 pub unsafe fn rocblas_dsyr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11763,7 +11763,7 @@ pub unsafe fn rocblas_dsyr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyr_strided_batched_64`].
 pub unsafe fn rocblas_dsyr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11794,7 +11794,7 @@ pub unsafe fn rocblas_dsyr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk`].
+/// Thin wrapper over [`sys::rocblas_dsyrk`].
 pub unsafe fn rocblas_dsyrk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11810,7 +11810,7 @@ pub unsafe fn rocblas_dsyrk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dsyrk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrk_64`].
 pub unsafe fn rocblas_dsyrk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11827,7 +11827,7 @@ pub unsafe fn rocblas_dsyrk_64(
     unsafe { sys::rocblas_dsyrk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyrk_batched`].
 pub unsafe fn rocblas_dsyrk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11860,7 +11860,7 @@ pub unsafe fn rocblas_dsyrk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrk_batched_64`].
 pub unsafe fn rocblas_dsyrk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11893,7 +11893,7 @@ pub unsafe fn rocblas_dsyrk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyrk_strided_batched`].
 pub unsafe fn rocblas_dsyrk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11930,7 +11930,7 @@ pub unsafe fn rocblas_dsyrk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrk_strided_batched_64`].
 pub unsafe fn rocblas_dsyrk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11967,7 +11967,7 @@ pub unsafe fn rocblas_dsyrk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx`].
 pub unsafe fn rocblas_dsyrkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -11990,7 +11990,7 @@ pub unsafe fn rocblas_dsyrkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx_64`].
 pub unsafe fn rocblas_dsyrkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12013,7 +12013,7 @@ pub unsafe fn rocblas_dsyrkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx_batched`].
 pub unsafe fn rocblas_dsyrkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12050,7 +12050,7 @@ pub unsafe fn rocblas_dsyrkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx_batched_64`].
 pub unsafe fn rocblas_dsyrkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12087,7 +12087,7 @@ pub unsafe fn rocblas_dsyrkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx_strided_batched`].
 pub unsafe fn rocblas_dsyrkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12130,7 +12130,7 @@ pub unsafe fn rocblas_dsyrkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dsyrkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dsyrkx_strided_batched_64`].
 pub unsafe fn rocblas_dsyrkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12173,7 +12173,7 @@ pub unsafe fn rocblas_dsyrkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv`].
+/// Thin wrapper over [`sys::rocblas_dtbmv`].
 pub unsafe fn rocblas_dtbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12188,7 +12188,7 @@ pub unsafe fn rocblas_dtbmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtbmv(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv_64`].
+/// Thin wrapper over [`sys::rocblas_dtbmv_64`].
 pub unsafe fn rocblas_dtbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12203,7 +12203,7 @@ pub unsafe fn rocblas_dtbmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtbmv_64(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtbmv_batched`].
 pub unsafe fn rocblas_dtbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12234,7 +12234,7 @@ pub unsafe fn rocblas_dtbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtbmv_batched_64`].
 pub unsafe fn rocblas_dtbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12265,7 +12265,7 @@ pub unsafe fn rocblas_dtbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtbmv_strided_batched`].
 pub unsafe fn rocblas_dtbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12300,7 +12300,7 @@ pub unsafe fn rocblas_dtbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtbmv_strided_batched_64`].
 pub unsafe fn rocblas_dtbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12335,7 +12335,7 @@ pub unsafe fn rocblas_dtbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv`].
+/// Thin wrapper over [`sys::rocblas_dtbsv`].
 pub unsafe fn rocblas_dtbsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12350,7 +12350,7 @@ pub unsafe fn rocblas_dtbsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtbsv(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv_64`].
+/// Thin wrapper over [`sys::rocblas_dtbsv_64`].
 pub unsafe fn rocblas_dtbsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12365,7 +12365,7 @@ pub unsafe fn rocblas_dtbsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtbsv_64(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtbsv_batched`].
 pub unsafe fn rocblas_dtbsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12396,7 +12396,7 @@ pub unsafe fn rocblas_dtbsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtbsv_batched_64`].
 pub unsafe fn rocblas_dtbsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12427,7 +12427,7 @@ pub unsafe fn rocblas_dtbsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtbsv_strided_batched`].
 pub unsafe fn rocblas_dtbsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12462,7 +12462,7 @@ pub unsafe fn rocblas_dtbsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtbsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtbsv_strided_batched_64`].
 pub unsafe fn rocblas_dtbsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12497,7 +12497,7 @@ pub unsafe fn rocblas_dtbsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv`].
+/// Thin wrapper over [`sys::rocblas_dtpmv`].
 pub unsafe fn rocblas_dtpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12510,7 +12510,7 @@ pub unsafe fn rocblas_dtpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtpmv(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv_64`].
+/// Thin wrapper over [`sys::rocblas_dtpmv_64`].
 pub unsafe fn rocblas_dtpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12523,7 +12523,7 @@ pub unsafe fn rocblas_dtpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtpmv_64(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtpmv_batched`].
 pub unsafe fn rocblas_dtpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12538,7 +12538,7 @@ pub unsafe fn rocblas_dtpmv_batched(
     unsafe { sys::rocblas_dtpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtpmv_batched_64`].
 pub unsafe fn rocblas_dtpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12553,7 +12553,7 @@ pub unsafe fn rocblas_dtpmv_batched_64(
     unsafe { sys::rocblas_dtpmv_batched_64(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtpmv_strided_batched`].
 pub unsafe fn rocblas_dtpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12584,7 +12584,7 @@ pub unsafe fn rocblas_dtpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtpmv_strided_batched_64`].
 pub unsafe fn rocblas_dtpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12615,7 +12615,7 @@ pub unsafe fn rocblas_dtpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv`].
+/// Thin wrapper over [`sys::rocblas_dtpsv`].
 pub unsafe fn rocblas_dtpsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12628,7 +12628,7 @@ pub unsafe fn rocblas_dtpsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtpsv(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv_64`].
+/// Thin wrapper over [`sys::rocblas_dtpsv_64`].
 pub unsafe fn rocblas_dtpsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12641,7 +12641,7 @@ pub unsafe fn rocblas_dtpsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtpsv_64(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtpsv_batched`].
 pub unsafe fn rocblas_dtpsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12656,7 +12656,7 @@ pub unsafe fn rocblas_dtpsv_batched(
     unsafe { sys::rocblas_dtpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtpsv_batched_64`].
 pub unsafe fn rocblas_dtpsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12673,7 +12673,7 @@ pub unsafe fn rocblas_dtpsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtpsv_strided_batched`].
 pub unsafe fn rocblas_dtpsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12704,7 +12704,7 @@ pub unsafe fn rocblas_dtpsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtpsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtpsv_strided_batched_64`].
 pub unsafe fn rocblas_dtpsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12735,7 +12735,7 @@ pub unsafe fn rocblas_dtpsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm`].
+/// Thin wrapper over [`sys::rocblas_dtrmm`].
 pub unsafe fn rocblas_dtrmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12759,7 +12759,7 @@ pub unsafe fn rocblas_dtrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmm_64`].
 pub unsafe fn rocblas_dtrmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12783,7 +12783,7 @@ pub unsafe fn rocblas_dtrmm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrmm_batched`].
 pub unsafe fn rocblas_dtrmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12822,7 +12822,7 @@ pub unsafe fn rocblas_dtrmm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmm_batched_64`].
 pub unsafe fn rocblas_dtrmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12861,7 +12861,7 @@ pub unsafe fn rocblas_dtrmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrmm_strided_batched`].
 pub unsafe fn rocblas_dtrmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12906,7 +12906,7 @@ pub unsafe fn rocblas_dtrmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmm_strided_batched_64`].
 pub unsafe fn rocblas_dtrmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -12951,7 +12951,7 @@ pub unsafe fn rocblas_dtrmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv`].
+/// Thin wrapper over [`sys::rocblas_dtrmv`].
 pub unsafe fn rocblas_dtrmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12965,7 +12965,7 @@ pub unsafe fn rocblas_dtrmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtrmv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmv_64`].
 pub unsafe fn rocblas_dtrmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12979,7 +12979,7 @@ pub unsafe fn rocblas_dtrmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtrmv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrmv_batched`].
 pub unsafe fn rocblas_dtrmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -12997,7 +12997,7 @@ pub unsafe fn rocblas_dtrmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmv_batched_64`].
 pub unsafe fn rocblas_dtrmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13015,7 +13015,7 @@ pub unsafe fn rocblas_dtrmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrmv_strided_batched`].
 pub unsafe fn rocblas_dtrmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13048,7 +13048,7 @@ pub unsafe fn rocblas_dtrmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrmv_strided_batched_64`].
 pub unsafe fn rocblas_dtrmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13081,7 +13081,7 @@ pub unsafe fn rocblas_dtrmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm`].
+/// Thin wrapper over [`sys::rocblas_dtrsm`].
 pub unsafe fn rocblas_dtrsm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13103,7 +13103,7 @@ pub unsafe fn rocblas_dtrsm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsm_64`].
 pub unsafe fn rocblas_dtrsm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13125,7 +13125,7 @@ pub unsafe fn rocblas_dtrsm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrsm_batched`].
 pub unsafe fn rocblas_dtrsm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13160,7 +13160,7 @@ pub unsafe fn rocblas_dtrsm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsm_batched_64`].
 pub unsafe fn rocblas_dtrsm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13195,7 +13195,7 @@ pub unsafe fn rocblas_dtrsm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrsm_strided_batched`].
 pub unsafe fn rocblas_dtrsm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13234,7 +13234,7 @@ pub unsafe fn rocblas_dtrsm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsm_strided_batched_64`].
 pub unsafe fn rocblas_dtrsm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -13273,7 +13273,7 @@ pub unsafe fn rocblas_dtrsm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv`].
+/// Thin wrapper over [`sys::rocblas_dtrsv`].
 pub unsafe fn rocblas_dtrsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13287,7 +13287,7 @@ pub unsafe fn rocblas_dtrsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtrsv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsv_64`].
 pub unsafe fn rocblas_dtrsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13301,7 +13301,7 @@ pub unsafe fn rocblas_dtrsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtrsv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrsv_batched`].
 pub unsafe fn rocblas_dtrsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13319,7 +13319,7 @@ pub unsafe fn rocblas_dtrsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsv_batched_64`].
 pub unsafe fn rocblas_dtrsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13337,7 +13337,7 @@ pub unsafe fn rocblas_dtrsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrsv_strided_batched`].
 pub unsafe fn rocblas_dtrsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13370,7 +13370,7 @@ pub unsafe fn rocblas_dtrsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dtrsv_strided_batched_64`].
 pub unsafe fn rocblas_dtrsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13403,7 +13403,7 @@ pub unsafe fn rocblas_dtrsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrtri`].
+/// Thin wrapper over [`sys::rocblas_dtrtri`].
 pub unsafe fn rocblas_dtrtri(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13416,7 +13416,7 @@ pub unsafe fn rocblas_dtrtri(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dtrtri(handle, uplo, diag, n, A, lda, invA, ldinvA) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dtrtri_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrtri_batched`].
 pub unsafe fn rocblas_dtrtri_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13431,7 +13431,7 @@ pub unsafe fn rocblas_dtrtri_batched(
     unsafe { sys::rocblas_dtrtri_batched(handle, uplo, diag, n, A, lda, invA, ldinvA, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_dtrtri_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dtrtri_strided_batched`].
 pub unsafe fn rocblas_dtrtri_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -13462,7 +13462,7 @@ pub unsafe fn rocblas_dtrtri_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum`].
+/// Thin wrapper over [`sys::rocblas_dzasum`].
 pub unsafe fn rocblas_dzasum(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13472,7 +13472,7 @@ pub unsafe fn rocblas_dzasum(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dzasum(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum_64`].
+/// Thin wrapper over [`sys::rocblas_dzasum_64`].
 pub unsafe fn rocblas_dzasum_64(
     handle: rocblas_handle,
     n: i64,
@@ -13482,7 +13482,7 @@ pub unsafe fn rocblas_dzasum_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dzasum_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum_batched`].
+/// Thin wrapper over [`sys::rocblas_dzasum_batched`].
 pub unsafe fn rocblas_dzasum_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13493,7 +13493,7 @@ pub unsafe fn rocblas_dzasum_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dzasum_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dzasum_batched_64`].
 pub unsafe fn rocblas_dzasum_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -13504,7 +13504,7 @@ pub unsafe fn rocblas_dzasum_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dzasum_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dzasum_strided_batched`].
 pub unsafe fn rocblas_dzasum_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13519,7 +13519,7 @@ pub unsafe fn rocblas_dzasum_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dzasum_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dzasum_strided_batched_64`].
 pub unsafe fn rocblas_dzasum_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -13534,7 +13534,7 @@ pub unsafe fn rocblas_dzasum_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2`].
+/// Thin wrapper over [`sys::rocblas_dznrm2`].
 pub unsafe fn rocblas_dznrm2(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13544,7 +13544,7 @@ pub unsafe fn rocblas_dznrm2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dznrm2(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2_64`].
+/// Thin wrapper over [`sys::rocblas_dznrm2_64`].
 pub unsafe fn rocblas_dznrm2_64(
     handle: rocblas_handle,
     n: i64,
@@ -13554,7 +13554,7 @@ pub unsafe fn rocblas_dznrm2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dznrm2_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2_batched`].
+/// Thin wrapper over [`sys::rocblas_dznrm2_batched`].
 pub unsafe fn rocblas_dznrm2_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13565,7 +13565,7 @@ pub unsafe fn rocblas_dznrm2_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dznrm2_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dznrm2_batched_64`].
 pub unsafe fn rocblas_dznrm2_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -13576,7 +13576,7 @@ pub unsafe fn rocblas_dznrm2_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dznrm2_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_dznrm2_strided_batched`].
 pub unsafe fn rocblas_dznrm2_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -13591,7 +13591,7 @@ pub unsafe fn rocblas_dznrm2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_dznrm2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_dznrm2_strided_batched_64`].
 pub unsafe fn rocblas_dznrm2_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -13606,7 +13606,7 @@ pub unsafe fn rocblas_dznrm2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_geam_ex`].
+/// Thin wrapper over [`sys::rocblas_geam_ex`].
 pub unsafe fn rocblas_geam_ex(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -13659,7 +13659,7 @@ pub unsafe fn rocblas_geam_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_gemm_batched_ex`].
 pub unsafe fn rocblas_gemm_batched_ex(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -13718,7 +13718,7 @@ pub unsafe fn rocblas_gemm_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_gemm_batched_ex_64`].
 pub unsafe fn rocblas_gemm_batched_ex_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -13777,7 +13777,7 @@ pub unsafe fn rocblas_gemm_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_ex`].
+/// Thin wrapper over [`sys::rocblas_gemm_ex`].
 pub unsafe fn rocblas_gemm_ex(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -13834,7 +13834,7 @@ pub unsafe fn rocblas_gemm_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_ex_64`].
+/// Thin wrapper over [`sys::rocblas_gemm_ex_64`].
 pub unsafe fn rocblas_gemm_ex_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -13892,7 +13892,7 @@ pub unsafe fn rocblas_gemm_ex_64(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex`].
 pub unsafe fn rocblas_gemm_grouped_batched_ex(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -13952,7 +13952,7 @@ pub unsafe fn rocblas_gemm_grouped_batched_ex(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_gemm_grouped_batched_ex_64`].
 pub unsafe fn rocblas_gemm_grouped_batched_ex_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -14011,7 +14011,7 @@ pub unsafe fn rocblas_gemm_grouped_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex`].
 pub unsafe fn rocblas_gemm_strided_batched_ex(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14078,7 +14078,7 @@ pub unsafe fn rocblas_gemm_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex_64`].
 pub unsafe fn rocblas_gemm_strided_batched_ex_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14145,7 +14145,7 @@ pub unsafe fn rocblas_gemm_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_get_atomics_mode`].
+/// Thin wrapper over [`sys::rocblas_get_atomics_mode`].
 pub unsafe fn rocblas_get_atomics_mode(
     handle: rocblas_handle,
     atomics_mode: *mut rocblas_atomics_mode,
@@ -14158,7 +14158,7 @@ pub unsafe fn rocblas_get_atomics_mode(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_get_batch_alpha_stride`].
+/// Thin wrapper over [`sys::rocblas_get_batch_alpha_stride`].
 pub unsafe fn rocblas_get_batch_alpha_stride(
     handle: rocblas_handle,
     alpha_stride: *mut rocblas_stride,
@@ -14171,7 +14171,7 @@ pub unsafe fn rocblas_get_batch_alpha_stride(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_get_batch_beta_stride`].
+/// Thin wrapper over [`sys::rocblas_get_batch_beta_stride`].
 pub unsafe fn rocblas_get_batch_beta_stride(
     handle: rocblas_handle,
     beta_stride: *mut rocblas_stride,
@@ -14186,7 +14186,7 @@ pub unsafe fn rocblas_get_batch_beta_stride(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_get_commit_hash_string`].
+/// Thin wrapper over [`sys::rocblas_get_commit_hash_string`].
 pub unsafe fn rocblas_get_commit_hash_string(
     buf: *mut ::std::os::raw::c_char,
     len: usize,
@@ -14201,25 +14201,25 @@ pub unsafe fn rocblas_get_commit_hash_string(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_get_commit_hash_string_size`].
+/// Thin wrapper over [`sys::rocblas_get_commit_hash_string_size`].
 pub unsafe fn rocblas_get_commit_hash_string_size(len: *mut usize) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_commit_hash_string_size(len) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_device_memory_size`].
+/// Thin wrapper over [`sys::rocblas_get_device_memory_size`].
 pub unsafe fn rocblas_get_device_memory_size(
     handle: rocblas_handle,
     size: *mut usize,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_device_memory_size(handle, size) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_math_mode`].
+/// Thin wrapper over [`sys::rocblas_get_math_mode`].
 pub unsafe fn rocblas_get_math_mode(
     handle: rocblas_handle,
     math_mode: *mut rocblas_math_mode,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_math_mode(handle, math_mode) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_matrix`].
+/// Thin wrapper over [`sys::rocblas_get_matrix`].
 pub unsafe fn rocblas_get_matrix(
     rows: rocblas_int,
     cols: rocblas_int,
@@ -14231,7 +14231,7 @@ pub unsafe fn rocblas_get_matrix(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_matrix(rows, cols, elem_size, a, lda, b, ldb) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_matrix_64`].
+/// Thin wrapper over [`sys::rocblas_get_matrix_64`].
 pub unsafe fn rocblas_get_matrix_64(
     rows: i64,
     cols: i64,
@@ -14243,7 +14243,7 @@ pub unsafe fn rocblas_get_matrix_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_matrix_64(rows, cols, elem_size, a, lda, b, ldb) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_matrix_async`].
+/// Thin wrapper over [`sys::rocblas_get_matrix_async`].
 pub unsafe fn rocblas_get_matrix_async(
     rows: rocblas_int,
     cols: rocblas_int,
@@ -14256,7 +14256,7 @@ pub unsafe fn rocblas_get_matrix_async(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_matrix_async(rows, cols, elem_size, a, lda, b, ldb, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_matrix_async_64`].
+/// Thin wrapper over [`sys::rocblas_get_matrix_async_64`].
 pub unsafe fn rocblas_get_matrix_async_64(
     rows: i64,
     cols: i64,
@@ -14270,28 +14270,28 @@ pub unsafe fn rocblas_get_matrix_async_64(
     unsafe { sys::rocblas_get_matrix_async_64(rows, cols, elem_size, a, lda, b, ldb, stream) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_get_performance_metric`].
+/// Thin wrapper over [`sys::rocblas_get_performance_metric`].
 pub unsafe fn rocblas_get_performance_metric(
     handle: rocblas_handle,
     metric: *mut rocblas_performance_metric,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_performance_metric(handle, metric) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_pointer_mode`].
+/// Thin wrapper over [`sys::rocblas_get_pointer_mode`].
 pub unsafe fn rocblas_get_pointer_mode(
     handle: rocblas_handle,
     pointer_mode: *mut rocblas_pointer_mode,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_pointer_mode(handle, pointer_mode) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_stream`].
+/// Thin wrapper over [`sys::rocblas_get_stream`].
 pub unsafe fn rocblas_get_stream(
     handle: rocblas_handle,
     stream: *mut hipStream_t,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_stream(handle, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_vector`].
+/// Thin wrapper over [`sys::rocblas_get_vector`].
 pub unsafe fn rocblas_get_vector(
     n: rocblas_int,
     elem_size: rocblas_int,
@@ -14302,7 +14302,7 @@ pub unsafe fn rocblas_get_vector(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_vector(n, elem_size, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_vector_64`].
+/// Thin wrapper over [`sys::rocblas_get_vector_64`].
 pub unsafe fn rocblas_get_vector_64(
     n: i64,
     elem_size: i64,
@@ -14313,7 +14313,7 @@ pub unsafe fn rocblas_get_vector_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_vector_64(n, elem_size, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_vector_async`].
+/// Thin wrapper over [`sys::rocblas_get_vector_async`].
 pub unsafe fn rocblas_get_vector_async(
     n: rocblas_int,
     elem_size: rocblas_int,
@@ -14325,7 +14325,7 @@ pub unsafe fn rocblas_get_vector_async(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_vector_async(n, elem_size, x, incx, y, incy, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_vector_async_64`].
+/// Thin wrapper over [`sys::rocblas_get_vector_async_64`].
 pub unsafe fn rocblas_get_vector_async_64(
     n: i64,
     elem_size: i64,
@@ -14337,18 +14337,18 @@ pub unsafe fn rocblas_get_vector_async_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_vector_async_64(n, elem_size, x, incx, y, incy, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_version_string`].
+/// Thin wrapper over [`sys::rocblas_get_version_string`].
 pub unsafe fn rocblas_get_version_string(
     buf: *mut ::std::os::raw::c_char,
     len: usize,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_version_string(buf, len) }.result()
 }
-///Thin wrapper over [`sys::rocblas_get_version_string_size`].
+/// Thin wrapper over [`sys::rocblas_get_version_string_size`].
 pub unsafe fn rocblas_get_version_string_size(len: *mut usize) -> RocblasResult<()> {
     unsafe { sys::rocblas_get_version_string_size(len) }.result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy`].
+/// Thin wrapper over [`sys::rocblas_haxpy`].
 pub unsafe fn rocblas_haxpy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14360,7 +14360,7 @@ pub unsafe fn rocblas_haxpy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_haxpy(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy_64`].
+/// Thin wrapper over [`sys::rocblas_haxpy_64`].
 pub unsafe fn rocblas_haxpy_64(
     handle: rocblas_handle,
     n: i64,
@@ -14372,7 +14372,7 @@ pub unsafe fn rocblas_haxpy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_haxpy_64(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy_batched`].
+/// Thin wrapper over [`sys::rocblas_haxpy_batched`].
 pub unsafe fn rocblas_haxpy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14385,7 +14385,7 @@ pub unsafe fn rocblas_haxpy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_haxpy_batched(handle, n, alpha, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_haxpy_batched_64`].
 pub unsafe fn rocblas_haxpy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -14399,7 +14399,7 @@ pub unsafe fn rocblas_haxpy_batched_64(
     unsafe { sys::rocblas_haxpy_batched_64(handle, n, alpha, x, incx, y, incy, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_haxpy_strided_batched`].
 pub unsafe fn rocblas_haxpy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14428,7 +14428,7 @@ pub unsafe fn rocblas_haxpy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_haxpy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_haxpy_strided_batched_64`].
 pub unsafe fn rocblas_haxpy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -14457,7 +14457,7 @@ pub unsafe fn rocblas_haxpy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hdot`].
+/// Thin wrapper over [`sys::rocblas_hdot`].
 pub unsafe fn rocblas_hdot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14469,7 +14469,7 @@ pub unsafe fn rocblas_hdot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_hdot(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_hdot_64`].
+/// Thin wrapper over [`sys::rocblas_hdot_64`].
 pub unsafe fn rocblas_hdot_64(
     handle: rocblas_handle,
     n: i64,
@@ -14481,7 +14481,7 @@ pub unsafe fn rocblas_hdot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_hdot_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_hdot_batched`].
+/// Thin wrapper over [`sys::rocblas_hdot_batched`].
 pub unsafe fn rocblas_hdot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14494,7 +14494,7 @@ pub unsafe fn rocblas_hdot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_hdot_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_hdot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hdot_batched_64`].
 pub unsafe fn rocblas_hdot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -14508,7 +14508,7 @@ pub unsafe fn rocblas_hdot_batched_64(
     unsafe { sys::rocblas_hdot_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_hdot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_hdot_strided_batched`].
 pub unsafe fn rocblas_hdot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -14537,7 +14537,7 @@ pub unsafe fn rocblas_hdot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hdot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hdot_strided_batched_64`].
 pub unsafe fn rocblas_hdot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -14572,7 +14572,7 @@ pub unsafe fn rocblas_hdot_strided_batched_64(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_herk_ex`].
+/// Thin wrapper over [`sys::rocblas_herk_ex`].
 pub unsafe fn rocblas_herk_ex(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -14609,7 +14609,7 @@ pub unsafe fn rocblas_herk_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm`].
+/// Thin wrapper over [`sys::rocblas_hgemm`].
 pub unsafe fn rocblas_hgemm(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14633,7 +14633,7 @@ pub unsafe fn rocblas_hgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm_64`].
+/// Thin wrapper over [`sys::rocblas_hgemm_64`].
 pub unsafe fn rocblas_hgemm_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14657,7 +14657,7 @@ pub unsafe fn rocblas_hgemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm_batched`].
+/// Thin wrapper over [`sys::rocblas_hgemm_batched`].
 pub unsafe fn rocblas_hgemm_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14696,7 +14696,7 @@ pub unsafe fn rocblas_hgemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hgemm_batched_64`].
 pub unsafe fn rocblas_hgemm_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14736,7 +14736,7 @@ pub unsafe fn rocblas_hgemm_batched_64(
     .result()
 }
 #[cfg(any(feature = "rocm-06040"))]
-///Thin wrapper over [`sys::rocblas_hgemm_kernel_name`].
+/// Thin wrapper over [`sys::rocblas_hgemm_kernel_name`].
 pub unsafe fn rocblas_hgemm_kernel_name(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14781,7 +14781,7 @@ pub unsafe fn rocblas_hgemm_kernel_name(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_hgemm_strided_batched`].
 pub unsafe fn rocblas_hgemm_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14826,7 +14826,7 @@ pub unsafe fn rocblas_hgemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hgemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hgemm_strided_batched_64`].
 pub unsafe fn rocblas_hgemm_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14871,7 +14871,7 @@ pub unsafe fn rocblas_hgemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hshgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_hshgemv_batched`].
 pub unsafe fn rocblas_hshgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -14906,7 +14906,7 @@ pub unsafe fn rocblas_hshgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hshgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hshgemv_batched_64`].
 pub unsafe fn rocblas_hshgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -14941,7 +14941,7 @@ pub unsafe fn rocblas_hshgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hshgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_hshgemv_strided_batched`].
 pub unsafe fn rocblas_hshgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -14982,7 +14982,7 @@ pub unsafe fn rocblas_hshgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hshgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hshgemv_strided_batched_64`].
 pub unsafe fn rocblas_hshgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -15023,7 +15023,7 @@ pub unsafe fn rocblas_hshgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hssgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_hssgemv_batched`].
 pub unsafe fn rocblas_hssgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -15058,7 +15058,7 @@ pub unsafe fn rocblas_hssgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hssgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hssgemv_batched_64`].
 pub unsafe fn rocblas_hssgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -15093,7 +15093,7 @@ pub unsafe fn rocblas_hssgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hssgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_hssgemv_strided_batched`].
 pub unsafe fn rocblas_hssgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -15134,7 +15134,7 @@ pub unsafe fn rocblas_hssgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_hssgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_hssgemv_strided_batched_64`].
 pub unsafe fn rocblas_hssgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -15175,7 +15175,7 @@ pub unsafe fn rocblas_hssgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_icamax`].
+/// Thin wrapper over [`sys::rocblas_icamax`].
 pub unsafe fn rocblas_icamax(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15185,7 +15185,7 @@ pub unsafe fn rocblas_icamax(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamax(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamax_64`].
+/// Thin wrapper over [`sys::rocblas_icamax_64`].
 pub unsafe fn rocblas_icamax_64(
     handle: rocblas_handle,
     n: i64,
@@ -15195,7 +15195,7 @@ pub unsafe fn rocblas_icamax_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamax_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamax_batched`].
+/// Thin wrapper over [`sys::rocblas_icamax_batched`].
 pub unsafe fn rocblas_icamax_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15206,7 +15206,7 @@ pub unsafe fn rocblas_icamax_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamax_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamax_batched_64`].
+/// Thin wrapper over [`sys::rocblas_icamax_batched_64`].
 pub unsafe fn rocblas_icamax_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15217,7 +15217,7 @@ pub unsafe fn rocblas_icamax_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamax_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamax_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_icamax_strided_batched`].
 pub unsafe fn rocblas_icamax_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15230,7 +15230,7 @@ pub unsafe fn rocblas_icamax_strided_batched(
     unsafe { sys::rocblas_icamax_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_icamax_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_icamax_strided_batched_64`].
 pub unsafe fn rocblas_icamax_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15245,7 +15245,7 @@ pub unsafe fn rocblas_icamax_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_icamin`].
+/// Thin wrapper over [`sys::rocblas_icamin`].
 pub unsafe fn rocblas_icamin(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15255,7 +15255,7 @@ pub unsafe fn rocblas_icamin(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamin(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamin_64`].
+/// Thin wrapper over [`sys::rocblas_icamin_64`].
 pub unsafe fn rocblas_icamin_64(
     handle: rocblas_handle,
     n: i64,
@@ -15265,7 +15265,7 @@ pub unsafe fn rocblas_icamin_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamin_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamin_batched`].
+/// Thin wrapper over [`sys::rocblas_icamin_batched`].
 pub unsafe fn rocblas_icamin_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15276,7 +15276,7 @@ pub unsafe fn rocblas_icamin_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamin_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamin_batched_64`].
+/// Thin wrapper over [`sys::rocblas_icamin_batched_64`].
 pub unsafe fn rocblas_icamin_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15287,7 +15287,7 @@ pub unsafe fn rocblas_icamin_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_icamin_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_icamin_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_icamin_strided_batched`].
 pub unsafe fn rocblas_icamin_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15300,7 +15300,7 @@ pub unsafe fn rocblas_icamin_strided_batched(
     unsafe { sys::rocblas_icamin_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_icamin_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_icamin_strided_batched_64`].
 pub unsafe fn rocblas_icamin_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15315,7 +15315,7 @@ pub unsafe fn rocblas_icamin_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_idamax`].
+/// Thin wrapper over [`sys::rocblas_idamax`].
 pub unsafe fn rocblas_idamax(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15325,7 +15325,7 @@ pub unsafe fn rocblas_idamax(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamax(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamax_64`].
+/// Thin wrapper over [`sys::rocblas_idamax_64`].
 pub unsafe fn rocblas_idamax_64(
     handle: rocblas_handle,
     n: i64,
@@ -15335,7 +15335,7 @@ pub unsafe fn rocblas_idamax_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamax_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamax_batched`].
+/// Thin wrapper over [`sys::rocblas_idamax_batched`].
 pub unsafe fn rocblas_idamax_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15346,7 +15346,7 @@ pub unsafe fn rocblas_idamax_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamax_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamax_batched_64`].
+/// Thin wrapper over [`sys::rocblas_idamax_batched_64`].
 pub unsafe fn rocblas_idamax_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15357,7 +15357,7 @@ pub unsafe fn rocblas_idamax_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamax_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamax_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_idamax_strided_batched`].
 pub unsafe fn rocblas_idamax_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15370,7 +15370,7 @@ pub unsafe fn rocblas_idamax_strided_batched(
     unsafe { sys::rocblas_idamax_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_idamax_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_idamax_strided_batched_64`].
 pub unsafe fn rocblas_idamax_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15385,7 +15385,7 @@ pub unsafe fn rocblas_idamax_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_idamin`].
+/// Thin wrapper over [`sys::rocblas_idamin`].
 pub unsafe fn rocblas_idamin(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15395,7 +15395,7 @@ pub unsafe fn rocblas_idamin(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamin(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamin_64`].
+/// Thin wrapper over [`sys::rocblas_idamin_64`].
 pub unsafe fn rocblas_idamin_64(
     handle: rocblas_handle,
     n: i64,
@@ -15405,7 +15405,7 @@ pub unsafe fn rocblas_idamin_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamin_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamin_batched`].
+/// Thin wrapper over [`sys::rocblas_idamin_batched`].
 pub unsafe fn rocblas_idamin_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15416,7 +15416,7 @@ pub unsafe fn rocblas_idamin_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamin_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamin_batched_64`].
+/// Thin wrapper over [`sys::rocblas_idamin_batched_64`].
 pub unsafe fn rocblas_idamin_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15427,7 +15427,7 @@ pub unsafe fn rocblas_idamin_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_idamin_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_idamin_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_idamin_strided_batched`].
 pub unsafe fn rocblas_idamin_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15440,7 +15440,7 @@ pub unsafe fn rocblas_idamin_strided_batched(
     unsafe { sys::rocblas_idamin_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_idamin_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_idamin_strided_batched_64`].
 pub unsafe fn rocblas_idamin_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15455,23 +15455,23 @@ pub unsafe fn rocblas_idamin_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_initialize`].
+/// Thin wrapper over [`sys::rocblas_initialize`].
 pub unsafe fn rocblas_initialize() {
     unsafe { sys::rocblas_initialize() }
 }
-///Thin wrapper over [`sys::rocblas_is_device_memory_size_query`].
+/// Thin wrapper over [`sys::rocblas_is_device_memory_size_query`].
 pub unsafe fn rocblas_is_device_memory_size_query(handle: rocblas_handle) -> bool {
     unsafe { sys::rocblas_is_device_memory_size_query(handle) }
 }
-///Thin wrapper over [`sys::rocblas_is_managing_device_memory`].
+/// Thin wrapper over [`sys::rocblas_is_managing_device_memory`].
 pub unsafe fn rocblas_is_managing_device_memory(handle: rocblas_handle) -> bool {
     unsafe { sys::rocblas_is_managing_device_memory(handle) }
 }
-///Thin wrapper over [`sys::rocblas_is_user_managing_device_memory`].
+/// Thin wrapper over [`sys::rocblas_is_user_managing_device_memory`].
 pub unsafe fn rocblas_is_user_managing_device_memory(handle: rocblas_handle) -> bool {
     unsafe { sys::rocblas_is_user_managing_device_memory(handle) }
 }
-///Thin wrapper over [`sys::rocblas_isamax`].
+/// Thin wrapper over [`sys::rocblas_isamax`].
 pub unsafe fn rocblas_isamax(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15481,7 +15481,7 @@ pub unsafe fn rocblas_isamax(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamax(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamax_64`].
+/// Thin wrapper over [`sys::rocblas_isamax_64`].
 pub unsafe fn rocblas_isamax_64(
     handle: rocblas_handle,
     n: i64,
@@ -15491,7 +15491,7 @@ pub unsafe fn rocblas_isamax_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamax_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamax_batched`].
+/// Thin wrapper over [`sys::rocblas_isamax_batched`].
 pub unsafe fn rocblas_isamax_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15502,7 +15502,7 @@ pub unsafe fn rocblas_isamax_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamax_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamax_batched_64`].
+/// Thin wrapper over [`sys::rocblas_isamax_batched_64`].
 pub unsafe fn rocblas_isamax_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15513,7 +15513,7 @@ pub unsafe fn rocblas_isamax_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamax_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamax_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_isamax_strided_batched`].
 pub unsafe fn rocblas_isamax_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15526,7 +15526,7 @@ pub unsafe fn rocblas_isamax_strided_batched(
     unsafe { sys::rocblas_isamax_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_isamax_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_isamax_strided_batched_64`].
 pub unsafe fn rocblas_isamax_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15541,7 +15541,7 @@ pub unsafe fn rocblas_isamax_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_isamin`].
+/// Thin wrapper over [`sys::rocblas_isamin`].
 pub unsafe fn rocblas_isamin(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15551,7 +15551,7 @@ pub unsafe fn rocblas_isamin(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamin(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamin_64`].
+/// Thin wrapper over [`sys::rocblas_isamin_64`].
 pub unsafe fn rocblas_isamin_64(
     handle: rocblas_handle,
     n: i64,
@@ -15561,7 +15561,7 @@ pub unsafe fn rocblas_isamin_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamin_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamin_batched`].
+/// Thin wrapper over [`sys::rocblas_isamin_batched`].
 pub unsafe fn rocblas_isamin_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15572,7 +15572,7 @@ pub unsafe fn rocblas_isamin_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamin_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamin_batched_64`].
+/// Thin wrapper over [`sys::rocblas_isamin_batched_64`].
 pub unsafe fn rocblas_isamin_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15583,7 +15583,7 @@ pub unsafe fn rocblas_isamin_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_isamin_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_isamin_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_isamin_strided_batched`].
 pub unsafe fn rocblas_isamin_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15596,7 +15596,7 @@ pub unsafe fn rocblas_isamin_strided_batched(
     unsafe { sys::rocblas_isamin_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_isamin_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_isamin_strided_batched_64`].
 pub unsafe fn rocblas_isamin_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15611,7 +15611,7 @@ pub unsafe fn rocblas_isamin_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_izamax`].
+/// Thin wrapper over [`sys::rocblas_izamax`].
 pub unsafe fn rocblas_izamax(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15621,7 +15621,7 @@ pub unsafe fn rocblas_izamax(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamax(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamax_64`].
+/// Thin wrapper over [`sys::rocblas_izamax_64`].
 pub unsafe fn rocblas_izamax_64(
     handle: rocblas_handle,
     n: i64,
@@ -15631,7 +15631,7 @@ pub unsafe fn rocblas_izamax_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamax_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamax_batched`].
+/// Thin wrapper over [`sys::rocblas_izamax_batched`].
 pub unsafe fn rocblas_izamax_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15642,7 +15642,7 @@ pub unsafe fn rocblas_izamax_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamax_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamax_batched_64`].
+/// Thin wrapper over [`sys::rocblas_izamax_batched_64`].
 pub unsafe fn rocblas_izamax_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15653,7 +15653,7 @@ pub unsafe fn rocblas_izamax_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamax_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamax_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_izamax_strided_batched`].
 pub unsafe fn rocblas_izamax_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15666,7 +15666,7 @@ pub unsafe fn rocblas_izamax_strided_batched(
     unsafe { sys::rocblas_izamax_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_izamax_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_izamax_strided_batched_64`].
 pub unsafe fn rocblas_izamax_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15681,7 +15681,7 @@ pub unsafe fn rocblas_izamax_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_izamin`].
+/// Thin wrapper over [`sys::rocblas_izamin`].
 pub unsafe fn rocblas_izamin(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15691,7 +15691,7 @@ pub unsafe fn rocblas_izamin(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamin(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamin_64`].
+/// Thin wrapper over [`sys::rocblas_izamin_64`].
 pub unsafe fn rocblas_izamin_64(
     handle: rocblas_handle,
     n: i64,
@@ -15701,7 +15701,7 @@ pub unsafe fn rocblas_izamin_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamin_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamin_batched`].
+/// Thin wrapper over [`sys::rocblas_izamin_batched`].
 pub unsafe fn rocblas_izamin_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15712,7 +15712,7 @@ pub unsafe fn rocblas_izamin_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamin_batched(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamin_batched_64`].
+/// Thin wrapper over [`sys::rocblas_izamin_batched_64`].
 pub unsafe fn rocblas_izamin_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15723,7 +15723,7 @@ pub unsafe fn rocblas_izamin_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_izamin_batched_64(handle, n, x, incx, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_izamin_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_izamin_strided_batched`].
 pub unsafe fn rocblas_izamin_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15736,7 +15736,7 @@ pub unsafe fn rocblas_izamin_strided_batched(
     unsafe { sys::rocblas_izamin_strided_batched(handle, n, x, incx, stridex, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_izamin_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_izamin_strided_batched_64`].
 pub unsafe fn rocblas_izamin_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -15751,7 +15751,7 @@ pub unsafe fn rocblas_izamin_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_nrm2_batched_ex`].
 pub unsafe fn rocblas_nrm2_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15778,7 +15778,7 @@ pub unsafe fn rocblas_nrm2_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_nrm2_batched_ex_64`].
 pub unsafe fn rocblas_nrm2_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -15805,7 +15805,7 @@ pub unsafe fn rocblas_nrm2_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_ex`].
+/// Thin wrapper over [`sys::rocblas_nrm2_ex`].
 pub unsafe fn rocblas_nrm2_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15830,7 +15830,7 @@ pub unsafe fn rocblas_nrm2_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_ex_64`].
+/// Thin wrapper over [`sys::rocblas_nrm2_ex_64`].
 pub unsafe fn rocblas_nrm2_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -15855,7 +15855,7 @@ pub unsafe fn rocblas_nrm2_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_nrm2_strided_batched_ex`].
 pub unsafe fn rocblas_nrm2_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15884,7 +15884,7 @@ pub unsafe fn rocblas_nrm2_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_nrm2_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_nrm2_strided_batched_ex_64`].
 pub unsafe fn rocblas_nrm2_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -15913,11 +15913,11 @@ pub unsafe fn rocblas_nrm2_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_pointer_to_mode`].
+/// Thin wrapper over [`sys::rocblas_pointer_to_mode`].
 pub unsafe fn rocblas_pointer_to_mode(ptr: *mut ::std::os::raw::c_void) -> rocblas_pointer_mode {
     unsafe { sys::rocblas_pointer_to_mode(ptr) }
 }
-///Thin wrapper over [`sys::rocblas_rot_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_rot_batched_ex`].
 pub unsafe fn rocblas_rot_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -15952,7 +15952,7 @@ pub unsafe fn rocblas_rot_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_rot_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_rot_batched_ex_64`].
 pub unsafe fn rocblas_rot_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -15987,7 +15987,7 @@ pub unsafe fn rocblas_rot_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_rot_ex`].
+/// Thin wrapper over [`sys::rocblas_rot_ex`].
 pub unsafe fn rocblas_rot_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16020,7 +16020,7 @@ pub unsafe fn rocblas_rot_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_rot_ex_64`].
+/// Thin wrapper over [`sys::rocblas_rot_ex_64`].
 pub unsafe fn rocblas_rot_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -16053,7 +16053,7 @@ pub unsafe fn rocblas_rot_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_rot_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_rot_strided_batched_ex`].
 pub unsafe fn rocblas_rot_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16092,7 +16092,7 @@ pub unsafe fn rocblas_rot_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_rot_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_rot_strided_batched_ex_64`].
 pub unsafe fn rocblas_rot_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -16131,7 +16131,7 @@ pub unsafe fn rocblas_rot_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sasum`].
+/// Thin wrapper over [`sys::rocblas_sasum`].
 pub unsafe fn rocblas_sasum(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16141,7 +16141,7 @@ pub unsafe fn rocblas_sasum(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sasum(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sasum_64`].
+/// Thin wrapper over [`sys::rocblas_sasum_64`].
 pub unsafe fn rocblas_sasum_64(
     handle: rocblas_handle,
     n: i64,
@@ -16151,7 +16151,7 @@ pub unsafe fn rocblas_sasum_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sasum_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sasum_batched`].
+/// Thin wrapper over [`sys::rocblas_sasum_batched`].
 pub unsafe fn rocblas_sasum_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16162,7 +16162,7 @@ pub unsafe fn rocblas_sasum_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sasum_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sasum_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sasum_batched_64`].
 pub unsafe fn rocblas_sasum_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16173,7 +16173,7 @@ pub unsafe fn rocblas_sasum_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sasum_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sasum_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sasum_strided_batched`].
 pub unsafe fn rocblas_sasum_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16186,7 +16186,7 @@ pub unsafe fn rocblas_sasum_strided_batched(
     unsafe { sys::rocblas_sasum_strided_batched(handle, n, x, incx, stridex, batch_count, results) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sasum_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sasum_strided_batched_64`].
 pub unsafe fn rocblas_sasum_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16201,7 +16201,7 @@ pub unsafe fn rocblas_sasum_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy`].
+/// Thin wrapper over [`sys::rocblas_saxpy`].
 pub unsafe fn rocblas_saxpy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16213,7 +16213,7 @@ pub unsafe fn rocblas_saxpy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_saxpy(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy_64`].
+/// Thin wrapper over [`sys::rocblas_saxpy_64`].
 pub unsafe fn rocblas_saxpy_64(
     handle: rocblas_handle,
     n: i64,
@@ -16225,7 +16225,7 @@ pub unsafe fn rocblas_saxpy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_saxpy_64(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy_batched`].
+/// Thin wrapper over [`sys::rocblas_saxpy_batched`].
 pub unsafe fn rocblas_saxpy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16238,7 +16238,7 @@ pub unsafe fn rocblas_saxpy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_saxpy_batched(handle, n, alpha, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_saxpy_batched_64`].
 pub unsafe fn rocblas_saxpy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16252,7 +16252,7 @@ pub unsafe fn rocblas_saxpy_batched_64(
     unsafe { sys::rocblas_saxpy_batched_64(handle, n, alpha, x, incx, y, incy, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_saxpy_strided_batched`].
 pub unsafe fn rocblas_saxpy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16281,7 +16281,7 @@ pub unsafe fn rocblas_saxpy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_saxpy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_saxpy_strided_batched_64`].
 pub unsafe fn rocblas_saxpy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16310,7 +16310,7 @@ pub unsafe fn rocblas_saxpy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_scal_batched_ex`].
 pub unsafe fn rocblas_scal_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16337,7 +16337,7 @@ pub unsafe fn rocblas_scal_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_scal_batched_ex_64`].
 pub unsafe fn rocblas_scal_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -16364,7 +16364,7 @@ pub unsafe fn rocblas_scal_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_ex`].
+/// Thin wrapper over [`sys::rocblas_scal_ex`].
 pub unsafe fn rocblas_scal_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16389,7 +16389,7 @@ pub unsafe fn rocblas_scal_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_ex_64`].
+/// Thin wrapper over [`sys::rocblas_scal_ex_64`].
 pub unsafe fn rocblas_scal_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -16414,7 +16414,7 @@ pub unsafe fn rocblas_scal_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_scal_strided_batched_ex`].
 pub unsafe fn rocblas_scal_strided_batched_ex(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16443,7 +16443,7 @@ pub unsafe fn rocblas_scal_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scal_strided_batched_ex_64`].
+/// Thin wrapper over [`sys::rocblas_scal_strided_batched_ex_64`].
 pub unsafe fn rocblas_scal_strided_batched_ex_64(
     handle: rocblas_handle,
     n: i64,
@@ -16472,7 +16472,7 @@ pub unsafe fn rocblas_scal_strided_batched_ex_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scasum`].
+/// Thin wrapper over [`sys::rocblas_scasum`].
 pub unsafe fn rocblas_scasum(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16482,7 +16482,7 @@ pub unsafe fn rocblas_scasum(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scasum(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scasum_64`].
+/// Thin wrapper over [`sys::rocblas_scasum_64`].
 pub unsafe fn rocblas_scasum_64(
     handle: rocblas_handle,
     n: i64,
@@ -16492,7 +16492,7 @@ pub unsafe fn rocblas_scasum_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scasum_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scasum_batched`].
+/// Thin wrapper over [`sys::rocblas_scasum_batched`].
 pub unsafe fn rocblas_scasum_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16503,7 +16503,7 @@ pub unsafe fn rocblas_scasum_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scasum_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scasum_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scasum_batched_64`].
 pub unsafe fn rocblas_scasum_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16514,7 +16514,7 @@ pub unsafe fn rocblas_scasum_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scasum_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scasum_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_scasum_strided_batched`].
 pub unsafe fn rocblas_scasum_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16529,7 +16529,7 @@ pub unsafe fn rocblas_scasum_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scasum_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scasum_strided_batched_64`].
 pub unsafe fn rocblas_scasum_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16544,7 +16544,7 @@ pub unsafe fn rocblas_scasum_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2`].
+/// Thin wrapper over [`sys::rocblas_scnrm2`].
 pub unsafe fn rocblas_scnrm2(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16554,7 +16554,7 @@ pub unsafe fn rocblas_scnrm2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scnrm2(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2_64`].
+/// Thin wrapper over [`sys::rocblas_scnrm2_64`].
 pub unsafe fn rocblas_scnrm2_64(
     handle: rocblas_handle,
     n: i64,
@@ -16564,7 +16564,7 @@ pub unsafe fn rocblas_scnrm2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scnrm2_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2_batched`].
+/// Thin wrapper over [`sys::rocblas_scnrm2_batched`].
 pub unsafe fn rocblas_scnrm2_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16575,7 +16575,7 @@ pub unsafe fn rocblas_scnrm2_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scnrm2_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scnrm2_batched_64`].
 pub unsafe fn rocblas_scnrm2_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16586,7 +16586,7 @@ pub unsafe fn rocblas_scnrm2_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scnrm2_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_scnrm2_strided_batched`].
 pub unsafe fn rocblas_scnrm2_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16601,7 +16601,7 @@ pub unsafe fn rocblas_scnrm2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scnrm2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scnrm2_strided_batched_64`].
 pub unsafe fn rocblas_scnrm2_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16616,7 +16616,7 @@ pub unsafe fn rocblas_scnrm2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scopy`].
+/// Thin wrapper over [`sys::rocblas_scopy`].
 pub unsafe fn rocblas_scopy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16627,7 +16627,7 @@ pub unsafe fn rocblas_scopy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scopy(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scopy_64`].
+/// Thin wrapper over [`sys::rocblas_scopy_64`].
 pub unsafe fn rocblas_scopy_64(
     handle: rocblas_handle,
     n: i64,
@@ -16638,7 +16638,7 @@ pub unsafe fn rocblas_scopy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scopy_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scopy_batched`].
+/// Thin wrapper over [`sys::rocblas_scopy_batched`].
 pub unsafe fn rocblas_scopy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16650,7 +16650,7 @@ pub unsafe fn rocblas_scopy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scopy_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scopy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scopy_batched_64`].
 pub unsafe fn rocblas_scopy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16662,7 +16662,7 @@ pub unsafe fn rocblas_scopy_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_scopy_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_scopy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_scopy_strided_batched`].
 pub unsafe fn rocblas_scopy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16689,7 +16689,7 @@ pub unsafe fn rocblas_scopy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_scopy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_scopy_strided_batched_64`].
 pub unsafe fn rocblas_scopy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16716,7 +16716,7 @@ pub unsafe fn rocblas_scopy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm`].
+/// Thin wrapper over [`sys::rocblas_sdgmm`].
 pub unsafe fn rocblas_sdgmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16731,7 +16731,7 @@ pub unsafe fn rocblas_sdgmm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sdgmm(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm_64`].
+/// Thin wrapper over [`sys::rocblas_sdgmm_64`].
 pub unsafe fn rocblas_sdgmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16746,7 +16746,7 @@ pub unsafe fn rocblas_sdgmm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sdgmm_64(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm_batched`].
+/// Thin wrapper over [`sys::rocblas_sdgmm_batched`].
 pub unsafe fn rocblas_sdgmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16763,7 +16763,7 @@ pub unsafe fn rocblas_sdgmm_batched(
     unsafe { sys::rocblas_sdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sdgmm_batched_64`].
 pub unsafe fn rocblas_sdgmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16782,7 +16782,7 @@ pub unsafe fn rocblas_sdgmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sdgmm_strided_batched`].
 pub unsafe fn rocblas_sdgmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16819,7 +16819,7 @@ pub unsafe fn rocblas_sdgmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sdgmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sdgmm_strided_batched_64`].
 pub unsafe fn rocblas_sdgmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -16856,7 +16856,7 @@ pub unsafe fn rocblas_sdgmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sdot`].
+/// Thin wrapper over [`sys::rocblas_sdot`].
 pub unsafe fn rocblas_sdot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16868,7 +16868,7 @@ pub unsafe fn rocblas_sdot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sdot(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sdot_64`].
+/// Thin wrapper over [`sys::rocblas_sdot_64`].
 pub unsafe fn rocblas_sdot_64(
     handle: rocblas_handle,
     n: i64,
@@ -16880,7 +16880,7 @@ pub unsafe fn rocblas_sdot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sdot_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sdot_batched`].
+/// Thin wrapper over [`sys::rocblas_sdot_batched`].
 pub unsafe fn rocblas_sdot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16893,7 +16893,7 @@ pub unsafe fn rocblas_sdot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sdot_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sdot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sdot_batched_64`].
 pub unsafe fn rocblas_sdot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16907,7 +16907,7 @@ pub unsafe fn rocblas_sdot_batched_64(
     unsafe { sys::rocblas_sdot_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sdot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sdot_strided_batched`].
 pub unsafe fn rocblas_sdot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -16936,7 +16936,7 @@ pub unsafe fn rocblas_sdot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sdot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sdot_strided_batched_64`].
 pub unsafe fn rocblas_sdot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -16965,7 +16965,7 @@ pub unsafe fn rocblas_sdot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_set_atomics_mode`].
+/// Thin wrapper over [`sys::rocblas_set_atomics_mode`].
 pub unsafe fn rocblas_set_atomics_mode(
     handle: rocblas_handle,
     atomics_mode: rocblas_atomics_mode,
@@ -16978,7 +16978,7 @@ pub unsafe fn rocblas_set_atomics_mode(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_set_batch_alpha_stride`].
+/// Thin wrapper over [`sys::rocblas_set_batch_alpha_stride`].
 pub unsafe fn rocblas_set_batch_alpha_stride(
     handle: rocblas_handle,
     alpha_stride: rocblas_stride,
@@ -16991,28 +16991,28 @@ pub unsafe fn rocblas_set_batch_alpha_stride(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_set_batch_beta_stride`].
+/// Thin wrapper over [`sys::rocblas_set_batch_beta_stride`].
 pub unsafe fn rocblas_set_batch_beta_stride(
     handle: rocblas_handle,
     beta_stride: rocblas_stride,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_batch_beta_stride(handle, beta_stride) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_device_memory_size`].
+/// Thin wrapper over [`sys::rocblas_set_device_memory_size`].
 pub unsafe fn rocblas_set_device_memory_size(
     handle: rocblas_handle,
     size: usize,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_device_memory_size(handle, size) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_math_mode`].
+/// Thin wrapper over [`sys::rocblas_set_math_mode`].
 pub unsafe fn rocblas_set_math_mode(
     handle: rocblas_handle,
     math_mode: rocblas_math_mode,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_math_mode(handle, math_mode) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_matrix`].
+/// Thin wrapper over [`sys::rocblas_set_matrix`].
 pub unsafe fn rocblas_set_matrix(
     rows: rocblas_int,
     cols: rocblas_int,
@@ -17024,7 +17024,7 @@ pub unsafe fn rocblas_set_matrix(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_matrix(rows, cols, elem_size, a, lda, b, ldb) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_matrix_64`].
+/// Thin wrapper over [`sys::rocblas_set_matrix_64`].
 pub unsafe fn rocblas_set_matrix_64(
     rows: i64,
     cols: i64,
@@ -17036,7 +17036,7 @@ pub unsafe fn rocblas_set_matrix_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_matrix_64(rows, cols, elem_size, a, lda, b, ldb) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_matrix_async`].
+/// Thin wrapper over [`sys::rocblas_set_matrix_async`].
 pub unsafe fn rocblas_set_matrix_async(
     rows: rocblas_int,
     cols: rocblas_int,
@@ -17049,7 +17049,7 @@ pub unsafe fn rocblas_set_matrix_async(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_matrix_async(rows, cols, elem_size, a, lda, b, ldb, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_matrix_async_64`].
+/// Thin wrapper over [`sys::rocblas_set_matrix_async_64`].
 pub unsafe fn rocblas_set_matrix_async_64(
     rows: i64,
     cols: i64,
@@ -17063,28 +17063,28 @@ pub unsafe fn rocblas_set_matrix_async_64(
     unsafe { sys::rocblas_set_matrix_async_64(rows, cols, elem_size, a, lda, b, ldb, stream) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_set_performance_metric`].
+/// Thin wrapper over [`sys::rocblas_set_performance_metric`].
 pub unsafe fn rocblas_set_performance_metric(
     handle: rocblas_handle,
     metric: rocblas_performance_metric,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_performance_metric(handle, metric) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_pointer_mode`].
+/// Thin wrapper over [`sys::rocblas_set_pointer_mode`].
 pub unsafe fn rocblas_set_pointer_mode(
     handle: rocblas_handle,
     pointer_mode: rocblas_pointer_mode,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_pointer_mode(handle, pointer_mode) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_solution_fitness_query`].
+/// Thin wrapper over [`sys::rocblas_set_solution_fitness_query`].
 pub unsafe fn rocblas_set_solution_fitness_query(
     handle: rocblas_handle,
     fitness: *mut f64,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_solution_fitness_query(handle, fitness) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_start_stop_events`].
+/// Thin wrapper over [`sys::rocblas_set_start_stop_events`].
 pub unsafe fn rocblas_set_start_stop_events(
     handle: rocblas_handle,
     startEvent: hipEvent_t,
@@ -17092,11 +17092,11 @@ pub unsafe fn rocblas_set_start_stop_events(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_start_stop_events(handle, startEvent, stopEvent) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_stream`].
+/// Thin wrapper over [`sys::rocblas_set_stream`].
 pub unsafe fn rocblas_set_stream(handle: rocblas_handle, stream: hipStream_t) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_stream(handle, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_vector`].
+/// Thin wrapper over [`sys::rocblas_set_vector`].
 pub unsafe fn rocblas_set_vector(
     n: rocblas_int,
     elem_size: rocblas_int,
@@ -17107,7 +17107,7 @@ pub unsafe fn rocblas_set_vector(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_vector(n, elem_size, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_vector_64`].
+/// Thin wrapper over [`sys::rocblas_set_vector_64`].
 pub unsafe fn rocblas_set_vector_64(
     n: i64,
     elem_size: i64,
@@ -17118,7 +17118,7 @@ pub unsafe fn rocblas_set_vector_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_vector_64(n, elem_size, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_vector_async`].
+/// Thin wrapper over [`sys::rocblas_set_vector_async`].
 pub unsafe fn rocblas_set_vector_async(
     n: rocblas_int,
     elem_size: rocblas_int,
@@ -17130,7 +17130,7 @@ pub unsafe fn rocblas_set_vector_async(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_vector_async(n, elem_size, x, incx, y, incy, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_vector_async_64`].
+/// Thin wrapper over [`sys::rocblas_set_vector_async_64`].
 pub unsafe fn rocblas_set_vector_async_64(
     n: i64,
     elem_size: i64,
@@ -17142,7 +17142,7 @@ pub unsafe fn rocblas_set_vector_async_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_vector_async_64(n, elem_size, x, incx, y, incy, stream) }.result()
 }
-///Thin wrapper over [`sys::rocblas_set_workspace`].
+/// Thin wrapper over [`sys::rocblas_set_workspace`].
 pub unsafe fn rocblas_set_workspace(
     handle: rocblas_handle,
     addr: *mut ::std::os::raw::c_void,
@@ -17150,7 +17150,7 @@ pub unsafe fn rocblas_set_workspace(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_set_workspace(handle, addr, size) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv`].
+/// Thin wrapper over [`sys::rocblas_sgbmv`].
 pub unsafe fn rocblas_sgbmv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17174,7 +17174,7 @@ pub unsafe fn rocblas_sgbmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv_64`].
+/// Thin wrapper over [`sys::rocblas_sgbmv_64`].
 pub unsafe fn rocblas_sgbmv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17198,7 +17198,7 @@ pub unsafe fn rocblas_sgbmv_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_sgbmv_batched`].
 pub unsafe fn rocblas_sgbmv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17237,7 +17237,7 @@ pub unsafe fn rocblas_sgbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgbmv_batched_64`].
 pub unsafe fn rocblas_sgbmv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17276,7 +17276,7 @@ pub unsafe fn rocblas_sgbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sgbmv_strided_batched`].
 pub unsafe fn rocblas_sgbmv_strided_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17321,7 +17321,7 @@ pub unsafe fn rocblas_sgbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgbmv_strided_batched_64`].
 pub unsafe fn rocblas_sgbmv_strided_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -17366,7 +17366,7 @@ pub unsafe fn rocblas_sgbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam`].
+/// Thin wrapper over [`sys::rocblas_sgeam`].
 pub unsafe fn rocblas_sgeam(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17389,7 +17389,7 @@ pub unsafe fn rocblas_sgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam_64`].
+/// Thin wrapper over [`sys::rocblas_sgeam_64`].
 pub unsafe fn rocblas_sgeam_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17412,7 +17412,7 @@ pub unsafe fn rocblas_sgeam_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam_batched`].
+/// Thin wrapper over [`sys::rocblas_sgeam_batched`].
 pub unsafe fn rocblas_sgeam_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17449,7 +17449,7 @@ pub unsafe fn rocblas_sgeam_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgeam_batched_64`].
 pub unsafe fn rocblas_sgeam_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17486,7 +17486,7 @@ pub unsafe fn rocblas_sgeam_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sgeam_strided_batched`].
 pub unsafe fn rocblas_sgeam_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17529,7 +17529,7 @@ pub unsafe fn rocblas_sgeam_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgeam_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgeam_strided_batched_64`].
 pub unsafe fn rocblas_sgeam_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17572,7 +17572,7 @@ pub unsafe fn rocblas_sgeam_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm`].
+/// Thin wrapper over [`sys::rocblas_sgemm`].
 pub unsafe fn rocblas_sgemm(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17596,7 +17596,7 @@ pub unsafe fn rocblas_sgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm_64`].
+/// Thin wrapper over [`sys::rocblas_sgemm_64`].
 pub unsafe fn rocblas_sgemm_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17620,7 +17620,7 @@ pub unsafe fn rocblas_sgemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemm_batched`].
 pub unsafe fn rocblas_sgemm_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17659,7 +17659,7 @@ pub unsafe fn rocblas_sgemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemm_batched_64`].
 pub unsafe fn rocblas_sgemm_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17699,7 +17699,7 @@ pub unsafe fn rocblas_sgemm_batched_64(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_sgemm_grouped_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemm_grouped_batched`].
 pub unsafe fn rocblas_sgemm_grouped_batched(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -17741,7 +17741,7 @@ pub unsafe fn rocblas_sgemm_grouped_batched(
     .result()
 }
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-///Thin wrapper over [`sys::rocblas_sgemm_grouped_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemm_grouped_batched_64`].
 pub unsafe fn rocblas_sgemm_grouped_batched_64(
     handle: rocblas_handle,
     transa_array: *const rocblas_operation,
@@ -17783,7 +17783,7 @@ pub unsafe fn rocblas_sgemm_grouped_batched_64(
     .result()
 }
 #[cfg(any(feature = "rocm-06040"))]
-///Thin wrapper over [`sys::rocblas_sgemm_kernel_name`].
+/// Thin wrapper over [`sys::rocblas_sgemm_kernel_name`].
 pub unsafe fn rocblas_sgemm_kernel_name(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17828,7 +17828,7 @@ pub unsafe fn rocblas_sgemm_kernel_name(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemm_strided_batched`].
 pub unsafe fn rocblas_sgemm_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17873,7 +17873,7 @@ pub unsafe fn rocblas_sgemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemm_strided_batched_64`].
 pub unsafe fn rocblas_sgemm_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -17918,7 +17918,7 @@ pub unsafe fn rocblas_sgemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt`].
+/// Thin wrapper over [`sys::rocblas_sgemmt`].
 pub unsafe fn rocblas_sgemmt(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -17942,7 +17942,7 @@ pub unsafe fn rocblas_sgemmt(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt_64`].
+/// Thin wrapper over [`sys::rocblas_sgemmt_64`].
 pub unsafe fn rocblas_sgemmt_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -17966,7 +17966,7 @@ pub unsafe fn rocblas_sgemmt_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemmt_batched`].
 pub unsafe fn rocblas_sgemmt_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -18005,7 +18005,7 @@ pub unsafe fn rocblas_sgemmt_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemmt_batched_64`].
 pub unsafe fn rocblas_sgemmt_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -18044,7 +18044,7 @@ pub unsafe fn rocblas_sgemmt_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemmt_strided_batched`].
 pub unsafe fn rocblas_sgemmt_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -18089,7 +18089,7 @@ pub unsafe fn rocblas_sgemmt_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemmt_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemmt_strided_batched_64`].
 pub unsafe fn rocblas_sgemmt_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -18134,7 +18134,7 @@ pub unsafe fn rocblas_sgemmt_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv`].
+/// Thin wrapper over [`sys::rocblas_sgemv`].
 pub unsafe fn rocblas_sgemv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -18152,7 +18152,7 @@ pub unsafe fn rocblas_sgemv(
     unsafe { sys::rocblas_sgemv(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv_64`].
+/// Thin wrapper over [`sys::rocblas_sgemv_64`].
 pub unsafe fn rocblas_sgemv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -18170,7 +18170,7 @@ pub unsafe fn rocblas_sgemv_64(
     unsafe { sys::rocblas_sgemv_64(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemv_batched`].
 pub unsafe fn rocblas_sgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -18205,7 +18205,7 @@ pub unsafe fn rocblas_sgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemv_batched_64`].
 pub unsafe fn rocblas_sgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -18240,7 +18240,7 @@ pub unsafe fn rocblas_sgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sgemv_strided_batched`].
 pub unsafe fn rocblas_sgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -18281,7 +18281,7 @@ pub unsafe fn rocblas_sgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sgemv_strided_batched_64`].
 pub unsafe fn rocblas_sgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -18322,7 +18322,7 @@ pub unsafe fn rocblas_sgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sger`].
+/// Thin wrapper over [`sys::rocblas_sger`].
 pub unsafe fn rocblas_sger(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -18337,7 +18337,7 @@ pub unsafe fn rocblas_sger(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sger(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sger_64`].
+/// Thin wrapper over [`sys::rocblas_sger_64`].
 pub unsafe fn rocblas_sger_64(
     handle: rocblas_handle,
     m: i64,
@@ -18352,7 +18352,7 @@ pub unsafe fn rocblas_sger_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sger_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sger_batched`].
+/// Thin wrapper over [`sys::rocblas_sger_batched`].
 pub unsafe fn rocblas_sger_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -18369,7 +18369,7 @@ pub unsafe fn rocblas_sger_batched(
     unsafe { sys::rocblas_sger_batched(handle, m, n, alpha, x, incx, y, incy, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sger_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sger_batched_64`].
 pub unsafe fn rocblas_sger_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -18388,7 +18388,7 @@ pub unsafe fn rocblas_sger_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sger_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sger_strided_batched`].
 pub unsafe fn rocblas_sger_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -18425,7 +18425,7 @@ pub unsafe fn rocblas_sger_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sger_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sger_strided_batched_64`].
 pub unsafe fn rocblas_sger_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -18462,7 +18462,7 @@ pub unsafe fn rocblas_sger_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2`].
+/// Thin wrapper over [`sys::rocblas_snrm2`].
 pub unsafe fn rocblas_snrm2(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18472,7 +18472,7 @@ pub unsafe fn rocblas_snrm2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_snrm2(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2_64`].
+/// Thin wrapper over [`sys::rocblas_snrm2_64`].
 pub unsafe fn rocblas_snrm2_64(
     handle: rocblas_handle,
     n: i64,
@@ -18482,7 +18482,7 @@ pub unsafe fn rocblas_snrm2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_snrm2_64(handle, n, x, incx, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2_batched`].
+/// Thin wrapper over [`sys::rocblas_snrm2_batched`].
 pub unsafe fn rocblas_snrm2_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18493,7 +18493,7 @@ pub unsafe fn rocblas_snrm2_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_snrm2_batched(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_snrm2_batched_64`].
 pub unsafe fn rocblas_snrm2_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18504,7 +18504,7 @@ pub unsafe fn rocblas_snrm2_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_snrm2_batched_64(handle, n, x, incx, batch_count, results) }.result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_snrm2_strided_batched`].
 pub unsafe fn rocblas_snrm2_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18517,7 +18517,7 @@ pub unsafe fn rocblas_snrm2_strided_batched(
     unsafe { sys::rocblas_snrm2_strided_batched(handle, n, x, incx, stridex, batch_count, results) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_snrm2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_snrm2_strided_batched_64`].
 pub unsafe fn rocblas_snrm2_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18532,7 +18532,7 @@ pub unsafe fn rocblas_snrm2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srot`].
+/// Thin wrapper over [`sys::rocblas_srot`].
 pub unsafe fn rocblas_srot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18545,7 +18545,7 @@ pub unsafe fn rocblas_srot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srot_64`].
+/// Thin wrapper over [`sys::rocblas_srot_64`].
 pub unsafe fn rocblas_srot_64(
     handle: rocblas_handle,
     n: i64,
@@ -18558,7 +18558,7 @@ pub unsafe fn rocblas_srot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srot_batched`].
+/// Thin wrapper over [`sys::rocblas_srot_batched`].
 pub unsafe fn rocblas_srot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18572,7 +18572,7 @@ pub unsafe fn rocblas_srot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srot_batched_64`].
 pub unsafe fn rocblas_srot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18586,7 +18586,7 @@ pub unsafe fn rocblas_srot_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_srot_strided_batched`].
 pub unsafe fn rocblas_srot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18617,7 +18617,7 @@ pub unsafe fn rocblas_srot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srot_strided_batched_64`].
 pub unsafe fn rocblas_srot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18648,7 +18648,7 @@ pub unsafe fn rocblas_srot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotg`].
+/// Thin wrapper over [`sys::rocblas_srotg`].
 pub unsafe fn rocblas_srotg(
     handle: rocblas_handle,
     a: *mut f32,
@@ -18658,7 +18658,7 @@ pub unsafe fn rocblas_srotg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotg(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotg_64`].
+/// Thin wrapper over [`sys::rocblas_srotg_64`].
 pub unsafe fn rocblas_srotg_64(
     handle: rocblas_handle,
     a: *mut f32,
@@ -18668,7 +18668,7 @@ pub unsafe fn rocblas_srotg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotg_64(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotg_batched`].
+/// Thin wrapper over [`sys::rocblas_srotg_batched`].
 pub unsafe fn rocblas_srotg_batched(
     handle: rocblas_handle,
     a: *const *mut f32,
@@ -18679,7 +18679,7 @@ pub unsafe fn rocblas_srotg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotg_batched(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotg_batched_64`].
 pub unsafe fn rocblas_srotg_batched_64(
     handle: rocblas_handle,
     a: *const *mut f32,
@@ -18690,7 +18690,7 @@ pub unsafe fn rocblas_srotg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotg_batched_64(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_srotg_strided_batched`].
 pub unsafe fn rocblas_srotg_strided_batched(
     handle: rocblas_handle,
     a: *mut f32,
@@ -18719,7 +18719,7 @@ pub unsafe fn rocblas_srotg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotg_strided_batched_64`].
 pub unsafe fn rocblas_srotg_strided_batched_64(
     handle: rocblas_handle,
     a: *mut f32,
@@ -18748,7 +18748,7 @@ pub unsafe fn rocblas_srotg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotm`].
+/// Thin wrapper over [`sys::rocblas_srotm`].
 pub unsafe fn rocblas_srotm(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18760,7 +18760,7 @@ pub unsafe fn rocblas_srotm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotm(handle, n, x, incx, y, incy, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotm_64`].
+/// Thin wrapper over [`sys::rocblas_srotm_64`].
 pub unsafe fn rocblas_srotm_64(
     handle: rocblas_handle,
     n: i64,
@@ -18772,7 +18772,7 @@ pub unsafe fn rocblas_srotm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotm_64(handle, n, x, incx, y, incy, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotm_batched`].
+/// Thin wrapper over [`sys::rocblas_srotm_batched`].
 pub unsafe fn rocblas_srotm_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18785,7 +18785,7 @@ pub unsafe fn rocblas_srotm_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotm_batched(handle, n, x, incx, y, incy, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotm_batched_64`].
 pub unsafe fn rocblas_srotm_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18799,7 +18799,7 @@ pub unsafe fn rocblas_srotm_batched_64(
     unsafe { sys::rocblas_srotm_batched_64(handle, n, x, incx, y, incy, param, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_srotm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_srotm_strided_batched`].
 pub unsafe fn rocblas_srotm_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -18830,7 +18830,7 @@ pub unsafe fn rocblas_srotm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotm_strided_batched_64`].
 pub unsafe fn rocblas_srotm_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -18861,7 +18861,7 @@ pub unsafe fn rocblas_srotm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg`].
+/// Thin wrapper over [`sys::rocblas_srotmg`].
 pub unsafe fn rocblas_srotmg(
     handle: rocblas_handle,
     d1: *mut f32,
@@ -18872,7 +18872,7 @@ pub unsafe fn rocblas_srotmg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotmg(handle, d1, d2, x1, y1, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg_64`].
+/// Thin wrapper over [`sys::rocblas_srotmg_64`].
 pub unsafe fn rocblas_srotmg_64(
     handle: rocblas_handle,
     d1: *mut f32,
@@ -18883,7 +18883,7 @@ pub unsafe fn rocblas_srotmg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotmg_64(handle, d1, d2, x1, y1, param) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg_batched`].
+/// Thin wrapper over [`sys::rocblas_srotmg_batched`].
 pub unsafe fn rocblas_srotmg_batched(
     handle: rocblas_handle,
     d1: *const *mut f32,
@@ -18895,7 +18895,7 @@ pub unsafe fn rocblas_srotmg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotmg_batched(handle, d1, d2, x1, y1, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotmg_batched_64`].
 pub unsafe fn rocblas_srotmg_batched_64(
     handle: rocblas_handle,
     d1: *const *mut f32,
@@ -18907,7 +18907,7 @@ pub unsafe fn rocblas_srotmg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_srotmg_batched_64(handle, d1, d2, x1, y1, param, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_srotmg_strided_batched`].
 pub unsafe fn rocblas_srotmg_strided_batched(
     handle: rocblas_handle,
     d1: *mut f32,
@@ -18940,7 +18940,7 @@ pub unsafe fn rocblas_srotmg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_srotmg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_srotmg_strided_batched_64`].
 pub unsafe fn rocblas_srotmg_strided_batched_64(
     handle: rocblas_handle,
     d1: *mut f32,
@@ -18973,7 +18973,7 @@ pub unsafe fn rocblas_srotmg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv`].
+/// Thin wrapper over [`sys::rocblas_ssbmv`].
 pub unsafe fn rocblas_ssbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -18991,7 +18991,7 @@ pub unsafe fn rocblas_ssbmv(
     unsafe { sys::rocblas_ssbmv(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv_64`].
+/// Thin wrapper over [`sys::rocblas_ssbmv_64`].
 pub unsafe fn rocblas_ssbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19009,7 +19009,7 @@ pub unsafe fn rocblas_ssbmv_64(
     unsafe { sys::rocblas_ssbmv_64(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ssbmv_batched`].
 pub unsafe fn rocblas_ssbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19044,7 +19044,7 @@ pub unsafe fn rocblas_ssbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssbmv_batched_64`].
 pub unsafe fn rocblas_ssbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19079,7 +19079,7 @@ pub unsafe fn rocblas_ssbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssbmv_strided_batched`].
 pub unsafe fn rocblas_ssbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19120,7 +19120,7 @@ pub unsafe fn rocblas_ssbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssbmv_strided_batched_64`].
 pub unsafe fn rocblas_ssbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19161,7 +19161,7 @@ pub unsafe fn rocblas_ssbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sscal`].
+/// Thin wrapper over [`sys::rocblas_sscal`].
 pub unsafe fn rocblas_sscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19171,7 +19171,7 @@ pub unsafe fn rocblas_sscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sscal_64`].
+/// Thin wrapper over [`sys::rocblas_sscal_64`].
 pub unsafe fn rocblas_sscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -19181,7 +19181,7 @@ pub unsafe fn rocblas_sscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sscal_batched`].
+/// Thin wrapper over [`sys::rocblas_sscal_batched`].
 pub unsafe fn rocblas_sscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19192,7 +19192,7 @@ pub unsafe fn rocblas_sscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sscal_batched_64`].
 pub unsafe fn rocblas_sscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -19203,7 +19203,7 @@ pub unsafe fn rocblas_sscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sscal_strided_batched`].
 pub unsafe fn rocblas_sscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19216,7 +19216,7 @@ pub unsafe fn rocblas_sscal_strided_batched(
     unsafe { sys::rocblas_sscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sscal_strided_batched_64`].
 pub unsafe fn rocblas_sscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -19231,7 +19231,7 @@ pub unsafe fn rocblas_sscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv`].
+/// Thin wrapper over [`sys::rocblas_sspmv`].
 pub unsafe fn rocblas_sspmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19246,7 +19246,7 @@ pub unsafe fn rocblas_sspmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspmv(handle, uplo, n, alpha, A, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv_64`].
+/// Thin wrapper over [`sys::rocblas_sspmv_64`].
 pub unsafe fn rocblas_sspmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19261,7 +19261,7 @@ pub unsafe fn rocblas_sspmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspmv_64(handle, uplo, n, alpha, A, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv_batched`].
+/// Thin wrapper over [`sys::rocblas_sspmv_batched`].
 pub unsafe fn rocblas_sspmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19292,7 +19292,7 @@ pub unsafe fn rocblas_sspmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspmv_batched_64`].
 pub unsafe fn rocblas_sspmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19323,7 +19323,7 @@ pub unsafe fn rocblas_sspmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sspmv_strided_batched`].
 pub unsafe fn rocblas_sspmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19360,7 +19360,7 @@ pub unsafe fn rocblas_sspmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspmv_strided_batched_64`].
 pub unsafe fn rocblas_sspmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19397,7 +19397,7 @@ pub unsafe fn rocblas_sspmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr`].
+/// Thin wrapper over [`sys::rocblas_sspr`].
 pub unsafe fn rocblas_sspr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19409,7 +19409,7 @@ pub unsafe fn rocblas_sspr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2`].
+/// Thin wrapper over [`sys::rocblas_sspr2`].
 pub unsafe fn rocblas_sspr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19423,7 +19423,7 @@ pub unsafe fn rocblas_sspr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr2(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2_64`].
+/// Thin wrapper over [`sys::rocblas_sspr2_64`].
 pub unsafe fn rocblas_sspr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19437,7 +19437,7 @@ pub unsafe fn rocblas_sspr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr2_64(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2_batched`].
+/// Thin wrapper over [`sys::rocblas_sspr2_batched`].
 pub unsafe fn rocblas_sspr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19453,7 +19453,7 @@ pub unsafe fn rocblas_sspr2_batched(
     unsafe { sys::rocblas_sspr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspr2_batched_64`].
 pub unsafe fn rocblas_sspr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19471,7 +19471,7 @@ pub unsafe fn rocblas_sspr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sspr2_strided_batched`].
 pub unsafe fn rocblas_sspr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19506,7 +19506,7 @@ pub unsafe fn rocblas_sspr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspr2_strided_batched_64`].
 pub unsafe fn rocblas_sspr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19541,7 +19541,7 @@ pub unsafe fn rocblas_sspr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr_64`].
+/// Thin wrapper over [`sys::rocblas_sspr_64`].
 pub unsafe fn rocblas_sspr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19553,7 +19553,7 @@ pub unsafe fn rocblas_sspr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspr_batched`].
+/// Thin wrapper over [`sys::rocblas_sspr_batched`].
 pub unsafe fn rocblas_sspr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19566,7 +19566,7 @@ pub unsafe fn rocblas_sspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sspr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspr_batched_64`].
 pub unsafe fn rocblas_sspr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19580,7 +19580,7 @@ pub unsafe fn rocblas_sspr_batched_64(
     unsafe { sys::rocblas_sspr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sspr_strided_batched`].
 pub unsafe fn rocblas_sspr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19609,7 +19609,7 @@ pub unsafe fn rocblas_sspr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sspr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sspr_strided_batched_64`].
 pub unsafe fn rocblas_sspr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19638,7 +19638,7 @@ pub unsafe fn rocblas_sspr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sswap`].
+/// Thin wrapper over [`sys::rocblas_sswap`].
 pub unsafe fn rocblas_sswap(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19649,7 +19649,7 @@ pub unsafe fn rocblas_sswap(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sswap(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sswap_64`].
+/// Thin wrapper over [`sys::rocblas_sswap_64`].
 pub unsafe fn rocblas_sswap_64(
     handle: rocblas_handle,
     n: i64,
@@ -19660,7 +19660,7 @@ pub unsafe fn rocblas_sswap_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sswap_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sswap_batched`].
+/// Thin wrapper over [`sys::rocblas_sswap_batched`].
 pub unsafe fn rocblas_sswap_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19672,7 +19672,7 @@ pub unsafe fn rocblas_sswap_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sswap_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sswap_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sswap_batched_64`].
 pub unsafe fn rocblas_sswap_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -19684,7 +19684,7 @@ pub unsafe fn rocblas_sswap_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sswap_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_sswap_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_sswap_strided_batched`].
 pub unsafe fn rocblas_sswap_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -19711,7 +19711,7 @@ pub unsafe fn rocblas_sswap_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_sswap_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_sswap_strided_batched_64`].
 pub unsafe fn rocblas_sswap_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -19738,7 +19738,7 @@ pub unsafe fn rocblas_sswap_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm`].
+/// Thin wrapper over [`sys::rocblas_ssymm`].
 pub unsafe fn rocblas_ssymm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19761,7 +19761,7 @@ pub unsafe fn rocblas_ssymm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm_64`].
+/// Thin wrapper over [`sys::rocblas_ssymm_64`].
 pub unsafe fn rocblas_ssymm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19784,7 +19784,7 @@ pub unsafe fn rocblas_ssymm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm_batched`].
+/// Thin wrapper over [`sys::rocblas_ssymm_batched`].
 pub unsafe fn rocblas_ssymm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19821,7 +19821,7 @@ pub unsafe fn rocblas_ssymm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssymm_batched_64`].
 pub unsafe fn rocblas_ssymm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19858,7 +19858,7 @@ pub unsafe fn rocblas_ssymm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssymm_strided_batched`].
 pub unsafe fn rocblas_ssymm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19901,7 +19901,7 @@ pub unsafe fn rocblas_ssymm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssymm_strided_batched_64`].
 pub unsafe fn rocblas_ssymm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -19944,7 +19944,7 @@ pub unsafe fn rocblas_ssymm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv`].
+/// Thin wrapper over [`sys::rocblas_ssymv`].
 pub unsafe fn rocblas_ssymv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19960,7 +19960,7 @@ pub unsafe fn rocblas_ssymv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssymv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv_64`].
+/// Thin wrapper over [`sys::rocblas_ssymv_64`].
 pub unsafe fn rocblas_ssymv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -19977,7 +19977,7 @@ pub unsafe fn rocblas_ssymv_64(
     unsafe { sys::rocblas_ssymv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv_batched`].
+/// Thin wrapper over [`sys::rocblas_ssymv_batched`].
 pub unsafe fn rocblas_ssymv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20010,7 +20010,7 @@ pub unsafe fn rocblas_ssymv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssymv_batched_64`].
 pub unsafe fn rocblas_ssymv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20043,7 +20043,7 @@ pub unsafe fn rocblas_ssymv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssymv_strided_batched`].
 pub unsafe fn rocblas_ssymv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20082,7 +20082,7 @@ pub unsafe fn rocblas_ssymv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssymv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssymv_strided_batched_64`].
 pub unsafe fn rocblas_ssymv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20121,7 +20121,7 @@ pub unsafe fn rocblas_ssymv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr`].
+/// Thin wrapper over [`sys::rocblas_ssyr`].
 pub unsafe fn rocblas_ssyr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20134,7 +20134,7 @@ pub unsafe fn rocblas_ssyr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssyr(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2`].
+/// Thin wrapper over [`sys::rocblas_ssyr2`].
 pub unsafe fn rocblas_ssyr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20149,7 +20149,7 @@ pub unsafe fn rocblas_ssyr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssyr2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2_64`].
 pub unsafe fn rocblas_ssyr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20164,7 +20164,7 @@ pub unsafe fn rocblas_ssyr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssyr2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr2_batched`].
 pub unsafe fn rocblas_ssyr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20195,7 +20195,7 @@ pub unsafe fn rocblas_ssyr2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2_batched_64`].
 pub unsafe fn rocblas_ssyr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20226,7 +20226,7 @@ pub unsafe fn rocblas_ssyr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr2_strided_batched`].
 pub unsafe fn rocblas_ssyr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20263,7 +20263,7 @@ pub unsafe fn rocblas_ssyr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2_strided_batched_64`].
 pub unsafe fn rocblas_ssyr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20300,7 +20300,7 @@ pub unsafe fn rocblas_ssyr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k`].
 pub unsafe fn rocblas_ssyr2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20323,7 +20323,7 @@ pub unsafe fn rocblas_ssyr2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k_64`].
 pub unsafe fn rocblas_ssyr2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20346,7 +20346,7 @@ pub unsafe fn rocblas_ssyr2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k_batched`].
 pub unsafe fn rocblas_ssyr2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20383,7 +20383,7 @@ pub unsafe fn rocblas_ssyr2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k_batched_64`].
 pub unsafe fn rocblas_ssyr2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20420,7 +20420,7 @@ pub unsafe fn rocblas_ssyr2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k_strided_batched`].
 pub unsafe fn rocblas_ssyr2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20463,7 +20463,7 @@ pub unsafe fn rocblas_ssyr2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr2k_strided_batched_64`].
 pub unsafe fn rocblas_ssyr2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20506,7 +20506,7 @@ pub unsafe fn rocblas_ssyr2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr_64`].
 pub unsafe fn rocblas_ssyr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20519,7 +20519,7 @@ pub unsafe fn rocblas_ssyr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssyr_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr_batched`].
 pub unsafe fn rocblas_ssyr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20534,7 +20534,7 @@ pub unsafe fn rocblas_ssyr_batched(
     unsafe { sys::rocblas_ssyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr_batched_64`].
 pub unsafe fn rocblas_ssyr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20549,7 +20549,7 @@ pub unsafe fn rocblas_ssyr_batched_64(
     unsafe { sys::rocblas_ssyr_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyr_strided_batched`].
 pub unsafe fn rocblas_ssyr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20580,7 +20580,7 @@ pub unsafe fn rocblas_ssyr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyr_strided_batched_64`].
 pub unsafe fn rocblas_ssyr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20611,7 +20611,7 @@ pub unsafe fn rocblas_ssyr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk`].
+/// Thin wrapper over [`sys::rocblas_ssyrk`].
 pub unsafe fn rocblas_ssyrk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20627,7 +20627,7 @@ pub unsafe fn rocblas_ssyrk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ssyrk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrk_64`].
 pub unsafe fn rocblas_ssyrk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20644,7 +20644,7 @@ pub unsafe fn rocblas_ssyrk_64(
     unsafe { sys::rocblas_ssyrk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyrk_batched`].
 pub unsafe fn rocblas_ssyrk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20677,7 +20677,7 @@ pub unsafe fn rocblas_ssyrk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrk_batched_64`].
 pub unsafe fn rocblas_ssyrk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20710,7 +20710,7 @@ pub unsafe fn rocblas_ssyrk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyrk_strided_batched`].
 pub unsafe fn rocblas_ssyrk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20747,7 +20747,7 @@ pub unsafe fn rocblas_ssyrk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrk_strided_batched_64`].
 pub unsafe fn rocblas_ssyrk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20784,7 +20784,7 @@ pub unsafe fn rocblas_ssyrk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx`].
 pub unsafe fn rocblas_ssyrkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20807,7 +20807,7 @@ pub unsafe fn rocblas_ssyrkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx_64`].
 pub unsafe fn rocblas_ssyrkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20830,7 +20830,7 @@ pub unsafe fn rocblas_ssyrkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx_batched`].
 pub unsafe fn rocblas_ssyrkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20867,7 +20867,7 @@ pub unsafe fn rocblas_ssyrkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx_batched_64`].
 pub unsafe fn rocblas_ssyrkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20904,7 +20904,7 @@ pub unsafe fn rocblas_ssyrkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx_strided_batched`].
 pub unsafe fn rocblas_ssyrkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20947,7 +20947,7 @@ pub unsafe fn rocblas_ssyrkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ssyrkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ssyrkx_strided_batched_64`].
 pub unsafe fn rocblas_ssyrkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -20990,15 +20990,15 @@ pub unsafe fn rocblas_ssyrkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_start_device_memory_size_query`].
+/// Thin wrapper over [`sys::rocblas_start_device_memory_size_query`].
 pub unsafe fn rocblas_start_device_memory_size_query(handle: rocblas_handle) -> RocblasResult<()> {
     unsafe { sys::rocblas_start_device_memory_size_query(handle) }.result()
 }
-///Thin wrapper over [`sys::rocblas_status_to_string`].
+/// Thin wrapper over [`sys::rocblas_status_to_string`].
 pub unsafe fn rocblas_status_to_string(status: rocblas_status) -> *const ::std::os::raw::c_char {
     unsafe { sys::rocblas_status_to_string(status) }
 }
-///Thin wrapper over [`sys::rocblas_stbmv`].
+/// Thin wrapper over [`sys::rocblas_stbmv`].
 pub unsafe fn rocblas_stbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21013,7 +21013,7 @@ pub unsafe fn rocblas_stbmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stbmv(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stbmv_64`].
+/// Thin wrapper over [`sys::rocblas_stbmv_64`].
 pub unsafe fn rocblas_stbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21028,7 +21028,7 @@ pub unsafe fn rocblas_stbmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stbmv_64(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_stbmv_batched`].
 pub unsafe fn rocblas_stbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21059,7 +21059,7 @@ pub unsafe fn rocblas_stbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stbmv_batched_64`].
 pub unsafe fn rocblas_stbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21090,7 +21090,7 @@ pub unsafe fn rocblas_stbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_stbmv_strided_batched`].
 pub unsafe fn rocblas_stbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21125,7 +21125,7 @@ pub unsafe fn rocblas_stbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stbmv_strided_batched_64`].
 pub unsafe fn rocblas_stbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21160,7 +21160,7 @@ pub unsafe fn rocblas_stbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv`].
+/// Thin wrapper over [`sys::rocblas_stbsv`].
 pub unsafe fn rocblas_stbsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21175,7 +21175,7 @@ pub unsafe fn rocblas_stbsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stbsv(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv_64`].
+/// Thin wrapper over [`sys::rocblas_stbsv_64`].
 pub unsafe fn rocblas_stbsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21190,7 +21190,7 @@ pub unsafe fn rocblas_stbsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stbsv_64(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv_batched`].
+/// Thin wrapper over [`sys::rocblas_stbsv_batched`].
 pub unsafe fn rocblas_stbsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21221,7 +21221,7 @@ pub unsafe fn rocblas_stbsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stbsv_batched_64`].
 pub unsafe fn rocblas_stbsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21252,7 +21252,7 @@ pub unsafe fn rocblas_stbsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_stbsv_strided_batched`].
 pub unsafe fn rocblas_stbsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21287,7 +21287,7 @@ pub unsafe fn rocblas_stbsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stbsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stbsv_strided_batched_64`].
 pub unsafe fn rocblas_stbsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21322,14 +21322,14 @@ pub unsafe fn rocblas_stbsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stop_device_memory_size_query`].
+/// Thin wrapper over [`sys::rocblas_stop_device_memory_size_query`].
 pub unsafe fn rocblas_stop_device_memory_size_query(
     handle: rocblas_handle,
     size: *mut usize,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stop_device_memory_size_query(handle, size) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv`].
+/// Thin wrapper over [`sys::rocblas_stpmv`].
 pub unsafe fn rocblas_stpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21342,7 +21342,7 @@ pub unsafe fn rocblas_stpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stpmv(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv_64`].
+/// Thin wrapper over [`sys::rocblas_stpmv_64`].
 pub unsafe fn rocblas_stpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21355,7 +21355,7 @@ pub unsafe fn rocblas_stpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stpmv_64(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_stpmv_batched`].
 pub unsafe fn rocblas_stpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21370,7 +21370,7 @@ pub unsafe fn rocblas_stpmv_batched(
     unsafe { sys::rocblas_stpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stpmv_batched_64`].
 pub unsafe fn rocblas_stpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21385,7 +21385,7 @@ pub unsafe fn rocblas_stpmv_batched_64(
     unsafe { sys::rocblas_stpmv_batched_64(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_stpmv_strided_batched`].
 pub unsafe fn rocblas_stpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21416,7 +21416,7 @@ pub unsafe fn rocblas_stpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stpmv_strided_batched_64`].
 pub unsafe fn rocblas_stpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21447,7 +21447,7 @@ pub unsafe fn rocblas_stpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv`].
+/// Thin wrapper over [`sys::rocblas_stpsv`].
 pub unsafe fn rocblas_stpsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21460,7 +21460,7 @@ pub unsafe fn rocblas_stpsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stpsv(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv_64`].
+/// Thin wrapper over [`sys::rocblas_stpsv_64`].
 pub unsafe fn rocblas_stpsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21473,7 +21473,7 @@ pub unsafe fn rocblas_stpsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_stpsv_64(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv_batched`].
+/// Thin wrapper over [`sys::rocblas_stpsv_batched`].
 pub unsafe fn rocblas_stpsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21488,7 +21488,7 @@ pub unsafe fn rocblas_stpsv_batched(
     unsafe { sys::rocblas_stpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stpsv_batched_64`].
 pub unsafe fn rocblas_stpsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21505,7 +21505,7 @@ pub unsafe fn rocblas_stpsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_stpsv_strided_batched`].
 pub unsafe fn rocblas_stpsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21536,7 +21536,7 @@ pub unsafe fn rocblas_stpsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_stpsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_stpsv_strided_batched_64`].
 pub unsafe fn rocblas_stpsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21567,7 +21567,7 @@ pub unsafe fn rocblas_stpsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm`].
+/// Thin wrapper over [`sys::rocblas_strmm`].
 pub unsafe fn rocblas_strmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21591,7 +21591,7 @@ pub unsafe fn rocblas_strmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm_64`].
+/// Thin wrapper over [`sys::rocblas_strmm_64`].
 pub unsafe fn rocblas_strmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21615,7 +21615,7 @@ pub unsafe fn rocblas_strmm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm_batched`].
+/// Thin wrapper over [`sys::rocblas_strmm_batched`].
 pub unsafe fn rocblas_strmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21654,7 +21654,7 @@ pub unsafe fn rocblas_strmm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strmm_batched_64`].
 pub unsafe fn rocblas_strmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21693,7 +21693,7 @@ pub unsafe fn rocblas_strmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_strmm_strided_batched`].
 pub unsafe fn rocblas_strmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21738,7 +21738,7 @@ pub unsafe fn rocblas_strmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strmm_strided_batched_64`].
 pub unsafe fn rocblas_strmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21783,7 +21783,7 @@ pub unsafe fn rocblas_strmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmv`].
+/// Thin wrapper over [`sys::rocblas_strmv`].
 pub unsafe fn rocblas_strmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21797,7 +21797,7 @@ pub unsafe fn rocblas_strmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_strmv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_strmv_64`].
+/// Thin wrapper over [`sys::rocblas_strmv_64`].
 pub unsafe fn rocblas_strmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21811,7 +21811,7 @@ pub unsafe fn rocblas_strmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_strmv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_strmv_batched`].
+/// Thin wrapper over [`sys::rocblas_strmv_batched`].
 pub unsafe fn rocblas_strmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21829,7 +21829,7 @@ pub unsafe fn rocblas_strmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strmv_batched_64`].
 pub unsafe fn rocblas_strmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21847,7 +21847,7 @@ pub unsafe fn rocblas_strmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_strmv_strided_batched`].
 pub unsafe fn rocblas_strmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21880,7 +21880,7 @@ pub unsafe fn rocblas_strmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strmv_strided_batched_64`].
 pub unsafe fn rocblas_strmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -21913,7 +21913,7 @@ pub unsafe fn rocblas_strmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm`].
+/// Thin wrapper over [`sys::rocblas_strsm`].
 pub unsafe fn rocblas_strsm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21935,7 +21935,7 @@ pub unsafe fn rocblas_strsm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm_64`].
+/// Thin wrapper over [`sys::rocblas_strsm_64`].
 pub unsafe fn rocblas_strsm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21957,7 +21957,7 @@ pub unsafe fn rocblas_strsm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm_batched`].
+/// Thin wrapper over [`sys::rocblas_strsm_batched`].
 pub unsafe fn rocblas_strsm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -21992,7 +21992,7 @@ pub unsafe fn rocblas_strsm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strsm_batched_64`].
 pub unsafe fn rocblas_strsm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22027,7 +22027,7 @@ pub unsafe fn rocblas_strsm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_strsm_strided_batched`].
 pub unsafe fn rocblas_strsm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22066,7 +22066,7 @@ pub unsafe fn rocblas_strsm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strsm_strided_batched_64`].
 pub unsafe fn rocblas_strsm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22105,7 +22105,7 @@ pub unsafe fn rocblas_strsm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsv`].
+/// Thin wrapper over [`sys::rocblas_strsv`].
 pub unsafe fn rocblas_strsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22119,7 +22119,7 @@ pub unsafe fn rocblas_strsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_strsv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_strsv_64`].
+/// Thin wrapper over [`sys::rocblas_strsv_64`].
 pub unsafe fn rocblas_strsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22133,7 +22133,7 @@ pub unsafe fn rocblas_strsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_strsv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_strsv_batched`].
+/// Thin wrapper over [`sys::rocblas_strsv_batched`].
 pub unsafe fn rocblas_strsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22151,7 +22151,7 @@ pub unsafe fn rocblas_strsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strsv_batched_64`].
 pub unsafe fn rocblas_strsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22169,7 +22169,7 @@ pub unsafe fn rocblas_strsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_strsv_strided_batched`].
 pub unsafe fn rocblas_strsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22202,7 +22202,7 @@ pub unsafe fn rocblas_strsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_strsv_strided_batched_64`].
 pub unsafe fn rocblas_strsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22235,7 +22235,7 @@ pub unsafe fn rocblas_strsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_strtri`].
+/// Thin wrapper over [`sys::rocblas_strtri`].
 pub unsafe fn rocblas_strtri(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22248,7 +22248,7 @@ pub unsafe fn rocblas_strtri(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_strtri(handle, uplo, diag, n, A, lda, invA, ldinvA) }.result()
 }
-///Thin wrapper over [`sys::rocblas_strtri_batched`].
+/// Thin wrapper over [`sys::rocblas_strtri_batched`].
 pub unsafe fn rocblas_strtri_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22263,7 +22263,7 @@ pub unsafe fn rocblas_strtri_batched(
     unsafe { sys::rocblas_strtri_batched(handle, uplo, diag, n, A, lda, invA, ldinvA, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_strtri_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_strtri_strided_batched`].
 pub unsafe fn rocblas_strtri_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22301,7 +22301,7 @@ pub unsafe fn rocblas_strtri_strided_batched(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::rocblas_syrk_ex`].
+/// Thin wrapper over [`sys::rocblas_syrk_ex`].
 pub unsafe fn rocblas_syrk_ex(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -22338,7 +22338,7 @@ pub unsafe fn rocblas_syrk_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_trsm_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_trsm_batched_ex`].
 pub unsafe fn rocblas_trsm_batched_ex(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22379,7 +22379,7 @@ pub unsafe fn rocblas_trsm_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_trsm_ex`].
+/// Thin wrapper over [`sys::rocblas_trsm_ex`].
 pub unsafe fn rocblas_trsm_ex(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22418,7 +22418,7 @@ pub unsafe fn rocblas_trsm_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_trsm_strided_batched_ex`].
+/// Thin wrapper over [`sys::rocblas_trsm_strided_batched_ex`].
 pub unsafe fn rocblas_trsm_strided_batched_ex(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22465,7 +22465,7 @@ pub unsafe fn rocblas_trsm_strided_batched_ex(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tssgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_tssgemv_batched`].
 pub unsafe fn rocblas_tssgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -22500,7 +22500,7 @@ pub unsafe fn rocblas_tssgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tssgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_tssgemv_batched_64`].
 pub unsafe fn rocblas_tssgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -22535,7 +22535,7 @@ pub unsafe fn rocblas_tssgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tssgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_tssgemv_strided_batched`].
 pub unsafe fn rocblas_tssgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -22576,7 +22576,7 @@ pub unsafe fn rocblas_tssgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tssgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_tssgemv_strided_batched_64`].
 pub unsafe fn rocblas_tssgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -22617,7 +22617,7 @@ pub unsafe fn rocblas_tssgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tstgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_tstgemv_batched`].
 pub unsafe fn rocblas_tstgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -22652,7 +22652,7 @@ pub unsafe fn rocblas_tstgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tstgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_tstgemv_batched_64`].
 pub unsafe fn rocblas_tstgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -22687,7 +22687,7 @@ pub unsafe fn rocblas_tstgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tstgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_tstgemv_strided_batched`].
 pub unsafe fn rocblas_tstgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -22728,7 +22728,7 @@ pub unsafe fn rocblas_tstgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_tstgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_tstgemv_strided_batched_64`].
 pub unsafe fn rocblas_tstgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -22769,7 +22769,7 @@ pub unsafe fn rocblas_tstgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy`].
+/// Thin wrapper over [`sys::rocblas_zaxpy`].
 pub unsafe fn rocblas_zaxpy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22781,7 +22781,7 @@ pub unsafe fn rocblas_zaxpy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zaxpy(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy_64`].
+/// Thin wrapper over [`sys::rocblas_zaxpy_64`].
 pub unsafe fn rocblas_zaxpy_64(
     handle: rocblas_handle,
     n: i64,
@@ -22793,7 +22793,7 @@ pub unsafe fn rocblas_zaxpy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zaxpy_64(handle, n, alpha, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy_batched`].
+/// Thin wrapper over [`sys::rocblas_zaxpy_batched`].
 pub unsafe fn rocblas_zaxpy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22806,7 +22806,7 @@ pub unsafe fn rocblas_zaxpy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zaxpy_batched(handle, n, alpha, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zaxpy_batched_64`].
 pub unsafe fn rocblas_zaxpy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -22820,7 +22820,7 @@ pub unsafe fn rocblas_zaxpy_batched_64(
     unsafe { sys::rocblas_zaxpy_batched_64(handle, n, alpha, x, incx, y, incy, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zaxpy_strided_batched`].
 pub unsafe fn rocblas_zaxpy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22849,7 +22849,7 @@ pub unsafe fn rocblas_zaxpy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zaxpy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zaxpy_strided_batched_64`].
 pub unsafe fn rocblas_zaxpy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -22878,7 +22878,7 @@ pub unsafe fn rocblas_zaxpy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy`].
+/// Thin wrapper over [`sys::rocblas_zcopy`].
 pub unsafe fn rocblas_zcopy(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22889,7 +22889,7 @@ pub unsafe fn rocblas_zcopy(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zcopy(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy_64`].
+/// Thin wrapper over [`sys::rocblas_zcopy_64`].
 pub unsafe fn rocblas_zcopy_64(
     handle: rocblas_handle,
     n: i64,
@@ -22900,7 +22900,7 @@ pub unsafe fn rocblas_zcopy_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zcopy_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy_batched`].
+/// Thin wrapper over [`sys::rocblas_zcopy_batched`].
 pub unsafe fn rocblas_zcopy_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22912,7 +22912,7 @@ pub unsafe fn rocblas_zcopy_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zcopy_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zcopy_batched_64`].
 pub unsafe fn rocblas_zcopy_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -22924,7 +22924,7 @@ pub unsafe fn rocblas_zcopy_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zcopy_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zcopy_strided_batched`].
 pub unsafe fn rocblas_zcopy_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -22951,7 +22951,7 @@ pub unsafe fn rocblas_zcopy_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zcopy_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zcopy_strided_batched_64`].
 pub unsafe fn rocblas_zcopy_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -22978,7 +22978,7 @@ pub unsafe fn rocblas_zcopy_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm`].
+/// Thin wrapper over [`sys::rocblas_zdgmm`].
 pub unsafe fn rocblas_zdgmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -22993,7 +22993,7 @@ pub unsafe fn rocblas_zdgmm(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdgmm(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm_64`].
+/// Thin wrapper over [`sys::rocblas_zdgmm_64`].
 pub unsafe fn rocblas_zdgmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -23008,7 +23008,7 @@ pub unsafe fn rocblas_zdgmm_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdgmm_64(handle, side, m, n, A, lda, x, incx, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm_batched`].
+/// Thin wrapper over [`sys::rocblas_zdgmm_batched`].
 pub unsafe fn rocblas_zdgmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -23025,7 +23025,7 @@ pub unsafe fn rocblas_zdgmm_batched(
     unsafe { sys::rocblas_zdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdgmm_batched_64`].
 pub unsafe fn rocblas_zdgmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -23044,7 +23044,7 @@ pub unsafe fn rocblas_zdgmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zdgmm_strided_batched`].
 pub unsafe fn rocblas_zdgmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -23081,7 +23081,7 @@ pub unsafe fn rocblas_zdgmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdgmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdgmm_strided_batched_64`].
 pub unsafe fn rocblas_zdgmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -23118,7 +23118,7 @@ pub unsafe fn rocblas_zdgmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc`].
+/// Thin wrapper over [`sys::rocblas_zdotc`].
 pub unsafe fn rocblas_zdotc(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23130,7 +23130,7 @@ pub unsafe fn rocblas_zdotc(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotc(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc_64`].
+/// Thin wrapper over [`sys::rocblas_zdotc_64`].
 pub unsafe fn rocblas_zdotc_64(
     handle: rocblas_handle,
     n: i64,
@@ -23142,7 +23142,7 @@ pub unsafe fn rocblas_zdotc_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotc_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc_batched`].
+/// Thin wrapper over [`sys::rocblas_zdotc_batched`].
 pub unsafe fn rocblas_zdotc_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23155,7 +23155,7 @@ pub unsafe fn rocblas_zdotc_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotc_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdotc_batched_64`].
 pub unsafe fn rocblas_zdotc_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23169,7 +23169,7 @@ pub unsafe fn rocblas_zdotc_batched_64(
     unsafe { sys::rocblas_zdotc_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zdotc_strided_batched`].
 pub unsafe fn rocblas_zdotc_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23198,7 +23198,7 @@ pub unsafe fn rocblas_zdotc_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotc_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdotc_strided_batched_64`].
 pub unsafe fn rocblas_zdotc_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23227,7 +23227,7 @@ pub unsafe fn rocblas_zdotc_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu`].
+/// Thin wrapper over [`sys::rocblas_zdotu`].
 pub unsafe fn rocblas_zdotu(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23239,7 +23239,7 @@ pub unsafe fn rocblas_zdotu(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotu(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu_64`].
+/// Thin wrapper over [`sys::rocblas_zdotu_64`].
 pub unsafe fn rocblas_zdotu_64(
     handle: rocblas_handle,
     n: i64,
@@ -23251,7 +23251,7 @@ pub unsafe fn rocblas_zdotu_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotu_64(handle, n, x, incx, y, incy, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu_batched`].
+/// Thin wrapper over [`sys::rocblas_zdotu_batched`].
 pub unsafe fn rocblas_zdotu_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23264,7 +23264,7 @@ pub unsafe fn rocblas_zdotu_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdotu_batched(handle, n, x, incx, y, incy, batch_count, result) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdotu_batched_64`].
 pub unsafe fn rocblas_zdotu_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23278,7 +23278,7 @@ pub unsafe fn rocblas_zdotu_batched_64(
     unsafe { sys::rocblas_zdotu_batched_64(handle, n, x, incx, y, incy, batch_count, result) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zdotu_strided_batched`].
 pub unsafe fn rocblas_zdotu_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23307,7 +23307,7 @@ pub unsafe fn rocblas_zdotu_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdotu_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdotu_strided_batched_64`].
 pub unsafe fn rocblas_zdotu_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23336,7 +23336,7 @@ pub unsafe fn rocblas_zdotu_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot`].
+/// Thin wrapper over [`sys::rocblas_zdrot`].
 pub unsafe fn rocblas_zdrot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23349,7 +23349,7 @@ pub unsafe fn rocblas_zdrot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdrot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot_64`].
+/// Thin wrapper over [`sys::rocblas_zdrot_64`].
 pub unsafe fn rocblas_zdrot_64(
     handle: rocblas_handle,
     n: i64,
@@ -23362,7 +23362,7 @@ pub unsafe fn rocblas_zdrot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdrot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot_batched`].
+/// Thin wrapper over [`sys::rocblas_zdrot_batched`].
 pub unsafe fn rocblas_zdrot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23376,7 +23376,7 @@ pub unsafe fn rocblas_zdrot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdrot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdrot_batched_64`].
 pub unsafe fn rocblas_zdrot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23391,7 +23391,7 @@ pub unsafe fn rocblas_zdrot_batched_64(
     unsafe { sys::rocblas_zdrot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zdrot_strided_batched`].
 pub unsafe fn rocblas_zdrot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23422,7 +23422,7 @@ pub unsafe fn rocblas_zdrot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdrot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdrot_strided_batched_64`].
 pub unsafe fn rocblas_zdrot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23453,7 +23453,7 @@ pub unsafe fn rocblas_zdrot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal`].
+/// Thin wrapper over [`sys::rocblas_zdscal`].
 pub unsafe fn rocblas_zdscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23463,7 +23463,7 @@ pub unsafe fn rocblas_zdscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal_64`].
+/// Thin wrapper over [`sys::rocblas_zdscal_64`].
 pub unsafe fn rocblas_zdscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -23473,7 +23473,7 @@ pub unsafe fn rocblas_zdscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal_batched`].
+/// Thin wrapper over [`sys::rocblas_zdscal_batched`].
 pub unsafe fn rocblas_zdscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23484,7 +23484,7 @@ pub unsafe fn rocblas_zdscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdscal_batched_64`].
 pub unsafe fn rocblas_zdscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23495,7 +23495,7 @@ pub unsafe fn rocblas_zdscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zdscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zdscal_strided_batched`].
 pub unsafe fn rocblas_zdscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -23508,7 +23508,7 @@ pub unsafe fn rocblas_zdscal_strided_batched(
     unsafe { sys::rocblas_zdscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zdscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zdscal_strided_batched_64`].
 pub unsafe fn rocblas_zdscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -23523,7 +23523,7 @@ pub unsafe fn rocblas_zdscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv`].
+/// Thin wrapper over [`sys::rocblas_zgbmv`].
 pub unsafe fn rocblas_zgbmv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23547,7 +23547,7 @@ pub unsafe fn rocblas_zgbmv(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv_64`].
+/// Thin wrapper over [`sys::rocblas_zgbmv_64`].
 pub unsafe fn rocblas_zgbmv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23571,7 +23571,7 @@ pub unsafe fn rocblas_zgbmv_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_zgbmv_batched`].
 pub unsafe fn rocblas_zgbmv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23610,7 +23610,7 @@ pub unsafe fn rocblas_zgbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgbmv_batched_64`].
 pub unsafe fn rocblas_zgbmv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23649,7 +23649,7 @@ pub unsafe fn rocblas_zgbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgbmv_strided_batched`].
 pub unsafe fn rocblas_zgbmv_strided_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23694,7 +23694,7 @@ pub unsafe fn rocblas_zgbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgbmv_strided_batched_64`].
 pub unsafe fn rocblas_zgbmv_strided_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -23739,7 +23739,7 @@ pub unsafe fn rocblas_zgbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam`].
+/// Thin wrapper over [`sys::rocblas_zgeam`].
 pub unsafe fn rocblas_zgeam(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23762,7 +23762,7 @@ pub unsafe fn rocblas_zgeam(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam_64`].
+/// Thin wrapper over [`sys::rocblas_zgeam_64`].
 pub unsafe fn rocblas_zgeam_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23785,7 +23785,7 @@ pub unsafe fn rocblas_zgeam_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam_batched`].
+/// Thin wrapper over [`sys::rocblas_zgeam_batched`].
 pub unsafe fn rocblas_zgeam_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23822,7 +23822,7 @@ pub unsafe fn rocblas_zgeam_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgeam_batched_64`].
 pub unsafe fn rocblas_zgeam_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23859,7 +23859,7 @@ pub unsafe fn rocblas_zgeam_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgeam_strided_batched`].
 pub unsafe fn rocblas_zgeam_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23902,7 +23902,7 @@ pub unsafe fn rocblas_zgeam_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeam_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgeam_strided_batched_64`].
 pub unsafe fn rocblas_zgeam_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23945,7 +23945,7 @@ pub unsafe fn rocblas_zgeam_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm`].
+/// Thin wrapper over [`sys::rocblas_zgemm`].
 pub unsafe fn rocblas_zgemm(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23969,7 +23969,7 @@ pub unsafe fn rocblas_zgemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm_64`].
+/// Thin wrapper over [`sys::rocblas_zgemm_64`].
 pub unsafe fn rocblas_zgemm_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -23993,7 +23993,7 @@ pub unsafe fn rocblas_zgemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemm_batched`].
 pub unsafe fn rocblas_zgemm_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24032,7 +24032,7 @@ pub unsafe fn rocblas_zgemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemm_batched_64`].
 pub unsafe fn rocblas_zgemm_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24071,7 +24071,7 @@ pub unsafe fn rocblas_zgemm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemm_strided_batched`].
 pub unsafe fn rocblas_zgemm_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24116,7 +24116,7 @@ pub unsafe fn rocblas_zgemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemm_strided_batched_64`].
 pub unsafe fn rocblas_zgemm_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24161,7 +24161,7 @@ pub unsafe fn rocblas_zgemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt`].
+/// Thin wrapper over [`sys::rocblas_zgemmt`].
 pub unsafe fn rocblas_zgemmt(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24185,7 +24185,7 @@ pub unsafe fn rocblas_zgemmt(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt_64`].
+/// Thin wrapper over [`sys::rocblas_zgemmt_64`].
 pub unsafe fn rocblas_zgemmt_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24209,7 +24209,7 @@ pub unsafe fn rocblas_zgemmt_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemmt_batched`].
 pub unsafe fn rocblas_zgemmt_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24248,7 +24248,7 @@ pub unsafe fn rocblas_zgemmt_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemmt_batched_64`].
 pub unsafe fn rocblas_zgemmt_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24287,7 +24287,7 @@ pub unsafe fn rocblas_zgemmt_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemmt_strided_batched`].
 pub unsafe fn rocblas_zgemmt_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24332,7 +24332,7 @@ pub unsafe fn rocblas_zgemmt_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemmt_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemmt_strided_batched_64`].
 pub unsafe fn rocblas_zgemmt_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24377,7 +24377,7 @@ pub unsafe fn rocblas_zgemmt_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv`].
+/// Thin wrapper over [`sys::rocblas_zgemv`].
 pub unsafe fn rocblas_zgemv(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -24395,7 +24395,7 @@ pub unsafe fn rocblas_zgemv(
     unsafe { sys::rocblas_zgemv(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv_64`].
+/// Thin wrapper over [`sys::rocblas_zgemv_64`].
 pub unsafe fn rocblas_zgemv_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -24413,7 +24413,7 @@ pub unsafe fn rocblas_zgemv_64(
     unsafe { sys::rocblas_zgemv_64(handle, trans, m, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemv_batched`].
 pub unsafe fn rocblas_zgemv_batched(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -24448,7 +24448,7 @@ pub unsafe fn rocblas_zgemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemv_batched_64`].
 pub unsafe fn rocblas_zgemv_batched_64(
     handle: rocblas_handle,
     trans: rocblas_operation,
@@ -24483,7 +24483,7 @@ pub unsafe fn rocblas_zgemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgemv_strided_batched`].
 pub unsafe fn rocblas_zgemv_strided_batched(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24524,7 +24524,7 @@ pub unsafe fn rocblas_zgemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgemv_strided_batched_64`].
 pub unsafe fn rocblas_zgemv_strided_batched_64(
     handle: rocblas_handle,
     transA: rocblas_operation,
@@ -24565,7 +24565,7 @@ pub unsafe fn rocblas_zgemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc`].
+/// Thin wrapper over [`sys::rocblas_zgerc`].
 pub unsafe fn rocblas_zgerc(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24580,7 +24580,7 @@ pub unsafe fn rocblas_zgerc(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zgerc(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc_64`].
+/// Thin wrapper over [`sys::rocblas_zgerc_64`].
 pub unsafe fn rocblas_zgerc_64(
     handle: rocblas_handle,
     m: i64,
@@ -24595,7 +24595,7 @@ pub unsafe fn rocblas_zgerc_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zgerc_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc_batched`].
+/// Thin wrapper over [`sys::rocblas_zgerc_batched`].
 pub unsafe fn rocblas_zgerc_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24614,7 +24614,7 @@ pub unsafe fn rocblas_zgerc_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgerc_batched_64`].
 pub unsafe fn rocblas_zgerc_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -24633,7 +24633,7 @@ pub unsafe fn rocblas_zgerc_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgerc_strided_batched`].
 pub unsafe fn rocblas_zgerc_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24670,7 +24670,7 @@ pub unsafe fn rocblas_zgerc_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgerc_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgerc_strided_batched_64`].
 pub unsafe fn rocblas_zgerc_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -24707,7 +24707,7 @@ pub unsafe fn rocblas_zgerc_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru`].
+/// Thin wrapper over [`sys::rocblas_zgeru`].
 pub unsafe fn rocblas_zgeru(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24722,7 +24722,7 @@ pub unsafe fn rocblas_zgeru(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zgeru(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru_64`].
+/// Thin wrapper over [`sys::rocblas_zgeru_64`].
 pub unsafe fn rocblas_zgeru_64(
     handle: rocblas_handle,
     m: i64,
@@ -24737,7 +24737,7 @@ pub unsafe fn rocblas_zgeru_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zgeru_64(handle, m, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru_batched`].
+/// Thin wrapper over [`sys::rocblas_zgeru_batched`].
 pub unsafe fn rocblas_zgeru_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24756,7 +24756,7 @@ pub unsafe fn rocblas_zgeru_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgeru_batched_64`].
 pub unsafe fn rocblas_zgeru_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -24775,7 +24775,7 @@ pub unsafe fn rocblas_zgeru_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zgeru_strided_batched`].
 pub unsafe fn rocblas_zgeru_strided_batched(
     handle: rocblas_handle,
     m: rocblas_int,
@@ -24812,7 +24812,7 @@ pub unsafe fn rocblas_zgeru_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zgeru_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zgeru_strided_batched_64`].
 pub unsafe fn rocblas_zgeru_strided_batched_64(
     handle: rocblas_handle,
     m: i64,
@@ -24849,7 +24849,7 @@ pub unsafe fn rocblas_zgeru_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv`].
+/// Thin wrapper over [`sys::rocblas_zhbmv`].
 pub unsafe fn rocblas_zhbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24867,7 +24867,7 @@ pub unsafe fn rocblas_zhbmv(
     unsafe { sys::rocblas_zhbmv(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv_64`].
+/// Thin wrapper over [`sys::rocblas_zhbmv_64`].
 pub unsafe fn rocblas_zhbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24885,7 +24885,7 @@ pub unsafe fn rocblas_zhbmv_64(
     unsafe { sys::rocblas_zhbmv_64(handle, uplo, n, k, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_zhbmv_batched`].
 pub unsafe fn rocblas_zhbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24920,7 +24920,7 @@ pub unsafe fn rocblas_zhbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhbmv_batched_64`].
 pub unsafe fn rocblas_zhbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24955,7 +24955,7 @@ pub unsafe fn rocblas_zhbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhbmv_strided_batched`].
 pub unsafe fn rocblas_zhbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -24996,7 +24996,7 @@ pub unsafe fn rocblas_zhbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhbmv_strided_batched_64`].
 pub unsafe fn rocblas_zhbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25037,7 +25037,7 @@ pub unsafe fn rocblas_zhbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm`].
+/// Thin wrapper over [`sys::rocblas_zhemm`].
 pub unsafe fn rocblas_zhemm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25060,7 +25060,7 @@ pub unsafe fn rocblas_zhemm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm_64`].
+/// Thin wrapper over [`sys::rocblas_zhemm_64`].
 pub unsafe fn rocblas_zhemm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25083,7 +25083,7 @@ pub unsafe fn rocblas_zhemm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm_batched`].
+/// Thin wrapper over [`sys::rocblas_zhemm_batched`].
 pub unsafe fn rocblas_zhemm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25120,7 +25120,7 @@ pub unsafe fn rocblas_zhemm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhemm_batched_64`].
 pub unsafe fn rocblas_zhemm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25157,7 +25157,7 @@ pub unsafe fn rocblas_zhemm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhemm_strided_batched`].
 pub unsafe fn rocblas_zhemm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25200,7 +25200,7 @@ pub unsafe fn rocblas_zhemm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhemm_strided_batched_64`].
 pub unsafe fn rocblas_zhemm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -25243,7 +25243,7 @@ pub unsafe fn rocblas_zhemm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv`].
+/// Thin wrapper over [`sys::rocblas_zhemv`].
 pub unsafe fn rocblas_zhemv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25259,7 +25259,7 @@ pub unsafe fn rocblas_zhemv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhemv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv_64`].
+/// Thin wrapper over [`sys::rocblas_zhemv_64`].
 pub unsafe fn rocblas_zhemv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25276,7 +25276,7 @@ pub unsafe fn rocblas_zhemv_64(
     unsafe { sys::rocblas_zhemv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv_batched`].
+/// Thin wrapper over [`sys::rocblas_zhemv_batched`].
 pub unsafe fn rocblas_zhemv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25309,7 +25309,7 @@ pub unsafe fn rocblas_zhemv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhemv_batched_64`].
 pub unsafe fn rocblas_zhemv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25342,7 +25342,7 @@ pub unsafe fn rocblas_zhemv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhemv_strided_batched`].
 pub unsafe fn rocblas_zhemv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25381,7 +25381,7 @@ pub unsafe fn rocblas_zhemv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhemv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhemv_strided_batched_64`].
 pub unsafe fn rocblas_zhemv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25420,7 +25420,7 @@ pub unsafe fn rocblas_zhemv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher`].
+/// Thin wrapper over [`sys::rocblas_zher`].
 pub unsafe fn rocblas_zher(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25433,7 +25433,7 @@ pub unsafe fn rocblas_zher(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zher(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zher2`].
+/// Thin wrapper over [`sys::rocblas_zher2`].
 pub unsafe fn rocblas_zher2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25448,7 +25448,7 @@ pub unsafe fn rocblas_zher2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zher2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zher2_64`].
+/// Thin wrapper over [`sys::rocblas_zher2_64`].
 pub unsafe fn rocblas_zher2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25463,7 +25463,7 @@ pub unsafe fn rocblas_zher2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zher2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zher2_batched`].
+/// Thin wrapper over [`sys::rocblas_zher2_batched`].
 pub unsafe fn rocblas_zher2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25494,7 +25494,7 @@ pub unsafe fn rocblas_zher2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher2_batched_64`].
 pub unsafe fn rocblas_zher2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25525,7 +25525,7 @@ pub unsafe fn rocblas_zher2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zher2_strided_batched`].
 pub unsafe fn rocblas_zher2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25562,7 +25562,7 @@ pub unsafe fn rocblas_zher2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher2_strided_batched_64`].
 pub unsafe fn rocblas_zher2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25599,7 +25599,7 @@ pub unsafe fn rocblas_zher2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k`].
+/// Thin wrapper over [`sys::rocblas_zher2k`].
 pub unsafe fn rocblas_zher2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25622,7 +25622,7 @@ pub unsafe fn rocblas_zher2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k_64`].
+/// Thin wrapper over [`sys::rocblas_zher2k_64`].
 pub unsafe fn rocblas_zher2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25645,7 +25645,7 @@ pub unsafe fn rocblas_zher2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k_batched`].
+/// Thin wrapper over [`sys::rocblas_zher2k_batched`].
 pub unsafe fn rocblas_zher2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25682,7 +25682,7 @@ pub unsafe fn rocblas_zher2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher2k_batched_64`].
 pub unsafe fn rocblas_zher2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25719,7 +25719,7 @@ pub unsafe fn rocblas_zher2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zher2k_strided_batched`].
 pub unsafe fn rocblas_zher2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25762,7 +25762,7 @@ pub unsafe fn rocblas_zher2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher2k_strided_batched_64`].
 pub unsafe fn rocblas_zher2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25805,7 +25805,7 @@ pub unsafe fn rocblas_zher2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher_64`].
+/// Thin wrapper over [`sys::rocblas_zher_64`].
 pub unsafe fn rocblas_zher_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25818,7 +25818,7 @@ pub unsafe fn rocblas_zher_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zher_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zher_batched`].
+/// Thin wrapper over [`sys::rocblas_zher_batched`].
 pub unsafe fn rocblas_zher_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25833,7 +25833,7 @@ pub unsafe fn rocblas_zher_batched(
     unsafe { sys::rocblas_zher_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zher_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher_batched_64`].
 pub unsafe fn rocblas_zher_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25848,7 +25848,7 @@ pub unsafe fn rocblas_zher_batched_64(
     unsafe { sys::rocblas_zher_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zher_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zher_strided_batched`].
 pub unsafe fn rocblas_zher_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25879,7 +25879,7 @@ pub unsafe fn rocblas_zher_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zher_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zher_strided_batched_64`].
 pub unsafe fn rocblas_zher_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25910,7 +25910,7 @@ pub unsafe fn rocblas_zher_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherk`].
+/// Thin wrapper over [`sys::rocblas_zherk`].
 pub unsafe fn rocblas_zherk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25926,7 +25926,7 @@ pub unsafe fn rocblas_zherk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zherk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zherk_64`].
+/// Thin wrapper over [`sys::rocblas_zherk_64`].
 pub unsafe fn rocblas_zherk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25943,7 +25943,7 @@ pub unsafe fn rocblas_zherk_64(
     unsafe { sys::rocblas_zherk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zherk_batched`].
+/// Thin wrapper over [`sys::rocblas_zherk_batched`].
 pub unsafe fn rocblas_zherk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -25976,7 +25976,7 @@ pub unsafe fn rocblas_zherk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zherk_batched_64`].
 pub unsafe fn rocblas_zherk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26009,7 +26009,7 @@ pub unsafe fn rocblas_zherk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zherk_strided_batched`].
 pub unsafe fn rocblas_zherk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26046,7 +26046,7 @@ pub unsafe fn rocblas_zherk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zherk_strided_batched_64`].
 pub unsafe fn rocblas_zherk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26083,7 +26083,7 @@ pub unsafe fn rocblas_zherk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx`].
+/// Thin wrapper over [`sys::rocblas_zherkx`].
 pub unsafe fn rocblas_zherkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26106,7 +26106,7 @@ pub unsafe fn rocblas_zherkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx_64`].
+/// Thin wrapper over [`sys::rocblas_zherkx_64`].
 pub unsafe fn rocblas_zherkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26129,7 +26129,7 @@ pub unsafe fn rocblas_zherkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx_batched`].
+/// Thin wrapper over [`sys::rocblas_zherkx_batched`].
 pub unsafe fn rocblas_zherkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26166,7 +26166,7 @@ pub unsafe fn rocblas_zherkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zherkx_batched_64`].
 pub unsafe fn rocblas_zherkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26203,7 +26203,7 @@ pub unsafe fn rocblas_zherkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zherkx_strided_batched`].
 pub unsafe fn rocblas_zherkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26246,7 +26246,7 @@ pub unsafe fn rocblas_zherkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zherkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zherkx_strided_batched_64`].
 pub unsafe fn rocblas_zherkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26289,7 +26289,7 @@ pub unsafe fn rocblas_zherkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv`].
+/// Thin wrapper over [`sys::rocblas_zhpmv`].
 pub unsafe fn rocblas_zhpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26304,7 +26304,7 @@ pub unsafe fn rocblas_zhpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpmv(handle, uplo, n, alpha, AP, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv_64`].
+/// Thin wrapper over [`sys::rocblas_zhpmv_64`].
 pub unsafe fn rocblas_zhpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26319,7 +26319,7 @@ pub unsafe fn rocblas_zhpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpmv_64(handle, uplo, n, alpha, AP, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpmv_batched`].
 pub unsafe fn rocblas_zhpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26350,7 +26350,7 @@ pub unsafe fn rocblas_zhpmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpmv_batched_64`].
 pub unsafe fn rocblas_zhpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26381,7 +26381,7 @@ pub unsafe fn rocblas_zhpmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpmv_strided_batched`].
 pub unsafe fn rocblas_zhpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26418,7 +26418,7 @@ pub unsafe fn rocblas_zhpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpmv_strided_batched_64`].
 pub unsafe fn rocblas_zhpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26455,7 +26455,7 @@ pub unsafe fn rocblas_zhpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr`].
+/// Thin wrapper over [`sys::rocblas_zhpr`].
 pub unsafe fn rocblas_zhpr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26467,7 +26467,7 @@ pub unsafe fn rocblas_zhpr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2`].
+/// Thin wrapper over [`sys::rocblas_zhpr2`].
 pub unsafe fn rocblas_zhpr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26481,7 +26481,7 @@ pub unsafe fn rocblas_zhpr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr2(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr2_64`].
 pub unsafe fn rocblas_zhpr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26495,7 +26495,7 @@ pub unsafe fn rocblas_zhpr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr2_64(handle, uplo, n, alpha, x, incx, y, incy, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpr2_batched`].
 pub unsafe fn rocblas_zhpr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26511,7 +26511,7 @@ pub unsafe fn rocblas_zhpr2_batched(
     unsafe { sys::rocblas_zhpr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr2_batched_64`].
 pub unsafe fn rocblas_zhpr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26529,7 +26529,7 @@ pub unsafe fn rocblas_zhpr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpr2_strided_batched`].
 pub unsafe fn rocblas_zhpr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26564,7 +26564,7 @@ pub unsafe fn rocblas_zhpr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr2_strided_batched_64`].
 pub unsafe fn rocblas_zhpr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26599,7 +26599,7 @@ pub unsafe fn rocblas_zhpr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr_64`].
 pub unsafe fn rocblas_zhpr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26611,7 +26611,7 @@ pub unsafe fn rocblas_zhpr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpr_batched`].
 pub unsafe fn rocblas_zhpr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26624,7 +26624,7 @@ pub unsafe fn rocblas_zhpr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr_batched_64`].
 pub unsafe fn rocblas_zhpr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26638,7 +26638,7 @@ pub unsafe fn rocblas_zhpr_batched_64(
     unsafe { sys::rocblas_zhpr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zhpr_strided_batched`].
 pub unsafe fn rocblas_zhpr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26667,7 +26667,7 @@ pub unsafe fn rocblas_zhpr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zhpr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zhpr_strided_batched_64`].
 pub unsafe fn rocblas_zhpr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26696,7 +26696,7 @@ pub unsafe fn rocblas_zhpr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zrot`].
+/// Thin wrapper over [`sys::rocblas_zrot`].
 pub unsafe fn rocblas_zrot(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26709,7 +26709,7 @@ pub unsafe fn rocblas_zrot(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrot(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrot_64`].
+/// Thin wrapper over [`sys::rocblas_zrot_64`].
 pub unsafe fn rocblas_zrot_64(
     handle: rocblas_handle,
     n: i64,
@@ -26722,7 +26722,7 @@ pub unsafe fn rocblas_zrot_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrot_64(handle, n, x, incx, y, incy, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrot_batched`].
+/// Thin wrapper over [`sys::rocblas_zrot_batched`].
 pub unsafe fn rocblas_zrot_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26736,7 +26736,7 @@ pub unsafe fn rocblas_zrot_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrot_batched(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrot_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zrot_batched_64`].
 pub unsafe fn rocblas_zrot_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -26750,7 +26750,7 @@ pub unsafe fn rocblas_zrot_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrot_batched_64(handle, n, x, incx, y, incy, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrot_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zrot_strided_batched`].
 pub unsafe fn rocblas_zrot_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26781,7 +26781,7 @@ pub unsafe fn rocblas_zrot_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zrot_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zrot_strided_batched_64`].
 pub unsafe fn rocblas_zrot_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -26812,7 +26812,7 @@ pub unsafe fn rocblas_zrot_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg`].
+/// Thin wrapper over [`sys::rocblas_zrotg`].
 pub unsafe fn rocblas_zrotg(
     handle: rocblas_handle,
     a: *mut rocblas_double_complex,
@@ -26822,7 +26822,7 @@ pub unsafe fn rocblas_zrotg(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrotg(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg_64`].
+/// Thin wrapper over [`sys::rocblas_zrotg_64`].
 pub unsafe fn rocblas_zrotg_64(
     handle: rocblas_handle,
     a: *mut rocblas_double_complex,
@@ -26832,7 +26832,7 @@ pub unsafe fn rocblas_zrotg_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrotg_64(handle, a, b, c, s) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg_batched`].
+/// Thin wrapper over [`sys::rocblas_zrotg_batched`].
 pub unsafe fn rocblas_zrotg_batched(
     handle: rocblas_handle,
     a: *const *mut rocblas_double_complex,
@@ -26843,7 +26843,7 @@ pub unsafe fn rocblas_zrotg_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrotg_batched(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zrotg_batched_64`].
 pub unsafe fn rocblas_zrotg_batched_64(
     handle: rocblas_handle,
     a: *const *mut rocblas_double_complex,
@@ -26854,7 +26854,7 @@ pub unsafe fn rocblas_zrotg_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zrotg_batched_64(handle, a, b, c, s, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zrotg_strided_batched`].
 pub unsafe fn rocblas_zrotg_strided_batched(
     handle: rocblas_handle,
     a: *mut rocblas_double_complex,
@@ -26883,7 +26883,7 @@ pub unsafe fn rocblas_zrotg_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zrotg_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zrotg_strided_batched_64`].
 pub unsafe fn rocblas_zrotg_strided_batched_64(
     handle: rocblas_handle,
     a: *mut rocblas_double_complex,
@@ -26912,7 +26912,7 @@ pub unsafe fn rocblas_zrotg_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zscal`].
+/// Thin wrapper over [`sys::rocblas_zscal`].
 pub unsafe fn rocblas_zscal(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26922,7 +26922,7 @@ pub unsafe fn rocblas_zscal(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zscal(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zscal_64`].
+/// Thin wrapper over [`sys::rocblas_zscal_64`].
 pub unsafe fn rocblas_zscal_64(
     handle: rocblas_handle,
     n: i64,
@@ -26932,7 +26932,7 @@ pub unsafe fn rocblas_zscal_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zscal_64(handle, n, alpha, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zscal_batched`].
+/// Thin wrapper over [`sys::rocblas_zscal_batched`].
 pub unsafe fn rocblas_zscal_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26943,7 +26943,7 @@ pub unsafe fn rocblas_zscal_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zscal_batched(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zscal_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zscal_batched_64`].
 pub unsafe fn rocblas_zscal_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -26954,7 +26954,7 @@ pub unsafe fn rocblas_zscal_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zscal_batched_64(handle, n, alpha, x, incx, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zscal_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zscal_strided_batched`].
 pub unsafe fn rocblas_zscal_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -26967,7 +26967,7 @@ pub unsafe fn rocblas_zscal_strided_batched(
     unsafe { sys::rocblas_zscal_strided_batched(handle, n, alpha, x, incx, stride_x, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zscal_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zscal_strided_batched_64`].
 pub unsafe fn rocblas_zscal_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -26982,7 +26982,7 @@ pub unsafe fn rocblas_zscal_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zspr`].
+/// Thin wrapper over [`sys::rocblas_zspr`].
 pub unsafe fn rocblas_zspr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -26994,7 +26994,7 @@ pub unsafe fn rocblas_zspr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zspr(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zspr_64`].
+/// Thin wrapper over [`sys::rocblas_zspr_64`].
 pub unsafe fn rocblas_zspr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27006,7 +27006,7 @@ pub unsafe fn rocblas_zspr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zspr_64(handle, uplo, n, alpha, x, incx, AP) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zspr_batched`].
+/// Thin wrapper over [`sys::rocblas_zspr_batched`].
 pub unsafe fn rocblas_zspr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27019,7 +27019,7 @@ pub unsafe fn rocblas_zspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zspr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zspr_batched_64`].
 pub unsafe fn rocblas_zspr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27033,7 +27033,7 @@ pub unsafe fn rocblas_zspr_batched_64(
     unsafe { sys::rocblas_zspr_batched_64(handle, uplo, n, alpha, x, incx, AP, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zspr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zspr_strided_batched`].
 pub unsafe fn rocblas_zspr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27062,7 +27062,7 @@ pub unsafe fn rocblas_zspr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zspr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zspr_strided_batched_64`].
 pub unsafe fn rocblas_zspr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27091,7 +27091,7 @@ pub unsafe fn rocblas_zspr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zswap`].
+/// Thin wrapper over [`sys::rocblas_zswap`].
 pub unsafe fn rocblas_zswap(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -27102,7 +27102,7 @@ pub unsafe fn rocblas_zswap(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zswap(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zswap_64`].
+/// Thin wrapper over [`sys::rocblas_zswap_64`].
 pub unsafe fn rocblas_zswap_64(
     handle: rocblas_handle,
     n: i64,
@@ -27113,7 +27113,7 @@ pub unsafe fn rocblas_zswap_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zswap_64(handle, n, x, incx, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zswap_batched`].
+/// Thin wrapper over [`sys::rocblas_zswap_batched`].
 pub unsafe fn rocblas_zswap_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -27125,7 +27125,7 @@ pub unsafe fn rocblas_zswap_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zswap_batched(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zswap_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zswap_batched_64`].
 pub unsafe fn rocblas_zswap_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -27137,7 +27137,7 @@ pub unsafe fn rocblas_zswap_batched_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zswap_batched_64(handle, n, x, incx, y, incy, batch_count) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zswap_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zswap_strided_batched`].
 pub unsafe fn rocblas_zswap_strided_batched(
     handle: rocblas_handle,
     n: rocblas_int,
@@ -27164,7 +27164,7 @@ pub unsafe fn rocblas_zswap_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zswap_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zswap_strided_batched_64`].
 pub unsafe fn rocblas_zswap_strided_batched_64(
     handle: rocblas_handle,
     n: i64,
@@ -27191,7 +27191,7 @@ pub unsafe fn rocblas_zswap_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm`].
+/// Thin wrapper over [`sys::rocblas_zsymm`].
 pub unsafe fn rocblas_zsymm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27214,7 +27214,7 @@ pub unsafe fn rocblas_zsymm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm_64`].
+/// Thin wrapper over [`sys::rocblas_zsymm_64`].
 pub unsafe fn rocblas_zsymm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27237,7 +27237,7 @@ pub unsafe fn rocblas_zsymm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm_batched`].
+/// Thin wrapper over [`sys::rocblas_zsymm_batched`].
 pub unsafe fn rocblas_zsymm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27274,7 +27274,7 @@ pub unsafe fn rocblas_zsymm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsymm_batched_64`].
 pub unsafe fn rocblas_zsymm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27311,7 +27311,7 @@ pub unsafe fn rocblas_zsymm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsymm_strided_batched`].
 pub unsafe fn rocblas_zsymm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27354,7 +27354,7 @@ pub unsafe fn rocblas_zsymm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsymm_strided_batched_64`].
 pub unsafe fn rocblas_zsymm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -27397,7 +27397,7 @@ pub unsafe fn rocblas_zsymm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv`].
+/// Thin wrapper over [`sys::rocblas_zsymv`].
 pub unsafe fn rocblas_zsymv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27413,7 +27413,7 @@ pub unsafe fn rocblas_zsymv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsymv(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv_64`].
+/// Thin wrapper over [`sys::rocblas_zsymv_64`].
 pub unsafe fn rocblas_zsymv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27430,7 +27430,7 @@ pub unsafe fn rocblas_zsymv_64(
     unsafe { sys::rocblas_zsymv_64(handle, uplo, n, alpha, A, lda, x, incx, beta, y, incy) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv_batched`].
+/// Thin wrapper over [`sys::rocblas_zsymv_batched`].
 pub unsafe fn rocblas_zsymv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27463,7 +27463,7 @@ pub unsafe fn rocblas_zsymv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsymv_batched_64`].
 pub unsafe fn rocblas_zsymv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27496,7 +27496,7 @@ pub unsafe fn rocblas_zsymv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsymv_strided_batched`].
 pub unsafe fn rocblas_zsymv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27535,7 +27535,7 @@ pub unsafe fn rocblas_zsymv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsymv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsymv_strided_batched_64`].
 pub unsafe fn rocblas_zsymv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27574,7 +27574,7 @@ pub unsafe fn rocblas_zsymv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr`].
+/// Thin wrapper over [`sys::rocblas_zsyr`].
 pub unsafe fn rocblas_zsyr(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27587,7 +27587,7 @@ pub unsafe fn rocblas_zsyr(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsyr(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2`].
+/// Thin wrapper over [`sys::rocblas_zsyr2`].
 pub unsafe fn rocblas_zsyr2(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27602,7 +27602,7 @@ pub unsafe fn rocblas_zsyr2(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsyr2(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2_64`].
 pub unsafe fn rocblas_zsyr2_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27617,7 +27617,7 @@ pub unsafe fn rocblas_zsyr2_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsyr2_64(handle, uplo, n, alpha, x, incx, y, incy, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr2_batched`].
 pub unsafe fn rocblas_zsyr2_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27648,7 +27648,7 @@ pub unsafe fn rocblas_zsyr2_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2_batched_64`].
 pub unsafe fn rocblas_zsyr2_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27679,7 +27679,7 @@ pub unsafe fn rocblas_zsyr2_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr2_strided_batched`].
 pub unsafe fn rocblas_zsyr2_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27716,7 +27716,7 @@ pub unsafe fn rocblas_zsyr2_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2_strided_batched_64`].
 pub unsafe fn rocblas_zsyr2_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27753,7 +27753,7 @@ pub unsafe fn rocblas_zsyr2_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k`].
 pub unsafe fn rocblas_zsyr2k(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27776,7 +27776,7 @@ pub unsafe fn rocblas_zsyr2k(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k_64`].
 pub unsafe fn rocblas_zsyr2k_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27799,7 +27799,7 @@ pub unsafe fn rocblas_zsyr2k_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k_batched`].
 pub unsafe fn rocblas_zsyr2k_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27836,7 +27836,7 @@ pub unsafe fn rocblas_zsyr2k_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k_batched_64`].
 pub unsafe fn rocblas_zsyr2k_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27873,7 +27873,7 @@ pub unsafe fn rocblas_zsyr2k_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k_strided_batched`].
 pub unsafe fn rocblas_zsyr2k_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27916,7 +27916,7 @@ pub unsafe fn rocblas_zsyr2k_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr2k_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr2k_strided_batched_64`].
 pub unsafe fn rocblas_zsyr2k_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27959,7 +27959,7 @@ pub unsafe fn rocblas_zsyr2k_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr_64`].
 pub unsafe fn rocblas_zsyr_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27972,7 +27972,7 @@ pub unsafe fn rocblas_zsyr_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsyr_64(handle, uplo, n, alpha, x, incx, A, lda) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr_batched`].
 pub unsafe fn rocblas_zsyr_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -27987,7 +27987,7 @@ pub unsafe fn rocblas_zsyr_batched(
     unsafe { sys::rocblas_zsyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr_batched_64`].
 pub unsafe fn rocblas_zsyr_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28002,7 +28002,7 @@ pub unsafe fn rocblas_zsyr_batched_64(
     unsafe { sys::rocblas_zsyr_batched_64(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyr_strided_batched`].
 pub unsafe fn rocblas_zsyr_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28033,7 +28033,7 @@ pub unsafe fn rocblas_zsyr_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyr_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyr_strided_batched_64`].
 pub unsafe fn rocblas_zsyr_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28064,7 +28064,7 @@ pub unsafe fn rocblas_zsyr_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk`].
+/// Thin wrapper over [`sys::rocblas_zsyrk`].
 pub unsafe fn rocblas_zsyrk(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28080,7 +28080,7 @@ pub unsafe fn rocblas_zsyrk(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zsyrk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrk_64`].
 pub unsafe fn rocblas_zsyrk_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28097,7 +28097,7 @@ pub unsafe fn rocblas_zsyrk_64(
     unsafe { sys::rocblas_zsyrk_64(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyrk_batched`].
 pub unsafe fn rocblas_zsyrk_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28130,7 +28130,7 @@ pub unsafe fn rocblas_zsyrk_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrk_batched_64`].
 pub unsafe fn rocblas_zsyrk_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28163,7 +28163,7 @@ pub unsafe fn rocblas_zsyrk_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyrk_strided_batched`].
 pub unsafe fn rocblas_zsyrk_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28200,7 +28200,7 @@ pub unsafe fn rocblas_zsyrk_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrk_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrk_strided_batched_64`].
 pub unsafe fn rocblas_zsyrk_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28237,7 +28237,7 @@ pub unsafe fn rocblas_zsyrk_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx`].
 pub unsafe fn rocblas_zsyrkx(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28260,7 +28260,7 @@ pub unsafe fn rocblas_zsyrkx(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx_64`].
 pub unsafe fn rocblas_zsyrkx_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28283,7 +28283,7 @@ pub unsafe fn rocblas_zsyrkx_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx_batched`].
 pub unsafe fn rocblas_zsyrkx_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28320,7 +28320,7 @@ pub unsafe fn rocblas_zsyrkx_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx_batched_64`].
 pub unsafe fn rocblas_zsyrkx_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28357,7 +28357,7 @@ pub unsafe fn rocblas_zsyrkx_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx_strided_batched`].
 pub unsafe fn rocblas_zsyrkx_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28400,7 +28400,7 @@ pub unsafe fn rocblas_zsyrkx_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_zsyrkx_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_zsyrkx_strided_batched_64`].
 pub unsafe fn rocblas_zsyrkx_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28443,7 +28443,7 @@ pub unsafe fn rocblas_zsyrkx_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv`].
+/// Thin wrapper over [`sys::rocblas_ztbmv`].
 pub unsafe fn rocblas_ztbmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28458,7 +28458,7 @@ pub unsafe fn rocblas_ztbmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztbmv(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv_64`].
+/// Thin wrapper over [`sys::rocblas_ztbmv_64`].
 pub unsafe fn rocblas_ztbmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28473,7 +28473,7 @@ pub unsafe fn rocblas_ztbmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztbmv_64(handle, uplo, trans, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztbmv_batched`].
 pub unsafe fn rocblas_ztbmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28504,7 +28504,7 @@ pub unsafe fn rocblas_ztbmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztbmv_batched_64`].
 pub unsafe fn rocblas_ztbmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28535,7 +28535,7 @@ pub unsafe fn rocblas_ztbmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztbmv_strided_batched`].
 pub unsafe fn rocblas_ztbmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28570,7 +28570,7 @@ pub unsafe fn rocblas_ztbmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztbmv_strided_batched_64`].
 pub unsafe fn rocblas_ztbmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28605,7 +28605,7 @@ pub unsafe fn rocblas_ztbmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv`].
+/// Thin wrapper over [`sys::rocblas_ztbsv`].
 pub unsafe fn rocblas_ztbsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28620,7 +28620,7 @@ pub unsafe fn rocblas_ztbsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztbsv(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv_64`].
+/// Thin wrapper over [`sys::rocblas_ztbsv_64`].
 pub unsafe fn rocblas_ztbsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28635,7 +28635,7 @@ pub unsafe fn rocblas_ztbsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztbsv_64(handle, uplo, transA, diag, n, k, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztbsv_batched`].
 pub unsafe fn rocblas_ztbsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28666,7 +28666,7 @@ pub unsafe fn rocblas_ztbsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztbsv_batched_64`].
 pub unsafe fn rocblas_ztbsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28697,7 +28697,7 @@ pub unsafe fn rocblas_ztbsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztbsv_strided_batched`].
 pub unsafe fn rocblas_ztbsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28732,7 +28732,7 @@ pub unsafe fn rocblas_ztbsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztbsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztbsv_strided_batched_64`].
 pub unsafe fn rocblas_ztbsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28767,7 +28767,7 @@ pub unsafe fn rocblas_ztbsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv`].
+/// Thin wrapper over [`sys::rocblas_ztpmv`].
 pub unsafe fn rocblas_ztpmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28780,7 +28780,7 @@ pub unsafe fn rocblas_ztpmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztpmv(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv_64`].
+/// Thin wrapper over [`sys::rocblas_ztpmv_64`].
 pub unsafe fn rocblas_ztpmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28793,7 +28793,7 @@ pub unsafe fn rocblas_ztpmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztpmv_64(handle, uplo, transA, diag, n, A, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztpmv_batched`].
 pub unsafe fn rocblas_ztpmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28808,7 +28808,7 @@ pub unsafe fn rocblas_ztpmv_batched(
     unsafe { sys::rocblas_ztpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztpmv_batched_64`].
 pub unsafe fn rocblas_ztpmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28823,7 +28823,7 @@ pub unsafe fn rocblas_ztpmv_batched_64(
     unsafe { sys::rocblas_ztpmv_batched_64(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztpmv_strided_batched`].
 pub unsafe fn rocblas_ztpmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28854,7 +28854,7 @@ pub unsafe fn rocblas_ztpmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztpmv_strided_batched_64`].
 pub unsafe fn rocblas_ztpmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28885,7 +28885,7 @@ pub unsafe fn rocblas_ztpmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv`].
+/// Thin wrapper over [`sys::rocblas_ztpsv`].
 pub unsafe fn rocblas_ztpsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28898,7 +28898,7 @@ pub unsafe fn rocblas_ztpsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztpsv(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv_64`].
+/// Thin wrapper over [`sys::rocblas_ztpsv_64`].
 pub unsafe fn rocblas_ztpsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28911,7 +28911,7 @@ pub unsafe fn rocblas_ztpsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztpsv_64(handle, uplo, transA, diag, n, AP, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztpsv_batched`].
 pub unsafe fn rocblas_ztpsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28926,7 +28926,7 @@ pub unsafe fn rocblas_ztpsv_batched(
     unsafe { sys::rocblas_ztpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztpsv_batched_64`].
 pub unsafe fn rocblas_ztpsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28943,7 +28943,7 @@ pub unsafe fn rocblas_ztpsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztpsv_strided_batched`].
 pub unsafe fn rocblas_ztpsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -28974,7 +28974,7 @@ pub unsafe fn rocblas_ztpsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztpsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztpsv_strided_batched_64`].
 pub unsafe fn rocblas_ztpsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29005,7 +29005,7 @@ pub unsafe fn rocblas_ztpsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm`].
+/// Thin wrapper over [`sys::rocblas_ztrmm`].
 pub unsafe fn rocblas_ztrmm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29029,7 +29029,7 @@ pub unsafe fn rocblas_ztrmm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmm_64`].
 pub unsafe fn rocblas_ztrmm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29053,7 +29053,7 @@ pub unsafe fn rocblas_ztrmm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrmm_batched`].
 pub unsafe fn rocblas_ztrmm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29092,7 +29092,7 @@ pub unsafe fn rocblas_ztrmm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmm_batched_64`].
 pub unsafe fn rocblas_ztrmm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29131,7 +29131,7 @@ pub unsafe fn rocblas_ztrmm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrmm_strided_batched`].
 pub unsafe fn rocblas_ztrmm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29176,7 +29176,7 @@ pub unsafe fn rocblas_ztrmm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmm_strided_batched_64`].
 pub unsafe fn rocblas_ztrmm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29221,7 +29221,7 @@ pub unsafe fn rocblas_ztrmm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv`].
+/// Thin wrapper over [`sys::rocblas_ztrmv`].
 pub unsafe fn rocblas_ztrmv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29235,7 +29235,7 @@ pub unsafe fn rocblas_ztrmv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztrmv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmv_64`].
 pub unsafe fn rocblas_ztrmv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29249,7 +29249,7 @@ pub unsafe fn rocblas_ztrmv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztrmv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrmv_batched`].
 pub unsafe fn rocblas_ztrmv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29267,7 +29267,7 @@ pub unsafe fn rocblas_ztrmv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmv_batched_64`].
 pub unsafe fn rocblas_ztrmv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29285,7 +29285,7 @@ pub unsafe fn rocblas_ztrmv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrmv_strided_batched`].
 pub unsafe fn rocblas_ztrmv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29318,7 +29318,7 @@ pub unsafe fn rocblas_ztrmv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrmv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrmv_strided_batched_64`].
 pub unsafe fn rocblas_ztrmv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29351,7 +29351,7 @@ pub unsafe fn rocblas_ztrmv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm`].
+/// Thin wrapper over [`sys::rocblas_ztrsm`].
 pub unsafe fn rocblas_ztrsm(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29373,7 +29373,7 @@ pub unsafe fn rocblas_ztrsm(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsm_64`].
 pub unsafe fn rocblas_ztrsm_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29395,7 +29395,7 @@ pub unsafe fn rocblas_ztrsm_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrsm_batched`].
 pub unsafe fn rocblas_ztrsm_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29430,7 +29430,7 @@ pub unsafe fn rocblas_ztrsm_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsm_batched_64`].
 pub unsafe fn rocblas_ztrsm_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29465,7 +29465,7 @@ pub unsafe fn rocblas_ztrsm_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrsm_strided_batched`].
 pub unsafe fn rocblas_ztrsm_strided_batched(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29504,7 +29504,7 @@ pub unsafe fn rocblas_ztrsm_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsm_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsm_strided_batched_64`].
 pub unsafe fn rocblas_ztrsm_strided_batched_64(
     handle: rocblas_handle,
     side: rocblas_side,
@@ -29543,7 +29543,7 @@ pub unsafe fn rocblas_ztrsm_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv`].
+/// Thin wrapper over [`sys::rocblas_ztrsv`].
 pub unsafe fn rocblas_ztrsv(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29557,7 +29557,7 @@ pub unsafe fn rocblas_ztrsv(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztrsv(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsv_64`].
 pub unsafe fn rocblas_ztrsv_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29571,7 +29571,7 @@ pub unsafe fn rocblas_ztrsv_64(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztrsv_64(handle, uplo, transA, diag, n, A, lda, x, incx) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrsv_batched`].
 pub unsafe fn rocblas_ztrsv_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29589,7 +29589,7 @@ pub unsafe fn rocblas_ztrsv_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsv_batched_64`].
 pub unsafe fn rocblas_ztrsv_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29607,7 +29607,7 @@ pub unsafe fn rocblas_ztrsv_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrsv_strided_batched`].
 pub unsafe fn rocblas_ztrsv_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29640,7 +29640,7 @@ pub unsafe fn rocblas_ztrsv_strided_batched(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrsv_strided_batched_64`].
+/// Thin wrapper over [`sys::rocblas_ztrsv_strided_batched_64`].
 pub unsafe fn rocblas_ztrsv_strided_batched_64(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29673,7 +29673,7 @@ pub unsafe fn rocblas_ztrsv_strided_batched_64(
     }
     .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrtri`].
+/// Thin wrapper over [`sys::rocblas_ztrtri`].
 pub unsafe fn rocblas_ztrtri(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29686,7 +29686,7 @@ pub unsafe fn rocblas_ztrtri(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_ztrtri(handle, uplo, diag, n, A, lda, invA, ldinvA) }.result()
 }
-///Thin wrapper over [`sys::rocblas_ztrtri_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrtri_batched`].
 pub unsafe fn rocblas_ztrtri_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,
@@ -29701,7 +29701,7 @@ pub unsafe fn rocblas_ztrtri_batched(
     unsafe { sys::rocblas_ztrtri_batched(handle, uplo, diag, n, A, lda, invA, ldinvA, batch_count) }
         .result()
 }
-///Thin wrapper over [`sys::rocblas_ztrtri_strided_batched`].
+/// Thin wrapper over [`sys::rocblas_ztrtri_strided_batched`].
 pub unsafe fn rocblas_ztrtri_strided_batched(
     handle: rocblas_handle,
     uplo: rocblas_fill,

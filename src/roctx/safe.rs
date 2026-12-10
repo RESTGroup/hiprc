@@ -48,7 +48,7 @@ impl Range {
     /// Starts a range that stops when the guard drops.
     pub fn new(message: impl AsRef<str>) -> Self {
         let id = CString::new(message.as_ref())
-            .map(|message| unsafe { result::range_start(&message) })
+            .map(|message| result::range_start(&message))
             .unwrap_or(0);
         Self { id }
     }

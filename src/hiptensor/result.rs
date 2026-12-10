@@ -75,19 +75,29 @@ impl StatusExt for sys::hiptensorStatus_t {
 /// The hipTensor library version as `(major, minor, patch)`.
 #[must_use]
 pub fn version() -> (u32, u32, u32) {
-    let raw = unsafe { sys::hiptensorGetVersion() };
+    decode_version(unsafe { sys::hiptensorGetVersion() })
+}
+
+fn decode_version(raw: usize) -> (u32, u32, u32) {
     (
-        (raw / 10_000) as u32,
-        ((raw % 10_000) / 100) as u32,
-        (raw % 100) as u32,
+        (raw / 1_000_000) as u32,
+        ((raw % 1_000_000) / 1_000) as u32,
+        (raw % 1_000) as u32,
     )
 }
 
 /// The HIP runtime version hipTensor was built against, as `(major, minor)`.
 #[must_use]
 pub fn hiprt_version() -> (u32, u32) {
-    let raw = unsafe { sys::hiptensorGetHiprtVersion() };
-    ((raw / 1000) as u32, (raw % 1000) as u32)
+    decode_hiprt_version(unsafe { sys::hiptensorGetHiprtVersion() })
+}
+
+fn decode_hiprt_version(raw: i32) -> (u32, u32) {
+    if raw < 0 {
+        return (0, 0);
+    }
+    let raw = raw as u32;
+    (raw / 10_000_000, (raw % 10_000_000) / 100_000)
 }
 
 /// Creates a hipTensor handle bound to the current device.
@@ -821,4 +831,21 @@ pub unsafe fn elementwise_trinary_execute(
         )
     }
     .result()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn version_uses_six_digit_components() {
+        assert_eq!(decode_version(2_004_000), (2, 4, 0));
+        assert_eq!(decode_version(2_002_000), (2, 2, 0));
+    }
+
+    #[test]
+    fn hiprt_version_uses_major_minor_patch_encoding() {
+        assert_eq!(decode_hiprt_version(71_726_434), (7, 17));
+        assert_eq!(decode_hiprt_version(-1), (0, 0));
+    }
 }

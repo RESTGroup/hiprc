@@ -19,13 +19,14 @@ Status: accepted. Implements the `rccl` row of the
 
 ## Decision
 
-- Bindings come from the 7.2-era union of mainline snapshots, ungated: the
+- Bindings come from the 7.2-era union of mainline snapshots, with version
+  gates where an entry point is not available throughout: the
   bound NCCL 2.x surface applies to every supported ROCm release. RCCL API
   added after 7.2 stays unbound until a snapshot with those headers is added
   (`--from-install` on a TheRock tree works today). The `pnccl*` forwarding
   wrappers are blocklisted; `rccl/rccl.h` includes HIP headers, so `rccl =
   ["hip"]` and stream handles are reused from `hip::sys`.
-- Safe layer mirrors cudarc: `Id::new`/`from_raw`/`internal`, `Comm` with
+- Safe layer follows cudarc: `Id::new`/`from_raw`/`internal`, `Comm` with
   `from_rank` (single rank) and `from_devices` (all local ranks through
   `ncclCommInitAll`, avoiding the sequential-init deadlock), the collective
   set (`broadcast`, `reduce`, `reduce_scatter`, `all_gather`, `all_reduce`,

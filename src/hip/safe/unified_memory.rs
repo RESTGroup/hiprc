@@ -72,9 +72,9 @@ impl HipContext {
         let bytes = len
             .checked_mul(std::mem::size_of::<T>())
             .ok_or(HipError(sys::hipError_t::hipErrorInvalidValue))?;
-        let ptr = unsafe { result::malloc_managed(bytes, attach_mode) }?;
         let stream = self.default_stream();
         let event = self.new_event(Some(sys::hipEventBlockingSync))?;
+        let ptr = unsafe { result::malloc_managed(bytes, attach_mode) }?;
         Ok(UnifiedSlice {
             ctx: self.clone(),
             stream,
@@ -119,21 +119,24 @@ impl<T> UnifiedSlice<T> {
     }
 
     /// Re-attaches this range to `stream`.
+    ///
+    /// HIP documents `hipStreamAttachMemAsync` as a no-op on AMD, and some
+    /// ROCm releases reject `hipMemAttachSingle` with `hipErrorInvalidValue`.
+    /// On failure, the previous stream and mode are retained.
     pub fn attach(&mut self, stream: &Arc<HipStream>, flags: u32) -> Result<(), HipError> {
         self.event.synchronize()?;
+        unsafe {
+            result::stream_attach_mem_async(stream.hip_stream(), self.ptr, self.num_bytes(), flags)
+        }?;
         self.stream = stream.clone();
         self.attach_mode = flags;
-        unsafe {
-            result::stream_attach_mem_async(
-                self.stream.hip_stream(),
-                self.ptr,
-                self.num_bytes(),
-                flags,
-            )
-        }
+        Ok(())
     }
 
     /// Prefetches the range to the owning device.
+    ///
+    /// HIP has no host-NUMA prefetch target; `hipMemPrefetchAsync` always
+    /// takes a device ordinal, including for `hipMemAttachHost` ranges.
     pub fn prefetch(&self) -> Result<(), HipError> {
         unsafe {
             result::mem_prefetch_async(
@@ -155,15 +158,18 @@ impl<T> UnifiedSlice<T> {
         unsafe { result::mem_range_get_attribute(self.ptr, self.num_bytes(), attribute) }
     }
 
-    /// Synchronizes access for the host.
+    /// Synchronizes access for the host when the range is single-stream.
     pub fn check_host_access(&self) -> Result<(), HipError> {
-        self.event.synchronize()?;
-        self.stream.synchronize()
+        if self.attach_mode == sys::hipMemAttachSingle {
+            self.event.synchronize()?;
+            self.stream.synchronize()?;
+        }
+        Ok(())
     }
 
     /// Checks that `stream` may access this range under the current attach mode.
     pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
-        check_device_access(self.attach_mode, self.stream.context(), stream)
+        check_device_access(self.attach_mode, &self.stream, stream)
     }
 
     /// A view of the whole range.
@@ -307,13 +313,19 @@ impl<T> UnifiedSlice<T> {
 }
 
 impl<T: DeviceRepr> UnifiedSlice<T> {
-    /// Waits for outstanding work, then returns the host slice.
+    /// Synchronizes a single-stream range, then returns the host slice.
+    ///
+    /// For `hipMemAttachGlobal`/`hipMemAttachHost` ranges this does not wait;
+    /// synchronize the stream first if device work may be outstanding.
     pub fn as_slice(&self) -> Result<&[T], HipError> {
         self.check_host_access()?;
         Ok(unsafe { std::slice::from_raw_parts(self.ptr.cast(), self.len) })
     }
 
-    /// Waits for outstanding work, then returns the mutable host slice.
+    /// Synchronizes a single-stream range, then returns the mutable host slice.
+    ///
+    /// For `hipMemAttachGlobal`/`hipMemAttachHost` ranges this does not wait;
+    /// synchronize the stream first if device work may be outstanding.
     pub fn as_mut_slice(&mut self) -> Result<&mut [T], HipError> {
         self.check_host_access()?;
         Ok(unsafe { std::slice::from_raw_parts_mut(self.ptr.cast(), self.len) })
@@ -350,7 +362,7 @@ impl<'a, T> UnifiedView<'a, T> {
 
     /// Checks that `stream` may access this range under the current attach mode.
     pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
-        check_device_access(self.attach_mode, self.stream.context(), stream)
+        check_device_access(self.attach_mode, self.stream, stream)
     }
 
     /// A sub-view into `range`.
@@ -438,7 +450,7 @@ impl<'a, T> UnifiedViewMut<'a, T> {
 
     /// Checks that `stream` may access this range under the current attach mode.
     pub fn check_device_access(&self, stream: &HipStream) -> Result<(), HipError> {
-        check_device_access(self.attach_mode, self.stream.context(), stream)
+        check_device_access(self.attach_mode, self.stream, stream)
     }
 
     /// Downgrades to a read-only view.
@@ -777,17 +789,23 @@ unsafe impl<'a, 'b: 'a, 'c: 'b, T> PushKernelArg<&'b mut UnifiedViewMut<'c, T>> 
 
 fn check_device_access(
     attach_mode: u32,
-    owner: &HipContext,
+    owner: &Arc<HipStream>,
     stream: &HipStream,
 ) -> Result<(), HipError> {
-    if attach_mode == sys::hipMemAttachHost && owner != stream.context().as_ref() {
-        let concurrent = result::device::get_attribute(
-            stream.ordinal() as i32,
-            sys::hipDeviceAttribute_t::hipDeviceAttributeConcurrentManagedAccess,
-        )?;
-        if concurrent == 0 {
+    match attach_mode {
+        sys::hipMemAttachHost if owner.context() != stream.context() => {
+            let concurrent = result::device::get_attribute(
+                stream.ordinal() as i32,
+                sys::hipDeviceAttribute_t::hipDeviceAttributeConcurrentManagedAccess,
+            )?;
+            if concurrent == 0 {
+                return Err(HipError(sys::hipError_t::hipErrorNotSupported));
+            }
+        }
+        sys::hipMemAttachSingle if !std::ptr::eq(owner.as_ref(), stream) => {
             return Err(HipError(sys::hipError_t::hipErrorNotSupported));
         }
+        _ => {}
     }
     Ok(())
 }

@@ -56,9 +56,12 @@ were never released; ROCm 10.x ships HIP 7.15 and newer.
 | `rocm-10020` | 10.2 | `hip_7.18` |
 
 With no `rocm-*` feature, the version is detected at build time from
-`HIPRC_ROCM_VERSION`, then the ROCm release file of the installation reported
-by `hipconfig --path` (`.info/version` or `share/rocm-core/rocm_version`), then
-`hipconfig --version` as a last resort.
+`HIPRC_ROCM_VERSION` (then `HIP_VERSION`, then `ROCM_VERSION`), then the ROCm
+release file of the installation reported by `hipconfig --path`
+(`.info/version` or `share/rocm-core/rocm_version`), then `hipconfig --version`
+as a last resort. `HIPRC_ROCM_ROOT`, `HIP_PATH`, and `ROCM_PATH` select the
+installation root. An explicit `rocm-*` feature takes precedence over the
+version variables (`HIPRC_ROCM_VERSION`, `HIP_VERSION`, `ROCM_VERSION`).
 
 ## Linking
 
@@ -81,10 +84,10 @@ the repository:
 hiprc = { git = "https://github.com/RESTGroup/hiprc", features = ["rocm-10020"] }
 ```
 
-Choose the `rocm-*` feature matching your installed ROCm release. All
-modules except `hip` are opt-in features; add them to the feature list to
-enable them. `hiptensor` needs ROCm 7.2 or
-newer, `hipfile` needs ROCm 7.14 or newer.
+Choose the `rocm-*` feature matching your installed ROCm release. `hip`,
+`hiprtc`, `hipblas`, `hipblaslt`, and `hiprand` are default features; the
+remaining modules are opt-in. `hiptensor` needs ROCm 7.2 or newer,
+`hipfile` needs ROCm 7.14 or newer.
 
 A publish dry run needs no ROCm installation; pass an explicit ABI node so
 the build does not probe the host:
@@ -100,8 +103,8 @@ Prerequisites:
   every ABI node, and without an installation or `rocm-*` feature the newest
   node is selected with a warning. `dynamic-linking` needs the libraries at
   link time; the default dynamic-loading mode resolves them at runtime.
-- For regenerating bindings: `bindgen`, `rustfmt`, `curl`, and `dpkg-deb`
-  (or `ar` and `tar`).
+- For regenerating bindings: `bindgen` (which needs `libclang`), `rustfmt`,
+  `curl`, and `dpkg-deb` (or `ar` and `tar`).
 
 ## Examples
 
@@ -109,6 +112,8 @@ Prerequisites:
 cargo run --example alloc
 cargo run --example saxpy --features hiprtc
 cargo run --example streams
+cargo run --example threading
+cargo run --example unified_memory
 cargo run --example fft --features hipfft
 ```
 
@@ -180,7 +185,8 @@ compile error rather than a runtime `dlopen` failure.
 Each `rocm-*` feature uses the newest header snapshot in its ABI-node
 interval: `rocm-07020` uses 7.2 (7.13 is core-only), `rocm-10000` uses 10.0
 (HIP 7.15), `rocm-10010` uses 10.1 (HIP 7.16 / `hip_10.1`), and
-`rocm-10020` uses 10.2 (HIP 7.17 / `hip_7.18`). Runs of identical
+`rocm-10020` uses the 10.2 header set (HIP 7.17) and exports ABI node
+`hip_7.18`. Runs of identical
 declarations extend through `rocm-10020`.
 
 ROCm 10.2 exports HIP-versioned nodes (`hip_7.16` through `hip_7.18`)

@@ -94,6 +94,12 @@ fn record_err(result: HipRtcResult<()>) {
 #[derive(Debug)]
 pub struct Program {
     program: sys::hiprtcProgram,
+    // hipRTC does not promise to copy these buffers; keep them alive until
+    // the program is destroyed.
+    _src: CString,
+    _name: CString,
+    _header_data: Vec<CString>,
+    _header_names: Vec<CString>,
 }
 
 impl Drop for Program {
@@ -138,7 +144,13 @@ impl Program {
             )
         }
         .result()?;
-        Ok(Self { program })
+        Ok(Self {
+            program,
+            _src: src,
+            _name: name,
+            _header_data: header_data,
+            _header_names: header_names,
+        })
     }
 
     /// The raw program handle.

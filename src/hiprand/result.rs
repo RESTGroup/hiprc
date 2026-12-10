@@ -27,6 +27,28 @@ impl HiprandError {
     pub fn code(&self) -> sys::hiprandStatus_t {
         self.0
     }
+
+    /// The hipRAND status name.
+    #[must_use]
+    pub fn description(&self) -> &'static str {
+        use sys::hiprandStatus as S;
+        match self.0 {
+            S::HIPRAND_STATUS_SUCCESS => "success",
+            S::HIPRAND_STATUS_VERSION_MISMATCH => "version mismatch",
+            S::HIPRAND_STATUS_NOT_INITIALIZED => "not initialized",
+            S::HIPRAND_STATUS_ALLOCATION_FAILED => "allocation failed",
+            S::HIPRAND_STATUS_TYPE_ERROR => "type error",
+            S::HIPRAND_STATUS_OUT_OF_RANGE => "out of range",
+            S::HIPRAND_STATUS_LENGTH_NOT_MULTIPLE => "length not multiple",
+            S::HIPRAND_STATUS_DOUBLE_PRECISION_REQUIRED => "double precision required",
+            S::HIPRAND_STATUS_LAUNCH_FAILURE => "launch failure",
+            S::HIPRAND_STATUS_PREEXISTING_FAILURE => "preexisting failure",
+            S::HIPRAND_STATUS_INITIALIZATION_FAILED => "initialization failed",
+            S::HIPRAND_STATUS_ARCH_MISMATCH => "architecture mismatch",
+            S::HIPRAND_STATUS_INTERNAL_ERROR => "internal error",
+            S::HIPRAND_STATUS_NOT_IMPLEMENTED => "not implemented",
+        }
+    }
 }
 
 impl From<sys::hiprandStatus_t> for HiprandError {
@@ -37,13 +59,13 @@ impl From<sys::hiprandStatus_t> for HiprandError {
 
 impl std::fmt::Debug for HiprandError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "HiprandError({:?})", self.0)
+        write!(f, "HiprandError({:?}: {})", self.0, self.description())
     }
 }
 
 impl std::fmt::Display for HiprandError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self.0)
+        write!(f, "{} ({:?})", self.description(), self.0)
     }
 }
 

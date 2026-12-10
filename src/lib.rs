@@ -38,9 +38,12 @@
 //! 10.1's `hip_10.1` was a one-off.
 //!
 //! If no `rocm-*` feature is enabled, the version is detected at build time
-//! from `HIPRC_ROCM_VERSION`, then the installation's ROCm release file
-//! (`.info/version` or `share/rocm-core/rocm_version`), then
-//! `hipconfig --version` as a last resort.
+//! from `HIPRC_ROCM_VERSION` (then `HIP_VERSION`, then `ROCM_VERSION`), then
+//! the installation's ROCm release file (`.info/version` or
+//! `share/rocm-core/rocm_version`), then `hipconfig --version` as a last
+//! resort. `HIPRC_ROCM_ROOT`/`HIP_PATH`/`ROCM_PATH` select the installation
+//! root. An explicit `rocm-*` feature takes precedence over the version
+//! variables.
 //!
 //! # Configuring linking
 //!
@@ -58,11 +61,14 @@
 //!
 //! # Crate organization
 //!
-//! Every module has three levels:
+//! Modules are organized into up to three tiers:
 //!
-//! 1. `safe` — RAII wrappers over the result level
+//! 1. `safe` — RAII wrappers over the result level, where implemented
 //! 2. `result` — thin `Result` wrappers over `sys`
 //! 3. `sys` — raw FFI bindings, with dynamic-loading adapters
+//!
+//! Not every module has a `safe` tier; the module table in `README.md` lists
+//! the implemented scope.
 
 pub mod types;
 

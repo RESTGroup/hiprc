@@ -1,4 +1,7 @@
 //! Stream-capture graphs.
+//!
+//! Capture records work enqueued on the stream; blocking or synchronous APIs
+//! must not be called between `begin_capture` and `end_capture`.
 
 use crate::hip::{
     result::{self, HipError},
@@ -41,14 +44,28 @@ impl HipStream {
         unsafe { result::graph::begin_capture(self.stream, mode) }
     }
 
-    /// Ends capture and instantiates the graph.
+    /// Ends capture and instantiates the graph with default flags.
     pub fn end_capture(self: &Arc<Self>) -> Result<Option<HipGraph>, HipError> {
+        self.end_capture_with_flags(0)
+    }
+
+    /// Ends capture and instantiates the graph with
+    /// `hipGraphInstantiateFlags` flags.
+    pub fn end_capture_with_flags(
+        self: &Arc<Self>,
+        flags: u64,
+    ) -> Result<Option<HipGraph>, HipError> {
         self.ctx.bind_to_thread()?;
         let graph = unsafe { result::graph::end_capture(self.stream) }?;
         if graph.is_null() {
             return Ok(None);
         }
-        let exec = match unsafe { result::graph::instantiate(graph) } {
+        let instantiated = if flags == 0 {
+            unsafe { result::graph::instantiate(graph) }
+        } else {
+            unsafe { result::graph::instantiate_with_flags(graph, flags) }
+        };
+        let exec = match instantiated {
             Ok(exec) => exec,
             Err(error) => {
                 self.ctx

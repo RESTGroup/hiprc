@@ -73,7 +73,7 @@ impl StatusExt for sys::miopenStatus_t {
         MiopenError(self).result()
     }
 }
-///Thin wrapper over [`sys::miopenActivationBackward`].
+/// Thin wrapper over [`sys::miopenActivationBackward`].
 pub unsafe fn miopenActivationBackward(
     handle: miopenHandle_t,
     activDesc: miopenActivationDescriptor_t,
@@ -95,7 +95,7 @@ pub unsafe fn miopenActivationBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenActivationForward`].
+/// Thin wrapper over [`sys::miopenActivationForward`].
 pub unsafe fn miopenActivationForward(
     handle: miopenHandle_t,
     activDesc: miopenActivationDescriptor_t,
@@ -117,7 +117,7 @@ pub unsafe fn miopenActivationForward(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormBackwardActivation`].
+/// Thin wrapper over [`sys::miopenBatchNormBackwardActivation`].
 pub unsafe fn miopenBatchNormBackwardActivation(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -182,7 +182,7 @@ pub unsafe fn miopenBatchNormBackwardActivation(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivation`].
+/// Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivation`].
 pub unsafe fn miopenBatchNormForwardInferenceActivation(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -233,7 +233,7 @@ pub unsafe fn miopenBatchNormForwardInferenceActivation(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivationInvVariance`].
+/// Thin wrapper over [`sys::miopenBatchNormForwardInferenceActivationInvVariance`].
 pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -284,7 +284,7 @@ pub unsafe fn miopenBatchNormForwardInferenceActivationInvVariance(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation`].
+/// Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation`].
 pub unsafe fn miopenBatchNormForwardTrainingActivation(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -341,7 +341,7 @@ pub unsafe fn miopenBatchNormForwardTrainingActivation(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation_V2`].
+/// Thin wrapper over [`sys::miopenBatchNormForwardTrainingActivation_V2`].
 pub unsafe fn miopenBatchNormForwardTrainingActivation_V2(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -396,7 +396,7 @@ pub unsafe fn miopenBatchNormForwardTrainingActivation_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationBackward`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationBackward`].
 pub unsafe fn miopenBatchNormalizationBackward(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -443,7 +443,7 @@ pub unsafe fn miopenBatchNormalizationBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationBackward_V2`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationBackward_V2`].
 pub unsafe fn miopenBatchNormalizationBackward_V2(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -496,7 +496,7 @@ pub unsafe fn miopenBatchNormalizationBackward_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardInference`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardInference`].
 pub unsafe fn miopenBatchNormalizationForwardInference(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -539,7 +539,7 @@ pub unsafe fn miopenBatchNormalizationForwardInference(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardInferenceInvVariance`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardInferenceInvVariance`].
 pub unsafe fn miopenBatchNormalizationForwardInferenceInvVariance(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -580,7 +580,7 @@ pub unsafe fn miopenBatchNormalizationForwardInferenceInvVariance(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardInference_V2`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardInference_V2`].
 pub unsafe fn miopenBatchNormalizationForwardInference_V2(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -623,7 +623,7 @@ pub unsafe fn miopenBatchNormalizationForwardInference_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining`].
 pub unsafe fn miopenBatchNormalizationForwardTraining(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -666,7 +666,7 @@ pub unsafe fn miopenBatchNormalizationForwardTraining(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V2`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V2`].
 pub unsafe fn miopenBatchNormalizationForwardTraining_V2(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -721,7 +721,7 @@ pub unsafe fn miopenBatchNormalizationForwardTraining_V2(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V3`].
+/// Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V3`].
 pub unsafe fn miopenBatchNormalizationForwardTraining_V3(
     handle: miopenHandle_t,
     bn_mode: miopenBatchNormMode_t,
@@ -774,7 +774,7 @@ pub unsafe fn miopenBatchNormalizationForwardTraining_V3(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenCTCLoss`].
+/// Thin wrapper over [`sys::miopenCTCLoss`].
 pub unsafe fn miopenCTCLoss(
     handle: miopenHandle_t,
     probsDesc: miopenTensorDescriptor_t,
@@ -809,14 +809,14 @@ pub unsafe fn miopenCTCLoss(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenCompileFusionPlan`].
+/// Thin wrapper over [`sys::miopenCompileFusionPlan`].
 pub unsafe fn miopenCompileFusionPlan(
     handle: miopenHandle_t,
     fusePlanDesc: miopenFusionPlanDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCompileFusionPlan(handle, fusePlanDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardBias`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardBias`].
 pub unsafe fn miopenConvolutionBackwardBias(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -829,7 +829,7 @@ pub unsafe fn miopenConvolutionBackwardBias(
     unsafe { sys::miopenConvolutionBackwardBias(handle, alpha, dyDesc, dy, beta, dbDesc, db) }
         .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardData`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardData`].
 pub unsafe fn miopenConvolutionBackwardData(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -864,7 +864,7 @@ pub unsafe fn miopenConvolutionBackwardData(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataCompileSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataCompileSolution`].
 pub unsafe fn miopenConvolutionBackwardDataCompileSolution(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -885,7 +885,7 @@ pub unsafe fn miopenConvolutionBackwardDataCompileSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolution`].
 pub unsafe fn miopenConvolutionBackwardDataGetSolution(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -910,7 +910,7 @@ pub unsafe fn miopenConvolutionBackwardDataGetSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolutionCount`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolutionCount`].
 pub unsafe fn miopenConvolutionBackwardDataGetSolutionCount(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -931,7 +931,7 @@ pub unsafe fn miopenConvolutionBackwardDataGetSolutionCount(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolutionWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataGetSolutionWorkspaceSize`].
 pub unsafe fn miopenConvolutionBackwardDataGetSolutionWorkspaceSize(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -954,7 +954,7 @@ pub unsafe fn miopenConvolutionBackwardDataGetSolutionWorkspaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataGetWorkSpaceSize`].
 pub unsafe fn miopenConvolutionBackwardDataGetWorkSpaceSize(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -975,7 +975,7 @@ pub unsafe fn miopenConvolutionBackwardDataGetWorkSpaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardDataImmediate`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardDataImmediate`].
 pub unsafe fn miopenConvolutionBackwardDataImmediate(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1006,7 +1006,7 @@ pub unsafe fn miopenConvolutionBackwardDataImmediate(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeights`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeights`].
 pub unsafe fn miopenConvolutionBackwardWeights(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -1041,7 +1041,7 @@ pub unsafe fn miopenConvolutionBackwardWeights(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsCompileSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsCompileSolution`].
 pub unsafe fn miopenConvolutionBackwardWeightsCompileSolution(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1062,7 +1062,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsCompileSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolution`].
 pub unsafe fn miopenConvolutionBackwardWeightsGetSolution(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1087,7 +1087,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsGetSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolutionCount`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolutionCount`].
 pub unsafe fn miopenConvolutionBackwardWeightsGetSolutionCount(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1108,7 +1108,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsGetSolutionCount(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolutionWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetSolutionWorkspaceSize`].
 pub unsafe fn miopenConvolutionBackwardWeightsGetSolutionWorkspaceSize(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1131,7 +1131,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsGetSolutionWorkspaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsGetWorkSpaceSize`].
 pub unsafe fn miopenConvolutionBackwardWeightsGetWorkSpaceSize(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1152,7 +1152,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsGetWorkSpaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBackwardWeightsImmediate`].
+/// Thin wrapper over [`sys::miopenConvolutionBackwardWeightsImmediate`].
 pub unsafe fn miopenConvolutionBackwardWeightsImmediate(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1183,7 +1183,7 @@ pub unsafe fn miopenConvolutionBackwardWeightsImmediate(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionBiasActivationForward`].
+/// Thin wrapper over [`sys::miopenConvolutionBiasActivationForward`].
 pub unsafe fn miopenConvolutionBiasActivationForward(
     handle: miopenHandle_t,
     alpha1: *const ::std::os::raw::c_void,
@@ -1228,7 +1228,7 @@ pub unsafe fn miopenConvolutionBiasActivationForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForward`].
+/// Thin wrapper over [`sys::miopenConvolutionForward`].
 pub unsafe fn miopenConvolutionForward(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -1263,7 +1263,7 @@ pub unsafe fn miopenConvolutionForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardBias`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardBias`].
 pub unsafe fn miopenConvolutionForwardBias(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -1275,7 +1275,7 @@ pub unsafe fn miopenConvolutionForwardBias(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenConvolutionForwardBias(handle, alpha, bDesc, b, beta, yDesc, y) }.result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardCompileSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardCompileSolution`].
 pub unsafe fn miopenConvolutionForwardCompileSolution(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1296,7 +1296,7 @@ pub unsafe fn miopenConvolutionForwardCompileSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardGetSolution`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardGetSolution`].
 pub unsafe fn miopenConvolutionForwardGetSolution(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1321,7 +1321,7 @@ pub unsafe fn miopenConvolutionForwardGetSolution(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardGetSolutionCount`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardGetSolutionCount`].
 pub unsafe fn miopenConvolutionForwardGetSolutionCount(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1342,7 +1342,7 @@ pub unsafe fn miopenConvolutionForwardGetSolutionCount(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardGetSolutionWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardGetSolutionWorkspaceSize`].
 pub unsafe fn miopenConvolutionForwardGetSolutionWorkspaceSize(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1365,7 +1365,7 @@ pub unsafe fn miopenConvolutionForwardGetSolutionWorkspaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardGetWorkSpaceSize`].
 pub unsafe fn miopenConvolutionForwardGetWorkSpaceSize(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1386,7 +1386,7 @@ pub unsafe fn miopenConvolutionForwardGetWorkSpaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenConvolutionForwardImmediate`].
+/// Thin wrapper over [`sys::miopenConvolutionForwardImmediate`].
 pub unsafe fn miopenConvolutionForwardImmediate(
     handle: miopenHandle_t,
     wDesc: miopenTensorDescriptor_t,
@@ -1417,23 +1417,23 @@ pub unsafe fn miopenConvolutionForwardImmediate(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenCreate`].
+/// Thin wrapper over [`sys::miopenCreate`].
 pub unsafe fn miopenCreate(handle: *mut miopenHandle_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreate(handle) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateActivationDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateActivationDescriptor`].
 pub unsafe fn miopenCreateActivationDescriptor(
     activDesc: *mut miopenActivationDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateActivationDescriptor(activDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateCTCLossDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateCTCLossDescriptor`].
 pub unsafe fn miopenCreateCTCLossDescriptor(
     ctcLossDesc: *mut miopenCTCLossDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateCTCLossDescriptor(ctcLossDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateConvProblem`].
+/// Thin wrapper over [`sys::miopenCreateConvProblem`].
 pub unsafe fn miopenCreateConvProblem(
     problem: *mut miopenProblem_t,
     operatorDesc: miopenConvolutionDescriptor_t,
@@ -1441,23 +1441,23 @@ pub unsafe fn miopenCreateConvProblem(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateConvProblem(problem, operatorDesc, direction) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateConvolutionDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateConvolutionDescriptor`].
 pub unsafe fn miopenCreateConvolutionDescriptor(
     convDesc: *mut miopenConvolutionDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateConvolutionDescriptor(convDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateDropoutDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateDropoutDescriptor`].
 pub unsafe fn miopenCreateDropoutDescriptor(
     dropoutDesc: *mut miopenDropoutDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateDropoutDescriptor(dropoutDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateFindOptions`].
+/// Thin wrapper over [`sys::miopenCreateFindOptions`].
 pub unsafe fn miopenCreateFindOptions(options: *mut miopenFindOptions_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreateFindOptions(options) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateFusionPlan`].
+/// Thin wrapper over [`sys::miopenCreateFusionPlan`].
 pub unsafe fn miopenCreateFusionPlan(
     fusePlanDesc: *mut miopenFusionPlanDescriptor_t,
     fuseDirection: miopenFusionDirection_t,
@@ -1465,15 +1465,15 @@ pub unsafe fn miopenCreateFusionPlan(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateFusionPlan(fusePlanDesc, fuseDirection, inputDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateLRNDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateLRNDescriptor`].
 pub unsafe fn miopenCreateLRNDescriptor(lrnDesc: *mut miopenLRNDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreateLRNDescriptor(lrnDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateMhaDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateMhaDescriptor`].
 pub unsafe fn miopenCreateMhaDescriptor(mhaDesc: *mut miopenMhaDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreateMhaDescriptor(mhaDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateMhaProblem`].
+/// Thin wrapper over [`sys::miopenCreateMhaProblem`].
 pub unsafe fn miopenCreateMhaProblem(
     problem: *mut miopenProblem_t,
     operatorDesc: miopenMhaDescriptor_t,
@@ -1481,7 +1481,7 @@ pub unsafe fn miopenCreateMhaProblem(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateMhaProblem(problem, operatorDesc, direction) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOpActivationBackward`].
+/// Thin wrapper over [`sys::miopenCreateOpActivationBackward`].
 pub unsafe fn miopenCreateOpActivationBackward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     activBwdOp: *mut miopenFusionOpDescriptor_t,
@@ -1489,7 +1489,7 @@ pub unsafe fn miopenCreateOpActivationBackward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOpActivationBackward(fusePlanDesc, activBwdOp, mode) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOpActivationForward`].
+/// Thin wrapper over [`sys::miopenCreateOpActivationForward`].
 pub unsafe fn miopenCreateOpActivationForward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     activFwdOp: *mut miopenFusionOpDescriptor_t,
@@ -1497,7 +1497,7 @@ pub unsafe fn miopenCreateOpActivationForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOpActivationForward(fusePlanDesc, activFwdOp, mode) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOpBatchNormBackward`].
+/// Thin wrapper over [`sys::miopenCreateOpBatchNormBackward`].
 pub unsafe fn miopenCreateOpBatchNormBackward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     bnBwdOp: *mut miopenFusionOpDescriptor_t,
@@ -1505,7 +1505,7 @@ pub unsafe fn miopenCreateOpBatchNormBackward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOpBatchNormBackward(fusePlanDesc, bnBwdOp, bn_mode) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOpBatchNormForward`].
+/// Thin wrapper over [`sys::miopenCreateOpBatchNormForward`].
 pub unsafe fn miopenCreateOpBatchNormForward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     bnFwdOp: *mut miopenFusionOpDescriptor_t,
@@ -1517,7 +1517,7 @@ pub unsafe fn miopenCreateOpBatchNormForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenCreateOpBatchNormInference`].
+/// Thin wrapper over [`sys::miopenCreateOpBatchNormInference`].
 pub unsafe fn miopenCreateOpBatchNormInference(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     bnOp: *mut miopenFusionOpDescriptor_t,
@@ -1529,7 +1529,7 @@ pub unsafe fn miopenCreateOpBatchNormInference(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenCreateOpBiasForward`].
+/// Thin wrapper over [`sys::miopenCreateOpBiasForward`].
 pub unsafe fn miopenCreateOpBiasForward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     biasOp: *mut miopenFusionOpDescriptor_t,
@@ -1537,7 +1537,7 @@ pub unsafe fn miopenCreateOpBiasForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOpBiasForward(fusePlanDesc, biasOp, bDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOpConvForward`].
+/// Thin wrapper over [`sys::miopenCreateOpConvForward`].
 pub unsafe fn miopenCreateOpConvForward(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     convOp: *mut miopenFusionOpDescriptor_t,
@@ -1546,52 +1546,52 @@ pub unsafe fn miopenCreateOpConvForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOpConvForward(fusePlanDesc, convOp, convDesc, wDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateOperatorArgs`].
+/// Thin wrapper over [`sys::miopenCreateOperatorArgs`].
 pub unsafe fn miopenCreateOperatorArgs(args: *mut miopenOperatorArgs_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreateOperatorArgs(args) }.result()
 }
-///Thin wrapper over [`sys::miopenCreatePoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenCreatePoolingDescriptor`].
 pub unsafe fn miopenCreatePoolingDescriptor(
     poolDesc: *mut miopenPoolingDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreatePoolingDescriptor(poolDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateRNNDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateRNNDescriptor`].
 pub unsafe fn miopenCreateRNNDescriptor(rnnDesc: *mut miopenRNNDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenCreateRNNDescriptor(rnnDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateReduceTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateReduceTensorDescriptor`].
 pub unsafe fn miopenCreateReduceTensorDescriptor(
     reduceTensorDesc: *mut miopenReduceTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateReduceTensorDescriptor(reduceTensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateSeqTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateSeqTensorDescriptor`].
 pub unsafe fn miopenCreateSeqTensorDescriptor(
     tensorDesc: *mut miopenSeqTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateSeqTensorDescriptor(tensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateSoftmaxDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateSoftmaxDescriptor`].
 pub unsafe fn miopenCreateSoftmaxDescriptor(
     softmaxDesc: *mut miopenSoftmaxDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateSoftmaxDescriptor(softmaxDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenCreateTensorDescriptor`].
 pub unsafe fn miopenCreateTensorDescriptor(
     tensorDesc: *mut miopenTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateTensorDescriptor(tensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenCreateWithStream`].
+/// Thin wrapper over [`sys::miopenCreateWithStream`].
 pub unsafe fn miopenCreateWithStream(
     handle: *mut miopenHandle_t,
     stream: miopenAcceleratorQueue_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateWithStream(handle, stream) }.result()
 }
-///Thin wrapper over [`sys::miopenDeriveBNTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenDeriveBNTensorDescriptor`].
 pub unsafe fn miopenDeriveBNTensorDescriptor(
     derivedBnDesc: miopenTensorDescriptor_t,
     xDesc: miopenTensorDescriptor_t,
@@ -1599,89 +1599,89 @@ pub unsafe fn miopenDeriveBNTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDeriveBNTensorDescriptor(derivedBnDesc, xDesc, bn_mode) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroy`].
+/// Thin wrapper over [`sys::miopenDestroy`].
 pub unsafe fn miopenDestroy(handle: miopenHandle_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroy(handle) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyActivationDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyActivationDescriptor`].
 pub unsafe fn miopenDestroyActivationDescriptor(
     activDesc: miopenActivationDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyActivationDescriptor(activDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyCTCLossDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyCTCLossDescriptor`].
 pub unsafe fn miopenDestroyCTCLossDescriptor(
     ctcLossDesc: miopenCTCLossDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyCTCLossDescriptor(ctcLossDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyConvolutionDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyConvolutionDescriptor`].
 pub unsafe fn miopenDestroyConvolutionDescriptor(
     convDesc: miopenConvolutionDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyConvolutionDescriptor(convDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyDropoutDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyDropoutDescriptor`].
 pub unsafe fn miopenDestroyDropoutDescriptor(
     dropoutDesc: miopenDropoutDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyDropoutDescriptor(dropoutDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyFindOptions`].
+/// Thin wrapper over [`sys::miopenDestroyFindOptions`].
 pub unsafe fn miopenDestroyFindOptions(options: miopenFindOptions_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyFindOptions(options) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyFusionPlan`].
+/// Thin wrapper over [`sys::miopenDestroyFusionPlan`].
 pub unsafe fn miopenDestroyFusionPlan(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyFusionPlan(fusePlanDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyLRNDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyLRNDescriptor`].
 pub unsafe fn miopenDestroyLRNDescriptor(lrnDesc: miopenLRNDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyLRNDescriptor(lrnDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyOperatorArgs`].
+/// Thin wrapper over [`sys::miopenDestroyOperatorArgs`].
 pub unsafe fn miopenDestroyOperatorArgs(args: miopenOperatorArgs_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyOperatorArgs(args) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyPoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyPoolingDescriptor`].
 pub unsafe fn miopenDestroyPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyPoolingDescriptor(poolDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyProblem`].
+/// Thin wrapper over [`sys::miopenDestroyProblem`].
 pub unsafe fn miopenDestroyProblem(problem: miopenProblem_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyProblem(problem) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyRNNDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyRNNDescriptor`].
 pub unsafe fn miopenDestroyRNNDescriptor(rnnDesc: miopenRNNDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyRNNDescriptor(rnnDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyReduceTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyReduceTensorDescriptor`].
 pub unsafe fn miopenDestroyReduceTensorDescriptor(
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyReduceTensorDescriptor(reduceTensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroySeqTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroySeqTensorDescriptor`].
 pub unsafe fn miopenDestroySeqTensorDescriptor(
     tensorDesc: miopenSeqTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroySeqTensorDescriptor(tensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroySolution`].
+/// Thin wrapper over [`sys::miopenDestroySolution`].
 pub unsafe fn miopenDestroySolution(solution: miopenSolution_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroySolution(solution) }.result()
 }
-///Thin wrapper over [`sys::miopenDestroyTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenDestroyTensorDescriptor`].
 pub unsafe fn miopenDestroyTensorDescriptor(
     tensorDesc: miopenTensorDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyTensorDescriptor(tensorDesc) }.result()
 }
-///Thin wrapper over [`sys::miopenDropoutBackward`].
+/// Thin wrapper over [`sys::miopenDropoutBackward`].
 pub unsafe fn miopenDropoutBackward(
     handle: miopenHandle_t,
     dropoutDesc: miopenDropoutDescriptor_t,
@@ -1708,7 +1708,7 @@ pub unsafe fn miopenDropoutBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenDropoutForward`].
+/// Thin wrapper over [`sys::miopenDropoutForward`].
 pub unsafe fn miopenDropoutForward(
     handle: miopenHandle_t,
     dropoutDesc: miopenDropoutDescriptor_t,
@@ -1735,25 +1735,25 @@ pub unsafe fn miopenDropoutForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenDropoutGetReserveSpaceSize`].
+/// Thin wrapper over [`sys::miopenDropoutGetReserveSpaceSize`].
 pub unsafe fn miopenDropoutGetReserveSpaceSize(
     xDesc: miopenTensorDescriptor_t,
     reserveSpaceSizeInBytes: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDropoutGetReserveSpaceSize(xDesc, reserveSpaceSizeInBytes) }.result()
 }
-///Thin wrapper over [`sys::miopenDropoutGetStatesSize`].
+/// Thin wrapper over [`sys::miopenDropoutGetStatesSize`].
 pub unsafe fn miopenDropoutGetStatesSize(
     handle: miopenHandle_t,
     stateSizeInBytes: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenDropoutGetStatesSize(handle, stateSizeInBytes) }.result()
 }
-///Thin wrapper over [`sys::miopenEnableProfiling`].
+/// Thin wrapper over [`sys::miopenEnableProfiling`].
 pub unsafe fn miopenEnableProfiling(handle: miopenHandle_t, enable: bool) -> MiopenResult<()> {
     unsafe { sys::miopenEnableProfiling(handle, enable) }.result()
 }
-///Thin wrapper over [`sys::miopenExecuteFusionPlan`].
+/// Thin wrapper over [`sys::miopenExecuteFusionPlan`].
 pub unsafe fn miopenExecuteFusionPlan(
     handle: miopenHandle_t,
     fusePlanDesc: miopenFusionPlanDescriptor_t,
@@ -1784,7 +1784,7 @@ pub unsafe fn miopenExecuteFusionPlan(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenExecuteFusionPlan_v2`].
+/// Thin wrapper over [`sys::miopenExecuteFusionPlan_v2`].
 pub unsafe fn miopenExecuteFusionPlan_v2(
     handle: miopenHandle_t,
     fusePlanDesc: miopenFusionPlanDescriptor_t,
@@ -1811,7 +1811,7 @@ pub unsafe fn miopenExecuteFusionPlan_v2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFindConvolutionBackwardDataAlgorithm`].
+/// Thin wrapper over [`sys::miopenFindConvolutionBackwardDataAlgorithm`].
 pub unsafe fn miopenFindConvolutionBackwardDataAlgorithm(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1848,7 +1848,7 @@ pub unsafe fn miopenFindConvolutionBackwardDataAlgorithm(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFindConvolutionBackwardWeightsAlgorithm`].
+/// Thin wrapper over [`sys::miopenFindConvolutionBackwardWeightsAlgorithm`].
 pub unsafe fn miopenFindConvolutionBackwardWeightsAlgorithm(
     handle: miopenHandle_t,
     dyDesc: miopenTensorDescriptor_t,
@@ -1885,7 +1885,7 @@ pub unsafe fn miopenFindConvolutionBackwardWeightsAlgorithm(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFindConvolutionForwardAlgorithm`].
+/// Thin wrapper over [`sys::miopenFindConvolutionForwardAlgorithm`].
 pub unsafe fn miopenFindConvolutionForwardAlgorithm(
     handle: miopenHandle_t,
     xDesc: miopenTensorDescriptor_t,
@@ -1922,7 +1922,7 @@ pub unsafe fn miopenFindConvolutionForwardAlgorithm(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFindSolutions`].
+/// Thin wrapper over [`sys::miopenFindSolutions`].
 pub unsafe fn miopenFindSolutions(
     handle: miopenHandle_t,
     problem: miopenProblem_t,
@@ -1943,7 +1943,7 @@ pub unsafe fn miopenFindSolutions(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFusionPlanConvolutionGetAlgo`].
+/// Thin wrapper over [`sys::miopenFusionPlanConvolutionGetAlgo`].
 pub unsafe fn miopenFusionPlanConvolutionGetAlgo(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     requestAlgoCount: ::std::os::raw::c_int,
@@ -1960,14 +1960,14 @@ pub unsafe fn miopenFusionPlanConvolutionGetAlgo(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenFusionPlanConvolutionSetAlgo`].
+/// Thin wrapper over [`sys::miopenFusionPlanConvolutionSetAlgo`].
 pub unsafe fn miopenFusionPlanConvolutionSetAlgo(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     algo: miopenConvFwdAlgorithm_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenFusionPlanConvolutionSetAlgo(fusePlanDesc, algo) }.result()
 }
-///Thin wrapper over [`sys::miopenFusionPlanGetOp`].
+/// Thin wrapper over [`sys::miopenFusionPlanGetOp`].
 pub unsafe fn miopenFusionPlanGetOp(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
     op_idx: ::std::os::raw::c_int,
@@ -1975,7 +1975,7 @@ pub unsafe fn miopenFusionPlanGetOp(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenFusionPlanGetOp(fusePlanDesc, op_idx, op) }.result()
 }
-///Thin wrapper over [`sys::miopenFusionPlanGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenFusionPlanGetWorkSpaceSize`].
 pub unsafe fn miopenFusionPlanGetWorkSpaceSize(
     handle: miopenHandle_t,
     fusePlanDesc: miopenFusionPlanDescriptor_t,
@@ -1985,7 +1985,7 @@ pub unsafe fn miopenFusionPlanGetWorkSpaceSize(
     unsafe { sys::miopenFusionPlanGetWorkSpaceSize(handle, fusePlanDesc, workSpaceSize, algo) }
         .result()
 }
-///Thin wrapper over [`sys::miopenGet2dPoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenGet2dPoolingDescriptor`].
 pub unsafe fn miopenGet2dPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
     mode: *mut miopenPoolingMode_t,
@@ -2010,7 +2010,7 @@ pub unsafe fn miopenGet2dPoolingDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGet4dTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenGet4dTensorDescriptor`].
 pub unsafe fn miopenGet4dTensorDescriptor(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: *mut miopenDataType_t,
@@ -2030,7 +2030,7 @@ pub unsafe fn miopenGet4dTensorDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetActivationDescriptor`].
+/// Thin wrapper over [`sys::miopenGetActivationDescriptor`].
 pub unsafe fn miopenGetActivationDescriptor(
     activDesc: miopenActivationDescriptor_t,
     mode: *mut miopenActivationMode_t,
@@ -2043,7 +2043,7 @@ pub unsafe fn miopenGetActivationDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetCTCLossDescriptor`].
+/// Thin wrapper over [`sys::miopenGetCTCLossDescriptor`].
 pub unsafe fn miopenGetCTCLossDescriptor(
     ctcLossDesc: miopenCTCLossDescriptor_t,
     dataType: *mut miopenDataType_t,
@@ -2055,7 +2055,7 @@ pub unsafe fn miopenGetCTCLossDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetCTCLossWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenGetCTCLossWorkspaceSize`].
 pub unsafe fn miopenGetCTCLossWorkspaceSize(
     handle: miopenHandle_t,
     probsDesc: miopenTensorDescriptor_t,
@@ -2082,7 +2082,7 @@ pub unsafe fn miopenGetCTCLossWorkspaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionAttribute`].
+/// Thin wrapper over [`sys::miopenGetConvolutionAttribute`].
 pub unsafe fn miopenGetConvolutionAttribute(
     convDesc: miopenConvolutionDescriptor_t,
     attr: miopenConvolutionAttrib_t,
@@ -2090,7 +2090,7 @@ pub unsafe fn miopenGetConvolutionAttribute(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetConvolutionAttribute(convDesc, attr, value) }.result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionDescriptor`].
+/// Thin wrapper over [`sys::miopenGetConvolutionDescriptor`].
 pub unsafe fn miopenGetConvolutionDescriptor(
     convDesc: miopenConvolutionDescriptor_t,
     c_mode: *mut miopenConvolutionMode_t,
@@ -2108,14 +2108,14 @@ pub unsafe fn miopenGetConvolutionDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionFindMode`].
+/// Thin wrapper over [`sys::miopenGetConvolutionFindMode`].
 pub unsafe fn miopenGetConvolutionFindMode(
     convDesc: miopenConvolutionDescriptor_t,
     findMode: *mut miopenConvolutionFindMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetConvolutionFindMode(convDesc, findMode) }.result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionForwardOutputDim`].
+/// Thin wrapper over [`sys::miopenGetConvolutionForwardOutputDim`].
 pub unsafe fn miopenGetConvolutionForwardOutputDim(
     convDesc: miopenConvolutionDescriptor_t,
     inputTensorDesc: miopenTensorDescriptor_t,
@@ -2130,14 +2130,14 @@ pub unsafe fn miopenGetConvolutionForwardOutputDim(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionGroupCount`].
+/// Thin wrapper over [`sys::miopenGetConvolutionGroupCount`].
 pub unsafe fn miopenGetConvolutionGroupCount(
     convDesc: miopenConvolutionDescriptor_t,
     groupCount: *mut ::std::os::raw::c_int,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetConvolutionGroupCount(convDesc, groupCount) }.result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionNdDescriptor`].
+/// Thin wrapper over [`sys::miopenGetConvolutionNdDescriptor`].
 pub unsafe fn miopenGetConvolutionNdDescriptor(
     convDesc: miopenConvolutionDescriptor_t,
     requestedSpatialDim: ::std::os::raw::c_int,
@@ -2160,7 +2160,7 @@ pub unsafe fn miopenGetConvolutionNdDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionNdForwardOutputDim`].
+/// Thin wrapper over [`sys::miopenGetConvolutionNdForwardOutputDim`].
 pub unsafe fn miopenGetConvolutionNdForwardOutputDim(
     convDesc: miopenConvolutionDescriptor_t,
     inputTensorDesc: miopenTensorDescriptor_t,
@@ -2179,14 +2179,14 @@ pub unsafe fn miopenGetConvolutionNdForwardOutputDim(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetConvolutionSpatialDim`].
+/// Thin wrapper over [`sys::miopenGetConvolutionSpatialDim`].
 pub unsafe fn miopenGetConvolutionSpatialDim(
     convDesc: miopenConvolutionDescriptor_t,
     spatialDim: *mut ::std::os::raw::c_int,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetConvolutionSpatialDim(convDesc, spatialDim) }.result()
 }
-///Thin wrapper over [`sys::miopenGetDropoutDescriptor`].
+/// Thin wrapper over [`sys::miopenGetDropoutDescriptor`].
 pub unsafe fn miopenGetDropoutDescriptor(
     dropoutDesc: miopenDropoutDescriptor_t,
     handle: miopenHandle_t,
@@ -2211,15 +2211,15 @@ pub unsafe fn miopenGetDropoutDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetErrorString`].
+/// Thin wrapper over [`sys::miopenGetErrorString`].
 pub unsafe fn miopenGetErrorString(error: miopenStatus_t) -> *const ::std::os::raw::c_char {
     unsafe { sys::miopenGetErrorString(error) }
 }
-///Thin wrapper over [`sys::miopenGetKernelTime`].
+/// Thin wrapper over [`sys::miopenGetKernelTime`].
 pub unsafe fn miopenGetKernelTime(handle: miopenHandle_t, time: *mut f32) -> MiopenResult<()> {
     unsafe { sys::miopenGetKernelTime(handle, time) }.result()
 }
-///Thin wrapper over [`sys::miopenGetLRNDescriptor`].
+/// Thin wrapper over [`sys::miopenGetLRNDescriptor`].
 pub unsafe fn miopenGetLRNDescriptor(
     lrnDesc: miopenLRNDescriptor_t,
     mode: *mut miopenLRNMode_t,
@@ -2230,14 +2230,14 @@ pub unsafe fn miopenGetLRNDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetLRNDescriptor(lrnDesc, mode, lrnN, lrnAlpha, lrnBeta, lrnK) }.result()
 }
-///Thin wrapper over [`sys::miopenGetMhaDescriptor`].
+/// Thin wrapper over [`sys::miopenGetMhaDescriptor`].
 pub unsafe fn miopenGetMhaDescriptor(
     mhaDesc: miopenMhaDescriptor_t,
     scale: *mut f32,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetMhaDescriptor(mhaDesc, scale) }.result()
 }
-///Thin wrapper over [`sys::miopenGetNdPoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenGetNdPoolingDescriptor`].
 pub unsafe fn miopenGetNdPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
     nbDimsRequested: ::std::os::raw::c_int,
@@ -2260,7 +2260,7 @@ pub unsafe fn miopenGetNdPoolingDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetPoolingForwardOutputDim`].
+/// Thin wrapper over [`sys::miopenGetPoolingForwardOutputDim`].
 pub unsafe fn miopenGetPoolingForwardOutputDim(
     poolDesc: miopenPoolingDescriptor_t,
     tensorDesc: miopenTensorDescriptor_t,
@@ -2271,14 +2271,14 @@ pub unsafe fn miopenGetPoolingForwardOutputDim(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetPoolingForwardOutputDim(poolDesc, tensorDesc, n, c, h, w) }.result()
 }
-///Thin wrapper over [`sys::miopenGetPoolingIndexType`].
+/// Thin wrapper over [`sys::miopenGetPoolingIndexType`].
 pub unsafe fn miopenGetPoolingIndexType(
     poolDesc: miopenPoolingDescriptor_t,
     index_type: *mut miopenIndexType_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetPoolingIndexType(poolDesc, index_type) }.result()
 }
-///Thin wrapper over [`sys::miopenGetPoolingNdForwardOutputDim`].
+/// Thin wrapper over [`sys::miopenGetPoolingNdForwardOutputDim`].
 pub unsafe fn miopenGetPoolingNdForwardOutputDim(
     poolDesc: miopenPoolingDescriptor_t,
     tensorDesc: miopenTensorDescriptor_t,
@@ -2288,14 +2288,14 @@ pub unsafe fn miopenGetPoolingNdForwardOutputDim(
     unsafe { sys::miopenGetPoolingNdForwardOutputDim(poolDesc, tensorDesc, dims, tensorDimArr) }
         .result()
 }
-///Thin wrapper over [`sys::miopenGetPoolingWorkSpaceIndexMode`].
+/// Thin wrapper over [`sys::miopenGetPoolingWorkSpaceIndexMode`].
 pub unsafe fn miopenGetPoolingWorkSpaceIndexMode(
     poolDesc: miopenPoolingDescriptor_t,
     workspace_index: *mut miopenPoolingWorkspaceIndexMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetPoolingWorkSpaceIndexMode(poolDesc, workspace_index) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNDataSeqTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenGetRNNDataSeqTensorDescriptor`].
 pub unsafe fn miopenGetRNNDataSeqTensorDescriptor(
     seqTensorDesc: miopenSeqTensorDescriptor_t,
     dataType: *mut miopenDataType_t,
@@ -2322,7 +2322,7 @@ pub unsafe fn miopenGetRNNDataSeqTensorDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNDescriptor`].
+/// Thin wrapper over [`sys::miopenGetRNNDescriptor`].
 pub unsafe fn miopenGetRNNDescriptor(
     rnnDesc: miopenRNNDescriptor_t,
     rnnMode: *mut miopenRNNMode_t,
@@ -2340,7 +2340,7 @@ pub unsafe fn miopenGetRNNDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNDescriptor_V2`].
+/// Thin wrapper over [`sys::miopenGetRNNDescriptor_V2`].
 pub unsafe fn miopenGetRNNDescriptor_V2(
     rnnDesc: miopenRNNDescriptor_t,
     hiddenSize: *mut ::std::os::raw::c_int,
@@ -2369,7 +2369,7 @@ pub unsafe fn miopenGetRNNDescriptor_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNHiddenTensorSize`].
+/// Thin wrapper over [`sys::miopenGetRNNHiddenTensorSize`].
 pub unsafe fn miopenGetRNNHiddenTensorSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2379,7 +2379,7 @@ pub unsafe fn miopenGetRNNHiddenTensorSize(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNHiddenTensorSize(handle, rnnDesc, seqLen, xDesc, numBytes) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNInputTensorSize`].
+/// Thin wrapper over [`sys::miopenGetRNNInputTensorSize`].
 pub unsafe fn miopenGetRNNInputTensorSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2389,7 +2389,7 @@ pub unsafe fn miopenGetRNNInputTensorSize(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNInputTensorSize(handle, rnnDesc, seqLen, xDesc, numBytes) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerBias`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerBias`].
 pub unsafe fn miopenGetRNNLayerBias(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2408,7 +2408,7 @@ pub unsafe fn miopenGetRNNLayerBias(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerBiasOffset`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerBiasOffset`].
 pub unsafe fn miopenGetRNNLayerBiasOffset(
     rnnDesc: miopenRNNDescriptor_t,
     layer: ::std::os::raw::c_int,
@@ -2422,7 +2422,7 @@ pub unsafe fn miopenGetRNNLayerBiasOffset(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerBiasSize`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerBiasSize`].
 pub unsafe fn miopenGetRNNLayerBiasSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2432,7 +2432,7 @@ pub unsafe fn miopenGetRNNLayerBiasSize(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNLayerBiasSize(handle, rnnDesc, layer, biasID, numBytes) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerParam`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerParam`].
 pub unsafe fn miopenGetRNNLayerParam(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2451,7 +2451,7 @@ pub unsafe fn miopenGetRNNLayerParam(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerParamOffset`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerParamOffset`].
 pub unsafe fn miopenGetRNNLayerParamOffset(
     rnnDesc: miopenRNNDescriptor_t,
     layer: ::std::os::raw::c_int,
@@ -2472,7 +2472,7 @@ pub unsafe fn miopenGetRNNLayerParamOffset(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNLayerParamSize`].
+/// Thin wrapper over [`sys::miopenGetRNNLayerParamSize`].
 pub unsafe fn miopenGetRNNLayerParamSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2484,14 +2484,14 @@ pub unsafe fn miopenGetRNNLayerParamSize(
     unsafe { sys::miopenGetRNNLayerParamSize(handle, rnnDesc, layer, xDesc, paramID, numBytes) }
         .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNPaddingMode`].
+/// Thin wrapper over [`sys::miopenGetRNNPaddingMode`].
 pub unsafe fn miopenGetRNNPaddingMode(
     rnnDesc: miopenRNNDescriptor_t,
     paddingMode: *mut miopenRNNPaddingMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNPaddingMode(rnnDesc, paddingMode) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNParamsDescriptor`].
+/// Thin wrapper over [`sys::miopenGetRNNParamsDescriptor`].
 pub unsafe fn miopenGetRNNParamsDescriptor(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2501,7 +2501,7 @@ pub unsafe fn miopenGetRNNParamsDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNParamsDescriptor(handle, rnnDesc, xDesc, wDesc, dtype) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNParamsSize`].
+/// Thin wrapper over [`sys::miopenGetRNNParamsSize`].
 pub unsafe fn miopenGetRNNParamsSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2511,7 +2511,7 @@ pub unsafe fn miopenGetRNNParamsSize(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNParamsSize(handle, rnnDesc, xDesc, numBytes, dtype) }.result()
 }
-///Thin wrapper over [`sys::miopenGetRNNTempSpaceSizes`].
+/// Thin wrapper over [`sys::miopenGetRNNTempSpaceSizes`].
 pub unsafe fn miopenGetRNNTempSpaceSizes(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2532,7 +2532,7 @@ pub unsafe fn miopenGetRNNTempSpaceSizes(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNTrainingReserveSize`].
+/// Thin wrapper over [`sys::miopenGetRNNTrainingReserveSize`].
 pub unsafe fn miopenGetRNNTrainingReserveSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2543,7 +2543,7 @@ pub unsafe fn miopenGetRNNTrainingReserveSize(
     unsafe { sys::miopenGetRNNTrainingReserveSize(handle, rnnDesc, sequenceLen, xDesc, numBytes) }
         .result()
 }
-///Thin wrapper over [`sys::miopenGetRNNWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenGetRNNWorkspaceSize`].
 pub unsafe fn miopenGetRNNWorkspaceSize(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2554,7 +2554,7 @@ pub unsafe fn miopenGetRNNWorkspaceSize(
     unsafe { sys::miopenGetRNNWorkspaceSize(handle, rnnDesc, sequenceLen, xDesc, numBytes) }
         .result()
 }
-///Thin wrapper over [`sys::miopenGetReduceTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenGetReduceTensorDescriptor`].
 pub unsafe fn miopenGetReduceTensorDescriptor(
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
     reduceTensorOp: *mut miopenReduceTensorOp_t,
@@ -2575,7 +2575,7 @@ pub unsafe fn miopenGetReduceTensorDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetReductionIndicesSize`].
+/// Thin wrapper over [`sys::miopenGetReductionIndicesSize`].
 pub unsafe fn miopenGetReductionIndicesSize(
     handle: miopenHandle_t,
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
@@ -2588,7 +2588,7 @@ pub unsafe fn miopenGetReductionIndicesSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetReductionWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenGetReductionWorkspaceSize`].
 pub unsafe fn miopenGetReductionWorkspaceSize(
     handle: miopenHandle_t,
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
@@ -2601,7 +2601,7 @@ pub unsafe fn miopenGetReductionWorkspaceSize(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenGetSoftmaxDescriptor`].
+/// Thin wrapper over [`sys::miopenGetSoftmaxDescriptor`].
 pub unsafe fn miopenGetSoftmaxDescriptor(
     softmaxDesc: miopenSoftmaxDescriptor_t,
     alpha: *mut f32,
@@ -2611,49 +2611,49 @@ pub unsafe fn miopenGetSoftmaxDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSoftmaxDescriptor(softmaxDesc, alpha, beta, algorithm, mode) }.result()
 }
-///Thin wrapper over [`sys::miopenGetSolutionSize`].
+/// Thin wrapper over [`sys::miopenGetSolutionSize`].
 pub unsafe fn miopenGetSolutionSize(
     solution: miopenSolution_t,
     size: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSolutionSize(solution, size) }.result()
 }
-///Thin wrapper over [`sys::miopenGetSolutionSolverId`].
+/// Thin wrapper over [`sys::miopenGetSolutionSolverId`].
 pub unsafe fn miopenGetSolutionSolverId(
     solution: miopenSolution_t,
     solverId: *mut u64,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSolutionSolverId(solution, solverId) }.result()
 }
-///Thin wrapper over [`sys::miopenGetSolutionTime`].
+/// Thin wrapper over [`sys::miopenGetSolutionTime`].
 pub unsafe fn miopenGetSolutionTime(
     solution: miopenSolution_t,
     time: *mut f32,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSolutionTime(solution, time) }.result()
 }
-///Thin wrapper over [`sys::miopenGetSolutionWorkspaceSize`].
+/// Thin wrapper over [`sys::miopenGetSolutionWorkspaceSize`].
 pub unsafe fn miopenGetSolutionWorkspaceSize(
     solution: miopenSolution_t,
     workspaceSize: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSolutionWorkspaceSize(solution, workspaceSize) }.result()
 }
-///Thin wrapper over [`sys::miopenGetSolverIdConvAlgorithm`].
+/// Thin wrapper over [`sys::miopenGetSolverIdConvAlgorithm`].
 pub unsafe fn miopenGetSolverIdConvAlgorithm(
     solverId: u64,
     result: *mut miopenConvAlgorithm_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetSolverIdConvAlgorithm(solverId, result) }.result()
 }
-///Thin wrapper over [`sys::miopenGetStream`].
+/// Thin wrapper over [`sys::miopenGetStream`].
 pub unsafe fn miopenGetStream(
     handle: miopenHandle_t,
     streamID: *mut miopenAcceleratorQueue_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetStream(handle, streamID) }.result()
 }
-///Thin wrapper over [`sys::miopenGetTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenGetTensorDescriptor`].
 pub unsafe fn miopenGetTensorDescriptor(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: *mut miopenDataType_t,
@@ -2662,14 +2662,14 @@ pub unsafe fn miopenGetTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetTensorDescriptor(tensorDesc, dataType, dimsA, stridesA) }.result()
 }
-///Thin wrapper over [`sys::miopenGetTensorDescriptorSize`].
+/// Thin wrapper over [`sys::miopenGetTensorDescriptorSize`].
 pub unsafe fn miopenGetTensorDescriptorSize(
     tensorDesc: miopenTensorDescriptor_t,
     size: *mut ::std::os::raw::c_int,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetTensorDescriptorSize(tensorDesc, size) }.result()
 }
-///Thin wrapper over [`sys::miopenGetTensorNumBytes`].
+/// Thin wrapper over [`sys::miopenGetTensorNumBytes`].
 pub unsafe fn miopenGetTensorNumBytes(
     tensorDesc: miopenTensorDescriptor_t,
     numBytes: *mut usize,
@@ -2683,14 +2683,14 @@ pub unsafe fn miopenGetTensorNumBytes(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenGetTuningPolicy`].
+/// Thin wrapper over [`sys::miopenGetTuningPolicy`].
 pub unsafe fn miopenGetTuningPolicy(
     handle: miopenHandle_t,
     value: *mut miopenTuningPolicy_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetTuningPolicy(handle, value) }.result()
 }
-///Thin wrapper over [`sys::miopenGetVersion`].
+/// Thin wrapper over [`sys::miopenGetVersion`].
 pub unsafe fn miopenGetVersion(
     major: *mut usize,
     minor: *mut usize,
@@ -2698,7 +2698,7 @@ pub unsafe fn miopenGetVersion(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetVersion(major, minor, patch) }.result()
 }
-///Thin wrapper over [`sys::miopenInitConvolutionDescriptor`].
+/// Thin wrapper over [`sys::miopenInitConvolutionDescriptor`].
 pub unsafe fn miopenInitConvolutionDescriptor(
     convDesc: miopenConvolutionDescriptor_t,
     c_mode: miopenConvolutionMode_t,
@@ -2716,7 +2716,7 @@ pub unsafe fn miopenInitConvolutionDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenInitConvolutionNdDescriptor`].
+/// Thin wrapper over [`sys::miopenInitConvolutionNdDescriptor`].
 pub unsafe fn miopenInitConvolutionNdDescriptor(
     convDesc: miopenConvolutionDescriptor_t,
     spatialDim: ::std::os::raw::c_int,
@@ -2732,7 +2732,7 @@ pub unsafe fn miopenInitConvolutionNdDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenLRNBackward`].
+/// Thin wrapper over [`sys::miopenLRNBackward`].
 pub unsafe fn miopenLRNBackward(
     handle: miopenHandle_t,
     lrnDesc: miopenLRNDescriptor_t,
@@ -2755,7 +2755,7 @@ pub unsafe fn miopenLRNBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenLRNForward`].
+/// Thin wrapper over [`sys::miopenLRNForward`].
 pub unsafe fn miopenLRNForward(
     handle: miopenHandle_t,
     lrnDesc: miopenLRNDescriptor_t,
@@ -2784,14 +2784,14 @@ pub unsafe fn miopenLRNForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenLRNGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenLRNGetWorkSpaceSize`].
 pub unsafe fn miopenLRNGetWorkSpaceSize(
     yDesc: miopenTensorDescriptor_t,
     workSpaceSize: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenLRNGetWorkSpaceSize(yDesc, workSpaceSize) }.result()
 }
-///Thin wrapper over [`sys::miopenLoadSolution`].
+/// Thin wrapper over [`sys::miopenLoadSolution`].
 pub unsafe fn miopenLoadSolution(
     solution: *mut miopenSolution_t,
     data: *const ::std::os::raw::c_char,
@@ -2799,7 +2799,7 @@ pub unsafe fn miopenLoadSolution(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenLoadSolution(solution, data, size) }.result()
 }
-///Thin wrapper over [`sys::miopenOpTensor`].
+/// Thin wrapper over [`sys::miopenOpTensor`].
 pub unsafe fn miopenOpTensor(
     handle: miopenHandle_t,
     tensorOp: miopenTensorOp_t,
@@ -2820,7 +2820,7 @@ pub unsafe fn miopenOpTensor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenPoolingBackward`].
+/// Thin wrapper over [`sys::miopenPoolingBackward`].
 pub unsafe fn miopenPoolingBackward(
     handle: miopenHandle_t,
     poolDesc: miopenPoolingDescriptor_t,
@@ -2843,7 +2843,7 @@ pub unsafe fn miopenPoolingBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenPoolingForward`].
+/// Thin wrapper over [`sys::miopenPoolingForward`].
 pub unsafe fn miopenPoolingForward(
     handle: miopenHandle_t,
     poolDesc: miopenPoolingDescriptor_t,
@@ -2874,14 +2874,14 @@ pub unsafe fn miopenPoolingForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenPoolingGetWorkSpaceSize`].
+/// Thin wrapper over [`sys::miopenPoolingGetWorkSpaceSize`].
 pub unsafe fn miopenPoolingGetWorkSpaceSize(
     yDesc: miopenTensorDescriptor_t,
     workSpaceSize: *mut usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenPoolingGetWorkSpaceSize(yDesc, workSpaceSize) }.result()
 }
-///Thin wrapper over [`sys::miopenPoolingGetWorkSpaceSizeV2`].
+/// Thin wrapper over [`sys::miopenPoolingGetWorkSpaceSizeV2`].
 pub unsafe fn miopenPoolingGetWorkSpaceSizeV2(
     poolDesc: miopenPoolingDescriptor_t,
     yDesc: miopenTensorDescriptor_t,
@@ -2889,7 +2889,7 @@ pub unsafe fn miopenPoolingGetWorkSpaceSizeV2(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenPoolingGetWorkSpaceSizeV2(poolDesc, yDesc, workSpaceSize) }.result()
 }
-///Thin wrapper over [`sys::miopenRNNBackwardData`].
+/// Thin wrapper over [`sys::miopenRNNBackwardData`].
 pub unsafe fn miopenRNNBackwardData(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -2952,7 +2952,7 @@ pub unsafe fn miopenRNNBackwardData(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNBackwardSeqData`].
+/// Thin wrapper over [`sys::miopenRNNBackwardSeqData`].
 pub unsafe fn miopenRNNBackwardSeqData(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3003,7 +3003,7 @@ pub unsafe fn miopenRNNBackwardSeqData(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNBackwardWeights`].
+/// Thin wrapper over [`sys::miopenRNNBackwardWeights`].
 pub unsafe fn miopenRNNBackwardWeights(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3042,7 +3042,7 @@ pub unsafe fn miopenRNNBackwardWeights(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNBackwardWeightsSeqTensor`].
+/// Thin wrapper over [`sys::miopenRNNBackwardWeightsSeqTensor`].
 pub unsafe fn miopenRNNBackwardWeightsSeqTensor(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3079,7 +3079,7 @@ pub unsafe fn miopenRNNBackwardWeightsSeqTensor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNForward`].
+/// Thin wrapper over [`sys::miopenRNNForward`].
 pub unsafe fn miopenRNNForward(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3126,7 +3126,7 @@ pub unsafe fn miopenRNNForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNForwardInference`].
+/// Thin wrapper over [`sys::miopenRNNForwardInference`].
 pub unsafe fn miopenRNNForwardInference(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3173,7 +3173,7 @@ pub unsafe fn miopenRNNForwardInference(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRNNForwardTraining`].
+/// Thin wrapper over [`sys::miopenRNNForwardTraining`].
 pub unsafe fn miopenRNNForwardTraining(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3224,7 +3224,7 @@ pub unsafe fn miopenRNNForwardTraining(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenReduceTensor`].
+/// Thin wrapper over [`sys::miopenReduceTensor`].
 pub unsafe fn miopenReduceTensor(
     handle: miopenHandle_t,
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
@@ -3257,7 +3257,7 @@ pub unsafe fn miopenReduceTensor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRestoreDropoutDescriptor`].
+/// Thin wrapper over [`sys::miopenRestoreDropoutDescriptor`].
 pub unsafe fn miopenRestoreDropoutDescriptor(
     dropoutDesc: miopenDropoutDescriptor_t,
     handle: miopenHandle_t,
@@ -3284,7 +3284,7 @@ pub unsafe fn miopenRestoreDropoutDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenRunSolution`].
+/// Thin wrapper over [`sys::miopenRunSolution`].
 pub unsafe fn miopenRunSolution(
     handle: miopenHandle_t,
     solution: miopenSolution_t,
@@ -3296,14 +3296,14 @@ pub unsafe fn miopenRunSolution(
     unsafe { sys::miopenRunSolution(handle, solution, nInputs, tensors, workspace, workspaceSize) }
         .result()
 }
-///Thin wrapper over [`sys::miopenSaveSolution`].
+/// Thin wrapper over [`sys::miopenSaveSolution`].
 pub unsafe fn miopenSaveSolution(
     solution: miopenSolution_t,
     data: *mut ::std::os::raw::c_char,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSaveSolution(solution, data) }.result()
 }
-///Thin wrapper over [`sys::miopenScaleTensor`].
+/// Thin wrapper over [`sys::miopenScaleTensor`].
 pub unsafe fn miopenScaleTensor(
     handle: miopenHandle_t,
     yDesc: miopenTensorDescriptor_t,
@@ -3312,7 +3312,7 @@ pub unsafe fn miopenScaleTensor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenScaleTensor(handle, yDesc, y, alpha) }.result()
 }
-///Thin wrapper over [`sys::miopenSet2dPoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenSet2dPoolingDescriptor`].
 pub unsafe fn miopenSet2dPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
     mode: miopenPoolingMode_t,
@@ -3337,7 +3337,7 @@ pub unsafe fn miopenSet2dPoolingDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSet4dTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenSet4dTensorDescriptor`].
 pub unsafe fn miopenSet4dTensorDescriptor(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: miopenDataType_t,
@@ -3348,7 +3348,7 @@ pub unsafe fn miopenSet4dTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSet4dTensorDescriptor(tensorDesc, dataType, n, c, h, w) }.result()
 }
-///Thin wrapper over [`sys::miopenSet4dTensorDescriptorEx`].
+/// Thin wrapper over [`sys::miopenSet4dTensorDescriptorEx`].
 pub unsafe fn miopenSet4dTensorDescriptorEx(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: miopenDataType_t,
@@ -3368,7 +3368,7 @@ pub unsafe fn miopenSet4dTensorDescriptorEx(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetActivationDescriptor`].
+/// Thin wrapper over [`sys::miopenSetActivationDescriptor`].
 pub unsafe fn miopenSetActivationDescriptor(
     activDesc: miopenActivationDescriptor_t,
     mode: miopenActivationMode_t,
@@ -3381,7 +3381,7 @@ pub unsafe fn miopenSetActivationDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetAllocator`].
+/// Thin wrapper over [`sys::miopenSetAllocator`].
 pub unsafe fn miopenSetAllocator(
     handle: miopenHandle_t,
     allocator: miopenAllocatorFunction,
@@ -3390,7 +3390,7 @@ pub unsafe fn miopenSetAllocator(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetAllocator(handle, allocator, deallocator, allocatorContext) }.result()
 }
-///Thin wrapper over [`sys::miopenSetCTCLossDescriptor`].
+/// Thin wrapper over [`sys::miopenSetCTCLossDescriptor`].
 pub unsafe fn miopenSetCTCLossDescriptor(
     ctcLossDesc: miopenCTCLossDescriptor_t,
     dataType: miopenDataType_t,
@@ -3402,7 +3402,7 @@ pub unsafe fn miopenSetCTCLossDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetConvolutionAttribute`].
+/// Thin wrapper over [`sys::miopenSetConvolutionAttribute`].
 pub unsafe fn miopenSetConvolutionAttribute(
     convDesc: miopenConvolutionDescriptor_t,
     attr: miopenConvolutionAttrib_t,
@@ -3410,21 +3410,21 @@ pub unsafe fn miopenSetConvolutionAttribute(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetConvolutionAttribute(convDesc, attr, value) }.result()
 }
-///Thin wrapper over [`sys::miopenSetConvolutionFindMode`].
+/// Thin wrapper over [`sys::miopenSetConvolutionFindMode`].
 pub unsafe fn miopenSetConvolutionFindMode(
     convDesc: miopenConvolutionDescriptor_t,
     findMode: miopenConvolutionFindMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetConvolutionFindMode(convDesc, findMode) }.result()
 }
-///Thin wrapper over [`sys::miopenSetConvolutionGroupCount`].
+/// Thin wrapper over [`sys::miopenSetConvolutionGroupCount`].
 pub unsafe fn miopenSetConvolutionGroupCount(
     convDesc: miopenConvolutionDescriptor_t,
     groupCount: ::std::os::raw::c_int,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetConvolutionGroupCount(convDesc, groupCount) }.result()
 }
-///Thin wrapper over [`sys::miopenSetDropoutDescriptor`].
+/// Thin wrapper over [`sys::miopenSetDropoutDescriptor`].
 pub unsafe fn miopenSetDropoutDescriptor(
     dropoutDesc: miopenDropoutDescriptor_t,
     handle: miopenHandle_t,
@@ -3451,14 +3451,14 @@ pub unsafe fn miopenSetDropoutDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionAttachBinaries`].
+/// Thin wrapper over [`sys::miopenSetFindOptionAttachBinaries`].
 pub unsafe fn miopenSetFindOptionAttachBinaries(
     options: miopenFindOptions_t,
     attach: ::std::os::raw::c_uint,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionAttachBinaries(options, attach) }.result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionPreallocatedTensor`].
+/// Thin wrapper over [`sys::miopenSetFindOptionPreallocatedTensor`].
 pub unsafe fn miopenSetFindOptionPreallocatedTensor(
     options: miopenFindOptions_t,
     id: miopenTensorArgumentId_t,
@@ -3466,7 +3466,7 @@ pub unsafe fn miopenSetFindOptionPreallocatedTensor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionPreallocatedTensor(options, id, buffer) }.result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionPreallocatedWorkspace`].
+/// Thin wrapper over [`sys::miopenSetFindOptionPreallocatedWorkspace`].
 pub unsafe fn miopenSetFindOptionPreallocatedWorkspace(
     options: miopenFindOptions_t,
     buffer: *mut ::std::os::raw::c_void,
@@ -3474,28 +3474,28 @@ pub unsafe fn miopenSetFindOptionPreallocatedWorkspace(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionPreallocatedWorkspace(options, buffer, size) }.result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionResultsOrder`].
+/// Thin wrapper over [`sys::miopenSetFindOptionResultsOrder`].
 pub unsafe fn miopenSetFindOptionResultsOrder(
     options: miopenFindOptions_t,
     value: miopenFindResultsOrder_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionResultsOrder(options, value) }.result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionTuning`].
+/// Thin wrapper over [`sys::miopenSetFindOptionTuning`].
 pub unsafe fn miopenSetFindOptionTuning(
     options: miopenFindOptions_t,
     value: ::std::os::raw::c_int,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionTuning(options, value) }.result()
 }
-///Thin wrapper over [`sys::miopenSetFindOptionWorkspaceLimit`].
+/// Thin wrapper over [`sys::miopenSetFindOptionWorkspaceLimit`].
 pub unsafe fn miopenSetFindOptionWorkspaceLimit(
     options: miopenFindOptions_t,
     value: usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetFindOptionWorkspaceLimit(options, value) }.result()
 }
-///Thin wrapper over [`sys::miopenSetLRNDescriptor`].
+/// Thin wrapper over [`sys::miopenSetLRNDescriptor`].
 pub unsafe fn miopenSetLRNDescriptor(
     lrnDesc: miopenLRNDescriptor_t,
     mode: miopenLRNMode_t,
@@ -3506,14 +3506,14 @@ pub unsafe fn miopenSetLRNDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetLRNDescriptor(lrnDesc, mode, lrnN, lrnAlpha, lrnBeta, lrnK) }.result()
 }
-///Thin wrapper over [`sys::miopenSetMhaDescriptor`].
+/// Thin wrapper over [`sys::miopenSetMhaDescriptor`].
 pub unsafe fn miopenSetMhaDescriptor(
     mhaDesc: miopenMhaDescriptor_t,
     scale: f32,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetMhaDescriptor(mhaDesc, scale) }.result()
 }
-///Thin wrapper over [`sys::miopenSetNdPoolingDescriptor`].
+/// Thin wrapper over [`sys::miopenSetNdPoolingDescriptor`].
 pub unsafe fn miopenSetNdPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
     mode: miopenPoolingMode_t,
@@ -3525,7 +3525,7 @@ pub unsafe fn miopenSetNdPoolingDescriptor(
     unsafe { sys::miopenSetNdPoolingDescriptor(poolDesc, mode, nbDims, windowDimA, padA, stridesA) }
         .result()
 }
-///Thin wrapper over [`sys::miopenSetNdTensorDescriptorWithLayout`].
+/// Thin wrapper over [`sys::miopenSetNdTensorDescriptorWithLayout`].
 pub unsafe fn miopenSetNdTensorDescriptorWithLayout(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: miopenDataType_t,
@@ -3544,7 +3544,7 @@ pub unsafe fn miopenSetNdTensorDescriptorWithLayout(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsActivBackward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsActivBackward`].
 pub unsafe fn miopenSetOpArgsActivBackward(
     args: miopenOperatorArgs_t,
     activBwdOp: miopenFusionOpDescriptor_t,
@@ -3563,7 +3563,7 @@ pub unsafe fn miopenSetOpArgsActivBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsActivForward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsActivForward`].
 pub unsafe fn miopenSetOpArgsActivForward(
     args: miopenOperatorArgs_t,
     activFwdOp: miopenFusionOpDescriptor_t,
@@ -3580,7 +3580,7 @@ pub unsafe fn miopenSetOpArgsActivForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsBatchNormBackward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsBatchNormBackward`].
 pub unsafe fn miopenSetOpArgsBatchNormBackward(
     args: miopenOperatorArgs_t,
     bnOp: miopenFusionOpDescriptor_t,
@@ -3611,7 +3611,7 @@ pub unsafe fn miopenSetOpArgsBatchNormBackward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsBatchNormForward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsBatchNormForward`].
 pub unsafe fn miopenSetOpArgsBatchNormForward(
     args: miopenOperatorArgs_t,
     bnOp: miopenFusionOpDescriptor_t,
@@ -3644,7 +3644,7 @@ pub unsafe fn miopenSetOpArgsBatchNormForward(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsBatchNormInference`].
+/// Thin wrapper over [`sys::miopenSetOpArgsBatchNormInference`].
 pub unsafe fn miopenSetOpArgsBatchNormInference(
     args: miopenOperatorArgs_t,
     bnOp: miopenFusionOpDescriptor_t,
@@ -3671,7 +3671,7 @@ pub unsafe fn miopenSetOpArgsBatchNormInference(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsBiasForward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsBiasForward`].
 pub unsafe fn miopenSetOpArgsBiasForward(
     args: miopenOperatorArgs_t,
     biasOp: miopenFusionOpDescriptor_t,
@@ -3681,7 +3681,7 @@ pub unsafe fn miopenSetOpArgsBiasForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetOpArgsBiasForward(args, biasOp, alpha, beta, bias) }.result()
 }
-///Thin wrapper over [`sys::miopenSetOpArgsConvForward`].
+/// Thin wrapper over [`sys::miopenSetOpArgsConvForward`].
 pub unsafe fn miopenSetOpArgsConvForward(
     args: miopenOperatorArgs_t,
     convOp: miopenFusionOpDescriptor_t,
@@ -3691,21 +3691,21 @@ pub unsafe fn miopenSetOpArgsConvForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetOpArgsConvForward(args, convOp, alpha, beta, w) }.result()
 }
-///Thin wrapper over [`sys::miopenSetPoolingIndexType`].
+/// Thin wrapper over [`sys::miopenSetPoolingIndexType`].
 pub unsafe fn miopenSetPoolingIndexType(
     poolDesc: miopenPoolingDescriptor_t,
     index_type: miopenIndexType_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetPoolingIndexType(poolDesc, index_type) }.result()
 }
-///Thin wrapper over [`sys::miopenSetPoolingWorkSpaceIndexMode`].
+/// Thin wrapper over [`sys::miopenSetPoolingWorkSpaceIndexMode`].
 pub unsafe fn miopenSetPoolingWorkSpaceIndexMode(
     poolDesc: miopenPoolingDescriptor_t,
     workspace_index: miopenPoolingWorkspaceIndexMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetPoolingWorkSpaceIndexMode(poolDesc, workspace_index) }.result()
 }
-///Thin wrapper over [`sys::miopenSetProblemTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenSetProblemTensorDescriptor`].
 pub unsafe fn miopenSetProblemTensorDescriptor(
     problem: miopenProblem_t,
     id: miopenTensorArgumentId_t,
@@ -3713,7 +3713,7 @@ pub unsafe fn miopenSetProblemTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetProblemTensorDescriptor(problem, id, descriptor) }.result()
 }
-///Thin wrapper over [`sys::miopenSetRNNDataSeqTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenSetRNNDataSeqTensorDescriptor`].
 pub unsafe fn miopenSetRNNDataSeqTensorDescriptor(
     seqTensorDesc: miopenSeqTensorDescriptor_t,
     dataType: miopenDataType_t,
@@ -3738,7 +3738,7 @@ pub unsafe fn miopenSetRNNDataSeqTensorDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetRNNDescriptor`].
+/// Thin wrapper over [`sys::miopenSetRNNDescriptor`].
 pub unsafe fn miopenSetRNNDescriptor(
     rnnDesc: miopenRNNDescriptor_t,
     hsize: ::std::os::raw::c_int,
@@ -3757,7 +3757,7 @@ pub unsafe fn miopenSetRNNDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetRNNDescriptor_V2`].
+/// Thin wrapper over [`sys::miopenSetRNNDescriptor_V2`].
 pub unsafe fn miopenSetRNNDescriptor_V2(
     rnnDesc: miopenRNNDescriptor_t,
     hsize: ::std::os::raw::c_int,
@@ -3786,7 +3786,7 @@ pub unsafe fn miopenSetRNNDescriptor_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetRNNLayerBias`].
+/// Thin wrapper over [`sys::miopenSetRNNLayerBias`].
 pub unsafe fn miopenSetRNNLayerBias(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3805,7 +3805,7 @@ pub unsafe fn miopenSetRNNLayerBias(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetRNNLayerParam`].
+/// Thin wrapper over [`sys::miopenSetRNNLayerParam`].
 pub unsafe fn miopenSetRNNLayerParam(
     handle: miopenHandle_t,
     rnnDesc: miopenRNNDescriptor_t,
@@ -3824,14 +3824,14 @@ pub unsafe fn miopenSetRNNLayerParam(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetRNNPaddingMode`].
+/// Thin wrapper over [`sys::miopenSetRNNPaddingMode`].
 pub unsafe fn miopenSetRNNPaddingMode(
     rnnDesc: miopenRNNDescriptor_t,
     paddingMode: miopenRNNPaddingMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetRNNPaddingMode(rnnDesc, paddingMode) }.result()
 }
-///Thin wrapper over [`sys::miopenSetReduceTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenSetReduceTensorDescriptor`].
 pub unsafe fn miopenSetReduceTensorDescriptor(
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
     reduceTensorOp: miopenReduceTensorOp_t,
@@ -3852,7 +3852,7 @@ pub unsafe fn miopenSetReduceTensorDescriptor(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSetSoftmaxDescriptor`].
+/// Thin wrapper over [`sys::miopenSetSoftmaxDescriptor`].
 pub unsafe fn miopenSetSoftmaxDescriptor(
     softmaxDesc: miopenSoftmaxDescriptor_t,
     alpha: f32,
@@ -3862,14 +3862,14 @@ pub unsafe fn miopenSetSoftmaxDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetSoftmaxDescriptor(softmaxDesc, alpha, beta, algorithm, mode) }.result()
 }
-///Thin wrapper over [`sys::miopenSetStream`].
+/// Thin wrapper over [`sys::miopenSetStream`].
 pub unsafe fn miopenSetStream(
     handle: miopenHandle_t,
     streamID: miopenAcceleratorQueue_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetStream(handle, streamID) }.result()
 }
-///Thin wrapper over [`sys::miopenSetTensor`].
+/// Thin wrapper over [`sys::miopenSetTensor`].
 pub unsafe fn miopenSetTensor(
     handle: miopenHandle_t,
     yDesc: miopenTensorDescriptor_t,
@@ -3878,7 +3878,7 @@ pub unsafe fn miopenSetTensor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetTensor(handle, yDesc, y, alpha) }.result()
 }
-///Thin wrapper over [`sys::miopenSetTensorDescriptor`].
+/// Thin wrapper over [`sys::miopenSetTensorDescriptor`].
 pub unsafe fn miopenSetTensorDescriptor(
     tensorDesc: miopenTensorDescriptor_t,
     dataType: miopenDataType_t,
@@ -3889,7 +3889,7 @@ pub unsafe fn miopenSetTensorDescriptor(
     unsafe { sys::miopenSetTensorDescriptor(tensorDesc, dataType, nbDims, dimsA, stridesA) }
         .result()
 }
-///Thin wrapper over [`sys::miopenSetTransposeConvNdOutputPadding`].
+/// Thin wrapper over [`sys::miopenSetTransposeConvNdOutputPadding`].
 pub unsafe fn miopenSetTransposeConvNdOutputPadding(
     convDesc: miopenConvolutionDescriptor_t,
     spatialDim: ::std::os::raw::c_int,
@@ -3897,7 +3897,7 @@ pub unsafe fn miopenSetTransposeConvNdOutputPadding(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetTransposeConvNdOutputPadding(convDesc, spatialDim, adjA) }.result()
 }
-///Thin wrapper over [`sys::miopenSetTransposeConvOutputPadding`].
+/// Thin wrapper over [`sys::miopenSetTransposeConvOutputPadding`].
 pub unsafe fn miopenSetTransposeConvOutputPadding(
     convDesc: miopenConvolutionDescriptor_t,
     adj_h: ::std::os::raw::c_int,
@@ -3912,14 +3912,14 @@ pub unsafe fn miopenSetTransposeConvOutputPadding(
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-///Thin wrapper over [`sys::miopenSetTuningPolicy`].
+/// Thin wrapper over [`sys::miopenSetTuningPolicy`].
 pub unsafe fn miopenSetTuningPolicy(
     handle: miopenHandle_t,
     newValue: miopenTuningPolicy_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetTuningPolicy(handle, newValue) }.result()
 }
-///Thin wrapper over [`sys::miopenSoftmaxBackward`].
+/// Thin wrapper over [`sys::miopenSoftmaxBackward`].
 pub unsafe fn miopenSoftmaxBackward(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -3934,7 +3934,7 @@ pub unsafe fn miopenSoftmaxBackward(
     unsafe { sys::miopenSoftmaxBackward(handle, alpha, yDesc, y, dyDesc, dy, beta, dxDesc, dx) }
         .result()
 }
-///Thin wrapper over [`sys::miopenSoftmaxBackward_V2`].
+/// Thin wrapper over [`sys::miopenSoftmaxBackward_V2`].
 pub unsafe fn miopenSoftmaxBackward_V2(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -3955,7 +3955,7 @@ pub unsafe fn miopenSoftmaxBackward_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenSoftmaxForward`].
+/// Thin wrapper over [`sys::miopenSoftmaxForward`].
 pub unsafe fn miopenSoftmaxForward(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -3967,7 +3967,7 @@ pub unsafe fn miopenSoftmaxForward(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSoftmaxForward(handle, alpha, xDesc, x, beta, yDesc, y) }.result()
 }
-///Thin wrapper over [`sys::miopenSoftmaxForward_V2`].
+/// Thin wrapper over [`sys::miopenSoftmaxForward_V2`].
 pub unsafe fn miopenSoftmaxForward_V2(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
@@ -3984,7 +3984,7 @@ pub unsafe fn miopenSoftmaxForward_V2(
     }
     .result()
 }
-///Thin wrapper over [`sys::miopenTransformTensor`].
+/// Thin wrapper over [`sys::miopenTransformTensor`].
 pub unsafe fn miopenTransformTensor(
     handle: miopenHandle_t,
     alpha: *const ::std::os::raw::c_void,
