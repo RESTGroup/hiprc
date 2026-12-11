@@ -17,25 +17,25 @@ let host = stream.clone_dtoh(&a)?;
 Initial `0.1` release. The API follows cudarc's shape closely so code can be
 ported by rename; it is not a compatibility layer.
 
-| module | tier | status |
-| --- | --- | --- |
-| `hip` | context, streams, events, slices/views, modules, graphs, unified memory | implemented |
-| `hiprtc` | compile to code object, auto device architecture | implemented |
-| `hipblas` | handle + gemm/gemv/asum/grouped-gemm traits | implemented |
-| `hipblaslt` | matmul descriptors, epilogues, heuristics | implemented |
-| `hipfft` | plan/exec for C2C, R2C/C2R, Z2Z, D2Z/Z2D; batched plans; Xt result level (opt-in) | implemented |
-| `hiprand` | generator + fill traits | implemented |
-| `hiptensor` | contraction, reduction, permutation, elementwise; result level (opt-in, ROCm 7.2+) | implemented |
-| `roctx` | marks, pushed ranges, RAII ranges (opt-in, standalone) | implemented |
-| `rccl` | communicator id, rank communicators, collectives, groups (opt-in) | implemented |
-| `hipfile` | GPU file IO driver, handles, buffers, sync/async and batch IO; result level (opt-in, ROCm 7.14+) | implemented |
-| `hipsparselt` | structured-sparse matmul pipeline; result level (opt-in) | implemented |
-| `hipsolver` | dense/sparse solvers; generated result level + thin handle (opt-in) | implemented |
-| `hipsparse` | sparse linear algebra; generated result level (opt-in) | implemented |
-| `rocblas` | native BLAS backend; generated result level (opt-in) | implemented |
-| `rocsolver` | native LAPACK backend; generated result level (opt-in) | implemented |
-| `miopen` | deep-learning primitives; generated result level (opt-in) | implemented |
-| `rocprofiler` | profiling SDK (7.14+); generated result level (opt-in) | implemented |
+| module | tier |
+| --- | --- |
+| `hip` | context, streams, events, slices/views, modules, graphs, unified memory |
+| `hiprtc` | compile to code object, auto device architecture |
+| `hipblas` | handle + gemm/gemv/asum/grouped-gemm traits |
+| `hipblaslt` | matmul descriptors, epilogues, heuristics |
+| `hipfft` | plan/exec for C2C, R2C/C2R, Z2Z, D2Z/Z2D; batched plans; Xt result level (opt-in) |
+| `hiprand` | generator + fill traits |
+| `hiptensor` | contraction, reduction, permutation, elementwise; result level (opt-in, ROCm 7.2+) |
+| `roctx` | marks, pushed ranges, RAII ranges (opt-in, standalone) |
+| `rccl` | communicator id, rank communicators, collectives, groups (opt-in) |
+| `hipfile` | GPU file IO driver, handles, buffers, sync/async and batch IO; result level (opt-in, ROCm 7.14+) |
+| `hipsparselt` | structured-sparse matmul pipeline; result level (opt-in) |
+| `hipsolver` | dense/sparse solvers; generated result level + thin handle (opt-in) |
+| `hipsparse` | sparse linear algebra; generated result level (opt-in) |
+| `rocblas` | native BLAS backend; generated result level (opt-in) |
+| `rocsolver` | native LAPACK backend; generated result level (opt-in) |
+| `miopen` | deep-learning primitives; generated result level (opt-in) |
+| `rocprofiler` | profiling SDK (7.14+); generated result level (opt-in) |
 
 ## Supported ROCm versions
 
@@ -283,9 +283,7 @@ to its authors and contributors.
 
 ## Funding
 
-Supported by the National Natural Science Foundation of China (NSFC), grant
-22503020, and by the REST development team in the groups of Xin Xu (徐昕) and
-Igor Ying Zhang (张颖). See [FUNDING.md](FUNDING.md).
+See [FUNDING.md](FUNDING.md).
 
 ## License
 
