@@ -15,7 +15,7 @@ use syn::{Attribute, FnArg, ForeignItemFn, Item, Pat};
 use crate::modules::ModuleConfig;
 use crate::snapshots::Snapshot;
 
-include!("../../releases.rs");
+use crate::releases::*;
 
 /// Builds a per-symbol adapter that resolves lazily under dynamic loading and
 /// falls back to a plain `extern "C"` declaration otherwise.
@@ -23,7 +23,27 @@ include!("../../releases.rs");
 /// Variadic declarations are rejected: a wrapper that silently drops the
 /// `...` list changes the call ABI and is unsound. Blocklist such functions in
 /// the module config when only their non-variadic surface is usable.
-fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> Result<TokenStream> {
+fn link_name(func: &ForeignItemFn) -> Option<String> {
+    for attr in &func.attrs {
+        if !attr.path().is_ident("link_name") {
+            continue;
+        }
+        if let syn::Meta::NameValue(value) = &attr.meta
+            && let syn::Expr::Lit(expr) = &value.value
+            && let syn::Lit::Str(text) = &expr.lit
+        {
+            // bindgen prefixes verbatim (C++) symbols with U+0001.
+            return Some(text.value().trim_start_matches('\u{1}').to_string());
+        }
+    }
+    None
+}
+
+fn build_adapter(
+    func: &ForeignItemFn,
+    gate: &TokenStream,
+    use_link_name: bool,
+) -> Result<TokenStream> {
     let sig = &func.sig;
     let fn_name = &sig.ident;
     let inputs = &sig.inputs;
@@ -46,7 +66,9 @@ fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> Result<TokenStream
             Some((pat_ident.ident.clone(), pat_type.ty.clone()))
         })
         .unzip();
-    let symbol = fn_name.to_string();
+    let link_name = use_link_name.then(|| link_name(func)).flatten();
+    let symbol = link_name.clone().unwrap_or_else(|| fn_name.to_string());
+    let link_attr = link_name.map(|name| quote! { #[link_name = #name] });
 
     Ok(quote! {
         #gate
@@ -61,6 +83,7 @@ fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> Result<TokenStream
             #[cfg(not(feature = "dynamic-loading"))]
             {
                 unsafe extern "C" {
+                    #link_attr
                     fn #fn_name(#inputs) #output;
                 }
                 unsafe { #fn_name(#(#arg_names),*) }
@@ -69,34 +92,182 @@ fn build_adapter(func: &ForeignItemFn, gate: &TokenStream) -> Result<TokenStream
     })
 }
 
-/// Gate covering the releases where one declaration is in effect.
-///
-/// A run that reaches the newest snapshot stays valid for every later
-/// release, so it expands to all features from its first release. A run that
-/// ends earlier was replaced or removed, and is limited to its own features.
-fn gate_for(indices: &[usize], snapshots: &[Snapshot]) -> TokenStream {
-    let (major, minor, _) = snapshots[indices[0]].version;
-    let feature_at = |index: usize| {
-        let (major, minor, _) = snapshots[index].version;
-        feature_for_rocm(major, minor)
-    };
+/// Per-family newest selected snapshot.
+struct Axes {
+    /// Index of the newest selected snapshot in each family.
+    newest: BTreeMap<AbiFamily, usize>,
+}
 
-    let reaches_newest = *indices.last().expect("run is not empty") == snapshots.len() - 1;
-    let features: Vec<&'static str> = if reaches_newest {
-        features_from(feature_for_rocm(major, minor)).to_vec()
-    } else {
-        let mut features: Vec<&'static str> = Vec::new();
-        for &index in indices {
-            let feature = feature_at(index);
+impl Axes {
+    fn new(snapshots: &[Snapshot]) -> Self {
+        let mut newest = BTreeMap::new();
+        for family in [AbiFamily::Rocm, AbiFamily::Dtk] {
+            let last = snapshots
+                .iter()
+                .enumerate()
+                .rfind(|(_, snapshot)| snapshot.family == family);
+            if let Some((index, _)) = last {
+                newest.insert(family, index);
+            }
+        }
+        Self { newest }
+    }
+}
+
+/// Features covering the snapshots where one declaration is in effect.
+///
+/// A run is split at the family boundary, because ROCm and DTK are independent
+/// version axes; identical declarations in both families share one emitted
+/// item whose gate is the union of the per-family features. A family segment
+/// that reaches the newest selected snapshot stays valid for every later
+/// release of that family, so it expands to all features from its first
+/// release. A segment that ends earlier was replaced or removed, and is
+/// limited to its own features.
+fn features_for(indices: &[usize], snapshots: &[Snapshot], axes: &Axes) -> Vec<&'static str> {
+    let mut features: Vec<&'static str> = Vec::new();
+    let mut start = 0;
+    while start < indices.len() {
+        let family = snapshots[indices[start]].family;
+        let mut end = start + 1;
+        while end < indices.len() && snapshots[indices[end]].family == family {
+            end += 1;
+        }
+        let segment = &indices[start..end];
+        let first = &snapshots[segment[0]];
+        let first_feature = feature_for(family, first.version.0, first.version.1);
+        // Runs that include the module's newest snapshot stay valid for every
+        // later release of that family: there is no newer header to disprove
+        // them, and modules whose snapshots lag (RCCL stops at 7.2) must keep
+        // exposing their surface on newer nodes.
+        let reaches_newest = segment.last() == axes.newest.get(&family);
+        let segment_features: Vec<&'static str> = if reaches_newest {
+            features_from(family, first_feature)
+        } else {
+            let mut listed: Vec<&'static str> = Vec::new();
+            for &index in segment {
+                let snapshot = &snapshots[index];
+                let feature = feature_for(family, snapshot.version.0, snapshot.version.1);
+                if !listed.contains(&feature) {
+                    listed.push(feature);
+                }
+            }
+            listed
+        };
+        for feature in segment_features {
             if !features.contains(&feature) {
                 features.push(feature);
             }
         }
-        features
-    };
+        start = end;
+    }
+    features
+}
 
-    if features.len() == ABI_NODES.len() {
+/// Features where a declaration is exposed, used to decide whether two
+/// modules may declare the same type name under mutually exclusive gates.
+fn declaration_features<T>(
+    versions: &BTreeMap<usize, T>,
+    snapshots: &[Snapshot],
+    axes: &Axes,
+) -> BTreeSet<String> {
+    let indices: Vec<usize> = versions.keys().copied().collect();
+    features_for(&indices, snapshots, axes)
+        .into_iter()
+        .map(str::to_string)
+        .collect()
+}
+
+/// Parses the `feature = "..."` names out of a generated `#[cfg]` gate.
+///
+/// `None` means the declaration is ungated and therefore overlaps every
+/// module; a non-empty gate that names no feature is treated the same way.
+fn gate_feature_set(gate: &str) -> Option<BTreeSet<String>> {
+    let mut features = BTreeSet::new();
+    let mut rest = gate;
+    while let Some(offset) = rest.find("feature = \"") {
+        let start = offset + "feature = \"".len();
+        let Some(end) = rest[start..].find('"') else {
+            break;
+        };
+        features.insert(rest[start..start + end].to_string());
+        rest = &rest[start + end + 1..];
+    }
+    (!features.is_empty()).then_some(features)
+}
+
+/// Features where an owner's declarations are exposed.
+///
+/// `None` means at least one declaration is ungated, so the owner provides
+/// the type under every feature.
+fn owner_features(declarations: &[(String, String)]) -> Option<BTreeSet<String>> {
+    let mut features = BTreeSet::new();
+    for (gate, _) in declarations {
+        features.extend(gate_feature_set(gate)?);
+    }
+    Some(features)
+}
+
+/// The ABI-relevant shape of a function: name, parameter types, and return
+/// type. Parameter names do not affect the C ABI, so declarations that differ
+/// only in names can share one FFI entry.
+fn signature_shape(func: &ForeignItemFn) -> String {
+    let sig = &func.sig;
+    let mut shape = sig.ident.to_string();
+    for input in &sig.inputs {
+        shape.push('|');
+        match input {
+            FnArg::Typed(typed) => shape.push_str(&typed.ty.to_token_stream().to_string()),
+            FnArg::Receiver(_) => shape.push_str("self"),
+        }
+    }
+    if let Some(variadic) = &sig.variadic {
+        shape.push('|');
+        shape.push_str(&variadic.to_token_stream().to_string());
+    }
+    shape.push_str("->");
+    shape.push_str(&sig.output.to_token_stream().to_string());
+    shape
+}
+
+/// Renames parameters to the newest declaration's names when the ABI shape is
+/// identical. The token-stream merge then emits one entry for the whole run.
+fn unify_function_shapes(functions: &mut BTreeMap<String, Versioned<ForeignItemFn>>) {
+    for versions in functions.values_mut() {
+        let mut canonical: BTreeMap<String, Vec<Option<syn::Ident>>> = BTreeMap::new();
+        // Newest first: its parameter names are the ones users see.
+        for item in versions.values_mut().rev() {
+            let shape = signature_shape(item);
+            let names: Vec<Option<syn::Ident>> = item
+                .sig
+                .inputs
+                .iter()
+                .map(|input| match input {
+                    FnArg::Typed(typed) => match &*typed.pat {
+                        Pat::Ident(pat) => Some(pat.ident.clone()),
+                        _ => None,
+                    },
+                    FnArg::Receiver(_) => None,
+                })
+                .collect();
+            let canonical_names = canonical.entry(shape).or_insert(names);
+            for (input, name) in item.sig.inputs.iter_mut().zip(canonical_names.iter()) {
+                if let (FnArg::Typed(typed), Some(name)) = (input, name)
+                    && let Pat::Ident(pat) = &mut *typed.pat
+                {
+                    pat.ident = name.clone();
+                }
+            }
+        }
+    }
+}
+
+/// Emits the gate covering `features`; no gate when every ABI node is covered.
+fn gate_for(features: &[&'static str]) -> TokenStream {
+    if features.len() == feature_count() {
         quote! {}
+    } else if features.len() == 1 {
+        let feature = features[0];
+        quote! { #[cfg(feature = #feature)] }
     } else {
         quote! { #[cfg(any(#(feature = #features),*))] }
     }
@@ -340,6 +511,8 @@ pub fn merge_bindings(
         "snapshot and binding counts differ"
     );
 
+    let axes = Axes::new(snapshots);
+
     let mut reuse: BTreeMap<String, String> = module
         .reuse
         .iter()
@@ -455,6 +628,8 @@ pub fn merge_bindings(
         }
     }
 
+    unify_function_shapes(&mut collected.functions);
+
     // Wildcard entries (`rocblas_*`) map every collected name with that
     // prefix to the owner; exact entries must exist.
     let mut wildcard_reuse: Vec<String> = Vec::new();
@@ -468,13 +643,26 @@ pub fn merge_bindings(
             }
         }
     }
-    for (name, _) in reuse.iter().filter(|(name, _)| !name.ends_with('*')) {
-        anyhow::ensure!(
-            collected.types.contains_key(name.as_str()),
-            "{}: reuse table lists `{name}` but the module does not declare it",
-            module.name
-        );
-    }
+    // A reuse entry may name a type that only some toolkit families declare
+    // (DTK's hipRTC uses its own JIT enums before 26.10). Such an entry emits
+    // no re-export; the module keeps its local declaration.
+    reuse.retain(|name, _| name.ends_with('*') || collected.types.contains_key(name.as_str()));
+    // Do not re-export from an owner that does not expose the type under every
+    // feature this module supports. DTK's HIP owns the GL interop types while
+    // rocprofiler-sdk (ROCm-only) declares the same names; each keeps its own.
+    reuse.retain(|name, owner| {
+        if name.ends_with('*') {
+            return true;
+        }
+        let Some(declarations) = owners
+            .get(owner.as_str())
+            .and_then(|items| items.types.get(name))
+        else {
+            return true;
+        };
+        let own = declaration_features(&collected.types[name], snapshots, &axes);
+        owner_features(declarations).is_none_or(|features| features.is_superset(&own))
+    });
 
     for name in &collected.type_names {
         if reuse.contains_key(name.as_str()) {
@@ -490,12 +678,23 @@ pub fn merge_bindings(
                 // The owner itself borrows the name; follow the chain.
                 continue;
             }
-            anyhow::ensure!(
-                !items.types.contains_key(name),
-                "{}: `{name}` duplicates a type owned by `{owner}`; \
-                 add it to the reuse table or exclude it from the bindings",
-                module.name
-            );
+            if let Some(owner_declarations) = items.types.get(name) {
+                let own = declaration_features(&collected.types[name], snapshots, &axes);
+                let overlaps = owner_declarations.iter().any(|(gate, _)| {
+                    match gate_feature_set(gate) {
+                        // Ungated declarations, or gates we cannot parse, are
+                        // assumed to overlap.
+                        None => true,
+                        Some(features) => !features.is_disjoint(&own),
+                    }
+                });
+                anyhow::ensure!(
+                    !overlaps,
+                    "{}: `{name}` duplicates a type owned by `{owner}`; \
+                     add it to the reuse table or exclude it from the bindings",
+                    module.name
+                );
+            }
         }
     }
 
@@ -518,7 +717,7 @@ pub fn merge_bindings(
             let owner_ident = format_ident!("{}", owner);
             let name_ident = format_ident!("{}", name);
             for (indices, item) in &runs {
-                let gate = gate_for(indices, snapshots);
+                let gate = gate_for(&features_for(indices, snapshots, &axes));
                 current.push((gate.to_string(), item.to_string()));
                 reuse_items.push(quote! {
                     #gate pub use crate::#owner_ident::sys::#name_ident;
@@ -529,7 +728,7 @@ pub fn merge_bindings(
             }
         } else {
             for (indices, item) in runs {
-                let gate = gate_for(&indices, snapshots);
+                let gate = gate_for(&features_for(&indices, snapshots, &axes));
                 type_items.push(quote! { #gate #item });
             }
         }
@@ -538,7 +737,7 @@ pub fn merge_bindings(
     let mut misc_items = Vec::new();
     for versions in collected.misc.values() {
         for (indices, item) in runs(versions) {
-            let gate = gate_for(&indices, snapshots);
+            let gate = gate_for(&features_for(&indices, snapshots, &axes));
             misc_items.push(quote! { #gate #item });
         }
     }
@@ -549,22 +748,48 @@ pub fn merge_bindings(
             continue;
         }
         for (indices, func) in runs(versions) {
-            let gate = gate_for(&indices, snapshots);
-            adapters.push(build_adapter(func, &gate)?);
+            let features = features_for(&indices, snapshots, &axes);
+            // DTK exports the C++-mangled surface objects; ROCm exports the
+            // unmangled names despite bindgen's link_name. Only trust
+            // link_name outside a ROCm-only gate.
+            let rocm_only = features.iter().all(|feature| feature.starts_with("rocm-"));
+            let gate = gate_for(&features);
+            adapters.push(build_adapter(func, &gate, !rocm_only)?);
         }
     }
 
-    let newest = snapshots.last().expect("snapshots is not empty");
-    let rocm_version = &newest.label;
-    let rocm_versions = snapshots
+    let rocm_labels: Vec<&str> = snapshots
         .iter()
+        .filter(|snapshot| snapshot.family == AbiFamily::Rocm)
         .map(|snapshot| snapshot.label.as_str())
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect();
+    let dtk_labels: Vec<&str> = snapshots
+        .iter()
+        .filter(|snapshot| snapshot.family == AbiFamily::Dtk)
+        .map(|snapshot| {
+            snapshot
+                .label
+                .strip_prefix("dtk-")
+                .unwrap_or(snapshot.label.as_str())
+        })
+        .collect();
+    let rocm_version = rocm_labels.last().copied().unwrap_or("");
+    let rocm_versions = rocm_labels.join(", ");
+    let dtk_version = dtk_labels.last().copied().unwrap_or("");
+    let dtk_versions = dtk_labels.join(", ");
 
     let logical_lib = module.logical_lib;
     let header = module.header;
     let sonames = module.sonames;
+    // DTK installs unversioned symlinks next to its versioned libraries. Try
+    // those first so a DTK build cannot pick a ROCm soname of the same name
+    // (notably `libamdhip64.so.7` and `libhiprtc.so.7`).
+    let dtk_sonames: Vec<&str> = sonames
+        .iter()
+        .filter(|soname| !soname.contains(".so."))
+        .chain(sonames.iter().filter(|soname| soname.contains(".so.")))
+        .copied()
+        .collect();
 
     // Type-only modules (such as hipblas-common) declare no functions and
     // must not claim a library.
@@ -588,7 +813,12 @@ pub fn merge_bindings(
             quote! {
                 #[cfg(feature = "dynamic-loading")]
                 pub unsafe fn is_lib_present() -> bool {
-                    let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
+                    let sonames: &[&str] = if cfg!(hiprc_family = "dtk") {
+                        &[#(#dtk_sonames),*]
+                    } else {
+                        &[#(#sonames),*]
+                    };
+                    let choices = crate::get_lib_name_candidates(#logical_lib, sonames);
                     choices
                         .iter()
                         .any(|choice| ::libloading::Library::new(choice).is_ok())
@@ -598,7 +828,12 @@ pub fn merge_bindings(
                 pub unsafe fn lib() -> &'static ::libloading::Library {
                     static LIB: OnceLock<::libloading::Library> = OnceLock::new();
                     LIB.get_or_init(|| {
-                        let choices = crate::get_lib_name_candidates(#logical_lib, &[#(#sonames),*]);
+                        let sonames: &[&str] = if cfg!(hiprc_family = "dtk") {
+                            &[#(#dtk_sonames),*]
+                        } else {
+                            &[#(#sonames),*]
+                        };
+                        let choices = crate::get_lib_name_candidates(#logical_lib, sonames);
                         for choice in choices.iter() {
                             if let Ok(lib) = ::libloading::Library::new(choice) {
                                 return lib;
@@ -624,6 +859,10 @@ pub fn merge_bindings(
         pub const BINDINGS_ROCM_VERSION: &str = #rocm_version;
         /// ROCm header snapshots these bindings were generated from.
         pub const BINDINGS_ROCM_VERSIONS: &str = #rocm_versions;
+        /// Newest DTK version these bindings were generated from.
+        pub const BINDINGS_DTK_VERSION: &str = #dtk_version;
+        /// DTK header snapshots these bindings were generated from.
+        pub const BINDINGS_DTK_VERSIONS: &str = #dtk_versions;
         /// Header these bindings were generated from.
         pub const BINDINGS_HEADER: &str = #header;
 
@@ -643,7 +882,7 @@ pub fn merge_bindings(
     let mut source = output.to_string();
     source.insert_str(
         0,
-        "// AUTOGENERATED by bindings_generator from ROCm headers. Do not edit.\n",
+        "// AUTOGENERATED by bindings_generator from toolkit header snapshots. Do not edit.\n",
     );
     crate::write_atomic(output_file, source)?;
     rustfmt_in_place(output_file);
@@ -673,21 +912,68 @@ mod tests {
     #[test]
     fn variadic_functions_are_rejected() {
         let func: syn::ForeignItemFn = syn::parse_str("fn f(x: i32, ...);").expect("parse");
-        let err = build_adapter(&func, &TokenStream::new()).expect_err("must reject `...`");
+        let err = build_adapter(&func, &TokenStream::new(), true).expect_err("must reject `...`");
         assert!(err.to_string().contains("variadic function `f`"));
     }
 
     #[test]
     fn abi_node_features_are_arithmetic() {
-        for node in ABI_NODES {
-            let expected = format!("rocm-{:05}", node.rocm.0 * 1000 + node.rocm.1 * 10);
-            assert_eq!(node.feature, expected);
+        for family in [AbiFamily::Rocm, AbiFamily::Dtk] {
+            let family_nodes = nodes(family);
+            for node in family_nodes {
+                let expected = format!(
+                    "{}-{:05}",
+                    family.label(),
+                    node.version.0 * 1000 + node.version.1 * 10
+                );
+                assert_eq!(node.feature, expected);
+            }
+            assert!(
+                family_nodes
+                    .windows(2)
+                    .all(|pair| pair[0].version < pair[1].version)
+            );
+            for (index, node) in family_nodes.iter().enumerate() {
+                let expected: Vec<_> = family_nodes[index..]
+                    .iter()
+                    .map(|node| node.feature)
+                    .collect();
+                assert_eq!(features_from(family, node.feature), expected);
+            }
         }
-        assert!(ABI_NODES.windows(2).all(|pair| pair[0].rocm < pair[1].rocm));
-        for (index, _) in ABI_NODES.iter().enumerate() {
-            let expected: Vec<_> = ABI_NODES[index..].iter().map(|n| n.feature).collect();
-            assert_eq!(FEATURES_FROM[index], expected);
-        }
+    }
+
+    #[test]
+    fn runs_are_gated_per_family() {
+        let snapshot = |family, version, label: &str| Snapshot {
+            label: label.to_string(),
+            family,
+            version,
+            hip_version: version,
+            include: PathBuf::new(),
+        };
+        let snapshots = [
+            snapshot(AbiFamily::Rocm, (7, 0, 0), "7.0.0"),
+            snapshot(AbiFamily::Rocm, (7, 2, 0), "7.2.0"),
+            snapshot(AbiFamily::Dtk, (26, 10, 0), "dtk-26.10"),
+        ];
+        let axes = Axes::new(&snapshots);
+        // A run that includes each family's newest snapshot extends forward
+        // within that family, independently.
+        assert_eq!(
+            features_for(&[1, 2], &snapshots, &axes),
+            vec![
+                "rocm-07020",
+                "rocm-07140",
+                "rocm-10000",
+                "rocm-10010",
+                "rocm-10020",
+                "dtk-26100",
+            ]
+        );
+        // A run that ends before the newest snapshot is limited to its own
+        // features (the declaration was replaced or removed later).
+        assert_eq!(features_for(&[0], &snapshots, &axes), vec!["rocm-07000"]);
     }
 
     #[test]
@@ -708,6 +994,50 @@ mod tests {
     #[test]
     fn non_variadic_functions_are_wrapped() {
         let func: syn::ForeignItemFn = syn::parse_str("fn f(x: i32);").expect("parse");
-        assert!(build_adapter(&func, &TokenStream::new()).is_ok());
+        assert!(build_adapter(&func, &TokenStream::new(), true).is_ok());
+    }
+
+    #[test]
+    fn dtk_link_name_is_stripped_and_used() {
+        let func: syn::ForeignItemFn =
+            syn::parse_str(r#"#[link_name = "\u{1}_Z22hipCreateSurfaceObject"] fn f(x: i32);"#)
+                .expect("parse");
+        let adapter = build_adapter(&func, &TokenStream::new(), true)
+            .expect("adapter")
+            .to_string();
+        assert!(adapter.contains("_Z22hipCreateSurfaceObject"));
+        assert!(!adapter.contains('\u{1}'));
+    }
+
+    #[test]
+    fn rocm_adapter_ignores_link_name() {
+        let func: syn::ForeignItemFn =
+            syn::parse_str(r#"#[link_name = "_Z3foov"] fn f(x: i32);"#).expect("parse");
+        let adapter = build_adapter(&func, &TokenStream::new(), false)
+            .expect("adapter")
+            .to_string();
+        assert!(!adapter.contains("_Z3foov"));
+    }
+
+    #[test]
+    fn parameter_names_unify_within_one_shape() {
+        let mut functions: BTreeMap<String, Versioned<ForeignItemFn>> = BTreeMap::new();
+        let mut versions = BTreeMap::new();
+        versions.insert(
+            0,
+            syn::parse_str::<ForeignItemFn>("fn f(old: i32);").expect("parse"),
+        );
+        versions.insert(
+            1,
+            syn::parse_str::<ForeignItemFn>("fn f(new: i32);").expect("parse"),
+        );
+        functions.insert("f".to_string(), versions);
+        unify_function_shapes(&mut functions);
+        let versions = &functions["f"];
+        assert_eq!(
+            versions[&0].to_token_stream().to_string(),
+            versions[&1].to_token_stream().to_string()
+        );
+        assert!(versions[&0].to_token_stream().to_string().contains("new"));
     }
 }

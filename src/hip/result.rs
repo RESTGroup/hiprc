@@ -10,6 +10,15 @@ use std::ffi::{CStr, CString};
 /// Result type for HIP API calls.
 pub type HipResult<T> = Result<T, HipError>;
 
+/// Device properties type for the active toolkit.
+///
+/// ROCm exposes the 6.0-stable `hipDeviceProp_tR0600`; DTK exposes the larger
+/// 1480-byte `hipDeviceProp_t_v2`.
+#[cfg(hiprc_family = "rocm")]
+pub type DeviceProperties = sys::hipDeviceProp_tR0600;
+#[cfg(hiprc_family = "dtk")]
+pub type DeviceProperties = sys::hipDeviceProp_t_v2;
+
 /// A HIP runtime error code.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub struct HipError(pub sys::hipError_t);
@@ -194,9 +203,12 @@ pub mod device {
         unsafe { sys::hipSetDeviceFlags(flags).result() }
     }
 
-    pub fn get_properties(device: i32) -> HipResult<sys::hipDeviceProp_tR0600> {
+    pub fn get_properties(device: i32) -> HipResult<DeviceProperties> {
         let mut props = unsafe { std::mem::zeroed() };
+        #[cfg(hiprc_family = "rocm")]
         unsafe { sys::hipGetDevicePropertiesR0600(&mut props, device) }.result()?;
+        #[cfg(hiprc_family = "dtk")]
+        unsafe { sys::hipGetDeviceProperties_v2(&mut props, device) }.result()?;
         Ok(props)
     }
 }
@@ -540,7 +552,8 @@ pub mod module {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-26100"
     ))]
     pub unsafe fn load_fatbin(code: *const std::ffi::c_void) -> HipResult<sys::hipModule_t> {
         let mut module = std::ptr::null_mut();
@@ -745,7 +758,8 @@ pub unsafe fn launch_kernel_ex(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn drv_launch_kernel_ex(
     config: &sys::HIP_LAUNCH_CONFIG,
@@ -762,7 +776,8 @@ pub unsafe fn drv_launch_kernel_ex(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-26100"
 ))]
 pub mod library {
     use super::*;

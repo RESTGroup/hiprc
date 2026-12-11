@@ -1,6 +1,8 @@
 # 2026-12-09 — Shared ROCm base types across `sys` modules
 
-Status: accepted.
+Status: accepted. Superseded in part 2026-12-10: `hipblas_common` now binds
+`hipblas/hipblas.h` for both families; see
+[DTK family follow-ups](2026-12-10-dtk-family-followups.md).
 
 ## Context
 

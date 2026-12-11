@@ -8,6 +8,7 @@
 #![allow(non_snake_case)]
 #![allow(unexpected_cfgs)]
 #![allow(clippy::non_minimal_cfg)]
+#![allow(unreachable_patterns)]
 use super::sys;
 use super::sys::*;
 pub type RocblasResult<T> = core::result::Result<T, RocblasError>;
@@ -58,6 +59,7 @@ impl RocblasError {
                 "rocblas status excluded from build"
             }
             sys::rocblas_status_::rocblas_status_arch_mismatch => "rocblas status arch mismatch",
+            _ => "unknown status",
         }
     }
 }
@@ -657,6 +659,17 @@ pub unsafe fn rocblas_cdgmm_batched(
     unsafe { sys::rocblas_cdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cdgmm_batched_64`].
 pub unsafe fn rocblas_cdgmm_batched_64(
     handle: rocblas_handle,
@@ -713,6 +726,17 @@ pub unsafe fn rocblas_cdgmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cdgmm_strided_batched_64`].
 pub unsafe fn rocblas_cdgmm_strided_batched_64(
     handle: rocblas_handle,
@@ -1055,6 +1079,17 @@ pub unsafe fn rocblas_cgbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgbmv_batched_64`].
 pub unsafe fn rocblas_cgbmv_batched_64(
     handle: rocblas_handle,
@@ -1139,6 +1174,17 @@ pub unsafe fn rocblas_cgbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgbmv_strided_batched_64`].
 pub unsafe fn rocblas_cgbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -1267,6 +1313,17 @@ pub unsafe fn rocblas_cgeam_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgeam_batched_64`].
 pub unsafe fn rocblas_cgeam_batched_64(
     handle: rocblas_handle,
@@ -1347,6 +1404,17 @@ pub unsafe fn rocblas_cgeam_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgeam_strided_batched_64`].
 pub unsafe fn rocblas_cgeam_strided_batched_64(
     handle: rocblas_handle,
@@ -1410,6 +1478,148 @@ pub unsafe fn rocblas_cgemm(
     unsafe {
         sys::rocblas_cgemm(
             handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_3m`].
+pub unsafe fn rocblas_cgemm_3m(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_float_complex,
+    A: *const rocblas_float_complex,
+    lda: rocblas_int,
+    B: *const rocblas_float_complex,
+    ldb: rocblas_int,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_3m(
+            handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_3m_64`].
+pub unsafe fn rocblas_cgemm_3m_64(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: i64,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_float_complex,
+    A: *const rocblas_float_complex,
+    lda: i64,
+    B: *const rocblas_float_complex,
+    ldb: i64,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_3m_64(
+            handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_3m_strided_batched`].
+pub unsafe fn rocblas_cgemm_3m_strided_batched(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_float_complex,
+    A: *const rocblas_float_complex,
+    lda: rocblas_int,
+    stride_a: rocblas_stride,
+    B: *const rocblas_float_complex,
+    ldb: rocblas_int,
+    stride_b: rocblas_stride,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    ldc: rocblas_int,
+    stride_c: rocblas_stride,
+    batch_count: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_3m_strided_batched(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            A,
+            lda,
+            stride_a,
+            B,
+            ldb,
+            stride_b,
+            beta,
+            C,
+            ldc,
+            stride_c,
+            batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_3m_strided_batched_64`].
+pub unsafe fn rocblas_cgemm_3m_strided_batched_64(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: i64,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_float_complex,
+    A: *const rocblas_float_complex,
+    lda: i64,
+    stride_a: rocblas_stride,
+    B: *const rocblas_float_complex,
+    ldb: i64,
+    stride_b: rocblas_stride,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    ldc: i64,
+    stride_c: rocblas_stride,
+    batch_count: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_3m_strided_batched_64(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            A,
+            lda,
+            stride_a,
+            B,
+            ldb,
+            stride_b,
+            beta,
+            C,
+            ldc,
+            stride_c,
+            batch_count,
         )
     }
     .result()
@@ -1512,6 +1722,70 @@ pub unsafe fn rocblas_cgemm_batched_64(
             C,
             ldc,
             batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_ex`].
+pub unsafe fn rocblas_cgemm_ex(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_float_complex,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const rocblas_float_complex,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_ex(
+            handle, transA, transB, m, n, k, alpha, a, a_type, lda, b, b_type, ldb, beta, c,
+            c_type, ldc, d, d_type, ldd,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cgemm_ex_64`].
+pub unsafe fn rocblas_cgemm_ex_64(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: i64,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_float_complex,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: i64,
+    beta: *const rocblas_float_complex,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: i64,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cgemm_ex_64(
+            handle, transA, transB, m, n, k, alpha, a, a_type, lda, b, b_type, ldb, beta, c,
+            c_type, ldc, d, d_type, ldd,
         )
     }
     .result()
@@ -1630,6 +1904,17 @@ pub unsafe fn rocblas_cgemmt(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgemmt_64`].
 pub unsafe fn rocblas_cgemmt_64(
     handle: rocblas_handle,
@@ -1693,6 +1978,17 @@ pub unsafe fn rocblas_cgemmt_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgemmt_batched_64`].
 pub unsafe fn rocblas_cgemmt_batched_64(
     handle: rocblas_handle,
@@ -1777,6 +2073,17 @@ pub unsafe fn rocblas_cgemmt_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgemmt_strided_batched_64`].
 pub unsafe fn rocblas_cgemmt_strided_batched_64(
     handle: rocblas_handle,
@@ -2059,6 +2366,17 @@ pub unsafe fn rocblas_cgerc_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgerc_batched_64`].
 pub unsafe fn rocblas_cgerc_batched_64(
     handle: rocblas_handle,
@@ -2115,6 +2433,17 @@ pub unsafe fn rocblas_cgerc_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgerc_strided_batched_64`].
 pub unsafe fn rocblas_cgerc_strided_batched_64(
     handle: rocblas_handle,
@@ -2201,6 +2530,17 @@ pub unsafe fn rocblas_cgeru_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgeru_batched_64`].
 pub unsafe fn rocblas_cgeru_batched_64(
     handle: rocblas_handle,
@@ -2257,6 +2597,17 @@ pub unsafe fn rocblas_cgeru_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cgeru_strided_batched_64`].
 pub unsafe fn rocblas_cgeru_strided_batched_64(
     handle: rocblas_handle,
@@ -2365,6 +2716,17 @@ pub unsafe fn rocblas_chbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chbmv_batched_64`].
 pub unsafe fn rocblas_chbmv_batched_64(
     handle: rocblas_handle,
@@ -2441,6 +2803,17 @@ pub unsafe fn rocblas_chbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chbmv_strided_batched_64`].
 pub unsafe fn rocblas_chbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -2565,6 +2938,17 @@ pub unsafe fn rocblas_chemm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chemm_batched_64`].
 pub unsafe fn rocblas_chemm_batched_64(
     handle: rocblas_handle,
@@ -2645,6 +3029,17 @@ pub unsafe fn rocblas_chemm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chemm_strided_batched_64`].
 pub unsafe fn rocblas_chemm_strided_batched_64(
     handle: rocblas_handle,
@@ -2754,6 +3149,17 @@ pub unsafe fn rocblas_chemv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chemv_batched_64`].
 pub unsafe fn rocblas_chemv_batched_64(
     handle: rocblas_handle,
@@ -2826,6 +3232,17 @@ pub unsafe fn rocblas_chemv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chemv_strided_batched_64`].
 pub unsafe fn rocblas_chemv_strided_batched_64(
     handle: rocblas_handle,
@@ -2939,6 +3356,17 @@ pub unsafe fn rocblas_cher2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher2_batched_64`].
 pub unsafe fn rocblas_cher2_batched_64(
     handle: rocblas_handle,
@@ -3007,6 +3435,17 @@ pub unsafe fn rocblas_cher2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher2_strided_batched_64`].
 pub unsafe fn rocblas_cher2_strided_batched_64(
     handle: rocblas_handle,
@@ -3127,6 +3566,17 @@ pub unsafe fn rocblas_cher2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher2k_batched_64`].
 pub unsafe fn rocblas_cher2k_batched_64(
     handle: rocblas_handle,
@@ -3207,6 +3657,17 @@ pub unsafe fn rocblas_cher2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher2k_strided_batched_64`].
 pub unsafe fn rocblas_cher2k_strided_batched_64(
     handle: rocblas_handle,
@@ -3278,6 +3739,17 @@ pub unsafe fn rocblas_cher_batched(
     unsafe { sys::rocblas_cher_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher_batched_64`].
 pub unsafe fn rocblas_cher_batched_64(
     handle: rocblas_handle,
@@ -3324,6 +3796,17 @@ pub unsafe fn rocblas_cher_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cher_strided_batched_64`].
 pub unsafe fn rocblas_cher_strided_batched_64(
     handle: rocblas_handle,
@@ -3370,6 +3853,54 @@ pub unsafe fn rocblas_cherk(
     ldc: rocblas_int,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cherk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cherk_3m_ex`].
+pub unsafe fn rocblas_cherk_3m_ex(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const f32,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    beta: *const f32,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cherk_3m_ex(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cherk_3m_ex_64`].
+pub unsafe fn rocblas_cherk_3m_ex_64(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: i64,
+    k: i64,
+    alpha: *const f32,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    beta: *const f32,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cherk_3m_ex_64(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::rocblas_cherk_64`].
 pub unsafe fn rocblas_cherk_64(
@@ -3421,6 +3952,17 @@ pub unsafe fn rocblas_cherk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cherk_batched_64`].
 pub unsafe fn rocblas_cherk_batched_64(
     handle: rocblas_handle,
@@ -3450,6 +3992,54 @@ pub unsafe fn rocblas_cherk_batched_64(
             C,
             ldc,
             batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cherk_ex`].
+pub unsafe fn rocblas_cherk_ex(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const f32,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    beta: *const f32,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cherk_ex(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_cherk_ex_64`].
+pub unsafe fn rocblas_cherk_ex_64(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: i64,
+    k: i64,
+    alpha: *const f32,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    beta: *const f32,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_cherk_ex_64(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
         )
     }
     .result()
@@ -3491,6 +4081,17 @@ pub unsafe fn rocblas_cherk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cherk_strided_batched_64`].
 pub unsafe fn rocblas_cherk_strided_batched_64(
     handle: rocblas_handle,
@@ -3611,6 +4212,17 @@ pub unsafe fn rocblas_cherkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cherkx_batched_64`].
 pub unsafe fn rocblas_cherkx_batched_64(
     handle: rocblas_handle,
@@ -3691,6 +4303,17 @@ pub unsafe fn rocblas_cherkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cherkx_strided_batched_64`].
 pub unsafe fn rocblas_cherkx_strided_batched_64(
     handle: rocblas_handle,
@@ -3795,6 +4418,17 @@ pub unsafe fn rocblas_chpmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpmv_batched_64`].
 pub unsafe fn rocblas_chpmv_batched_64(
     handle: rocblas_handle,
@@ -3863,6 +4497,17 @@ pub unsafe fn rocblas_chpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpmv_strided_batched_64`].
 pub unsafe fn rocblas_chpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -3956,6 +4601,17 @@ pub unsafe fn rocblas_chpr2_batched(
     unsafe { sys::rocblas_chpr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpr2_batched_64`].
 pub unsafe fn rocblas_chpr2_batched_64(
     handle: rocblas_handle,
@@ -4009,6 +4665,17 @@ pub unsafe fn rocblas_chpr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpr2_strided_batched_64`].
 pub unsafe fn rocblas_chpr2_strided_batched_64(
     handle: rocblas_handle,
@@ -4069,6 +4736,17 @@ pub unsafe fn rocblas_chpr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_chpr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpr_batched_64`].
 pub unsafe fn rocblas_chpr_batched_64(
     handle: rocblas_handle,
@@ -4112,6 +4790,17 @@ pub unsafe fn rocblas_chpr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_chpr_strided_batched_64`].
 pub unsafe fn rocblas_chpr_strided_batched_64(
     handle: rocblas_handle,
@@ -4468,6 +5157,17 @@ pub unsafe fn rocblas_cspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_cspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cspr_batched_64`].
 pub unsafe fn rocblas_cspr_batched_64(
     handle: rocblas_handle,
@@ -4511,6 +5211,17 @@ pub unsafe fn rocblas_cspr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_cspr_strided_batched_64`].
 pub unsafe fn rocblas_cspr_strided_batched_64(
     handle: rocblas_handle,
@@ -4910,6 +5621,17 @@ pub unsafe fn rocblas_csymm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csymm_batched_64`].
 pub unsafe fn rocblas_csymm_batched_64(
     handle: rocblas_handle,
@@ -4990,6 +5712,17 @@ pub unsafe fn rocblas_csymm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csymm_strided_batched_64`].
 pub unsafe fn rocblas_csymm_strided_batched_64(
     handle: rocblas_handle,
@@ -5099,6 +5832,17 @@ pub unsafe fn rocblas_csymv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csymv_batched_64`].
 pub unsafe fn rocblas_csymv_batched_64(
     handle: rocblas_handle,
@@ -5171,6 +5915,17 @@ pub unsafe fn rocblas_csymv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csymv_strided_batched_64`].
 pub unsafe fn rocblas_csymv_strided_batched_64(
     handle: rocblas_handle,
@@ -5284,6 +6039,17 @@ pub unsafe fn rocblas_csyr2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr2_batched_64`].
 pub unsafe fn rocblas_csyr2_batched_64(
     handle: rocblas_handle,
@@ -5352,6 +6118,17 @@ pub unsafe fn rocblas_csyr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr2_strided_batched_64`].
 pub unsafe fn rocblas_csyr2_strided_batched_64(
     handle: rocblas_handle,
@@ -5472,6 +6249,17 @@ pub unsafe fn rocblas_csyr2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr2k_batched_64`].
 pub unsafe fn rocblas_csyr2k_batched_64(
     handle: rocblas_handle,
@@ -5552,6 +6340,17 @@ pub unsafe fn rocblas_csyr2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr2k_strided_batched_64`].
 pub unsafe fn rocblas_csyr2k_strided_batched_64(
     handle: rocblas_handle,
@@ -5623,6 +6422,17 @@ pub unsafe fn rocblas_csyr_batched(
     unsafe { sys::rocblas_csyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr_batched_64`].
 pub unsafe fn rocblas_csyr_batched_64(
     handle: rocblas_handle,
@@ -5669,6 +6479,17 @@ pub unsafe fn rocblas_csyr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyr_strided_batched_64`].
 pub unsafe fn rocblas_csyr_strided_batched_64(
     handle: rocblas_handle,
@@ -5715,6 +6536,54 @@ pub unsafe fn rocblas_csyrk(
     ldc: rocblas_int,
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_csyrk(handle, uplo, transA, n, k, alpha, A, lda, beta, C, ldc) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_csyrk_3m_ex`].
+pub unsafe fn rocblas_csyrk_3m_ex(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_float_complex,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_csyrk_3m_ex(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_csyrk_3m_ex_64`].
+pub unsafe fn rocblas_csyrk_3m_ex_64(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_float_complex,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_csyrk_3m_ex_64(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::rocblas_csyrk_64`].
 pub unsafe fn rocblas_csyrk_64(
@@ -5766,6 +6635,17 @@ pub unsafe fn rocblas_csyrk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyrk_batched_64`].
 pub unsafe fn rocblas_csyrk_batched_64(
     handle: rocblas_handle,
@@ -5795,6 +6675,54 @@ pub unsafe fn rocblas_csyrk_batched_64(
             C,
             ldc,
             batch_count,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_csyrk_ex`].
+pub unsafe fn rocblas_csyrk_ex(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_float_complex,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_csyrk_ex(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_csyrk_ex_64`].
+pub unsafe fn rocblas_csyrk_ex_64(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    transA: rocblas_operation,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_float_complex,
+    A: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    beta: *const rocblas_float_complex,
+    C: *mut rocblas_float_complex,
+    c_type: rocblas_datatype,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_csyrk_ex_64(
+            handle, uplo, transA, n, k, alpha, A, a_type, lda, beta, C, c_type, ldc,
         )
     }
     .result()
@@ -5836,6 +6764,17 @@ pub unsafe fn rocblas_csyrk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyrk_strided_batched_64`].
 pub unsafe fn rocblas_csyrk_strided_batched_64(
     handle: rocblas_handle,
@@ -5956,6 +6895,17 @@ pub unsafe fn rocblas_csyrkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyrkx_batched_64`].
 pub unsafe fn rocblas_csyrkx_batched_64(
     handle: rocblas_handle,
@@ -6036,6 +6986,17 @@ pub unsafe fn rocblas_csyrkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_csyrkx_strided_batched_64`].
 pub unsafe fn rocblas_csyrkx_strided_batched_64(
     handle: rocblas_handle,
@@ -6140,6 +7101,17 @@ pub unsafe fn rocblas_ctbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctbmv_batched_64`].
 pub unsafe fn rocblas_ctbmv_batched_64(
     handle: rocblas_handle,
@@ -6206,6 +7178,17 @@ pub unsafe fn rocblas_ctbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctbmv_strided_batched_64`].
 pub unsafe fn rocblas_ctbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -6302,6 +7285,17 @@ pub unsafe fn rocblas_ctbsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctbsv_batched_64`].
 pub unsafe fn rocblas_ctbsv_batched_64(
     handle: rocblas_handle,
@@ -6368,6 +7362,17 @@ pub unsafe fn rocblas_ctbsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctbsv_strided_batched_64`].
 pub unsafe fn rocblas_ctbsv_strided_batched_64(
     handle: rocblas_handle,
@@ -6444,6 +7449,17 @@ pub unsafe fn rocblas_ctpmv_batched(
     unsafe { sys::rocblas_ctpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctpmv_batched_64`].
 pub unsafe fn rocblas_ctpmv_batched_64(
     handle: rocblas_handle,
@@ -6490,6 +7506,17 @@ pub unsafe fn rocblas_ctpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctpmv_strided_batched_64`].
 pub unsafe fn rocblas_ctpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -6562,6 +7589,17 @@ pub unsafe fn rocblas_ctpsv_batched(
     unsafe { sys::rocblas_ctpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctpsv_batched_64`].
 pub unsafe fn rocblas_ctpsv_batched_64(
     handle: rocblas_handle,
@@ -6610,6 +7648,17 @@ pub unsafe fn rocblas_ctpsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctpsv_strided_batched_64`].
 pub unsafe fn rocblas_ctpsv_strided_batched_64(
     handle: rocblas_handle,
@@ -6640,6 +7689,18 @@ pub unsafe fn rocblas_ctpsv_strided_batched_64(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_ctpttr`].
+pub unsafe fn rocblas_ctpttr(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    AP: *const rocblas_float_complex,
+    A: *mut rocblas_float_complex,
+    lda: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_ctpttr(handle, uplo, n, AP, A, lda) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_ctrmm`].
 pub unsafe fn rocblas_ctrmm(
@@ -6728,6 +7789,17 @@ pub unsafe fn rocblas_ctrmm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrmm_batched_64`].
 pub unsafe fn rocblas_ctrmm_batched_64(
     handle: rocblas_handle,
@@ -6812,6 +7884,17 @@ pub unsafe fn rocblas_ctrmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrmm_strided_batched_64`].
 pub unsafe fn rocblas_ctrmm_strided_batched_64(
     handle: rocblas_handle,
@@ -6903,6 +7986,17 @@ pub unsafe fn rocblas_ctrmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrmv_batched_64`].
 pub unsafe fn rocblas_ctrmv_batched_64(
     handle: rocblas_handle,
@@ -6954,6 +8048,17 @@ pub unsafe fn rocblas_ctrmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrmv_strided_batched_64`].
 pub unsafe fn rocblas_ctrmv_strided_batched_64(
     handle: rocblas_handle,
@@ -7140,6 +8245,17 @@ pub unsafe fn rocblas_ctrsm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrsm_strided_batched_64`].
 pub unsafe fn rocblas_ctrsm_strided_batched_64(
     handle: rocblas_handle,
@@ -7225,6 +8341,17 @@ pub unsafe fn rocblas_ctrsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrsv_batched_64`].
 pub unsafe fn rocblas_ctrsv_batched_64(
     handle: rocblas_handle,
@@ -7276,6 +8403,17 @@ pub unsafe fn rocblas_ctrsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ctrsv_strided_batched_64`].
 pub unsafe fn rocblas_ctrsv_strided_batched_64(
     handle: rocblas_handle,
@@ -7367,6 +8505,18 @@ pub unsafe fn rocblas_ctrtri_strided_batched(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_ctrttp`].
+pub unsafe fn rocblas_ctrttp(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    A: *const rocblas_float_complex,
+    lda: rocblas_int,
+    AP: *mut rocblas_float_complex,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_ctrttp(handle, uplo, n, A, lda, AP) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_dasum`].
 pub unsafe fn rocblas_dasum(
@@ -7694,6 +8844,17 @@ pub unsafe fn rocblas_ddgmm_batched(
     unsafe { sys::rocblas_ddgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ddgmm_batched_64`].
 pub unsafe fn rocblas_ddgmm_batched_64(
     handle: rocblas_handle,
@@ -7750,6 +8911,17 @@ pub unsafe fn rocblas_ddgmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ddgmm_strided_batched_64`].
 pub unsafe fn rocblas_ddgmm_strided_batched_64(
     handle: rocblas_handle,
@@ -8016,6 +9188,17 @@ pub unsafe fn rocblas_dgbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgbmv_batched_64`].
 pub unsafe fn rocblas_dgbmv_batched_64(
     handle: rocblas_handle,
@@ -8100,6 +9283,17 @@ pub unsafe fn rocblas_dgbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgbmv_strided_batched_64`].
 pub unsafe fn rocblas_dgbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -8228,6 +9422,17 @@ pub unsafe fn rocblas_dgeam_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgeam_batched_64`].
 pub unsafe fn rocblas_dgeam_batched_64(
     handle: rocblas_handle,
@@ -8308,6 +9513,17 @@ pub unsafe fn rocblas_dgeam_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgeam_strided_batched_64`].
 pub unsafe fn rocblas_dgeam_strided_batched_64(
     handle: rocblas_handle,
@@ -8561,7 +9777,12 @@ pub unsafe fn rocblas_dgemm_grouped_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-06040"))]
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgemm_kernel_name`].
 pub unsafe fn rocblas_dgemm_kernel_name(
     handle: rocblas_handle,
@@ -8721,6 +9942,17 @@ pub unsafe fn rocblas_dgemmt(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgemmt_64`].
 pub unsafe fn rocblas_dgemmt_64(
     handle: rocblas_handle,
@@ -8784,6 +10016,17 @@ pub unsafe fn rocblas_dgemmt_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgemmt_batched_64`].
 pub unsafe fn rocblas_dgemmt_batched_64(
     handle: rocblas_handle,
@@ -8868,6 +10111,17 @@ pub unsafe fn rocblas_dgemmt_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dgemmt_strided_batched_64`].
 pub unsafe fn rocblas_dgemmt_strided_batched_64(
     handle: rocblas_handle,
@@ -9148,6 +10402,17 @@ pub unsafe fn rocblas_dger_batched(
     unsafe { sys::rocblas_dger_batched(handle, m, n, alpha, x, incx, y, incy, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dger_batched_64`].
 pub unsafe fn rocblas_dger_batched_64(
     handle: rocblas_handle,
@@ -9204,6 +10469,17 @@ pub unsafe fn rocblas_dger_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dger_strided_batched_64`].
 pub unsafe fn rocblas_dger_strided_batched_64(
     handle: rocblas_handle,
@@ -10227,6 +11503,17 @@ pub unsafe fn rocblas_dsbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsbmv_batched_64`].
 pub unsafe fn rocblas_dsbmv_batched_64(
     handle: rocblas_handle,
@@ -10303,6 +11590,17 @@ pub unsafe fn rocblas_dsbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsbmv_strided_batched_64`].
 pub unsafe fn rocblas_dsbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -10475,6 +11773,17 @@ pub unsafe fn rocblas_dspmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspmv_batched_64`].
 pub unsafe fn rocblas_dspmv_batched_64(
     handle: rocblas_handle,
@@ -10543,6 +11852,17 @@ pub unsafe fn rocblas_dspmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspmv_strided_batched_64`].
 pub unsafe fn rocblas_dspmv_strided_batched_64(
     handle: rocblas_handle,
@@ -10636,6 +11956,17 @@ pub unsafe fn rocblas_dspr2_batched(
     unsafe { sys::rocblas_dspr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspr2_batched_64`].
 pub unsafe fn rocblas_dspr2_batched_64(
     handle: rocblas_handle,
@@ -10689,6 +12020,17 @@ pub unsafe fn rocblas_dspr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspr2_strided_batched_64`].
 pub unsafe fn rocblas_dspr2_strided_batched_64(
     handle: rocblas_handle,
@@ -10749,6 +12091,17 @@ pub unsafe fn rocblas_dspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_dspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspr_batched_64`].
 pub unsafe fn rocblas_dspr_batched_64(
     handle: rocblas_handle,
@@ -10792,6 +12145,17 @@ pub unsafe fn rocblas_dspr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dspr_strided_batched_64`].
 pub unsafe fn rocblas_dspr_strided_batched_64(
     handle: rocblas_handle,
@@ -11004,6 +12368,17 @@ pub unsafe fn rocblas_dsymm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsymm_batched_64`].
 pub unsafe fn rocblas_dsymm_batched_64(
     handle: rocblas_handle,
@@ -11084,6 +12459,17 @@ pub unsafe fn rocblas_dsymm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsymm_strided_batched_64`].
 pub unsafe fn rocblas_dsymm_strided_batched_64(
     handle: rocblas_handle,
@@ -11193,6 +12579,17 @@ pub unsafe fn rocblas_dsymv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsymv_batched_64`].
 pub unsafe fn rocblas_dsymv_batched_64(
     handle: rocblas_handle,
@@ -11265,6 +12662,17 @@ pub unsafe fn rocblas_dsymv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsymv_strided_batched_64`].
 pub unsafe fn rocblas_dsymv_strided_batched_64(
     handle: rocblas_handle,
@@ -11378,6 +12786,17 @@ pub unsafe fn rocblas_dsyr2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr2_batched_64`].
 pub unsafe fn rocblas_dsyr2_batched_64(
     handle: rocblas_handle,
@@ -11446,6 +12865,17 @@ pub unsafe fn rocblas_dsyr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr2_strided_batched_64`].
 pub unsafe fn rocblas_dsyr2_strided_batched_64(
     handle: rocblas_handle,
@@ -11566,6 +12996,17 @@ pub unsafe fn rocblas_dsyr2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr2k_batched_64`].
 pub unsafe fn rocblas_dsyr2k_batched_64(
     handle: rocblas_handle,
@@ -11646,6 +13087,17 @@ pub unsafe fn rocblas_dsyr2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr2k_strided_batched_64`].
 pub unsafe fn rocblas_dsyr2k_strided_batched_64(
     handle: rocblas_handle,
@@ -11717,6 +13169,17 @@ pub unsafe fn rocblas_dsyr_batched(
     unsafe { sys::rocblas_dsyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr_batched_64`].
 pub unsafe fn rocblas_dsyr_batched_64(
     handle: rocblas_handle,
@@ -11763,6 +13226,17 @@ pub unsafe fn rocblas_dsyr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyr_strided_batched_64`].
 pub unsafe fn rocblas_dsyr_strided_batched_64(
     handle: rocblas_handle,
@@ -11860,6 +13334,17 @@ pub unsafe fn rocblas_dsyrk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyrk_batched_64`].
 pub unsafe fn rocblas_dsyrk_batched_64(
     handle: rocblas_handle,
@@ -11930,6 +13415,17 @@ pub unsafe fn rocblas_dsyrk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyrk_strided_batched_64`].
 pub unsafe fn rocblas_dsyrk_strided_batched_64(
     handle: rocblas_handle,
@@ -12050,6 +13546,17 @@ pub unsafe fn rocblas_dsyrkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyrkx_batched_64`].
 pub unsafe fn rocblas_dsyrkx_batched_64(
     handle: rocblas_handle,
@@ -12130,6 +13637,17 @@ pub unsafe fn rocblas_dsyrkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dsyrkx_strided_batched_64`].
 pub unsafe fn rocblas_dsyrkx_strided_batched_64(
     handle: rocblas_handle,
@@ -12234,6 +13752,17 @@ pub unsafe fn rocblas_dtbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtbmv_batched_64`].
 pub unsafe fn rocblas_dtbmv_batched_64(
     handle: rocblas_handle,
@@ -12300,6 +13829,17 @@ pub unsafe fn rocblas_dtbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtbmv_strided_batched_64`].
 pub unsafe fn rocblas_dtbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -12396,6 +13936,17 @@ pub unsafe fn rocblas_dtbsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtbsv_batched_64`].
 pub unsafe fn rocblas_dtbsv_batched_64(
     handle: rocblas_handle,
@@ -12462,6 +14013,17 @@ pub unsafe fn rocblas_dtbsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtbsv_strided_batched_64`].
 pub unsafe fn rocblas_dtbsv_strided_batched_64(
     handle: rocblas_handle,
@@ -12538,6 +14100,17 @@ pub unsafe fn rocblas_dtpmv_batched(
     unsafe { sys::rocblas_dtpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtpmv_batched_64`].
 pub unsafe fn rocblas_dtpmv_batched_64(
     handle: rocblas_handle,
@@ -12584,6 +14157,17 @@ pub unsafe fn rocblas_dtpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtpmv_strided_batched_64`].
 pub unsafe fn rocblas_dtpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -12656,6 +14240,17 @@ pub unsafe fn rocblas_dtpsv_batched(
     unsafe { sys::rocblas_dtpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtpsv_batched_64`].
 pub unsafe fn rocblas_dtpsv_batched_64(
     handle: rocblas_handle,
@@ -12704,6 +14299,17 @@ pub unsafe fn rocblas_dtpsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtpsv_strided_batched_64`].
 pub unsafe fn rocblas_dtpsv_strided_batched_64(
     handle: rocblas_handle,
@@ -12734,6 +14340,18 @@ pub unsafe fn rocblas_dtpsv_strided_batched_64(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_dtpttr`].
+pub unsafe fn rocblas_dtpttr(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    AP: *const f64,
+    A: *mut f64,
+    lda: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_dtpttr(handle, uplo, n, AP, A, lda) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_dtrmm`].
 pub unsafe fn rocblas_dtrmm(
@@ -12822,6 +14440,17 @@ pub unsafe fn rocblas_dtrmm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrmm_batched_64`].
 pub unsafe fn rocblas_dtrmm_batched_64(
     handle: rocblas_handle,
@@ -12906,6 +14535,17 @@ pub unsafe fn rocblas_dtrmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrmm_strided_batched_64`].
 pub unsafe fn rocblas_dtrmm_strided_batched_64(
     handle: rocblas_handle,
@@ -12997,6 +14637,17 @@ pub unsafe fn rocblas_dtrmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrmv_batched_64`].
 pub unsafe fn rocblas_dtrmv_batched_64(
     handle: rocblas_handle,
@@ -13048,6 +14699,17 @@ pub unsafe fn rocblas_dtrmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrmv_strided_batched_64`].
 pub unsafe fn rocblas_dtrmv_strided_batched_64(
     handle: rocblas_handle,
@@ -13234,6 +14896,17 @@ pub unsafe fn rocblas_dtrsm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrsm_strided_batched_64`].
 pub unsafe fn rocblas_dtrsm_strided_batched_64(
     handle: rocblas_handle,
@@ -13319,6 +14992,17 @@ pub unsafe fn rocblas_dtrsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrsv_batched_64`].
 pub unsafe fn rocblas_dtrsv_batched_64(
     handle: rocblas_handle,
@@ -13370,6 +15054,17 @@ pub unsafe fn rocblas_dtrsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_dtrsv_strided_batched_64`].
 pub unsafe fn rocblas_dtrsv_strided_batched_64(
     handle: rocblas_handle,
@@ -13461,6 +15156,18 @@ pub unsafe fn rocblas_dtrtri_strided_batched(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_dtrttp`].
+pub unsafe fn rocblas_dtrttp(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    A: *const f64,
+    lda: rocblas_int,
+    AP: *mut f64,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_dtrttp(handle, uplo, n, A, lda, AP) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_dzasum`].
 pub unsafe fn rocblas_dzasum(
@@ -13718,6 +15425,66 @@ pub unsafe fn rocblas_gemm_batched_ex(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_batched_ex3`].
+pub unsafe fn rocblas_gemm_batched_ex3(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    batch_count: rocblas_int,
+    compute_type: rocblas_computetype,
+    algo: rocblas_gemm_algo,
+    solution_index: i32,
+    flags: u32,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_batched_ex3(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            b,
+            b_type,
+            ldb,
+            beta,
+            c,
+            c_type,
+            ldc,
+            d,
+            d_type,
+            ldd,
+            batch_count,
+            compute_type,
+            algo,
+            solution_index,
+            flags,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::rocblas_gemm_batched_ex_64`].
 pub unsafe fn rocblas_gemm_batched_ex_64(
     handle: rocblas_handle,
@@ -13777,6 +15544,92 @@ pub unsafe fn rocblas_gemm_batched_ex_64(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_batched_ex_get_solutions`].
+pub unsafe fn rocblas_gemm_batched_ex_get_solutions(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    batch_count: rocblas_int,
+    compute_type: rocblas_datatype,
+    algo: rocblas_gemm_algo,
+    flags: u32,
+    list_array: *mut rocblas_int,
+    list_size: *mut rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_batched_ex_get_solutions(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            b,
+            b_type,
+            ldb,
+            beta,
+            c,
+            c_type,
+            ldc,
+            d,
+            d_type,
+            ldd,
+            batch_count,
+            compute_type,
+            algo,
+            flags,
+            list_array,
+            list_size,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_batched_ex_get_solutions_by_type`].
+pub unsafe fn rocblas_gemm_batched_ex_get_solutions_by_type(
+    handle: rocblas_handle,
+    input_type: rocblas_datatype,
+    output_type: rocblas_datatype,
+    compute_type: rocblas_datatype,
+    flags: u32,
+    list_array: *mut rocblas_int,
+    list_size: *mut rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_batched_ex_get_solutions_by_type(
+            handle,
+            input_type,
+            output_type,
+            compute_type,
+            flags,
+            list_array,
+            list_size,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::rocblas_gemm_ex`].
 pub unsafe fn rocblas_gemm_ex(
     handle: rocblas_handle,
@@ -13806,6 +15659,64 @@ pub unsafe fn rocblas_gemm_ex(
 ) -> RocblasResult<()> {
     unsafe {
         sys::rocblas_gemm_ex(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            b,
+            b_type,
+            ldb,
+            beta,
+            c,
+            c_type,
+            ldc,
+            d,
+            d_type,
+            ldd,
+            compute_type,
+            algo,
+            solution_index,
+            flags,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_ex3`].
+pub unsafe fn rocblas_gemm_ex3(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    compute_type: rocblas_computetype,
+    algo: rocblas_gemm_algo,
+    solution_index: i32,
+    flags: u32,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_ex3(
             handle,
             transA,
             transB,
@@ -13887,6 +15798,90 @@ pub unsafe fn rocblas_gemm_ex_64(
             algo,
             solution_index,
             flags,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_ex_get_solutions`].
+pub unsafe fn rocblas_gemm_ex_get_solutions(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    compute_type: rocblas_datatype,
+    algo: rocblas_gemm_algo,
+    flags: u32,
+    list_array: *mut rocblas_int,
+    list_size: *mut rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_ex_get_solutions(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            b,
+            b_type,
+            ldb,
+            beta,
+            c,
+            c_type,
+            ldc,
+            d,
+            d_type,
+            ldd,
+            compute_type,
+            algo,
+            flags,
+            list_array,
+            list_size,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_ex_get_solutions_by_type`].
+pub unsafe fn rocblas_gemm_ex_get_solutions_by_type(
+    handle: rocblas_handle,
+    input_type: rocblas_datatype,
+    output_type: rocblas_datatype,
+    compute_type: rocblas_datatype,
+    flags: u32,
+    list_array: *mut rocblas_int,
+    list_size: *mut rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_ex_get_solutions_by_type(
+            handle,
+            input_type,
+            output_type,
+            compute_type,
+            flags,
+            list_array,
+            list_size,
         )
     }
     .result()
@@ -14078,6 +16073,74 @@ pub unsafe fn rocblas_gemm_strided_batched_ex(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex3`].
+pub unsafe fn rocblas_gemm_strided_batched_ex3(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    stride_a: rocblas_stride,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    stride_b: rocblas_stride,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    stride_c: rocblas_stride,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    stride_d: rocblas_stride,
+    batch_count: rocblas_int,
+    compute_type: rocblas_computetype,
+    algo: rocblas_gemm_algo,
+    solution_index: i32,
+    flags: u32,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_strided_batched_ex3(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            stride_a,
+            b,
+            b_type,
+            ldb,
+            stride_b,
+            beta,
+            c,
+            c_type,
+            ldc,
+            stride_c,
+            d,
+            d_type,
+            ldd,
+            stride_d,
+            batch_count,
+            compute_type,
+            algo,
+            solution_index,
+            flags,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex_64`].
 pub unsafe fn rocblas_gemm_strided_batched_ex_64(
     handle: rocblas_handle,
@@ -14145,6 +16208,76 @@ pub unsafe fn rocblas_gemm_strided_batched_ex_64(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_gemm_strided_batched_ex_get_solutions`].
+pub unsafe fn rocblas_gemm_strided_batched_ex_get_solutions(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const ::std::os::raw::c_void,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    stride_a: rocblas_stride,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    stride_b: rocblas_stride,
+    beta: *const ::std::os::raw::c_void,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    stride_c: rocblas_stride,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+    stride_d: rocblas_stride,
+    batch_count: rocblas_int,
+    compute_type: rocblas_datatype,
+    algo: rocblas_gemm_algo,
+    flags: u32,
+    list_array: *mut rocblas_int,
+    list_size: *mut rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_gemm_strided_batched_ex_get_solutions(
+            handle,
+            transA,
+            transB,
+            m,
+            n,
+            k,
+            alpha,
+            a,
+            a_type,
+            lda,
+            stride_a,
+            b,
+            b_type,
+            ldb,
+            stride_b,
+            beta,
+            c,
+            c_type,
+            ldc,
+            stride_c,
+            d,
+            d_type,
+            ldd,
+            stride_d,
+            batch_count,
+            compute_type,
+            algo,
+            flags,
+            list_array,
+            list_size,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::rocblas_get_atomics_mode`].
 pub unsafe fn rocblas_get_atomics_mode(
     handle: rocblas_handle,
@@ -14184,7 +16317,8 @@ pub unsafe fn rocblas_get_batch_beta_stride(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocblas_get_commit_hash_string`].
 pub unsafe fn rocblas_get_commit_hash_string(
@@ -14199,7 +16333,8 @@ pub unsafe fn rocblas_get_commit_hash_string(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocblas_get_commit_hash_string_size`].
 pub unsafe fn rocblas_get_commit_hash_string_size(len: *mut usize) -> RocblasResult<()> {
@@ -14735,7 +16870,12 @@ pub unsafe fn rocblas_hgemm_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-06040"))]
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_hgemm_kernel_name`].
 pub unsafe fn rocblas_hgemm_kernel_name(
     handle: rocblas_handle,
@@ -15455,9 +17595,23 @@ pub unsafe fn rocblas_idamin_strided_batched_64(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::rocblas_initialize`].
 pub unsafe fn rocblas_initialize() {
     unsafe { sys::rocblas_initialize() }
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_initialize`].
+pub unsafe fn rocblas_initialize() -> RocblasResult<()> {
+    unsafe { sys::rocblas_initialize() }.result()
 }
 /// Thin wrapper over [`sys::rocblas_is_device_memory_size_query`].
 pub unsafe fn rocblas_is_device_memory_size_query(handle: rocblas_handle) -> bool {
@@ -16763,6 +18917,17 @@ pub unsafe fn rocblas_sdgmm_batched(
     unsafe { sys::rocblas_sdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sdgmm_batched_64`].
 pub unsafe fn rocblas_sdgmm_batched_64(
     handle: rocblas_handle,
@@ -16819,6 +18984,17 @@ pub unsafe fn rocblas_sdgmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sdgmm_strided_batched_64`].
 pub unsafe fn rocblas_sdgmm_strided_batched_64(
     handle: rocblas_handle,
@@ -17237,6 +19413,17 @@ pub unsafe fn rocblas_sgbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgbmv_batched_64`].
 pub unsafe fn rocblas_sgbmv_batched_64(
     handle: rocblas_handle,
@@ -17321,6 +19508,17 @@ pub unsafe fn rocblas_sgbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgbmv_strided_batched_64`].
 pub unsafe fn rocblas_sgbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -17449,6 +19647,17 @@ pub unsafe fn rocblas_sgeam_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgeam_batched_64`].
 pub unsafe fn rocblas_sgeam_batched_64(
     handle: rocblas_handle,
@@ -17529,6 +19738,17 @@ pub unsafe fn rocblas_sgeam_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgeam_strided_batched_64`].
 pub unsafe fn rocblas_sgeam_strided_batched_64(
     handle: rocblas_handle,
@@ -17698,6 +19918,70 @@ pub unsafe fn rocblas_sgemm_batched_64(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_sgemm_ex`].
+pub unsafe fn rocblas_sgemm_ex(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const f32,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: rocblas_int,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: rocblas_int,
+    beta: *const f32,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: rocblas_int,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_sgemm_ex(
+            handle, transA, transB, m, n, k, alpha, a, a_type, lda, b, b_type, ldb, beta, c,
+            c_type, ldc, d, d_type, ldd,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_sgemm_ex_64`].
+pub unsafe fn rocblas_sgemm_ex_64(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: i64,
+    n: i64,
+    k: i64,
+    alpha: *const f32,
+    a: *const ::std::os::raw::c_void,
+    a_type: rocblas_datatype,
+    lda: i64,
+    b: *const ::std::os::raw::c_void,
+    b_type: rocblas_datatype,
+    ldb: i64,
+    beta: *const f32,
+    c: *const ::std::os::raw::c_void,
+    c_type: rocblas_datatype,
+    ldc: i64,
+    d: *mut ::std::os::raw::c_void,
+    d_type: rocblas_datatype,
+    ldd: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_sgemm_ex_64(
+            handle, transA, transB, m, n, k, alpha, a, a_type, lda, b, b_type, ldb, beta, c,
+            c_type, ldc, d, d_type, ldd,
+        )
+    }
+    .result()
+}
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 /// Thin wrapper over [`sys::rocblas_sgemm_grouped_batched`].
 pub unsafe fn rocblas_sgemm_grouped_batched(
@@ -17782,7 +20066,12 @@ pub unsafe fn rocblas_sgemm_grouped_batched_64(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-06040"))]
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgemm_kernel_name`].
 pub unsafe fn rocblas_sgemm_kernel_name(
     handle: rocblas_handle,
@@ -17942,6 +20231,17 @@ pub unsafe fn rocblas_sgemmt(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgemmt_64`].
 pub unsafe fn rocblas_sgemmt_64(
     handle: rocblas_handle,
@@ -18005,6 +20305,17 @@ pub unsafe fn rocblas_sgemmt_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgemmt_batched_64`].
 pub unsafe fn rocblas_sgemmt_batched_64(
     handle: rocblas_handle,
@@ -18089,6 +20400,17 @@ pub unsafe fn rocblas_sgemmt_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sgemmt_strided_batched_64`].
 pub unsafe fn rocblas_sgemmt_strided_batched_64(
     handle: rocblas_handle,
@@ -18369,6 +20691,17 @@ pub unsafe fn rocblas_sger_batched(
     unsafe { sys::rocblas_sger_batched(handle, m, n, alpha, x, incx, y, incy, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sger_batched_64`].
 pub unsafe fn rocblas_sger_batched_64(
     handle: rocblas_handle,
@@ -18425,6 +20758,17 @@ pub unsafe fn rocblas_sger_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sger_strided_batched_64`].
 pub unsafe fn rocblas_sger_strided_batched_64(
     handle: rocblas_handle,
@@ -19044,6 +21388,17 @@ pub unsafe fn rocblas_ssbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssbmv_batched_64`].
 pub unsafe fn rocblas_ssbmv_batched_64(
     handle: rocblas_handle,
@@ -19120,6 +21475,17 @@ pub unsafe fn rocblas_ssbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssbmv_strided_batched_64`].
 pub unsafe fn rocblas_ssbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -19292,6 +21658,17 @@ pub unsafe fn rocblas_sspmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspmv_batched_64`].
 pub unsafe fn rocblas_sspmv_batched_64(
     handle: rocblas_handle,
@@ -19360,6 +21737,17 @@ pub unsafe fn rocblas_sspmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspmv_strided_batched_64`].
 pub unsafe fn rocblas_sspmv_strided_batched_64(
     handle: rocblas_handle,
@@ -19453,6 +21841,17 @@ pub unsafe fn rocblas_sspr2_batched(
     unsafe { sys::rocblas_sspr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspr2_batched_64`].
 pub unsafe fn rocblas_sspr2_batched_64(
     handle: rocblas_handle,
@@ -19506,6 +21905,17 @@ pub unsafe fn rocblas_sspr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspr2_strided_batched_64`].
 pub unsafe fn rocblas_sspr2_strided_batched_64(
     handle: rocblas_handle,
@@ -19566,6 +21976,17 @@ pub unsafe fn rocblas_sspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_sspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspr_batched_64`].
 pub unsafe fn rocblas_sspr_batched_64(
     handle: rocblas_handle,
@@ -19609,6 +22030,17 @@ pub unsafe fn rocblas_sspr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_sspr_strided_batched_64`].
 pub unsafe fn rocblas_sspr_strided_batched_64(
     handle: rocblas_handle,
@@ -19821,6 +22253,17 @@ pub unsafe fn rocblas_ssymm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssymm_batched_64`].
 pub unsafe fn rocblas_ssymm_batched_64(
     handle: rocblas_handle,
@@ -19901,6 +22344,17 @@ pub unsafe fn rocblas_ssymm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssymm_strided_batched_64`].
 pub unsafe fn rocblas_ssymm_strided_batched_64(
     handle: rocblas_handle,
@@ -20010,6 +22464,17 @@ pub unsafe fn rocblas_ssymv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssymv_batched_64`].
 pub unsafe fn rocblas_ssymv_batched_64(
     handle: rocblas_handle,
@@ -20082,6 +22547,17 @@ pub unsafe fn rocblas_ssymv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssymv_strided_batched_64`].
 pub unsafe fn rocblas_ssymv_strided_batched_64(
     handle: rocblas_handle,
@@ -20195,6 +22671,17 @@ pub unsafe fn rocblas_ssyr2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr2_batched_64`].
 pub unsafe fn rocblas_ssyr2_batched_64(
     handle: rocblas_handle,
@@ -20263,6 +22750,17 @@ pub unsafe fn rocblas_ssyr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr2_strided_batched_64`].
 pub unsafe fn rocblas_ssyr2_strided_batched_64(
     handle: rocblas_handle,
@@ -20383,6 +22881,17 @@ pub unsafe fn rocblas_ssyr2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr2k_batched_64`].
 pub unsafe fn rocblas_ssyr2k_batched_64(
     handle: rocblas_handle,
@@ -20463,6 +22972,17 @@ pub unsafe fn rocblas_ssyr2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr2k_strided_batched_64`].
 pub unsafe fn rocblas_ssyr2k_strided_batched_64(
     handle: rocblas_handle,
@@ -20534,6 +23054,17 @@ pub unsafe fn rocblas_ssyr_batched(
     unsafe { sys::rocblas_ssyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr_batched_64`].
 pub unsafe fn rocblas_ssyr_batched_64(
     handle: rocblas_handle,
@@ -20580,6 +23111,17 @@ pub unsafe fn rocblas_ssyr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyr_strided_batched_64`].
 pub unsafe fn rocblas_ssyr_strided_batched_64(
     handle: rocblas_handle,
@@ -20677,6 +23219,17 @@ pub unsafe fn rocblas_ssyrk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyrk_batched_64`].
 pub unsafe fn rocblas_ssyrk_batched_64(
     handle: rocblas_handle,
@@ -20747,6 +23300,17 @@ pub unsafe fn rocblas_ssyrk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyrk_strided_batched_64`].
 pub unsafe fn rocblas_ssyrk_strided_batched_64(
     handle: rocblas_handle,
@@ -20867,6 +23431,17 @@ pub unsafe fn rocblas_ssyrkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyrkx_batched_64`].
 pub unsafe fn rocblas_ssyrkx_batched_64(
     handle: rocblas_handle,
@@ -20947,6 +23522,17 @@ pub unsafe fn rocblas_ssyrkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ssyrkx_strided_batched_64`].
 pub unsafe fn rocblas_ssyrkx_strided_batched_64(
     handle: rocblas_handle,
@@ -21059,6 +23645,17 @@ pub unsafe fn rocblas_stbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stbmv_batched_64`].
 pub unsafe fn rocblas_stbmv_batched_64(
     handle: rocblas_handle,
@@ -21125,6 +23722,17 @@ pub unsafe fn rocblas_stbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stbmv_strided_batched_64`].
 pub unsafe fn rocblas_stbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -21221,6 +23829,17 @@ pub unsafe fn rocblas_stbsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stbsv_batched_64`].
 pub unsafe fn rocblas_stbsv_batched_64(
     handle: rocblas_handle,
@@ -21287,6 +23906,17 @@ pub unsafe fn rocblas_stbsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stbsv_strided_batched_64`].
 pub unsafe fn rocblas_stbsv_strided_batched_64(
     handle: rocblas_handle,
@@ -21370,6 +24000,17 @@ pub unsafe fn rocblas_stpmv_batched(
     unsafe { sys::rocblas_stpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stpmv_batched_64`].
 pub unsafe fn rocblas_stpmv_batched_64(
     handle: rocblas_handle,
@@ -21416,6 +24057,17 @@ pub unsafe fn rocblas_stpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stpmv_strided_batched_64`].
 pub unsafe fn rocblas_stpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -21488,6 +24140,17 @@ pub unsafe fn rocblas_stpsv_batched(
     unsafe { sys::rocblas_stpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stpsv_batched_64`].
 pub unsafe fn rocblas_stpsv_batched_64(
     handle: rocblas_handle,
@@ -21536,6 +24199,17 @@ pub unsafe fn rocblas_stpsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_stpsv_strided_batched_64`].
 pub unsafe fn rocblas_stpsv_strided_batched_64(
     handle: rocblas_handle,
@@ -21566,6 +24240,18 @@ pub unsafe fn rocblas_stpsv_strided_batched_64(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_stpttr`].
+pub unsafe fn rocblas_stpttr(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    AP: *const f32,
+    A: *mut f32,
+    lda: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_stpttr(handle, uplo, n, AP, A, lda) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_strmm`].
 pub unsafe fn rocblas_strmm(
@@ -21654,6 +24340,17 @@ pub unsafe fn rocblas_strmm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strmm_batched_64`].
 pub unsafe fn rocblas_strmm_batched_64(
     handle: rocblas_handle,
@@ -21738,6 +24435,17 @@ pub unsafe fn rocblas_strmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strmm_strided_batched_64`].
 pub unsafe fn rocblas_strmm_strided_batched_64(
     handle: rocblas_handle,
@@ -21829,6 +24537,17 @@ pub unsafe fn rocblas_strmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strmv_batched_64`].
 pub unsafe fn rocblas_strmv_batched_64(
     handle: rocblas_handle,
@@ -21880,6 +24599,17 @@ pub unsafe fn rocblas_strmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strmv_strided_batched_64`].
 pub unsafe fn rocblas_strmv_strided_batched_64(
     handle: rocblas_handle,
@@ -22066,6 +24796,17 @@ pub unsafe fn rocblas_strsm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strsm_strided_batched_64`].
 pub unsafe fn rocblas_strsm_strided_batched_64(
     handle: rocblas_handle,
@@ -22151,6 +24892,17 @@ pub unsafe fn rocblas_strsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strsv_batched_64`].
 pub unsafe fn rocblas_strsv_batched_64(
     handle: rocblas_handle,
@@ -22202,6 +24954,17 @@ pub unsafe fn rocblas_strsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_strsv_strided_batched_64`].
 pub unsafe fn rocblas_strsv_strided_batched_64(
     handle: rocblas_handle,
@@ -22294,12 +25057,25 @@ pub unsafe fn rocblas_strtri_strided_batched(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_strttp`].
+pub unsafe fn rocblas_strttp(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    A: *const f32,
+    lda: rocblas_int,
+    AP: *mut f32,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_strttp(handle, uplo, n, A, lda, AP) }.result()
+}
 #[cfg(any(
     feature = "rocm-07020",
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocblas_syrk_ex`].
 pub unsafe fn rocblas_syrk_ex(
@@ -23025,6 +25801,17 @@ pub unsafe fn rocblas_zdgmm_batched(
     unsafe { sys::rocblas_zdgmm_batched(handle, side, m, n, A, lda, x, incx, C, ldc, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zdgmm_batched_64`].
 pub unsafe fn rocblas_zdgmm_batched_64(
     handle: rocblas_handle,
@@ -23081,6 +25868,17 @@ pub unsafe fn rocblas_zdgmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zdgmm_strided_batched_64`].
 pub unsafe fn rocblas_zdgmm_strided_batched_64(
     handle: rocblas_handle,
@@ -23610,6 +26408,17 @@ pub unsafe fn rocblas_zgbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgbmv_batched_64`].
 pub unsafe fn rocblas_zgbmv_batched_64(
     handle: rocblas_handle,
@@ -23694,6 +26503,17 @@ pub unsafe fn rocblas_zgbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgbmv_strided_batched_64`].
 pub unsafe fn rocblas_zgbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -23822,6 +26642,17 @@ pub unsafe fn rocblas_zgeam_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgeam_batched_64`].
 pub unsafe fn rocblas_zgeam_batched_64(
     handle: rocblas_handle,
@@ -23902,6 +26733,17 @@ pub unsafe fn rocblas_zgeam_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgeam_strided_batched_64`].
 pub unsafe fn rocblas_zgeam_strided_batched_64(
     handle: rocblas_handle,
@@ -23964,6 +26806,56 @@ pub unsafe fn rocblas_zgemm(
 ) -> RocblasResult<()> {
     unsafe {
         sys::rocblas_zgemm(
+            handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_zgemm_3m`].
+pub unsafe fn rocblas_zgemm_3m(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: rocblas_int,
+    n: rocblas_int,
+    k: rocblas_int,
+    alpha: *const rocblas_double_complex,
+    A: *const rocblas_double_complex,
+    lda: rocblas_int,
+    B: *const rocblas_double_complex,
+    ldb: rocblas_int,
+    beta: *const rocblas_double_complex,
+    C: *mut rocblas_double_complex,
+    ldc: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_zgemm_3m(
+            handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_zgemm_3m_64`].
+pub unsafe fn rocblas_zgemm_3m_64(
+    handle: rocblas_handle,
+    transA: rocblas_operation,
+    transB: rocblas_operation,
+    m: i64,
+    n: i64,
+    k: i64,
+    alpha: *const rocblas_double_complex,
+    A: *const rocblas_double_complex,
+    lda: i64,
+    B: *const rocblas_double_complex,
+    ldb: i64,
+    beta: *const rocblas_double_complex,
+    C: *mut rocblas_double_complex,
+    ldc: i64,
+) -> RocblasResult<()> {
+    unsafe {
+        sys::rocblas_zgemm_3m_64(
             handle, transA, transB, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
         )
     }
@@ -24185,6 +27077,17 @@ pub unsafe fn rocblas_zgemmt(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgemmt_64`].
 pub unsafe fn rocblas_zgemmt_64(
     handle: rocblas_handle,
@@ -24248,6 +27151,17 @@ pub unsafe fn rocblas_zgemmt_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgemmt_batched_64`].
 pub unsafe fn rocblas_zgemmt_batched_64(
     handle: rocblas_handle,
@@ -24332,6 +27246,17 @@ pub unsafe fn rocblas_zgemmt_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgemmt_strided_batched_64`].
 pub unsafe fn rocblas_zgemmt_strided_batched_64(
     handle: rocblas_handle,
@@ -24614,6 +27539,17 @@ pub unsafe fn rocblas_zgerc_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgerc_batched_64`].
 pub unsafe fn rocblas_zgerc_batched_64(
     handle: rocblas_handle,
@@ -24670,6 +27606,17 @@ pub unsafe fn rocblas_zgerc_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgerc_strided_batched_64`].
 pub unsafe fn rocblas_zgerc_strided_batched_64(
     handle: rocblas_handle,
@@ -24756,6 +27703,17 @@ pub unsafe fn rocblas_zgeru_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgeru_batched_64`].
 pub unsafe fn rocblas_zgeru_batched_64(
     handle: rocblas_handle,
@@ -24812,6 +27770,17 @@ pub unsafe fn rocblas_zgeru_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zgeru_strided_batched_64`].
 pub unsafe fn rocblas_zgeru_strided_batched_64(
     handle: rocblas_handle,
@@ -24920,6 +27889,17 @@ pub unsafe fn rocblas_zhbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhbmv_batched_64`].
 pub unsafe fn rocblas_zhbmv_batched_64(
     handle: rocblas_handle,
@@ -24996,6 +27976,17 @@ pub unsafe fn rocblas_zhbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhbmv_strided_batched_64`].
 pub unsafe fn rocblas_zhbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -25120,6 +28111,17 @@ pub unsafe fn rocblas_zhemm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhemm_batched_64`].
 pub unsafe fn rocblas_zhemm_batched_64(
     handle: rocblas_handle,
@@ -25200,6 +28202,17 @@ pub unsafe fn rocblas_zhemm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhemm_strided_batched_64`].
 pub unsafe fn rocblas_zhemm_strided_batched_64(
     handle: rocblas_handle,
@@ -25309,6 +28322,17 @@ pub unsafe fn rocblas_zhemv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhemv_batched_64`].
 pub unsafe fn rocblas_zhemv_batched_64(
     handle: rocblas_handle,
@@ -25381,6 +28405,17 @@ pub unsafe fn rocblas_zhemv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhemv_strided_batched_64`].
 pub unsafe fn rocblas_zhemv_strided_batched_64(
     handle: rocblas_handle,
@@ -25494,6 +28529,17 @@ pub unsafe fn rocblas_zher2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher2_batched_64`].
 pub unsafe fn rocblas_zher2_batched_64(
     handle: rocblas_handle,
@@ -25562,6 +28608,17 @@ pub unsafe fn rocblas_zher2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher2_strided_batched_64`].
 pub unsafe fn rocblas_zher2_strided_batched_64(
     handle: rocblas_handle,
@@ -25682,6 +28739,17 @@ pub unsafe fn rocblas_zher2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher2k_batched_64`].
 pub unsafe fn rocblas_zher2k_batched_64(
     handle: rocblas_handle,
@@ -25762,6 +28830,17 @@ pub unsafe fn rocblas_zher2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher2k_strided_batched_64`].
 pub unsafe fn rocblas_zher2k_strided_batched_64(
     handle: rocblas_handle,
@@ -25833,6 +28912,17 @@ pub unsafe fn rocblas_zher_batched(
     unsafe { sys::rocblas_zher_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher_batched_64`].
 pub unsafe fn rocblas_zher_batched_64(
     handle: rocblas_handle,
@@ -25879,6 +28969,17 @@ pub unsafe fn rocblas_zher_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zher_strided_batched_64`].
 pub unsafe fn rocblas_zher_strided_batched_64(
     handle: rocblas_handle,
@@ -25976,6 +29077,17 @@ pub unsafe fn rocblas_zherk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zherk_batched_64`].
 pub unsafe fn rocblas_zherk_batched_64(
     handle: rocblas_handle,
@@ -26046,6 +29158,17 @@ pub unsafe fn rocblas_zherk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zherk_strided_batched_64`].
 pub unsafe fn rocblas_zherk_strided_batched_64(
     handle: rocblas_handle,
@@ -26166,6 +29289,17 @@ pub unsafe fn rocblas_zherkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zherkx_batched_64`].
 pub unsafe fn rocblas_zherkx_batched_64(
     handle: rocblas_handle,
@@ -26246,6 +29380,17 @@ pub unsafe fn rocblas_zherkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zherkx_strided_batched_64`].
 pub unsafe fn rocblas_zherkx_strided_batched_64(
     handle: rocblas_handle,
@@ -26350,6 +29495,17 @@ pub unsafe fn rocblas_zhpmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpmv_batched_64`].
 pub unsafe fn rocblas_zhpmv_batched_64(
     handle: rocblas_handle,
@@ -26418,6 +29574,17 @@ pub unsafe fn rocblas_zhpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpmv_strided_batched_64`].
 pub unsafe fn rocblas_zhpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -26511,6 +29678,17 @@ pub unsafe fn rocblas_zhpr2_batched(
     unsafe { sys::rocblas_zhpr2_batched(handle, uplo, n, alpha, x, incx, y, incy, AP, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpr2_batched_64`].
 pub unsafe fn rocblas_zhpr2_batched_64(
     handle: rocblas_handle,
@@ -26564,6 +29742,17 @@ pub unsafe fn rocblas_zhpr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpr2_strided_batched_64`].
 pub unsafe fn rocblas_zhpr2_strided_batched_64(
     handle: rocblas_handle,
@@ -26624,6 +29813,17 @@ pub unsafe fn rocblas_zhpr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zhpr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpr_batched_64`].
 pub unsafe fn rocblas_zhpr_batched_64(
     handle: rocblas_handle,
@@ -26667,6 +29867,17 @@ pub unsafe fn rocblas_zhpr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zhpr_strided_batched_64`].
 pub unsafe fn rocblas_zhpr_strided_batched_64(
     handle: rocblas_handle,
@@ -27019,6 +30230,17 @@ pub unsafe fn rocblas_zspr_batched(
 ) -> RocblasResult<()> {
     unsafe { sys::rocblas_zspr_batched(handle, uplo, n, alpha, x, incx, AP, batch_count) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zspr_batched_64`].
 pub unsafe fn rocblas_zspr_batched_64(
     handle: rocblas_handle,
@@ -27062,6 +30284,17 @@ pub unsafe fn rocblas_zspr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zspr_strided_batched_64`].
 pub unsafe fn rocblas_zspr_strided_batched_64(
     handle: rocblas_handle,
@@ -27274,6 +30507,17 @@ pub unsafe fn rocblas_zsymm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsymm_batched_64`].
 pub unsafe fn rocblas_zsymm_batched_64(
     handle: rocblas_handle,
@@ -27354,6 +30598,17 @@ pub unsafe fn rocblas_zsymm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsymm_strided_batched_64`].
 pub unsafe fn rocblas_zsymm_strided_batched_64(
     handle: rocblas_handle,
@@ -27463,6 +30718,17 @@ pub unsafe fn rocblas_zsymv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsymv_batched_64`].
 pub unsafe fn rocblas_zsymv_batched_64(
     handle: rocblas_handle,
@@ -27535,6 +30801,17 @@ pub unsafe fn rocblas_zsymv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsymv_strided_batched_64`].
 pub unsafe fn rocblas_zsymv_strided_batched_64(
     handle: rocblas_handle,
@@ -27648,6 +30925,17 @@ pub unsafe fn rocblas_zsyr2_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr2_batched_64`].
 pub unsafe fn rocblas_zsyr2_batched_64(
     handle: rocblas_handle,
@@ -27716,6 +31004,17 @@ pub unsafe fn rocblas_zsyr2_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr2_strided_batched_64`].
 pub unsafe fn rocblas_zsyr2_strided_batched_64(
     handle: rocblas_handle,
@@ -27836,6 +31135,17 @@ pub unsafe fn rocblas_zsyr2k_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr2k_batched_64`].
 pub unsafe fn rocblas_zsyr2k_batched_64(
     handle: rocblas_handle,
@@ -27916,6 +31226,17 @@ pub unsafe fn rocblas_zsyr2k_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr2k_strided_batched_64`].
 pub unsafe fn rocblas_zsyr2k_strided_batched_64(
     handle: rocblas_handle,
@@ -27987,6 +31308,17 @@ pub unsafe fn rocblas_zsyr_batched(
     unsafe { sys::rocblas_zsyr_batched(handle, uplo, n, alpha, x, incx, A, lda, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr_batched_64`].
 pub unsafe fn rocblas_zsyr_batched_64(
     handle: rocblas_handle,
@@ -28033,6 +31365,17 @@ pub unsafe fn rocblas_zsyr_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyr_strided_batched_64`].
 pub unsafe fn rocblas_zsyr_strided_batched_64(
     handle: rocblas_handle,
@@ -28130,6 +31473,17 @@ pub unsafe fn rocblas_zsyrk_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyrk_batched_64`].
 pub unsafe fn rocblas_zsyrk_batched_64(
     handle: rocblas_handle,
@@ -28200,6 +31554,17 @@ pub unsafe fn rocblas_zsyrk_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyrk_strided_batched_64`].
 pub unsafe fn rocblas_zsyrk_strided_batched_64(
     handle: rocblas_handle,
@@ -28320,6 +31685,17 @@ pub unsafe fn rocblas_zsyrkx_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyrkx_batched_64`].
 pub unsafe fn rocblas_zsyrkx_batched_64(
     handle: rocblas_handle,
@@ -28400,6 +31776,17 @@ pub unsafe fn rocblas_zsyrkx_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_zsyrkx_strided_batched_64`].
 pub unsafe fn rocblas_zsyrkx_strided_batched_64(
     handle: rocblas_handle,
@@ -28504,6 +31891,17 @@ pub unsafe fn rocblas_ztbmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztbmv_batched_64`].
 pub unsafe fn rocblas_ztbmv_batched_64(
     handle: rocblas_handle,
@@ -28570,6 +31968,17 @@ pub unsafe fn rocblas_ztbmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztbmv_strided_batched_64`].
 pub unsafe fn rocblas_ztbmv_strided_batched_64(
     handle: rocblas_handle,
@@ -28666,6 +32075,17 @@ pub unsafe fn rocblas_ztbsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztbsv_batched_64`].
 pub unsafe fn rocblas_ztbsv_batched_64(
     handle: rocblas_handle,
@@ -28732,6 +32152,17 @@ pub unsafe fn rocblas_ztbsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztbsv_strided_batched_64`].
 pub unsafe fn rocblas_ztbsv_strided_batched_64(
     handle: rocblas_handle,
@@ -28808,6 +32239,17 @@ pub unsafe fn rocblas_ztpmv_batched(
     unsafe { sys::rocblas_ztpmv_batched(handle, uplo, transA, diag, n, A, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztpmv_batched_64`].
 pub unsafe fn rocblas_ztpmv_batched_64(
     handle: rocblas_handle,
@@ -28854,6 +32296,17 @@ pub unsafe fn rocblas_ztpmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztpmv_strided_batched_64`].
 pub unsafe fn rocblas_ztpmv_strided_batched_64(
     handle: rocblas_handle,
@@ -28926,6 +32379,17 @@ pub unsafe fn rocblas_ztpsv_batched(
     unsafe { sys::rocblas_ztpsv_batched(handle, uplo, transA, diag, n, AP, x, incx, batch_count) }
         .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztpsv_batched_64`].
 pub unsafe fn rocblas_ztpsv_batched_64(
     handle: rocblas_handle,
@@ -28974,6 +32438,17 @@ pub unsafe fn rocblas_ztpsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztpsv_strided_batched_64`].
 pub unsafe fn rocblas_ztpsv_strided_batched_64(
     handle: rocblas_handle,
@@ -29004,6 +32479,18 @@ pub unsafe fn rocblas_ztpsv_strided_batched_64(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_ztpttr`].
+pub unsafe fn rocblas_ztpttr(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    AP: *const rocblas_double_complex,
+    A: *mut rocblas_double_complex,
+    lda: rocblas_int,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_ztpttr(handle, uplo, n, AP, A, lda) }.result()
 }
 /// Thin wrapper over [`sys::rocblas_ztrmm`].
 pub unsafe fn rocblas_ztrmm(
@@ -29092,6 +32579,17 @@ pub unsafe fn rocblas_ztrmm_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrmm_batched_64`].
 pub unsafe fn rocblas_ztrmm_batched_64(
     handle: rocblas_handle,
@@ -29176,6 +32674,17 @@ pub unsafe fn rocblas_ztrmm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrmm_strided_batched_64`].
 pub unsafe fn rocblas_ztrmm_strided_batched_64(
     handle: rocblas_handle,
@@ -29267,6 +32776,17 @@ pub unsafe fn rocblas_ztrmv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrmv_batched_64`].
 pub unsafe fn rocblas_ztrmv_batched_64(
     handle: rocblas_handle,
@@ -29318,6 +32838,17 @@ pub unsafe fn rocblas_ztrmv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrmv_strided_batched_64`].
 pub unsafe fn rocblas_ztrmv_strided_batched_64(
     handle: rocblas_handle,
@@ -29504,6 +33035,17 @@ pub unsafe fn rocblas_ztrsm_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrsm_strided_batched_64`].
 pub unsafe fn rocblas_ztrsm_strided_batched_64(
     handle: rocblas_handle,
@@ -29589,6 +33131,17 @@ pub unsafe fn rocblas_ztrsv_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrsv_batched_64`].
 pub unsafe fn rocblas_ztrsv_batched_64(
     handle: rocblas_handle,
@@ -29640,6 +33193,17 @@ pub unsafe fn rocblas_ztrsv_strided_batched(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::rocblas_ztrsv_strided_batched_64`].
 pub unsafe fn rocblas_ztrsv_strided_batched_64(
     handle: rocblas_handle,
@@ -29731,4 +33295,16 @@ pub unsafe fn rocblas_ztrtri_strided_batched(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::rocblas_ztrttp`].
+pub unsafe fn rocblas_ztrttp(
+    handle: rocblas_handle,
+    uplo: rocblas_fill,
+    n: rocblas_int,
+    A: *const rocblas_double_complex,
+    lda: rocblas_int,
+    AP: *mut rocblas_double_complex,
+) -> RocblasResult<()> {
+    unsafe { sys::rocblas_ztrttp(handle, uplo, n, A, lda, AP) }.result()
 }

@@ -14,6 +14,8 @@ env:
   MODULES_TENSOR: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rocprofiler,rccl,roctx,hipfile
   # hiptensor at its 7.2 floor: hipFile and rocprofiler-sdk require rocm-07140.
   MODULES_TENSOR_72: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hiptensor,hipsolver,hipsparse,hipsparselt,rocblas,rocsolver,miopen,rccl,roctx
+  # DTK has no hipTensor, hipFile, hipSPARSELt, or rocprofiler-sdk headers.
+  MODULES_DTK: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hipsolver,hipsparse,rocblas,rocsolver,miopen,rccl,roctx
   LOADING: fallback-dynamic-loading
 
 jobs:
@@ -84,6 +86,46 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_FILE"
+
+  check-dtk:
+    name: check / DTK / ${{ matrix.features }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - features: dtk-25040
+          - features: dtk-26040
+          - features: dtk-26100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$LOADING,$MODULES_DTK"
+
+  check-dtk-rejects:
+    name: check / DTK unsupported modules are rejected
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: DTK 26.10 + hiptensor must fail
+        run: |
+          if cargo check --no-default-features --features "dtk-26100,$LOADING,hip,hiptensor"; then
+            echo "::error::DTK has no hipTensor headers, but the build succeeded"
+            exit 1
+          fi
+      - name: DTK + hipsparselt must fail (no hipSPARSELt headers)
+        run: |
+          if cargo check --no-default-features --features "dtk-25040,$LOADING,hip,hipsparselt"; then
+            echo "::error::DTK ships no hipSPARSELt headers, but the build succeeded"
+            exit 1
+          fi
+      - name: mixing rocm-* and dtk-* must fail
+        run: |
+          if cargo check --no-default-features --features "rocm-07020,dtk-26100,$LOADING,hip"; then
+            echo "::error::ROCm and DTK ABI features were accepted together"
+            exit 1
+          fi
 
   no-default-features:
     name: check / no default features

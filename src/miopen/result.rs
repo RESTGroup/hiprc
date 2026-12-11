@@ -8,6 +8,7 @@
 #![allow(non_snake_case)]
 #![allow(unexpected_cfgs)]
 #![allow(clippy::non_minimal_cfg)]
+#![allow(unreachable_patterns)]
 use super::sys;
 use super::sys::*;
 pub type MiopenResult<T> = core::result::Result<T, MiopenError>;
@@ -45,6 +46,7 @@ impl MiopenError {
                 "miopenstatusgpuoperationsskipped"
             }
             sys::miopenStatus_t::miopenStatusVersionMismatch => "miopenstatusversionmismatch",
+            _ => "unknown status",
         }
     }
 }
@@ -443,6 +445,15 @@ pub unsafe fn miopenBatchNormalizationBackward(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenBatchNormalizationBackward_V2`].
 pub unsafe fn miopenBatchNormalizationBackward_V2(
     handle: miopenHandle_t,
@@ -580,6 +591,15 @@ pub unsafe fn miopenBatchNormalizationForwardInferenceInvVariance(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenBatchNormalizationForwardInference_V2`].
 pub unsafe fn miopenBatchNormalizationForwardInference_V2(
     handle: miopenHandle_t,
@@ -666,6 +686,15 @@ pub unsafe fn miopenBatchNormalizationForwardTraining(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenBatchNormalizationForwardTraining_V2`].
 pub unsafe fn miopenBatchNormalizationForwardTraining_V2(
     handle: miopenHandle_t,
@@ -815,6 +844,136 @@ pub unsafe fn miopenCompileFusionPlan(
     fusePlanDesc: miopenFusionPlanDescriptor_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCompileFusionPlan(handle, fusePlanDesc) }.result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConcatConvolutionForward`].
+pub unsafe fn miopenConcatConvolutionForward(
+    handle: miopenHandle_t,
+    alpha: *const ::std::os::raw::c_void,
+    x1Desc: miopenTensorDescriptor_t,
+    x1: *const ::std::os::raw::c_void,
+    x2Desc: miopenTensorDescriptor_t,
+    x2: *const ::std::os::raw::c_void,
+    wDesc: miopenTensorDescriptor_t,
+    w: *const ::std::os::raw::c_void,
+    convDesc: miopenConvolutionDescriptor_t,
+    beta: *const ::std::os::raw::c_void,
+    workSpaceSize: usize,
+    workSpace: *mut ::std::os::raw::c_void,
+    yDesc: miopenTensorDescriptor_t,
+    y: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConcatConvolutionForward(
+            handle,
+            alpha,
+            x1Desc,
+            x1,
+            x2Desc,
+            x2,
+            wDesc,
+            w,
+            convDesc,
+            beta,
+            workSpaceSize,
+            workSpace,
+            yDesc,
+            y,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConcatConvolutionForwardGetWorkSpaceSize`].
+pub unsafe fn miopenConcatConvolutionForwardGetWorkSpaceSize(
+    handle: miopenHandle_t,
+    alpha: *const ::std::os::raw::c_void,
+    x1Desc: miopenTensorDescriptor_t,
+    x2Desc: miopenTensorDescriptor_t,
+    wDesc: miopenTensorDescriptor_t,
+    convDesc: miopenConvolutionDescriptor_t,
+    yDesc: miopenTensorDescriptor_t,
+    beta: *const ::std::os::raw::c_void,
+    workSpaceSize: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConcatConvolutionForwardGetWorkSpaceSize(
+            handle,
+            alpha,
+            x1Desc,
+            x2Desc,
+            wDesc,
+            convDesc,
+            yDesc,
+            beta,
+            workSpaceSize,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConvBiasActivForwardGetWorkSpaceSize`].
+pub unsafe fn miopenConvBiasActivForwardGetWorkSpaceSize(
+    handle: miopenHandle_t,
+    alpha1: *const ::std::os::raw::c_void,
+    xDesc: miopenTensorDescriptor_t,
+    wDesc: miopenTensorDescriptor_t,
+    convDesc: miopenConvolutionDescriptor_t,
+    alpha2: *const ::std::os::raw::c_void,
+    zDesc: miopenTensorDescriptor_t,
+    biasDesc: miopenTensorDescriptor_t,
+    activationDesc: miopenActivationDescriptor_t,
+    activeTensor: miopenTensorDescriptor_t,
+    yDesc: miopenTensorDescriptor_t,
+    workSpaceSize: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConvBiasActivForwardGetWorkSpaceSize(
+            handle,
+            alpha1,
+            xDesc,
+            wDesc,
+            convDesc,
+            alpha2,
+            zDesc,
+            biasDesc,
+            activationDesc,
+            activeTensor,
+            yDesc,
+            workSpaceSize,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConvDepthToSpaceForwardGetWorkSpaceSize`].
+pub unsafe fn miopenConvDepthToSpaceForwardGetWorkSpaceSize(
+    handle: miopenHandle_t,
+    alpha: *const ::std::os::raw::c_void,
+    xDesc: miopenTensorDescriptor_t,
+    wDesc: miopenTensorDescriptor_t,
+    convDesc: miopenConvolutionDescriptor_t,
+    yDesc: miopenTensorDescriptor_t,
+    beta: *const ::std::os::raw::c_void,
+    depthToSpaceMode: miopenDepthToSpaceMode_t,
+    blockSize: i32,
+    workSpaceSize: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConvDepthToSpaceForwardGetWorkSpaceSize(
+            handle,
+            alpha,
+            xDesc,
+            wDesc,
+            convDesc,
+            yDesc,
+            beta,
+            depthToSpaceMode,
+            blockSize,
+            workSpaceSize,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::miopenConvolutionBackwardBias`].
 pub unsafe fn miopenConvolutionBackwardBias(
@@ -1228,6 +1387,92 @@ pub unsafe fn miopenConvolutionBiasActivationForward(
     }
     .result()
 }
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConvolutionBiasActivationForwardV2`].
+pub unsafe fn miopenConvolutionBiasActivationForwardV2(
+    handle: miopenHandle_t,
+    alpha1: *const ::std::os::raw::c_void,
+    xDesc: miopenTensorDescriptor_t,
+    x: *const ::std::os::raw::c_void,
+    wDesc: miopenTensorDescriptor_t,
+    w: *const ::std::os::raw::c_void,
+    convDesc: miopenConvolutionDescriptor_t,
+    workSpaceSize: usize,
+    workSpace: *mut ::std::os::raw::c_void,
+    alpha2: *const ::std::os::raw::c_void,
+    zDesc: miopenTensorDescriptor_t,
+    z: *const ::std::os::raw::c_void,
+    biasDesc: miopenTensorDescriptor_t,
+    bias: *const ::std::os::raw::c_void,
+    activationDesc: miopenActivationDescriptor_t,
+    activeTensor: miopenTensorDescriptor_t,
+    active: *const ::std::os::raw::c_void,
+    yDesc: miopenTensorDescriptor_t,
+    y: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConvolutionBiasActivationForwardV2(
+            handle,
+            alpha1,
+            xDesc,
+            x,
+            wDesc,
+            w,
+            convDesc,
+            workSpaceSize,
+            workSpace,
+            alpha2,
+            zDesc,
+            z,
+            biasDesc,
+            bias,
+            activationDesc,
+            activeTensor,
+            active,
+            yDesc,
+            y,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenConvolutionDepthToSpaceForward`].
+pub unsafe fn miopenConvolutionDepthToSpaceForward(
+    handle: miopenHandle_t,
+    alpha: *const ::std::os::raw::c_void,
+    xDesc: miopenTensorDescriptor_t,
+    x: *const ::std::os::raw::c_void,
+    wDesc: miopenTensorDescriptor_t,
+    w: *const ::std::os::raw::c_void,
+    convDesc: miopenConvolutionDescriptor_t,
+    beta: *const ::std::os::raw::c_void,
+    workSpaceSize: usize,
+    workSpace: *mut ::std::os::raw::c_void,
+    depthToSpaceMode: miopenDepthToSpaceMode_t,
+    blockSize: i32,
+    yDesc: miopenTensorDescriptor_t,
+    y: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenConvolutionDepthToSpaceForward(
+            handle,
+            alpha,
+            xDesc,
+            x,
+            wDesc,
+            w,
+            convDesc,
+            beta,
+            workSpaceSize,
+            workSpace,
+            depthToSpaceMode,
+            blockSize,
+            yDesc,
+            y,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::miopenConvolutionForward`].
 pub unsafe fn miopenConvolutionForward(
     handle: miopenHandle_t,
@@ -1591,6 +1836,124 @@ pub unsafe fn miopenCreateWithStream(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenCreateWithStream(handle, stream) }.result()
 }
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenDeformAttBackward`].
+pub unsafe fn miopenDeformAttBackward(
+    handle: miopenHandle_t,
+    valueDesc: miopenTensorDescriptor_t,
+    value: *const ::std::os::raw::c_void,
+    spatialShapesDesc: miopenTensorDescriptor_t,
+    spatialShapes: *const ::std::os::raw::c_void,
+    levelStartIndexDesc: miopenTensorDescriptor_t,
+    levelStartIndex: *const ::std::os::raw::c_void,
+    samplingLocationsDesc: miopenTensorDescriptor_t,
+    samplingLocations: *const ::std::os::raw::c_void,
+    attentionWeightsDesc: miopenTensorDescriptor_t,
+    attentionWeights: *const ::std::os::raw::c_void,
+    doutputDesc: miopenTensorDescriptor_t,
+    doutput: *mut ::std::os::raw::c_void,
+    dvalueDesc: miopenTensorDescriptor_t,
+    dvalue: *mut ::std::os::raw::c_void,
+    dsamplingLocationsDesc: miopenTensorDescriptor_t,
+    dsamplingLocations: *mut ::std::os::raw::c_void,
+    dattentionWeightsDesc: miopenTensorDescriptor_t,
+    dattentionWeights: *mut ::std::os::raw::c_void,
+    workSpace: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenDeformAttBackward(
+            handle,
+            valueDesc,
+            value,
+            spatialShapesDesc,
+            spatialShapes,
+            levelStartIndexDesc,
+            levelStartIndex,
+            samplingLocationsDesc,
+            samplingLocations,
+            attentionWeightsDesc,
+            attentionWeights,
+            doutputDesc,
+            doutput,
+            dvalueDesc,
+            dvalue,
+            dsamplingLocationsDesc,
+            dsamplingLocations,
+            dattentionWeightsDesc,
+            dattentionWeights,
+            workSpace,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenDeformAttBackwardGetWorkSpaceSize`].
+pub unsafe fn miopenDeformAttBackwardGetWorkSpaceSize(
+    handle: miopenHandle_t,
+    valueDesc: miopenTensorDescriptor_t,
+    spatialShapesDesc: miopenTensorDescriptor_t,
+    levelStartIndexDesc: miopenTensorDescriptor_t,
+    samplingLocationsDesc: miopenTensorDescriptor_t,
+    attentionWeightsDesc: miopenTensorDescriptor_t,
+    doutputDesc: miopenTensorDescriptor_t,
+    dvalueDesc: miopenTensorDescriptor_t,
+    dsamplingLocationsDesc: miopenTensorDescriptor_t,
+    dattentionWeightsDesc: miopenTensorDescriptor_t,
+    workSpaceSize: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenDeformAttBackwardGetWorkSpaceSize(
+            handle,
+            valueDesc,
+            spatialShapesDesc,
+            levelStartIndexDesc,
+            samplingLocationsDesc,
+            attentionWeightsDesc,
+            doutputDesc,
+            dvalueDesc,
+            dsamplingLocationsDesc,
+            dattentionWeightsDesc,
+            workSpaceSize,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-26100")]
+/// Thin wrapper over [`sys::miopenDeformAttForward`].
+pub unsafe fn miopenDeformAttForward(
+    handle: miopenHandle_t,
+    valueDesc: miopenTensorDescriptor_t,
+    value: *const ::std::os::raw::c_void,
+    spatialShapesDesc: miopenTensorDescriptor_t,
+    spatialShapes: *const ::std::os::raw::c_void,
+    levelStartIndexDesc: miopenTensorDescriptor_t,
+    levelStartIndex: *const ::std::os::raw::c_void,
+    samplingLocationsDesc: miopenTensorDescriptor_t,
+    samplingLocations: *const ::std::os::raw::c_void,
+    attentionWeightsDesc: miopenTensorDescriptor_t,
+    attentionWeights: *const ::std::os::raw::c_void,
+    outputDesc: miopenTensorDescriptor_t,
+    output: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenDeformAttForward(
+            handle,
+            valueDesc,
+            value,
+            spatialShapesDesc,
+            spatialShapes,
+            levelStartIndexDesc,
+            levelStartIndex,
+            samplingLocationsDesc,
+            samplingLocations,
+            attentionWeightsDesc,
+            attentionWeights,
+            outputDesc,
+            output,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::miopenDeriveBNTensorDescriptor`].
 pub unsafe fn miopenDeriveBNTensorDescriptor(
     derivedBnDesc: miopenTensorDescriptor_t,
@@ -1640,6 +2003,11 @@ pub unsafe fn miopenDestroyFusionPlan(
 /// Thin wrapper over [`sys::miopenDestroyLRNDescriptor`].
 pub unsafe fn miopenDestroyLRNDescriptor(lrnDesc: miopenLRNDescriptor_t) -> MiopenResult<()> {
     unsafe { sys::miopenDestroyLRNDescriptor(lrnDesc) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenDestroyMhaDescriptor`].
+pub unsafe fn miopenDestroyMhaDescriptor(mhaDesc: miopenMhaDescriptor_t) -> MiopenResult<()> {
+    unsafe { sys::miopenDestroyMhaDescriptor(mhaDesc) }.result()
 }
 /// Thin wrapper over [`sys::miopenDestroyOperatorArgs`].
 pub unsafe fn miopenDestroyOperatorArgs(args: miopenOperatorArgs_t) -> MiopenResult<()> {
@@ -2108,6 +2476,15 @@ pub unsafe fn miopenGetConvolutionDescriptor(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenGetConvolutionFindMode`].
 pub unsafe fn miopenGetConvolutionFindMode(
     convDesc: miopenConvolutionDescriptor_t,
@@ -2237,6 +2614,52 @@ pub unsafe fn miopenGetMhaDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetMhaDescriptor(mhaDesc, scale) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenGetMoeScatterDynamicQuantForwardWorkspaceSize`].
+pub unsafe fn miopenGetMoeScatterDynamicQuantForwardWorkspaceSize(
+    handle: miopenHandle_t,
+    hiddenStatesDesc: miopenTensorDescriptor_t,
+    selectExpertsDesc: miopenTensorDescriptor_t,
+    moeWeightsDesc: miopenTensorDescriptor_t,
+    smoothScaleDesc: miopenTensorDescriptor_t,
+    associateTokenIdsDesc: miopenTensorDescriptor_t,
+    scatterTokensDesc: miopenTensorDescriptor_t,
+    tokenScaleDesc: miopenTensorDescriptor_t,
+    expertTokensDesc: miopenTensorDescriptor_t,
+    expertTokenStartDesc: miopenTensorDescriptor_t,
+    tokenOffsetDesc: miopenTensorDescriptor_t,
+    expert_start_idx: ::std::os::raw::c_int,
+    expert_end_idx: ::std::os::raw::c_int,
+    num_shared_experts: ::std::os::raw::c_int,
+    shared_tokens_offset: ::std::os::raw::c_int,
+    shared_tokens_per_rank: ::std::os::raw::c_int,
+    num_tokens: ::std::os::raw::c_int,
+    sizeInBytes: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenGetMoeScatterDynamicQuantForwardWorkspaceSize(
+            handle,
+            hiddenStatesDesc,
+            selectExpertsDesc,
+            moeWeightsDesc,
+            smoothScaleDesc,
+            associateTokenIdsDesc,
+            scatterTokensDesc,
+            tokenScaleDesc,
+            expertTokensDesc,
+            expertTokenStartDesc,
+            tokenOffsetDesc,
+            expert_start_idx,
+            expert_end_idx,
+            num_shared_experts,
+            shared_tokens_offset,
+            shared_tokens_per_rank,
+            num_tokens,
+            sizeInBytes,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::miopenGetNdPoolingDescriptor`].
 pub unsafe fn miopenGetNdPoolingDescriptor(
     poolDesc: miopenPoolingDescriptor_t,
@@ -2294,6 +2717,14 @@ pub unsafe fn miopenGetPoolingWorkSpaceIndexMode(
     workspace_index: *mut miopenPoolingWorkspaceIndexMode_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetPoolingWorkSpaceIndexMode(poolDesc, workspace_index) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenGetRNNCalculationStyle`].
+pub unsafe fn miopenGetRNNCalculationStyle(
+    rnnDesc: miopenRNNDescriptor_t,
+    calMode: *mut miopenRNNCalculationStyle_t,
+) -> MiopenResult<()> {
+    unsafe { sys::miopenGetRNNCalculationStyle(rnnDesc, calMode) }.result()
 }
 /// Thin wrapper over [`sys::miopenGetRNNDataSeqTensorDescriptor`].
 pub unsafe fn miopenGetRNNDataSeqTensorDescriptor(
@@ -2510,6 +2941,15 @@ pub unsafe fn miopenGetRNNParamsSize(
     dtype: miopenDataType_t,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenGetRNNParamsSize(handle, rnnDesc, xDesc, numBytes, dtype) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenGetRNNProjectionLayers`].
+pub unsafe fn miopenGetRNNProjectionLayers(
+    rnnDesc: miopenRNNDescriptor_t,
+    recProjSize: *mut ::std::os::raw::c_int,
+    outProjSize: *mut ::std::os::raw::c_int,
+) -> MiopenResult<()> {
+    unsafe { sys::miopenGetRNNProjectionLayers(rnnDesc, recProjSize, outProjSize) }.result()
 }
 /// Thin wrapper over [`sys::miopenGetRNNTempSpaceSizes`].
 pub unsafe fn miopenGetRNNTempSpaceSizes(
@@ -2798,6 +3238,74 @@ pub unsafe fn miopenLoadSolution(
     size: usize,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenLoadSolution(solution, data, size) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenMoeScatterDynamicQuantForward`].
+pub unsafe fn miopenMoeScatterDynamicQuantForward(
+    handle: miopenHandle_t,
+    hiddenStatesDesc: miopenTensorDescriptor_t,
+    hiddenStates: *const ::std::os::raw::c_void,
+    selectExpertsDesc: miopenTensorDescriptor_t,
+    selectExperts: *const ::std::os::raw::c_void,
+    moeWeightsDesc: miopenTensorDescriptor_t,
+    moeWeights: *const ::std::os::raw::c_void,
+    smoothScaleDesc: miopenTensorDescriptor_t,
+    smoothScale: *const ::std::os::raw::c_void,
+    associateTokenIdsDesc: miopenTensorDescriptor_t,
+    associateTokenIds: *const ::std::os::raw::c_void,
+    scatterTokensDesc: miopenTensorDescriptor_t,
+    scatterTokens: *mut ::std::os::raw::c_void,
+    tokenScaleDesc: miopenTensorDescriptor_t,
+    tokenScale: *mut ::std::os::raw::c_void,
+    expertTokensDesc: miopenTensorDescriptor_t,
+    expertTokens: *mut ::std::os::raw::c_void,
+    expertTokenStartDesc: miopenTensorDescriptor_t,
+    expertTokenStart: *mut ::std::os::raw::c_void,
+    tokenOffsetDesc: miopenTensorDescriptor_t,
+    tokenOffset: *mut ::std::os::raw::c_void,
+    expert_start_idx: ::std::os::raw::c_int,
+    expert_end_idx: ::std::os::raw::c_int,
+    num_shared_experts: ::std::os::raw::c_int,
+    shared_tokens_offset: ::std::os::raw::c_int,
+    shared_tokens_per_rank: ::std::os::raw::c_int,
+    num_tokens: ::std::os::raw::c_int,
+    workSpace: *mut ::std::os::raw::c_void,
+    workSpaceSize: usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenMoeScatterDynamicQuantForward(
+            handle,
+            hiddenStatesDesc,
+            hiddenStates,
+            selectExpertsDesc,
+            selectExperts,
+            moeWeightsDesc,
+            moeWeights,
+            smoothScaleDesc,
+            smoothScale,
+            associateTokenIdsDesc,
+            associateTokenIds,
+            scatterTokensDesc,
+            scatterTokens,
+            tokenScaleDesc,
+            tokenScale,
+            expertTokensDesc,
+            expertTokens,
+            expertTokenStartDesc,
+            expertTokenStart,
+            tokenOffsetDesc,
+            tokenOffset,
+            expert_start_idx,
+            expert_end_idx,
+            num_shared_experts,
+            shared_tokens_offset,
+            shared_tokens_per_rank,
+            num_tokens,
+            workSpace,
+            workSpaceSize,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::miopenOpTensor`].
 pub unsafe fn miopenOpTensor(
@@ -3410,6 +3918,15 @@ pub unsafe fn miopenSetConvolutionAttribute(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetConvolutionAttribute(convDesc, attr, value) }.result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenSetConvolutionFindMode`].
 pub unsafe fn miopenSetConvolutionFindMode(
     convDesc: miopenConvolutionDescriptor_t,
@@ -3451,6 +3968,15 @@ pub unsafe fn miopenSetDropoutDescriptor(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
 /// Thin wrapper over [`sys::miopenSetFindOptionAttachBinaries`].
 pub unsafe fn miopenSetFindOptionAttachBinaries(
     options: miopenFindOptions_t,
@@ -3713,6 +4239,14 @@ pub unsafe fn miopenSetProblemTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetProblemTensorDescriptor(problem, id, descriptor) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenSetRNNCalculationStyle`].
+pub unsafe fn miopenSetRNNCalculationStyle(
+    rnnDesc: miopenRNNDescriptor_t,
+    calMode: miopenRNNCalculationStyle_t,
+) -> MiopenResult<()> {
+    unsafe { sys::miopenSetRNNCalculationStyle(rnnDesc, calMode) }.result()
+}
 /// Thin wrapper over [`sys::miopenSetRNNDataSeqTensorDescriptor`].
 pub unsafe fn miopenSetRNNDataSeqTensorDescriptor(
     seqTensorDesc: miopenSeqTensorDescriptor_t,
@@ -3831,6 +4365,15 @@ pub unsafe fn miopenSetRNNPaddingMode(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetRNNPaddingMode(rnnDesc, paddingMode) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenSetRNNProjectionLayers`].
+pub unsafe fn miopenSetRNNProjectionLayers(
+    rnnDesc: miopenRNNDescriptor_t,
+    recProjSize: ::std::os::raw::c_int,
+    outProjSize: ::std::os::raw::c_int,
+) -> MiopenResult<()> {
+    unsafe { sys::miopenSetRNNProjectionLayers(rnnDesc, recProjSize, outProjSize) }.result()
+}
 /// Thin wrapper over [`sys::miopenSetReduceTensorDescriptor`].
 pub unsafe fn miopenSetReduceTensorDescriptor(
     reduceTensorDesc: miopenReduceTensorDescriptor_t,
@@ -3888,6 +4431,28 @@ pub unsafe fn miopenSetTensorDescriptor(
 ) -> MiopenResult<()> {
     unsafe { sys::miopenSetTensorDescriptor(tensorDesc, dataType, nbDims, dimsA, stridesA) }
         .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenSetTensorDescriptorWithLayout`].
+pub unsafe fn miopenSetTensorDescriptorWithLayout(
+    tensorDesc: miopenTensorDescriptor_t,
+    dataType: miopenDataType_t,
+    tensorLayout: miopenTensorLayout_t,
+    nbDims: ::std::os::raw::c_int,
+    dimsA: *mut usize,
+    stridesA: *mut usize,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenSetTensorDescriptorWithLayout(
+            tensorDesc,
+            dataType,
+            tensorLayout,
+            nbDims,
+            dimsA,
+            stridesA,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::miopenSetTransposeConvNdOutputPadding`].
 pub unsafe fn miopenSetTransposeConvNdOutputPadding(
@@ -3995,4 +4560,40 @@ pub unsafe fn miopenTransformTensor(
     y: *mut ::std::os::raw::c_void,
 ) -> MiopenResult<()> {
     unsafe { sys::miopenTransformTensor(handle, alpha, xDesc, x, beta, yDesc, y) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::miopenZoomTensor`].
+pub unsafe fn miopenZoomTensor(
+    handle: miopenHandle_t,
+    mode: miopenZoomMode_t,
+    nearestMode: miopenZoomNearestMode_t,
+    coordinateTransformationMode: miopenZoomCoordinateTransformationMode_t,
+    scaleH: *const ::std::os::raw::c_void,
+    scaleW: *const ::std::os::raw::c_void,
+    scaleD: *const ::std::os::raw::c_void,
+    alpha: *const ::std::os::raw::c_void,
+    xDesc: miopenTensorDescriptor_t,
+    x: *const ::std::os::raw::c_void,
+    beta: *const ::std::os::raw::c_void,
+    yDesc: miopenTensorDescriptor_t,
+    y: *mut ::std::os::raw::c_void,
+) -> MiopenResult<()> {
+    unsafe {
+        sys::miopenZoomTensor(
+            handle,
+            mode,
+            nearestMode,
+            coordinateTransformationMode,
+            scaleH,
+            scaleW,
+            scaleD,
+            alpha,
+            xDesc,
+            x,
+            beta,
+            yDesc,
+            y,
+        )
+    }
+    .result()
 }

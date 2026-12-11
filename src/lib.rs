@@ -1,4 +1,5 @@
-//! Safe HIP/ROCm wrappers, the AMD counterpart to `cudarc`.
+//! Safe HIP wrappers for ROCm and Hygon DTK, the AMD/Hygon counterpart to
+//! `cudarc`.
 //!
 //! # Origins and related projects
 //!
@@ -6,8 +7,8 @@
 //! [REST](https://gitee.com/restgroup/rest), a Rust-based electronic-structure
 //! toolkit, and [RSTSR](https://github.com/RESTGroup/rstsr), an n-dimensional
 //! tensor library for scientific computing. It now targets a separate layer:
-//! HIP/ROCm FFI bindings and safe wrappers. The crate is usable independently
-//! and does not depend on either project.
+//! HIP FFI bindings and safe wrappers for ROCm and Hygon DTK. The crate is
+//! usable independently and does not depend on either project.
 //!
 //! # AI disclosure
 //!
@@ -52,17 +53,33 @@
 //! ROCm 10.2 exports HIP-versioned nodes (`hip_7.16` through `hip_7.18`);
 //! 10.1's `hip_10.1` was a one-off.
 //!
-//! If no `rocm-*` feature is enabled, the version is detected at build time
-//! from `HIPRC_ROCM_VERSION` (then `HIP_VERSION`, then `ROCM_VERSION`), then
-//! the installation's ROCm release file (`.info/version` or
-//! `share/rocm-core/rocm_version`), then `hipconfig --version` as a last
-//! resort. `HIPRC_ROCM_ROOT`/`HIP_PATH`/`ROCM_PATH` select the installation
-//! root. An explicit `rocm-*` feature takes precedence over the version
-//! variables.
+//! DTK versions supported: 25.04, 26.04, and 26.10. Each `dtk-*` feature names
+//! the DTK release and selects bindings generated from its packaged HIP:
+//!
+//! | feature | DTK release | packaged HIP | newest HIP ABI node |
+//! | --- | --- | --- | --- |
+//! | `dtk-25040` | 25.04.4 | 6.3.25521 | `hip_6.3` |
+//! | `dtk-26040` | 26.04.1 | 6.3.26255 | `hip_6.3` |
+//! | `dtk-26100` | 26.10 | 7.2.26365 | `hip_7.2` |
+//!
+//! DTK ships `hip`, `hiprtc`, `hipblas`, `hipblaslt`, `hipfft`, `hiprand`,
+//! `hipsolver`, `hipsparse`, `rocblas`, `rocsolver`, `miopen`, `rccl`, and
+//! `roctx`. hipTensor, hipFile, hipSPARSELt, and rocprofiler-sdk are not
+//! available under any DTK node.
+//!
+//! If no ABI feature is enabled, build-time detection first checks DTK
+//! (`HIPRC_DTK_VERSION`/`HIPRC_DTK_ROOT`, then a HIP path under a
+//! `dtk-<version>` directory), then ROCm (`HIPRC_ROCM_VERSION`, then
+//! `HIP_VERSION`, then `ROCM_VERSION`, then the installation's release file,
+//! then `hipconfig --version`), then an installed `/opt/dtk-*`.
+//! `HIPRC_ROCM_ROOT`/`HIPRC_DTK_ROOT`/`HIP_PATH`/`ROCM_PATH` select an
+//! installation root. An explicit `rocm-*` or `dtk-*` feature takes
+//! precedence over detection. An automatically detected DTK root (`/opt` or
+//! `HIP_PATH`) is used only when its version matches the selected DTK node.
 //!
 //! # Configuring linking
 //!
-//! The default is dynamic loading: no ROCm libraries are needed at build
+//! The default is dynamic loading: no toolkit libraries are needed at build
 //! time, and symbols are resolved on first use. `-F dynamic-linking` links
 //! against the libraries directly.
 //!
@@ -136,23 +153,28 @@ pub mod rocsolver;
 #[cfg(feature = "roctx")]
 pub mod roctx;
 
-/// The ABI-node feature this crate was compiled against, e.g. `rocm-07140`.
+/// The ABI-node feature this crate was compiled against, e.g. `rocm-07140`
+/// or `dtk-26100`.
 pub const ABI_NODE: &str = env!("HIPRC_ABI_NODE");
+
+/// The toolkit family of [`ABI_NODE`]: `"rocm"` or `"dtk"`.
+pub const ABI_FAMILY: &str = env!("HIPRC_ABI_FAMILY");
 
 /// The newest HIP ELF symbol node available in the selected ABI node.
 pub const ABI_MAX_HIP_NODE: &str = env!("HIPRC_ABI_MAX_HIP_NODE");
 
-/// ROCm version detected at build time, when one was detected.
+/// Toolkit version detected at build time, when one was detected.
 pub const DETECTED_VERSION: Option<&str> = option_env!("HIPRC_DETECTED_VERSION");
 
-/// ROCm installation root detected at build time, when one was detected.
+/// Toolkit installation root detected at build time, when one was detected.
 pub const DETECTED_ROOT: Option<&str> = option_env!("HIPRC_DETECTED_ROOT");
 
 /// Builds the list of candidate library file names for a shared library.
 ///
 /// The list contains an explicit override from `HIPRC_LIB_<NAME>` when set,
-/// then build-time library directories, then `HIPRC_ROCM_LIB_PATH`
-/// directories, then the bare sonames. The first name that loads wins.
+/// then build-time library directories, then the active family's
+/// `HIPRC_ROCM_LIB_PATH` or `HIPRC_DTK_LIB_PATH` directories, then the bare
+/// sonames. The first name that loads wins.
 #[cfg(feature = "dynamic-loading")]
 pub fn get_lib_name_candidates(
     lib_name: &str,
@@ -181,7 +203,14 @@ pub fn get_lib_name_candidates(
     if let Some(dir) = option_env!("HIPRC_BUILD_LIB_DIR") {
         dirs.push(PathBuf::from(dir));
     }
-    if let Ok(paths) = std::env::var("HIPRC_ROCM_LIB_PATH") {
+    // Only consult the active family's path: ROCm and DTK share sonames, so
+    // falling back to the other toolkit could load an ABI-incompatible library.
+    let path_var = if cfg!(hiprc_family = "dtk") {
+        "HIPRC_DTK_LIB_PATH"
+    } else {
+        "HIPRC_ROCM_LIB_PATH"
+    };
+    if let Ok(paths) = std::env::var(path_var) {
         dirs.extend(
             paths
                 .split(':')
@@ -209,8 +238,8 @@ pub fn get_lib_name_candidates(
 pub(crate) fn panic_no_lib_found<S: std::fmt::Debug>(lib_name: &str, choices: &[S]) -> ! {
     panic!(
         "Unable to dynamically load the \"{lib_name}\" shared library - searched for library names: {choices:?}. \
-         Ensure that `LD_LIBRARY_PATH` or `HIPRC_ROCM_LIB_PATH` points to the installed ROCm libraries, \
-         or set `HIPRC_LIB_{}` to an explicit path.",
+         Ensure that `LD_LIBRARY_PATH` or `HIPRC_ROCM_LIB_PATH`/`HIPRC_DTK_LIB_PATH` points to the \
+         installed libraries, or set `HIPRC_LIB_{}` to an explicit path.",
         lib_name.to_ascii_uppercase()
     );
 }

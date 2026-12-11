@@ -8,16 +8,17 @@
 #![allow(non_snake_case)]
 #![allow(unexpected_cfgs)]
 #![allow(clippy::non_minimal_cfg)]
+#![allow(unreachable_patterns)]
 use super::sys;
 use super::sys::*;
 pub type HipsparseResult<T> = core::result::Result<T, HipsparseError>;
 /// A status code from the library.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
-pub struct HipsparseError(pub crate::hipsparselt::sys::hipsparseStatus_t);
+pub struct HipsparseError(pub sys::hipsparseStatus_t);
 impl HipsparseError {
     /// Treats the success variant as `Ok(())`.
     pub fn result(self) -> HipsparseResult<()> {
-        if self.0 == crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS {
+        if self.0 == sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS {
             core::result::Result::Ok(())
         } else {
             core::result::Result::Err(self)
@@ -25,49 +26,32 @@ impl HipsparseError {
     }
     /// The raw status code.
     #[must_use]
-    pub fn code(&self) -> crate::hipsparselt::sys::hipsparseStatus_t {
+    pub fn code(&self) -> sys::hipsparseStatus_t {
         self.0
     }
     /// The status variant name, in words.
     #[must_use]
     pub fn description(&self) -> &'static str {
         match self.0 {
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS => {
-                "hipsparse success"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_INITIALIZED => {
-                "hipsparse not initialized"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ALLOC_FAILED => {
-                "hipsparse alloc failed"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INVALID_VALUE => {
-                "hipsparse invalid value"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ARCH_MISMATCH => {
-                "hipsparse arch mismatch"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_MAPPING_ERROR => {
-                "hipsparse mapping error"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_EXECUTION_FAILED => {
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_SUCCESS => "hipsparse success",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_INITIALIZED => "hipsparse not initialized",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ALLOC_FAILED => "hipsparse alloc failed",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INVALID_VALUE => "hipsparse invalid value",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ARCH_MISMATCH => "hipsparse arch mismatch",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_MAPPING_ERROR => "hipsparse mapping error",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_EXECUTION_FAILED => {
                 "hipsparse execution failed"
             }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INTERNAL_ERROR => {
-                "hipsparse internal error"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED => {
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INTERNAL_ERROR => "hipsparse internal error",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_MATRIX_TYPE_NOT_SUPPORTED => {
                 "hipsparse matrix type not supported"
             }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_ZERO_PIVOT => {
-                "hipsparse zero pivot"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_SUPPORTED => {
-                "hipsparse not supported"
-            }
-            crate::hipsparselt::sys::hipsparseStatus_t::HIPSPARSE_STATUS_INSUFFICIENT_RESOURCES => {
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_ZERO_PIVOT => "hipsparse zero pivot",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_NOT_SUPPORTED => "hipsparse not supported",
+            sys::hipsparseStatus_t::HIPSPARSE_STATUS_INSUFFICIENT_RESOURCES => {
                 "hipsparse insufficient resources"
             }
+            _ => "unknown status",
         }
     }
 }
@@ -91,7 +75,7 @@ impl std::error::Error for HipsparseError {}
 pub(crate) trait StatusExt {
     fn result(self) -> HipsparseResult<()>;
 }
-impl StatusExt for crate::hipsparselt::sys::hipsparseStatus_t {
+impl StatusExt for sys::hipsparseStatus_t {
     fn result(self) -> HipsparseResult<()> {
         HipsparseError(self).result()
     }
@@ -143,6 +127,26 @@ pub unsafe fn hipsparseBlockedEllSetPointers(
     ellValue: *mut ::std::os::raw::c_void,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseBlockedEllSetPointers(spMatDescr, ellColInd, ellValue) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseBsrSetStridedBatch`].
+pub unsafe fn hipsparseBsrSetStridedBatch(
+    spMatDescr: hipsparseSpMatDescr_t,
+    batchCount: ::std::os::raw::c_int,
+    offsetsBatchStride: i64,
+    columnsValuesBatchStride: i64,
+    valuesBatchStride: i64,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseBsrSetStridedBatch(
+            spMatDescr,
+            batchCount,
+            offsetsBatchStride,
+            columnsValuesBatchStride,
+            valuesBatchStride,
+        )
+    }
+    .result()
 }
 /// Thin wrapper over [`sys::hipsparseCaxpyi`].
 pub unsafe fn hipsparseCaxpyi(
@@ -2707,6 +2711,126 @@ pub unsafe fn hipsparseConstSpVecGetValues(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstSpVecGetValues(spVecDescr, values) }.result()
 }
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsparseConstrainedGeMM`].
+pub unsafe fn hipsparseConstrainedGeMM(
+    handle: hipsparseHandle_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    alpha: *const ::std::os::raw::c_void,
+    A: hipsparseDnMatDescr_t,
+    B: hipsparseDnMatDescr_t,
+    beta: *const ::std::os::raw::c_void,
+    C: hipsparseSpMatDescr_t,
+    computeType: hipDataType,
+    tempBuffer: *mut ::std::os::raw::c_void,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseConstrainedGeMM(
+            handle,
+            opA,
+            opB,
+            alpha,
+            A,
+            B,
+            beta,
+            C,
+            computeType,
+            tempBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseConstrainedGeMM`].
+pub unsafe fn hipsparseConstrainedGeMM(
+    handle: hipsparseHandle_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    alpha: *const ::std::os::raw::c_void,
+    A: hipsparseConstDnMatDescr_t,
+    B: hipsparseConstDnMatDescr_t,
+    beta: *const ::std::os::raw::c_void,
+    C: hipsparseSpMatDescr_t,
+    computeType: hipDataType,
+    tempBuffer: *mut ::std::os::raw::c_void,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseConstrainedGeMM(
+            handle,
+            opA,
+            opB,
+            alpha,
+            A,
+            B,
+            beta,
+            C,
+            computeType,
+            tempBuffer,
+        )
+    }
+    .result()
+}
+#[cfg(feature = "dtk-25040")]
+/// Thin wrapper over [`sys::hipsparseConstrainedGeMM_bufferSize`].
+pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
+    handle: hipsparseHandle_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    alpha: *const ::std::os::raw::c_void,
+    A: hipsparseDnMatDescr_t,
+    B: hipsparseDnMatDescr_t,
+    beta: *const ::std::os::raw::c_void,
+    C: hipsparseSpMatDescr_t,
+    computeType: hipDataType,
+    bufferSize: *mut usize,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseConstrainedGeMM_bufferSize(
+            handle,
+            opA,
+            opB,
+            alpha,
+            A,
+            B,
+            beta,
+            C,
+            computeType,
+            bufferSize,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseConstrainedGeMM_bufferSize`].
+pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
+    handle: hipsparseHandle_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    alpha: *const ::std::os::raw::c_void,
+    A: hipsparseConstDnMatDescr_t,
+    B: hipsparseConstDnMatDescr_t,
+    beta: *const ::std::os::raw::c_void,
+    C: hipsparseSpMatDescr_t,
+    computeType: hipDataType,
+    bufferSize: *mut usize,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseConstrainedGeMM_bufferSize(
+            handle,
+            opA,
+            opB,
+            alpha,
+            A,
+            B,
+            beta,
+            C,
+            computeType,
+            bufferSize,
+        )
+    }
+    .result()
+}
 /// Thin wrapper over [`sys::hipsparseCooAoSGet`].
 pub unsafe fn hipsparseCooAoSGet(
     spMatDescr: hipsparseSpMatDescr_t,
@@ -2808,20 +2932,23 @@ pub unsafe fn hipsparseCreateBlockedEll(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::hipsparseCreateBsr`].
 pub unsafe fn hipsparseCreateBsr(
     spMatDescr: *mut hipsparseSpMatDescr_t,
-    mb: i64,
-    nb: i64,
-    nnzb: i64,
-    rowBlockDim: i64,
-    colBlockDim: i64,
-    bsrRowPtr: *mut ::std::os::raw::c_void,
+    rows: i64,
+    cols: i64,
+    nnz: i64,
+    rowBlockSize: i64,
+    colBlockSize: i64,
+    bsrRowOffsets: *mut ::std::os::raw::c_void,
     bsrColInd: *mut ::std::os::raw::c_void,
     bsrValues: *mut ::std::os::raw::c_void,
-    bsrRowPtrType: hipsparseIndexType_t,
+    bsrRowOffsetsType: hipsparseIndexType_t,
     bsrColIndType: hipsparseIndexType_t,
     idxBase: hipsparseIndexBase_t,
     valueType: hipDataType,
@@ -2830,15 +2957,15 @@ pub unsafe fn hipsparseCreateBsr(
     unsafe {
         sys::hipsparseCreateBsr(
             spMatDescr,
-            mb,
-            nb,
-            nnzb,
-            rowBlockDim,
-            colBlockDim,
-            bsrRowPtr,
+            rows,
+            cols,
+            nnz,
+            rowBlockSize,
+            colBlockSize,
+            bsrRowOffsets,
             bsrColInd,
             bsrValues,
-            bsrRowPtrType,
+            bsrRowOffsetsType,
             bsrColIndType,
             idxBase,
             valueType,
@@ -2900,20 +3027,23 @@ pub unsafe fn hipsparseCreateConstBlockedEll(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::hipsparseCreateConstBsr`].
 pub unsafe fn hipsparseCreateConstBsr(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
-    mb: i64,
-    nb: i64,
-    nnzb: i64,
-    rowBlockDim: i64,
-    colBlockDim: i64,
-    bsrRowPtr: *const ::std::os::raw::c_void,
+    rows: i64,
+    cols: i64,
+    nnz: i64,
+    rowBlockSize: i64,
+    colBlockSize: i64,
+    bsrRowOffsets: *const ::std::os::raw::c_void,
     bsrColInd: *const ::std::os::raw::c_void,
     bsrValues: *const ::std::os::raw::c_void,
-    bsrRowPtrType: hipsparseIndexType_t,
+    bsrRowOffsetsType: hipsparseIndexType_t,
     bsrColIndType: hipsparseIndexType_t,
     idxBase: hipsparseIndexBase_t,
     valueType: hipDataType,
@@ -2922,15 +3052,15 @@ pub unsafe fn hipsparseCreateConstBsr(
     unsafe {
         sys::hipsparseCreateConstBsr(
             spMatDescr,
-            mb,
-            nb,
-            nnzb,
-            rowBlockDim,
-            colBlockDim,
-            bsrRowPtr,
+            rows,
+            cols,
+            nnz,
+            rowBlockSize,
+            colBlockSize,
+            bsrRowOffsets,
             bsrColInd,
             bsrValues,
-            bsrRowPtrType,
+            bsrRowOffsetsType,
             bsrColIndType,
             idxBase,
             valueType,
@@ -3053,6 +3183,42 @@ pub unsafe fn hipsparseCreateConstDnVec(
 /// Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
 pub unsafe fn hipsparseCreateConstSlicedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
+    rows: i64,
+    cols: i64,
+    nnz: i64,
+    sellValuesSize: i64,
+    sliceSize: i64,
+    sellSliceOffsets: *const ::std::os::raw::c_void,
+    sellColInd: *const ::std::os::raw::c_void,
+    sellValues: *const ::std::os::raw::c_void,
+    sellSliceOffsetsType: hipsparseIndexType_t,
+    sellColIndType: hipsparseIndexType_t,
+    idxBase: hipsparseIndexBase_t,
+    valueType: hipDataType,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseCreateConstSlicedEll(
+            spMatDescr,
+            rows,
+            cols,
+            nnz,
+            sellValuesSize,
+            sliceSize,
+            sellSliceOffsets,
+            sellColInd,
+            sellValues,
+            sellSliceOffsetsType,
+            sellColIndType,
+            idxBase,
+            valueType,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
+pub unsafe fn hipsparseCreateConstSlicedEll(
+    spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
     cols: i64,
     nnz: i64,
@@ -3275,7 +3441,10 @@ pub unsafe fn hipsparseCreatePruneInfo(info: *mut pruneInfo_t) -> HipsparseResul
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::hipsparseCreateSlicedEll`].
 pub unsafe fn hipsparseCreateSlicedEll(
@@ -3330,6 +3499,17 @@ pub unsafe fn hipsparseCreateSpVec(
     }
     .result()
 }
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 /// Thin wrapper over [`sys::hipsparseCscGet`].
 pub unsafe fn hipsparseCscGet(
     spMatDescr: hipsparseSpMatDescr_t,
@@ -3501,6 +3681,110 @@ pub unsafe fn hipsparseCsrSetStridedBatch(
             batchCount,
             offsetsBatchStride,
             columnsValuesBatchStride,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseCsrmvEx`].
+pub unsafe fn hipsparseCsrmvEx(
+    handle: hipsparseHandle_t,
+    alg: hipsparseAlgMode_t,
+    transA: hipsparseOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnz: ::std::os::raw::c_int,
+    alpha: *const ::std::os::raw::c_void,
+    alphatype: hipDataType,
+    descrA: hipsparseMatDescr_t,
+    csrValA: *const ::std::os::raw::c_void,
+    csrValAtype: hipDataType,
+    csrRowPtrA: *const ::std::os::raw::c_int,
+    csrColIndA: *const ::std::os::raw::c_int,
+    x: *const ::std::os::raw::c_void,
+    xtype: hipDataType,
+    beta: *const ::std::os::raw::c_void,
+    betatype: hipDataType,
+    y: *mut ::std::os::raw::c_void,
+    ytype: hipDataType,
+    executiontype: hipDataType,
+    buffer: *mut ::std::os::raw::c_void,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseCsrmvEx(
+            handle,
+            alg,
+            transA,
+            m,
+            n,
+            nnz,
+            alpha,
+            alphatype,
+            descrA,
+            csrValA,
+            csrValAtype,
+            csrRowPtrA,
+            csrColIndA,
+            x,
+            xtype,
+            beta,
+            betatype,
+            y,
+            ytype,
+            executiontype,
+            buffer,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseCsrmvEx_bufferSize`].
+pub unsafe fn hipsparseCsrmvEx_bufferSize(
+    handle: hipsparseHandle_t,
+    alg: hipsparseAlgMode_t,
+    transA: hipsparseOperation_t,
+    m: ::std::os::raw::c_int,
+    n: ::std::os::raw::c_int,
+    nnz: ::std::os::raw::c_int,
+    alpha: *const ::std::os::raw::c_void,
+    alphatype: hipDataType,
+    descrA: hipsparseMatDescr_t,
+    csrValA: *const ::std::os::raw::c_void,
+    csrValAtype: hipDataType,
+    csrRowPtrA: *const ::std::os::raw::c_int,
+    csrColIndA: *const ::std::os::raw::c_int,
+    x: *const ::std::os::raw::c_void,
+    xtype: hipDataType,
+    beta: *const ::std::os::raw::c_void,
+    betatype: hipDataType,
+    y: *mut ::std::os::raw::c_void,
+    ytype: hipDataType,
+    executiontype: hipDataType,
+    bufferSizeInBytes: *mut usize,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseCsrmvEx_bufferSize(
+            handle,
+            alg,
+            transA,
+            m,
+            n,
+            nnz,
+            alpha,
+            alphatype,
+            descrA,
+            csrValA,
+            csrValAtype,
+            csrRowPtrA,
+            csrColIndA,
+            x,
+            xtype,
+            beta,
+            betatype,
+            y,
+            ytype,
+            executiontype,
+            bufferSizeInBytes,
         )
     }
     .result()
@@ -5805,32 +6089,6 @@ pub unsafe fn hipsparseDgtsv2StridedBatch_bufferSizeExt(
     }
     .result()
 }
-#[cfg(any(feature = "rocm-06040"))]
-/// Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
-pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
-    handle: hipsparseHandle_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    dl: *const f64,
-    d: *const f64,
-    du: *const f64,
-    B: *const f64,
-    db: ::std::os::raw::c_int,
-    pBufferSizeInBytes: *mut usize,
-) -> HipsparseResult<()> {
-    unsafe {
-        sys::hipsparseDgtsv2_bufferSizeExt(handle, m, n, dl, d, du, B, db, pBufferSizeInBytes)
-    }
-    .result()
-}
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 /// Thin wrapper over [`sys::hipsparseDgtsv2_bufferSizeExt`].
 pub unsafe fn hipsparseDgtsv2_bufferSizeExt(
     handle: hipsparseHandle_t,
@@ -6650,6 +6908,14 @@ pub unsafe fn hipsparseGetPointerMode(
     mode: *mut hipsparsePointerMode_t,
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseGetPointerMode(handle, mode) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseGetProperty`].
+pub unsafe fn hipsparseGetProperty(
+    type_: hipLibraryPropertyType,
+    value: *mut ::std::os::raw::c_int,
+) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseGetProperty(type_, value) }.result()
 }
 /// Thin wrapper over [`sys::hipsparseGetStream`].
 pub unsafe fn hipsparseGetStream(
@@ -9379,6 +9645,54 @@ pub unsafe fn hipsparseSpGEMM_createDescr(
 pub unsafe fn hipsparseSpGEMM_destroyDescr(descr: hipsparseSpGEMMDescr_t) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpGEMM_destroyDescr(descr) }.result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpGEMM_estimateMemory`].
+pub unsafe fn hipsparseSpGEMM_estimateMemory(
+    handle: hipsparseHandle_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    alpha: *const ::std::os::raw::c_void,
+    matA: hipsparseConstSpMatDescr_t,
+    matB: hipsparseConstSpMatDescr_t,
+    beta: *const ::std::os::raw::c_void,
+    matC: hipsparseSpMatDescr_t,
+    computeType: hipDataType,
+    alg: hipsparseSpGEMMAlg_t,
+    spgemmDescr: hipsparseSpGEMMDescr_t,
+    chunk_fraction: f32,
+    bufferSize3: *mut usize,
+    externalBuffer3: *mut ::std::os::raw::c_void,
+    bufferSize2: *mut usize,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseSpGEMM_estimateMemory(
+            handle,
+            opA,
+            opB,
+            alpha,
+            matA,
+            matB,
+            beta,
+            matC,
+            computeType,
+            alg,
+            spgemmDescr,
+            chunk_fraction,
+            bufferSize3,
+            externalBuffer3,
+            bufferSize2,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpGEMM_getNumProducts`].
+pub unsafe fn hipsparseSpGEMM_getNumProducts(
+    spgemmDescr: hipsparseSpGEMMDescr_t,
+    num_prods: *mut i64,
+) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseSpGEMM_getNumProducts(spgemmDescr, num_prods) }.result()
+}
 /// Thin wrapper over [`sys::hipsparseSpGEMM_workEstimation`].
 pub unsafe fn hipsparseSpGEMM_workEstimation(
     handle: hipsparseHandle_t,
@@ -9570,6 +9884,61 @@ pub unsafe fn hipsparseSpMM(
         )
     }
     .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpMMOp`].
+pub unsafe fn hipsparseSpMMOp(
+    plan: hipsparseSpMMOpPlan_t,
+    externalBuffer: *mut ::std::os::raw::c_void,
+) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseSpMMOp(plan, externalBuffer) }.result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpMMOp_createPlan`].
+pub unsafe fn hipsparseSpMMOp_createPlan(
+    handle: hipsparseHandle_t,
+    plan: *mut hipsparseSpMMOpPlan_t,
+    opA: hipsparseOperation_t,
+    opB: hipsparseOperation_t,
+    matA: hipsparseConstSpMatDescr_t,
+    matB: hipsparseConstDnMatDescr_t,
+    matC: hipsparseDnMatDescr_t,
+    computeType: hipDataType,
+    alg: hipsparseSpMMOpAlg_t,
+    addOperationNvvmBuffer: *const ::std::os::raw::c_void,
+    addOperationBufferSize: usize,
+    mulOperationNvvmBuffer: *const ::std::os::raw::c_void,
+    mulOperationBufferSize: usize,
+    epilogueNvvmBuffer: *const ::std::os::raw::c_void,
+    epilogueBufferSize: usize,
+    SpMMWorkspaceSize: *mut usize,
+) -> HipsparseResult<()> {
+    unsafe {
+        sys::hipsparseSpMMOp_createPlan(
+            handle,
+            plan,
+            opA,
+            opB,
+            matA,
+            matB,
+            matC,
+            computeType,
+            alg,
+            addOperationNvvmBuffer,
+            addOperationBufferSize,
+            mulOperationNvvmBuffer,
+            mulOperationBufferSize,
+            epilogueNvvmBuffer,
+            epilogueBufferSize,
+            SpMMWorkspaceSize,
+        )
+    }
+    .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpMMOp_destroyPlan`].
+pub unsafe fn hipsparseSpMMOp_destroyPlan(plan: hipsparseSpMMOpPlan_t) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseSpMMOp_destroyPlan(plan) }.result()
 }
 /// Thin wrapper over [`sys::hipsparseSpMM_bufferSize`].
 pub unsafe fn hipsparseSpMM_bufferSize(
@@ -9925,6 +10294,16 @@ pub unsafe fn hipsparseSpSM_solve_ex(
     }
     .result()
 }
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpSM_updateMatrix`].
+pub unsafe fn hipsparseSpSM_updateMatrix(
+    handle: hipsparseHandle_t,
+    spsmDescr: hipsparseSpSMDescr_t,
+    newValues: *mut ::std::os::raw::c_void,
+    updatePart: hipsparseSpSMUpdate_t,
+) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseSpSM_updateMatrix(handle, spsmDescr, newValues, updatePart) }.result()
+}
 /// Thin wrapper over [`sys::hipsparseSpSV_analysis`].
 pub unsafe fn hipsparseSpSV_analysis(
     handle: hipsparseHandle_t,
@@ -10005,6 +10384,16 @@ pub unsafe fn hipsparseSpSV_solve(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseSpSV_solve(handle, opA, alpha, matA, x, y, computeType, alg, spsvDescr) }
         .result()
+}
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+/// Thin wrapper over [`sys::hipsparseSpSV_updateMatrix`].
+pub unsafe fn hipsparseSpSV_updateMatrix(
+    handle: hipsparseHandle_t,
+    spsvDescr: hipsparseSpSVDescr_t,
+    newValues: *mut ::std::os::raw::c_void,
+    updatePart: hipsparseSpSVUpdate_t,
+) -> HipsparseResult<()> {
+    unsafe { sys::hipsparseSpSV_updateMatrix(handle, spsvDescr, newValues, updatePart) }.result()
 }
 /// Thin wrapper over [`sys::hipsparseSpVV`].
 pub unsafe fn hipsparseSpVV(

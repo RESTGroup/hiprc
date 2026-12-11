@@ -8,6 +8,7 @@
 #![allow(non_snake_case)]
 #![allow(unexpected_cfgs)]
 #![allow(clippy::non_minimal_cfg)]
+#![allow(unreachable_patterns)]
 use super::sys;
 use super::sys::*;
 pub type RocprofilerResult<T> = core::result::Result<T, RocprofilerError>;
@@ -155,6 +156,7 @@ impl RocprofilerError {
                 "rocprofiler error incompatible register version"
             }
             sys::rocprofiler_status_t::ROCPROFILER_STATUS_LAST => "rocprofiler last",
+            _ => "unknown status",
         }
     }
 }
@@ -547,7 +549,7 @@ pub unsafe fn rocprofiler_destroy_counter_config(
 ) -> RocprofilerResult<()> {
     unsafe { sys::rocprofiler_destroy_counter_config(config_id) }.result()
 }
-#[cfg(any(feature = "rocm-10020"))]
+#[cfg(feature = "rocm-10020")]
 /// Thin wrapper over [`sys::rocprofiler_dispatch_counting_service_set_agents`].
 pub unsafe fn rocprofiler_dispatch_counting_service_set_agents(
     context_id: rocprofiler_context_id_t,

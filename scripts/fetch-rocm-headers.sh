@@ -26,6 +26,8 @@
 #   scripts/fetch-rocm-headers.sh [release ...]
 #   scripts/fetch-rocm-headers.sh --source git [tag ...]
 #   scripts/fetch-rocm-headers.sh --from-install /opt/rocm/core-7.14
+#   scripts/fetch-rocm-headers.sh --dtk 26.10
+#   scripts/fetch-rocm-headers.sh --dtk 26.10 --dtk-url <tarball url>
 #
 # By default releases are assembled from the official ROCm/Radeon package
 # repositories: the `-dev` component packages are downloaded and their include
@@ -34,10 +36,17 @@
 # `10.2`); Radeon package channels are discovered automatically. `--source git` sparse-clones
 # upstream release tags instead. `--from-install` copies an installed tree.
 #
+# DTK is opt-in. --dtk downloads Hygon's monolithic tarball, extracts a
+# curated set of public component include trees (plus the archive's top-level
+# include), merges them into $HIPRC_HEADERS_DIR/dtk-<version>/include, and
+# records that snapshot in manifest.tsv. With no --dtk, behavior is unchanged
+# and only ROCm is fetched.
+#
 # Environment:
-#   HIPRC_HEADERS_DIR  output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
-#   HIPRC_REPO_BASE    package repository base (default: https://repo.radeon.com)
-#   HIPRC_GIT_BASE     repository base (default: https://github.com/ROCm)
+#   HIPRC_HEADERS_DIR    output directory (default: ~/rocm/downloads/hiprc-rocm-headers)
+#   HIPRC_REPO_BASE      package repository base (default: https://repo.radeon.com)
+#   HIPRC_GIT_BASE       repository base (default: https://github.com/ROCm)
+#   HIPRC_DTK_TIMEOUT    download timeout seconds for --dtk (default: 7200)
 
 set -euo pipefail
 
@@ -46,10 +55,12 @@ repo_base="${HIPRC_REPO_BASE:-https://repo.radeon.com}"
 git_base="${HIPRC_GIT_BASE:-https://github.com/ROCm}"
 source_kind="packages"
 from_install=""
+dtk_version=""
+dtk_url=""
 releases=()
 
 usage() {
-    sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -58,6 +69,14 @@ while [ $# -gt 0 ]; do
         --source=*) source_kind="${1#*=}"; shift ;;
         --from-install) from_install="$2"; shift 2 ;;
         --from-install=*) from_install="${1#*=}"; shift ;;
+        --dtk)
+            [ $# -ge 2 ] || { echo "--dtk requires a version" >&2; exit 2; }
+            dtk_version="$2"; shift 2 ;;
+        --dtk=*) dtk_version="${1#*=}"; shift ;;
+        --dtk-url)
+            [ $# -ge 2 ] || { echo "--dtk-url requires a URL" >&2; exit 2; }
+            dtk_url="$2"; shift 2 ;;
+        --dtk-url=*) dtk_url="${1#*=}"; shift ;;
         -h|--help) usage; exit 0 ;;
         *) releases+=("$1"); shift ;;
     esac
@@ -68,6 +87,24 @@ case "$source_kind" in
     *) echo "unknown source: $source_kind (expected packages or git)" >&2; exit 2 ;;
 esac
 
+if [ -n "$dtk_url" ] && [ -z "$dtk_version" ]; then
+    echo "--dtk-url requires --dtk <version>" >&2
+    exit 2
+fi
+
+if [ -n "$dtk_version" ]; then
+    case "$dtk_version" in
+        ''|*[!0-9A-Za-z._-]*)
+            echo "invalid DTK version: $dtk_version" >&2
+            exit 2
+            ;;
+    esac
+    if [ -n "$from_install" ] || [ ${#releases[@]} -gt 0 ] || [ "$source_kind" != packages ]; then
+        echo "--dtk cannot be combined with release arguments, --source, or --from-install" >&2
+        exit 2
+    fi
+fi
+
 mkdir -p "$output_dir/sources"
 manifest="$output_dir/manifest.tsv"
 packages_manifest="$output_dir/packages.tsv"
@@ -75,14 +112,19 @@ touch "$manifest" "$packages_manifest"
 
 append_manifest() { # <version> <relative include dir>
     local version="$1" include="$2" tmp="$manifest.tmp"
-    local minor
-    minor="$(printf '%s\n' "$version" | cut -d. -f1-2)"
-    # One snapshot per ROCm minor (the ABI node granularity); this also
-    # replaces older labels from another source, such as 7.14.60850.
-    awk -F'\t' -v version="$version" -v minor="$minor" '
-        $1 != version {
-            split($1, parts, ".")
-            if (parts[1] "." parts[2] != minor) print
+    # One snapshot per toolkit minor (the ABI node granularity); this also
+    # replaces older labels from another source, such as 7.14.60850 or
+    # dtk-26.04.0 when dtk-26.04.1 arrives. Families are kept separate so a
+    # ROCm and a DTK release with the same number do not evict each other.
+    awk -F'\t' -v version="$version" '
+        function family(label) { return label ~ /^dtk-/ ? "dtk" : "rocm" }
+        function minor(label,   parts) {
+            sub(/^(dtk|rocm)-/, "", label)
+            split(label, parts, ".")
+            return parts[1] "." parts[2]
+        }
+        $1 != version && !(family($1) == family(version) && minor($1) == minor(version)) {
+            print
         }' "$manifest" >"$tmp"
     printf '%s\t%s\n' "$version" "$include" >>"$tmp"
     sort -t$'\t' -k1,1V "$tmp" >"$manifest"
@@ -571,6 +613,143 @@ EOF
 }
 
 # ---------------------------------------------------------------------------
+# DTK
+# ---------------------------------------------------------------------------
+
+snapshot_dtk() { # <version>
+    local version="$1"
+    local url work target version_header source_include timeout archive archive_bytes
+
+    url="${dtk_url:-https://download.sourcefind.cn:65024/file/1/DTK-$version/Ubuntu22.04/DTK-$version-Ubuntu22.04-x86_64.tar.gz}"
+    timeout="${HIPRC_DTK_TIMEOUT:-7200}"
+    case "$timeout" in
+        ''|*[!0-9]*|0)
+            echo "HIPRC_DTK_TIMEOUT must be a positive integer" >&2
+            exit 2
+            ;;
+    esac
+    archive="$output_dir/sources/dtk-$version.tar.gz"
+    work="$output_dir/sources/dtk-$version-extract"
+    target="$output_dir/dtk-$version/include"
+
+    if [ -s "$archive" ] && gzip -t "$archive" 2>/dev/null; then
+        echo "using cached DTK archive $archive" >&2
+    else
+        rm -f "$archive"
+        echo "downloading $url" >&2
+        curl -fL --retry 3 --retry-delay 2 --max-time "$timeout" \
+            -o "$archive" "$url" || {
+            echo "failed to download $url" >&2
+            exit 1
+        }
+        gzip -t "$archive" || {
+            echo "downloaded archive is incomplete or corrupt: $archive" >&2
+            exit 1
+        }
+    fi
+
+    rm -rf "$work"
+    mkdir -p "$work/root"
+    trap "rm -rf $(printf '%q' "$work")" EXIT
+
+    # DTK ships one include tree per component (hip, hipblas, hipblaslt,
+    # hipfft, rocblas, ...). Extract the curated public component trees and
+    # merge them into one include root, which is what bindgen and build.rs
+    # expect.
+    tar --no-same-owner --no-same-permissions \
+        -xzf "$archive" -C "$work/root" \
+        --wildcards '*/include/*' 2>"$work/tar.err" || {
+        cat "$work/tar.err" >&2
+        echo "failed to extract the DTK archive" >&2
+        exit 1
+    }
+
+    local -a include_dirs=()
+    mapfile -t include_dirs < <(find "$work/root" -type d -path '*/include' -print | sort)
+    [ ${#include_dirs[@]} -gt 0 ] || {
+        cat "$work/tar.err" >&2
+        echo "no include tree found in the DTK archive" >&2
+        exit 1
+    }
+
+    version_header="$(find "$work/root" -type f -path '*/hip/include/hip/hip_version.h' -print -quit)"
+    [ -n "$version_header" ] || {
+        cat "$work/tar.err" >&2
+        echo "no hip/include/hip/hip_version.h found in the DTK archive" >&2
+        exit 1
+    }
+    grep -q '^#endif' "$version_header" || {
+        echo "truncated $version_header" >&2
+        exit 1
+    }
+
+    rm -rf "$target"
+    mkdir -p "$target"
+    trap "rm -rf $(printf '%q' "$work") $(printf '%q' "$target")" EXIT
+    # Copy only public API trees and their dependencies. The top-level include
+    # contains the real public headers, while some component trees only carry
+    # deprecated wrappers; component trees supply headers the top level lacks.
+    # Copy components first, then the top level, then hip last so hip wins.
+    local rel component top_include="" hip_include=""
+    local -a merged_components=()
+    for source_include in "${include_dirs[@]}"; do
+        rel="${source_include#"$work/root/"}"
+        if [[ "$rel" == */*/* ]]; then
+            component="${rel#*/}"
+            component="${component%%/*}"
+        else
+            component="include"
+        fi
+        case "$component" in
+            include) top_include="$source_include"; merged_components+=("$rel"); continue ;;
+            hip) hip_include="$source_include"; merged_components+=("$rel"); continue ;;
+            hipblas|hipblas-common|hipblaslt|hipfft|hiprand|hipsolver|hipsparse|hipsparselt|hiptensor|rocblas|rocsolver|rocfft|rocsparse|rocrand|roctracer|miopen|rccl|hsa|hipfile|rocprofiler-sdk) ;;
+            *) continue ;;
+        esac
+        merged_components+=("$rel")
+        cp -a "$source_include/." "$target/"
+    done
+    if [ -n "$top_include" ]; then
+        # Symlinks here point at the component trees copied above.
+        find "$top_include" -mindepth 1 -maxdepth 1 -type l -delete
+        cp -a "$top_include/." "$target/"
+    fi
+    if [ -n "$hip_include" ]; then
+        cp -a "$hip_include/." "$target/"
+    else
+        cp -a "${version_header%/hip/hip_version.h}/." "$target/"
+    fi
+    # DTK 25.04-era archives put roctx.h at the include root; normalize it to
+    # the roctracer/roctx.h path used by the module configuration.
+    if [ -f "$target/roctx.h" ] && [ ! -f "$target/roctracer/roctx.h" ]; then
+        mkdir -p "$target/roctracer"
+        cp -a "$target/roctx.h" "$target/roctracer/roctx.h"
+    fi
+    [ -s "$target/hip/hip_runtime.h" ] && [ -s "$target/hip/hiprtc.h" ] || {
+        echo "incomplete HIP headers in the DTK archive" >&2
+        exit 1
+    }
+    write_snapshot_checksums "$target"
+
+    archive_bytes="$(stat -c '%s' "$archive")"
+    {
+        printf 'version: %s\n' "$version"
+        printf 'url: %s\n' "$url"
+        printf 'archive_bytes: %s\n' "$archive_bytes"
+        printf 'components:'
+        for rel in "${merged_components[@]}"; do
+            printf ' %s' "$rel"
+        done
+        printf '\n'
+    } >"$output_dir/dtk-$version/SOURCE"
+
+    append_manifest "dtk-$version" "dtk-$version/include"
+    rm -rf "$work"
+    trap - EXIT
+    echo "prepared DTK $version headers in $target" >&2
+}
+
+# ---------------------------------------------------------------------------
 # Installed tree
 # ---------------------------------------------------------------------------
 
@@ -601,6 +780,11 @@ snapshot_install() { # <rocm root>
     append_manifest "$version" "rocm-$version/include"
     echo "prepared ROCm $version headers from $root in $target" >&2
 }
+
+if [ -n "$dtk_version" ]; then
+    snapshot_dtk "$dtk_version"
+    exit 0
+fi
 
 if [ -n "$from_install" ]; then
     snapshot_install "$from_install"

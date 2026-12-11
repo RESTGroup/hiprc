@@ -1,7 +1,9 @@
 # 2026-12-09 — hipSPARSELt module: result level, no cudarc counterpart
 
 Status: accepted. Implements the `hipsparselt` row of the
-[module inventory](2026-12-09-module-inventory.md).
+[module inventory](2026-12-09-module-inventory.md). Superseded in part
+2026-12-10: feature closure now makes `hipsparselt` depend on `hipsparse`;
+see [DTK family follow-ups](2026-12-10-dtk-family-followups.md).
 
 ## Context
 

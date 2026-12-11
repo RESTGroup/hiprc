@@ -1,6 +1,8 @@
 # 2026-12-10 — Review-driven FFI fixes: variadic declarations, vector types, feature closure, detection, and rocm-07020 routing
 
-Status: accepted.
+Status: accepted. Superseded in part 2026-12-10: feature closure now makes
+`hipsparselt` depend on `hipsparse`; see
+[DTK family follow-ups](2026-12-10-dtk-family-followups.md).
 
 ## Context
 

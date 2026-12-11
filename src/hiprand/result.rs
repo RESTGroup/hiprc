@@ -162,6 +162,17 @@ pub unsafe fn set_stream(
 /// # Safety
 ///
 /// The generator must be valid and not destroyed.
+#[cfg(any(
+    feature = "rocm-06040",
+    feature = "rocm-07000",
+    feature = "rocm-07020",
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub unsafe fn set_ordering(
     generator: sys::hiprandGenerator_t,
     ordering: sys::hiprandOrdering_t,

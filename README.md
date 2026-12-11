@@ -1,7 +1,7 @@
 # hiprc
 
-Rust HIP/ROCm FFI bindings and safe wrappers — the AMD counterpart to
-[cudarc](https://github.com/chelsea0x3b/cudarc).
+Rust HIP/ROCm and Hygon DTK FFI bindings and safe wrappers — the AMD
+counterpart to [cudarc](https://github.com/chelsea0x3b/cudarc).
 
 ```rust
 use hiprc::hip::{HipContext, LaunchConfig, PushKernelArg};
@@ -63,16 +63,66 @@ as a last resort. `HIPRC_ROCM_ROOT`, `HIP_PATH`, and `ROCM_PATH` select the
 installation root. An explicit `rocm-*` feature takes precedence over the
 version variables (`HIPRC_ROCM_VERSION`, `HIP_VERSION`, `ROCM_VERSION`).
 
+## DTK (Hygon DCU Toolkit)
+
+DTK is Hygon's ROCm-derived toolkit. It is a separate ABI family: DTK release
+numbers do not follow ROCm's, and one build enables at most one ABI feature
+across both families. Mixing `rocm-*` and `dtk-*`, or two nodes of the same
+family, is a build error.
+
+DTK features use `major * 1000 + minor * 10 + patch`, with the patch slot
+normalized to 0 for the current nodes (`dtk-26040` for DTK 26.04.1). A patch
+release reuses its minor's node until a new ABI needs a separate feature.
+
+| feature | DTK | packaged HIP | bound modules |
+| --- | --- | --- | --- |
+| `dtk-25040` | 25.04.4 | 6.3.25521 | full DTK module set |
+| `dtk-26040` | 26.04.1 | 6.3.26255 | full DTK module set |
+| `dtk-26100` | 26.10 | 7.2.26365 | full DTK module set |
+
+The full DTK module set is `hip`, `hiprtc`, `hipblas`, `hipblaslt`, `hipfft`,
+`hiprand`, `hipsolver`, `hipsparse`, `rocblas`, `rocsolver`, `miopen`, `rccl`,
+and `roctx`. DTK ships no hipTensor, hipFile, hipSPARSELt, or rocprofiler-sdk
+headers, so those features fail at build time on every DTK node. On ROCm,
+hipTensor, hipFile, and rocprofiler-sdk have ABI-node floors; hipSPARSELt does
+not. rocprofiler-sdk is distinct from the older `rocprofiler/v2` headers DTK
+does carry.
+
+Detection is conservative. An explicit `dtk-*` feature is authoritative;
+otherwise `HIPRC_DTK_VERSION` / `HIPRC_DTK_ROOT`, then a HIP path under a
+`dtk-<version>` directory (including `hipconfig --path`), then the ROCm
+detection described above, then an installed `/opt/dtk-*`. `HIP_PATH` may
+point at either toolkit. `hipconfig --version` reports the packaged HIP
+version, not the DTK release, so DTK versions come from
+`HIPRC_DTK_VERSION` or the installation path. An automatically detected DTK
+root is used only when it matches the selected node; `HIPRC_DTK_ROOT` is
+treated as an explicit choice.
+
+DTK device queries use `hipGetDeviceProperties_v2` and the larger
+`hipDeviceProp_t_v2`; `hip::result::DeviceProperties` selects the right type at
+compile time. DTK 26.10 also exposes the fat-binary, code-object-library, and
+driver launch-config APIs, so those wrappers are available under
+`dtk-26100`.
+
+DTK support is unreleased and is not included in hiprc 0.1.0. Until a release
+includes it, build this branch; the published crate does not recognize
+`dtk-*` features.
+
+Source the toolkit's `env.sh` before building or running. DTK keeps OpenMP and
+ROCm SMI in non-default subdirectories, and math libraries will fail to load
+without those directories on `LD_LIBRARY_PATH`.
+
 ## Linking
 
-Dynamic loading is the default: no ROCm libraries are needed at build time,
+Dynamic loading is the default: no toolkit libraries are needed at build time,
 and symbols resolve on first use. Enable `dynamic-linking` to link directly
 against the libraries. There is no static-linking mode (no static HIP runtime
 exists).
 
-Runtime library lookup honors `HIPRC_ROCM_LIB_PATH` (colon-separated
-directories), `HIPRC_LIB_<NAME>` (an explicit library file), `LD_LIBRARY_PATH`,
-and the build-time installation path.
+Runtime library lookup honors `HIPRC_ROCM_LIB_PATH` / `HIPRC_DTK_LIB_PATH`
+(colon-separated directories), `HIPRC_LIB_<NAME>` (an explicit library file),
+`LD_LIBRARY_PATH`, and the build-time installation path. Dynamic linking never
+mixes ROCm and DTK search roots: the two toolkits share library sonames.
 
 ## Installation
 
@@ -88,8 +138,8 @@ hiprc = { version = "0.1", features = ["rocm-10020"] }
 the remaining modules are opt-in. `hiptensor` needs ROCm 7.2 or newer,
 `hipfile` needs ROCm 7.14 or newer.
 
-A publish dry run needs no ROCm installation; pass an explicit ABI node so
-the build does not probe the host:
+A publish dry run needs no ROCm or DTK installation; pass an explicit ABI node
+so the build does not probe the host:
 
 ```text
 cargo publish --dry-run -F rocm-10020
@@ -139,12 +189,13 @@ the other.
 
 ## Bindings
 
-`bindings_generator` regenerates the committed `sys` bindings from ROCm header
-snapshots. No ROCm installation is needed to generate bindings:
+`bindings_generator` regenerates the committed `sys` bindings from ROCm and
+DTK header snapshots. No installation is needed to generate bindings:
 
 ```text
 scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0, 10.1, 10.2
 scripts/fetch-rocm-headers.sh 10.0   # one release
+scripts/fetch-rocm-headers.sh --dtk 26.10  # one DTK release
 cargo run -p bindings_generator -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 cargo fmt --all -- --check
@@ -176,10 +227,28 @@ is needed.
 
 For each module the generator runs bindgen once per snapshot, merges the
 results into a union of declarations, and gates every item with
-`cfg(any(feature = "rocm-*"))` for the releases in which it is in effect. A
-declaration that changes between releases is emitted separately per range, so
-calling an API with a newer shape than the selected `rocm-*` feature is a
-compile error rather than a runtime `dlopen` failure.
+`cfg(any(feature = "rocm-*", feature = "dtk-*"))` for the toolkit releases in
+which it is in effect. A declaration that changes between releases is emitted
+separately per range, so calling an API with a newer shape than the selected
+ABI feature is a compile error rather than a runtime `dlopen` failure. ROCm
+and DTK are independent axes: a declaration that differs between the toolkits
+gets one gated entry per family instead of pretending the shapes are
+interchangeable.
+
+The DTK fetch mode downloads the full release tarball, verifies it with
+`gzip -t`, and extracts a curated set of public component include trees plus
+the archive's top-level include into one include root. It skips components
+hiprc does not bind (for example hipcub, hipdnn, rocprim, rocthrust,
+rocalution, and opencl) and compiler/CUDA/internal trees that carry
+conflicting copies of `hsa/` and standard headers. The top-level include is
+authoritative; some component trees carry only deprecated wrappers. The
+snapshot's `SOURCE` file records the merged component trees and `manifest.tsv`
+records the include root; a component absent from `SOURCE` can still be
+provided by the top-level include. `build.rs` rejects a module whose generated
+bindings do not list the selected `dtk-*` feature.
+`HIPRC_DTK_TIMEOUT` controls the download timeout (default 7200 seconds). The
+full tarball is cached as `sources/dtk-<version>.tar.gz` and reused on reruns;
+delete that file to force a fresh download.
 
 Each `rocm-*` feature uses the newest header snapshot in its ABI-node
 interval: `rocm-07020` uses 7.2 (7.13 is core-only), `rocm-10000` uses 10.0

@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- DTK (Hygon DCU Toolkit) support as a second ABI family: `dtk-25040`,
+  `dtk-26040`, and `dtk-26100` features, with DTK header snapshots and
+  build-time detection (`HIPRC_DTK_VERSION`, `HIPRC_DTK_ROOT`, `/opt/dtk-*`);
+  automatically detected roots are accepted only when they match the selected
+  node.
+- DTK bindings for `hip`, `hiprtc`, `hipblas`, `hipblaslt`, `hipfft`,
+  `hiprand`, `hipsolver`, `hipsparse`, `rocblas`, `rocsolver`, `miopen`,
+  `rccl`, and `roctx` on all three nodes. hipTensor, hipFile, hipSPARSELt, and
+  rocprofiler-sdk are rejected for every DTK node.
+- `hip::result::DeviceProperties` selects `hipDeviceProp_t_v2` on DTK and
+  `hipDeviceProp_tR0600` on ROCm; `ABI_FAMILY` reports the active family.
+- DTK builds honor `HIPRC_DTK_LIB_PATH` for runtime library lookup and never
+  mix ROCm link roots. Unversioned DTK sonames are tried first so a ROCm
+  `libamdhip64.so.7` cannot be loaded instead, and DTK's C++-mangled surface
+  object exports are resolved through bindgen's `#[link_name]`.
+
+### Changed
+
+- ABI feature names and the registry are shared across two families; enabling
+  more than one `rocm-*` or `dtk-*` feature is now a build error.
+- `hipsparse` owns the shared sparse operand enums; `hipsparselt` reuses them.
+  `hipsparse` no longer pulls in `hipsparselt` (`hipsparselt` now depends on
+  `hipsparse`).
+- DTK 25.04/26.04 hipBLAS `GemmEx`/`GemmStridedBatchedEx` wrappers convert the
+  public `hipDataType`/`hipblasComputeType_t` arguments to the legacy
+  `hipblasDatatype_t` these releases declare; hipRAND `set_ordering` is gated
+  off for DTK 25.04, which lacks the symbol.
+- `scripts/fetch-rocm-headers.sh --dtk` downloads the full DTK tarball instead
+  of a 150 MiB prefix, extracts a curated set of public component include
+  trees plus the archive's top-level include, and caches the archive under
+  `sources/dtk-<version>.tar.gz`.
+
 ## [0.1.0] - 2026-12-10
 
 Initial release.
