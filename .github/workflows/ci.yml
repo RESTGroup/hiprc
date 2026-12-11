@@ -100,8 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo check --all-targets --no-default-features \
-          --features "${{ matrix.features }},$LOADING,$MODULES_DTK"
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$LOADING,$MODULES_DTK"
 
   check-dtk-rejects:
     name: check / DTK unsupported modules are rejected
