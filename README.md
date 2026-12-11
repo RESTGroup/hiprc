@@ -104,9 +104,8 @@ compile time. DTK 26.10 also exposes the fat-binary, code-object-library, and
 driver launch-config APIs, so those wrappers are available under
 `dtk-26100`.
 
-DTK support is unreleased and is not included in hiprc 0.1.0. Until a release
-includes it, build this branch; the published crate does not recognize
-`dtk-*` features.
+DTK support ships from hiprc 0.1.1. Enable the `dtk-*` feature matching the
+installed toolkit; hiprc 0.1.0 does not recognize `dtk-*` features.
 
 Source the toolkit's `env.sh` before building or running. DTK keeps OpenMP and
 ROCm SMI in non-default subdirectories, and math libraries will fail to load
