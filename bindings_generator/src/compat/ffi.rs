@@ -8,7 +8,8 @@ use super::cudarc_surface::{
     format_cfg_attrs,
 };
 use super::names::{
-    ALL_DOMAINS, NameMap, canonical_primitive, is_internal_ffi_name, is_rust_keyword_or_prim,
+    ALL_DOMAINS, NameMap, canonical_primitive, exact_variant_candidate, is_internal_ffi_name,
+    is_rust_keyword_or_prim,
 };
 use super::report::{ParityRow, ParityStatus};
 use super::table::{
@@ -22,16 +23,22 @@ pub struct VariantConst {
     pub cu_name: String,
     pub hip_variant: String,
     pub nodes: NodeMask,
+    /// Discriminant of the cudarc variant, when it is an integer literal.
+    pub cu_value: Option<i128>,
 }
 
 /// Accumulated associated-constant block for one defining hiprc type.
+///
+/// Keyed by `(cu_name, hip_variant)` so disjoint ABI-family variant spellings
+/// (e.g. ROCm camelCase vs DTK SCREAMING_SNAKE on `hipDevResourceType`) emit
+/// separate cfg-gated associated constants without overwriting each other.
 #[derive(Clone, Debug)]
 pub struct VariantImplBlock {
     pub hip_module: String,
     pub hip_type: String,
     pub type_nodes: NodeMask,
     pub module_mask: NodeMask,
-    pub consts: BTreeMap<String, VariantConst>,
+    pub consts: BTreeMap<(String, String), VariantConst>,
 }
 
 /// Output of analyzing and emitting one compat module's `sys` tier.
@@ -227,14 +234,6 @@ impl<'a> FfiContext<'a> {
         let mod_translations = for_module(self.translations, spec.cudarc_mod);
 
         let exports = self.cudarc.direct_exports(&cu_mod);
-        let mut cu_const_names = BTreeSet::new();
-        for name in &exports {
-            if let Some((_, defs)) = self.cudarc.resolve(&cu_mod, name)
-                && defs.first().is_some_and(|d| d.kind == ItemKind::Const)
-            {
-                cu_const_names.insert(name.clone());
-            }
-        }
 
         // First pass: evaluate every public cudarc item in this sys module.
         let mut plans: BTreeMap<String, ItemPlan> = BTreeMap::new();
@@ -309,16 +308,18 @@ impl<'a> FfiContext<'a> {
             }
         }
 
-        // Rule T4 check: every emitted sys function whose hip signature
-        // references a translated hip type MUST have been emitted as a
-        // translated wrapper, never as a raw `pub use` alias.
+        // Rule T4 check: every emitted sys function whose cudarc or hip signature
+        // references a translated type MUST have been emitted as a translated
+        // wrapper, never as a raw `pub use` alias.
         for (name, plan) in &plans {
             if plan.kind == ItemKind::Fn && plan.emit_alias && !mod_translations.is_empty() {
                 for tr in &mod_translations {
                     ensure!(
-                        !plan.hip_sig_mentions_hip_type(tr.hip),
-                        "Rule T4 violation: `{}::sys::{name}` references `{}` but was not wrapped",
+                        !plan.hip_sig_mentions_hip_type(tr.hip)
+                            && !plan.referenced_cu_types.iter().any(|t| t == tr.cudarc),
+                        "Rule T4 violation: `{}::sys::{name}` references `{}` / `{}` but was not wrapped",
                         spec.cudarc_mod,
+                        tr.cudarc,
                         tr.hip
                     );
                 }
@@ -328,7 +329,6 @@ impl<'a> FfiContext<'a> {
         // Third pass: emit Rust source lines and parity rows.
         let mut emitted_names: BTreeSet<String> = BTreeSet::new();
         let mut body_items: Vec<String> = Vec::new();
-        let mut module_consts: Vec<String> = Vec::new();
         let mut rows: Vec<ParityRow> = Vec::new();
 
         for (name, plan) in &plans {
@@ -373,8 +373,12 @@ impl<'a> FfiContext<'a> {
                     if !plan.emit_alias {
                         continue;
                     }
+                    let mut eff_extra = *extra;
+                    if spec.hip_feature == "hiprtc" {
+                        eff_extra.hiprtc = false;
+                    }
                     if emitted_names.insert(name.clone()) {
-                        let cfgs = format_cfg_attrs(*nodes, module_mask, *extra);
+                        let cfgs = format_cfg_attrs(*nodes, module_mask, eff_extra);
                         let mut block = String::new();
                         for attr in cfgs {
                             block.push_str(&attr);
@@ -397,29 +401,16 @@ impl<'a> FfiContext<'a> {
                                 module_mask: hip_base_mask,
                                 consts: BTreeMap::new(),
                             });
+                        entry.type_nodes = entry.type_nodes.union(*base_nodes);
                         for vc in variants {
+                            let ckey = (vc.cu_name.clone(), vc.hip_variant.clone());
                             entry
                                 .consts
-                                .entry(vc.cu_name.clone())
+                                .entry(ckey)
+                                .and_modify(|existing| {
+                                    existing.nodes = existing.nodes.union(vc.nodes);
+                                })
                                 .or_insert_with(|| vc.clone());
-                            // Module-level `pub const` matching cudarc's sys exports.
-                            let vnodes = vc.nodes.intersect(*nodes);
-                            if !vnodes.is_empty()
-                                && !cu_const_names.contains(&vc.cu_name)
-                                && emitted_names.insert(vc.cu_name.clone())
-                            {
-                                let cfgs = format_cfg_attrs(vnodes, module_mask, *extra);
-                                let mut cblock = String::new();
-                                for attr in cfgs {
-                                    cblock.push_str(&attr);
-                                    cblock.push('\n');
-                                }
-                                cblock.push_str(&format!(
-                                    "pub const {}: {name} = {name}::{};",
-                                    vc.cu_name, vc.hip_variant
-                                ));
-                                module_consts.push(cblock);
-                            }
                         }
                     }
                 }
@@ -496,29 +487,41 @@ impl<'a> FfiContext<'a> {
                             lines.push(format!("    pub const {cname}: Self = Self({expr});"));
                         }
                         lines.push("}".to_string());
-                        for attr in format_cfg_attrs(*type_nodes, module_mask, Default::default()) {
-                            lines.push(attr);
+                        let impl_cfgs =
+                            format_cfg_attrs(*type_nodes, module_mask, Default::default());
+                        for impl_block in [
+                            format!(
+                                "impl ::core::ops::BitOr<{name}> for {name} {{\n\
+                                 \x20   type Output = Self;\n\
+                                 \x20   #[inline]\n\
+                                 \x20   fn bitor(self, other: Self) -> Self {{ Self(self.0 | other.0) }}\n\
+                                 }}"
+                            ),
+                            format!(
+                                "impl ::core::ops::BitOrAssign for {name} {{\n\
+                                 \x20   #[inline]\n\
+                                 \x20   fn bitor_assign(&mut self, rhs: Self) {{ self.0 |= rhs.0; }}\n\
+                                 }}"
+                            ),
+                            format!(
+                                "impl ::core::ops::BitAnd<{name}> for {name} {{\n\
+                                 \x20   type Output = Self;\n\
+                                 \x20   #[inline]\n\
+                                 \x20   fn bitand(self, other: Self) -> Self {{ Self(self.0 & other.0) }}\n\
+                                 }}"
+                            ),
+                            format!(
+                                "impl ::core::ops::BitAndAssign for {name} {{\n\
+                                 \x20   #[inline]\n\
+                                 \x20   fn bitand_assign(&mut self, rhs: Self) {{ self.0 &= rhs.0; }}\n\
+                                 }}"
+                            ),
+                        ] {
+                            for attr in &impl_cfgs {
+                                lines.push(attr.clone());
+                            }
+                            lines.push(impl_block);
                         }
-                        lines.push(format!(
-                            "impl ::core::ops::BitOr<{name}> for {name} {{\n\
-                             \x20   type Output = Self;\n\
-                             \x20   #[inline]\n\
-                             \x20   fn bitor(self, other: Self) -> Self {{ Self(self.0 | other.0) }}\n\
-                             }}\n\
-                             impl ::core::ops::BitOrAssign for {name} {{\n\
-                             \x20   #[inline]\n\
-                             \x20   fn bitor_assign(&mut self, rhs: Self) {{ self.0 |= rhs.0; }}\n\
-                             }}\n\
-                             impl ::core::ops::BitAnd<{name}> for {name} {{\n\
-                             \x20   type Output = Self;\n\
-                             \x20   #[inline]\n\
-                             \x20   fn bitand(self, other: Self) -> Self {{ Self(self.0 & other.0) }}\n\
-                             }}\n\
-                             impl ::core::ops::BitAndAssign for {name} {{\n\
-                             \x20   #[inline]\n\
-                             \x20   fn bitand_assign(&mut self, rhs: Self) {{ self.0 &= rhs.0; }}\n\
-                             }}"
-                        ));
                         body_items.push(lines.join("\n"));
                     }
                 }
@@ -533,7 +536,7 @@ impl<'a> FfiContext<'a> {
             "// AUTOGENERATED by bindings_generator --compat-cudarc for `{}::sys`. Do not edit.\n\n",
             spec.cudarc_mod
         );
-        for item in body_items.into_iter().chain(module_consts) {
+        for item in body_items {
             code.push_str(&item);
             code.push('\n');
         }
@@ -576,6 +579,13 @@ impl<'a> FfiContext<'a> {
                 cu_def.kind,
                 "version constant not provided",
             ));
+        }
+
+        // 2b. Explicitly denylisted non-goal, deprecated-stub, or semantic-trap FFI items.
+        if let Some(reason) =
+            NameMap::denylisted_ffi_reason(spec.cudarc_mod, name, cu_def.kind == ItemKind::Fn)
+        {
+            return Ok(ItemPlan::missing(cu_def.kind, reason));
         }
 
         // 3. Translation table entry (e.g. `CUdeviceptr`).
@@ -740,7 +750,9 @@ impl<'a> FfiContext<'a> {
                     spec.hipify_domains,
                     &hip_vset,
                 );
-                if let Some(&vnodes) = hip_vmap.get(&hvn) {
+                if let Some(hvn) = hvn.filter(|hvn| hvn != &c.name)
+                    && let Some(&vnodes) = hip_vmap.get(&hvn)
+                {
                     consts.push((
                         c.name.clone(),
                         format!("crate::{hip_base_mod}::{}::{hvn} as u32", hip_base.name),
@@ -781,29 +793,39 @@ impl<'a> FfiContext<'a> {
                 *e = e.union(c.nodes);
             }
             let hip_cset: BTreeSet<String> = hip_cmap.keys().cloned().collect();
-            let cu_names: Vec<String> = if cu_is_bf {
-                cu_bf_consts.iter().map(|c| c.name.clone()).collect()
+            let cu_named: Vec<(String, String)> = if cu_is_bf {
+                cu_bf_consts
+                    .iter()
+                    .map(|c| (c.name.clone(), c.value.clone()))
+                    .collect()
             } else {
-                cu_base.fields.iter().map(|(n, _, _)| n.clone()).collect()
+                cu_base
+                    .fields
+                    .iter()
+                    .map(|(n, d, _)| (n.clone(), d.clone()))
+                    .collect()
             };
             let existing = self
                 .hip_existing_assoc
                 .get(&(hip_base_mod.clone(), hip_base.name.clone()));
             let mut variants = Vec::new();
             let mut absent = 0usize;
-            for cn in &cu_names {
+            for (cn, cval) in &cu_named {
                 let hcn =
                     self.names
                         .map_variant(spec.cudarc_mod, cn, spec.hipify_domains, &hip_cset);
-                if let Some(&cnodes) = hip_cmap.get(&hcn) {
-                    if cn != &hcn && !existing.is_some_and(|s| s.contains(cn)) {
-                        variants.push(VariantConst {
-                            cu_name: cn.clone(),
-                            hip_variant: hcn,
-                            nodes: cnodes,
-                        });
-                    }
-                } else {
+                let is_absent = hcn.is_none();
+                if let Some(hcn) = hcn.filter(|hcn| hcn != cn)
+                    && let Some(&cnodes) = hip_cmap.get(&hcn)
+                    && !existing.is_some_and(|s| s.contains(cn))
+                {
+                    variants.push(VariantConst {
+                        cu_name: cn.clone(),
+                        hip_variant: hcn,
+                        nodes: cnodes,
+                        cu_value: const_int(cval),
+                    });
+                } else if is_absent {
                     absent += 1;
                 }
             }
@@ -928,6 +950,25 @@ impl<'a> FfiContext<'a> {
         hip_found: Option<(String, Vec<ScannedItem>)>,
         module_mask: NodeMask,
     ) -> ItemPlan {
+        // Lossy HIPIFY collapses of denylisted names are withheld.
+        if NameMap::is_denylisted_variant(&cu_def.name) {
+            return ItemPlan::missing(
+                ItemKind::Const,
+                format!("withheld: HIPIFY maps to `{hip_name}`, which has a different meaning"),
+            );
+        }
+        // An exact HIP spelling present in hiprc otherwise wins over HIPIFY's name.
+        let exact = exact_variant_candidate(spec.cudarc_mod, &cu_def.name)
+            .filter(|c| c != hip_name)
+            .filter(|c| self.hiprc.lookup(c, spec.hip_sys_search).is_some());
+        let exact_found = exact
+            .as_deref()
+            .and_then(|c| self.hiprc.lookup(c, spec.hip_sys_search));
+        let (hip_name, hip_found) = match (exact.as_deref(), exact_found) {
+            (Some(c), Some(found)) => (c, Some(found)),
+            _ => (hip_name, hip_found),
+        };
+
         // Constants are mapped by name; differing numeric values are noted.
         if let Some((hm, hdefs)) = hip_found
             && let Some(first) = newest_def(&hdefs)
@@ -1036,8 +1077,13 @@ impl<'a> FfiContext<'a> {
         let mut exact_nodes = NodeMask::EMPTY;
         let mut near_nodes = NodeMask::EMPTY;
         let mut near_kinds: BTreeSet<&'static str> = BTreeSet::new();
-        let mut translated_wrappers: Vec<(Translation, FnSig, Vec<ParamConv>, NodeMask)> =
-            Vec::new();
+        let mut translated_wrappers: Vec<(
+            Translation,
+            FnSig,
+            Vec<ParamConv>,
+            NodeMask,
+            ExtraGates,
+        )> = Vec::new();
         let mut diff_reasons: Vec<String> = Vec::new();
         let mut extra_all: Option<ExtraGates> = None;
 
@@ -1065,7 +1111,13 @@ impl<'a> FfiContext<'a> {
                     });
                 }
                 FnCmp::Translated { entry, convs } => {
-                    translated_wrappers.push((entry, hip_sig.clone(), convs, hdef.nodes));
+                    translated_wrappers.push((
+                        entry,
+                        hip_sig.clone(),
+                        convs,
+                        hdef.nodes,
+                        hdef.extra,
+                    ));
                 }
                 FnCmp::Differs(why) => {
                     if !diff_reasons.contains(&why) {
@@ -1077,22 +1129,24 @@ impl<'a> FfiContext<'a> {
 
         // Translated functions take precedence (Rule T4: all or none).
         if !translated_wrappers.is_empty() {
-            let mut merged: Vec<(Translation, FnSig, Vec<ParamConv>, NodeMask)> = Vec::new();
+            let mut merged: Vec<(Translation, FnSig, Vec<ParamConv>, NodeMask, ExtraGates)> =
+                Vec::new();
             let mut total_nodes = NodeMask::EMPTY;
-            for (entry, hsig, convs, nodes) in translated_wrappers {
+            for (entry, hsig, convs, nodes, extra) in translated_wrappers {
                 total_nodes = total_nodes.union(nodes);
                 if let Some(prev) = merged
                     .iter_mut()
-                    .find(|(_, ps, pc, _)| ps.raw == hsig.raw && pc == &convs)
+                    .find(|(_, ps, pc, _, _)| ps.raw == hsig.raw && pc == &convs)
                 {
                     prev.3 = prev.3.union(nodes);
+                    prev.4 = prev.4.intersect(extra);
                 } else {
-                    merged.push((entry, hsig, convs, nodes));
+                    merged.push((entry, hsig, convs, nodes, extra));
                 }
             }
             let mut wrappers = Vec::new();
             let entry_name = merged[0].0.cudarc;
-            for (entry, hsig, convs, nodes) in merged {
+            for (entry, hsig, convs, nodes, extra) in merged {
                 wrappers.push(emit_fn_wrapper(
                     &entry,
                     name,
@@ -1102,6 +1156,7 @@ impl<'a> FfiContext<'a> {
                     &convs,
                     nodes,
                     module_mask,
+                    extra,
                 ));
             }
             return Ok(ItemPlan {
@@ -1199,33 +1254,50 @@ impl<'a> FfiContext<'a> {
                     .or_insert((val, *vnodes));
             }
         }
-        let hip_vset: BTreeSet<String> = hip_variants.keys().cloned().collect();
         let existing = self
             .hip_existing_assoc
             .get(&(hip_base_mod.to_string(), hip_base_defs[0].name.clone()));
 
+        // Match each cudarc variant against every cfg-gated hip definition so
+        // ABI nodes spelling the HIP variant differently each get their own const.
         let mut variants = Vec::new();
         let mut absent = 0usize;
         let mut val_diffs = Vec::new();
         for (cn, cdisc, _) in &cu_base.fields {
-            let hvn = self
-                .names
-                .map_variant(spec.cudarc_mod, cn, spec.hipify_domains, &hip_vset);
-            let Some(&(hval, vnodes)) = hip_variants.get(&hvn) else {
+            let mut matched: BTreeMap<String, (Option<i128>, NodeMask)> = BTreeMap::new();
+            for hdef in hip_base_defs {
+                let def_set: BTreeSet<String> =
+                    hdef.fields.iter().map(|(vn, _, _)| vn.clone()).collect();
+                let Some(hvn) =
+                    self.names
+                        .map_variant(spec.cudarc_mod, cn, spec.hipify_domains, &def_set)
+                else {
+                    continue;
+                };
+                if let Some((_, disc, vnodes)) = hdef.fields.iter().find(|(vn, _, _)| *vn == hvn) {
+                    let e = matched.entry(hvn).or_insert((None, NodeMask::EMPTY));
+                    e.1 = e.1.union(*vnodes);
+                    e.0 = e.0.or_else(|| parse_int(disc));
+                }
+            }
+            if matched.is_empty() {
                 absent += 1;
                 continue;
-            };
-            if cn != &hvn && !existing.is_some_and(|s| s.contains(cn)) {
-                variants.push(VariantConst {
-                    cu_name: cn.clone(),
-                    hip_variant: hvn.clone(),
-                    nodes: vnodes,
-                });
             }
-            if let (Some(a), Some(b)) = (parse_int(cdisc), hval)
-                && a != b
-            {
-                val_diffs.push(format!("{cn}={a} vs {hvn}={b}"));
+            for (hvn, (hval, vnodes)) in &matched {
+                if cn != hvn && !existing.is_some_and(|s| s.contains(cn)) {
+                    variants.push(VariantConst {
+                        cu_name: cn.clone(),
+                        hip_variant: hvn.clone(),
+                        nodes: *vnodes,
+                        cu_value: parse_int(cdisc),
+                    });
+                }
+                if let (Some(a), Some(b)) = (parse_int(cdisc), *hval)
+                    && a != b
+                {
+                    val_diffs.push(format!("{cn}={a} vs {hvn}={b}"));
+                }
             }
         }
 
@@ -1236,7 +1308,8 @@ impl<'a> FfiContext<'a> {
         };
         let mut notes = Vec::new();
         if !variants.is_empty() {
-            notes.push(format!("{} renamed", variants.len()));
+            let renamed: BTreeSet<&str> = variants.iter().map(|v| v.cu_name.as_str()).collect();
+            notes.push(format!("{} renamed", renamed.len()));
         }
         if absent > 0 {
             notes.push(format!("{absent} CUDA variants absent"));
@@ -1341,15 +1414,18 @@ impl<'a> FfiContext<'a> {
             };
         }
 
-        // Rule T4: structs referencing a translated type stay aliases and are
-        // reported as `shape-differs`.
+        // Rule T4: structs referencing a translated type (directly or through
+        // nested anonymous bindgen records) stay aliases and are reported as
+        // `shape-differs`.
         let mut translated_fields = Vec::new();
         for tr in mod_translations {
-            for (fname, fty, _) in &cu_base.fields {
-                if tokenize_type(fty).iter().any(|t| t == tr.cudarc) {
-                    translated_fields.push((fname.clone(), tr.cudarc, tr.hip));
-                }
-            }
+            let mut paths = Vec::new();
+            self.collect_translated_fields(cu_mod, &cu_base.fields, tr.cudarc, "", 3, &mut paths);
+            translated_fields.extend(
+                paths
+                    .into_iter()
+                    .map(|p| (p, tr.cudarc.to_string(), tr.hip.to_string())),
+            );
         }
         if !translated_fields.is_empty() {
             let fnames: Vec<String> = translated_fields
@@ -1460,6 +1536,48 @@ impl<'a> FfiContext<'a> {
             },
             referenced_cu_types: refs,
             hip_sig_raw: None,
+        }
+    }
+
+    /// Collects cudarc field paths that mention `cu_type`, descending into
+    /// nested anonymous `__bindgen_ty_*` / `__bindgen_id_*` records.
+    fn collect_translated_fields(
+        &self,
+        cu_mod: &str,
+        fields: &[(String, String, NodeMask)],
+        cu_type: &str,
+        prefix: &str,
+        depth: usize,
+        out: &mut Vec<String>,
+    ) {
+        for (fname, fty, _) in fields {
+            let toks = tokenize_type(fty);
+            let path = format!("{prefix}{fname}");
+            if toks.iter().any(|t| t == cu_type) {
+                out.push(path);
+                continue;
+            }
+            if depth == 0 {
+                continue;
+            }
+            for tok in &toks {
+                if !(tok.contains("__bindgen_ty") || tok.contains("__bindgen_id")) {
+                    continue;
+                }
+                let Some((_, defs)) = self.cudarc.base(cu_mod, tok) else {
+                    continue;
+                };
+                if matches!(defs[0].kind, ItemKind::Struct | ItemKind::Union) {
+                    self.collect_translated_fields(
+                        cu_mod,
+                        &defs[0].fields,
+                        cu_type,
+                        &format!("{path}."),
+                        depth - 1,
+                        out,
+                    );
+                }
+            }
         }
     }
 
@@ -1803,12 +1921,23 @@ impl<'a> FfiContext<'a> {
                 let Some((_, cu_target_var)) = c.value.rsplit_once("::") else {
                     continue;
                 };
+                let cu_value = cdefs
+                    .iter()
+                    .find_map(|d| {
+                        d.fields
+                            .iter()
+                            .find(|(vn, _, _)| vn == cu_target_var.trim())
+                    })
+                    .and_then(|(_, disc, _)| parse_int(disc));
                 let hvar = self.names.map_variant(
                     spec.cudarc_mod,
                     cu_target_var.trim(),
                     spec.hipify_domains,
                     &hvset,
                 );
+                let Some(hvar) = hvar.filter(|hvar| hvar != &c.name) else {
+                    continue;
+                };
                 let Some(&vnodes) = hvmap.get(&hvar) else {
                     continue;
                 };
@@ -1828,11 +1957,12 @@ impl<'a> FfiContext<'a> {
                     });
                 entry
                     .consts
-                    .entry(c.name.clone())
+                    .entry((c.name.clone(), hvar.clone()))
                     .or_insert_with(|| VariantConst {
                         cu_name: c.name.clone(),
                         hip_variant: hvar,
                         nodes: vnodes,
+                        cu_value,
                     });
             }
         }
@@ -1978,11 +2108,16 @@ fn match_translated_param(
         {
             return Some((tr, ParamConv::MutPtrCast));
         }
+        // hiprc spells some out-params `void*` (e.g. `hipGraphMemFreeNodeGetParams`).
+        if ct.as_slice() == ["*", "mut", cu] && ht.as_slice() == ["*", "mut", "c_void"] {
+            return Some((tr, ParamConv::MutPtrCast));
+        }
         // Const pointer: `*const CUdeviceptr` <-> `*const hipDeviceptr_t` | `*const *mut c_void`.
         if ct.as_slice() == ["*", "const", cu]
             && (ht.as_slice() == ["*", "const", hip]
                 || ht.as_slice() == ["*", "const", "*", "mut", "c_void"]
-                || ht.as_slice() == ["*", "const", "*", "const", "c_void"])
+                || ht.as_slice() == ["*", "const", "*", "const", "c_void"]
+                || ht.as_slice() == ["*", "const", "c_void"])
         {
             return Some((tr, ParamConv::ConstPtrCast));
         }
@@ -2036,31 +2171,46 @@ fn near_equiv(a: &[String], b: &[String]) -> Option<&'static str> {
     if sa.replace("* const", "* mut") == sb.replace("* const", "* mut") {
         return Some("const");
     }
-    if sa.contains("c_void") || sb.contains("c_void") {
-        let erase_ptr = |toks: &[String]| -> Vec<String> {
-            let mut out = Vec::new();
-            let mut i = 0;
-            while i < toks.len() {
-                if i + 2 < toks.len()
-                    && toks[i] == "*"
-                    && matches!(toks[i + 1].as_str(), "const" | "mut")
-                    && toks[i + 2] != "*"
-                {
-                    out.push("*".to_string());
-                    out.push("PTR".to_string());
-                    i += 3;
-                } else {
-                    out.push(toks[i].clone());
-                    i += 1;
-                }
-            }
-            out
-        };
-        if erase_ptr(a) == erase_ptr(b) {
-            return Some("void*");
-        }
+    if (sa.contains("c_void") || sb.contains("c_void")) && void_ptr_equiv(a, b) {
+        return Some("void*");
     }
     None
+}
+
+/// Positional comparison where `* (const|mut) c_void` may stand for one
+/// single-level pointer to a named type; every other token must match.
+fn void_ptr_equiv(a: &[String], b: &[String]) -> bool {
+    // Single-level pointer starting at `k`: `* (const|mut) <pointee>`.
+    fn ptr_at(t: &[String], k: usize) -> Option<(&str, &str)> {
+        (k + 2 < t.len()
+            && t[k] == "*"
+            && matches!(t[k + 1].as_str(), "const" | "mut")
+            && t[k + 2] != "*")
+            .then(|| (t[k + 1].as_str(), t[k + 2].as_str()))
+    }
+    let (mut i, mut j) = (0, 0);
+    while i < a.len() && j < b.len() {
+        if a[i] == b[j] && a[i] != "*" {
+            i += 1;
+            j += 1;
+            continue;
+        }
+        if let (Some((_, pa)), Some((_, pb))) = (ptr_at(a, i), ptr_at(b, j)) {
+            if (pa == "c_void") != (pb == "c_void") || pa == pb {
+                i += 3;
+                j += 3;
+                continue;
+            }
+            return false;
+        }
+        if a[i] == b[j] {
+            i += 1;
+            j += 1;
+            continue;
+        }
+        return false;
+    }
+    i == a.len() && j == b.len()
 }
 
 /// Compares `Option<unsafe extern "C" fn(...)>` typedefs ignoring parameter names.
@@ -2210,6 +2360,16 @@ pub fn parse_int(s: &str) -> Option<i128> {
     parse_uint(s).map(|v| v as i128)
 }
 
+/// Integer value of a cudarc const body: a literal or a newtype wrapper `T(<literal>)`.
+fn const_int(value: &str) -> Option<i128> {
+    let v = value.trim();
+    let inner = match (v.find('('), v.ends_with(')')) {
+        (Some(open), true) => v[open + 1..v.len() - 1].trim(),
+        _ => v,
+    };
+    parse_int(inner)
+}
+
 fn parse_uint(s: &str) -> Option<u128> {
     if let Some(hex) = s.strip_prefix("0x").or_else(|| s.strip_prefix("0X")) {
         u128::from_str_radix(hex, 16).ok()
@@ -2217,5 +2377,42 @@ fn parse_uint(s: &str) -> Option<u128> {
         u128::from_str_radix(bin, 2).ok()
     } else {
         s.parse::<u128>().ok()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn toks(s: &[&str]) -> Vec<String> {
+        s.iter().map(|t| t.to_string()).collect()
+    }
+
+    #[test]
+    fn void_pointer_equivalence_is_positional() {
+        assert_eq!(
+            near_equiv(&toks(&["*", "mut", "c_void"]), &toks(&["*", "mut", "Foo"])),
+            Some("void*")
+        );
+        assert_eq!(
+            near_equiv(
+                &toks(&["*", "const", "Foo"]),
+                &toks(&["*", "mut", "c_void"])
+            ),
+            Some("void*")
+        );
+        // A `void*` elsewhere no longer hides a differing pointee.
+        let a = toks(&["fn", "(", "*", "mut", "A", ",", "*", "mut", "c_void", ")"]);
+        let b = toks(&["fn", "(", "*", "mut", "B", ",", "*", "mut", "c_void", ")"]);
+        let c = toks(&[
+            "fn", "(", "*", "mut", "c_void", ",", "*", "mut", "c_void", ")",
+        ]);
+        assert_eq!(near_equiv(&a, &b), None);
+        assert_eq!(near_equiv(&a, &c), Some("void*"));
+        // Integers are never pointers.
+        assert_eq!(
+            near_equiv(&toks(&["usize"]), &toks(&["*", "mut", "c_void"])),
+            None
+        );
     }
 }

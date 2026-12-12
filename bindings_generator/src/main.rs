@@ -77,39 +77,61 @@ struct Args {
     print_env: bool,
 }
 
+/// Reads a directory from the environment, rejecting empty values.
+fn env_dir(name: &str) -> Result<Option<PathBuf>> {
+    match std::env::var_os(name) {
+        None => Ok(None),
+        Some(v) if v.is_empty() => {
+            anyhow::bail!("{name} is set but empty; unset it or pass a directory")
+        }
+        Some(v) => Ok(Some(PathBuf::from(v))),
+    }
+}
+
 fn main() -> Result<()> {
     let args = Args::parse();
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("bindings_generator lives under the hiprc repository root");
 
+    // CLI flags win over the environment; the two passes never mix.
     let compat_dir = if let Some(dir) = args.compat_cudarc {
         anyhow::ensure!(
             args.headers_dir.is_none(),
             "--compat-cudarc cannot be combined with --headers-dir"
         );
         Some(dir)
-    } else if args.headers_dir.is_none() && std::env::var_os("HIPRC_HEADERS_DIR").is_none() {
-        std::env::var_os("HIPRC_CUDARC_DIR").map(PathBuf::from)
-    } else {
+    } else if args.headers_dir.is_some() {
         None
+    } else {
+        let env_cudarc = env_dir("HIPRC_CUDARC_DIR")?;
+        anyhow::ensure!(
+            env_cudarc.is_none() || std::env::var_os("HIPRC_HEADERS_DIR").is_none(),
+            "both HIPRC_HEADERS_DIR and HIPRC_CUDARC_DIR are set; \
+             pass --headers-dir or --compat-cudarc to choose the pass"
+        );
+        env_cudarc
     };
 
     if let Some(cudarc_dir) = compat_dir {
-        println!("cudarc source: {}", cudarc_dir.display());
+        let (version, sha256) = compat::validate_cudarc_dir(&cudarc_dir)?;
+        println!(
+            "cudarc source: {} (cudarc {version}, tarball sha256 {sha256})",
+            cudarc_dir.display()
+        );
         if args.print_env {
             return Ok(());
         }
         return compat::run(repo_root, &cudarc_dir, args.only.as_deref());
     }
 
-    let headers_dir = args
-        .headers_dir
-        .or_else(|| std::env::var_os("HIPRC_HEADERS_DIR").map(PathBuf::from))
-        .context(
+    let headers_dir = match args.headers_dir {
+        Some(dir) => dir,
+        None => env_dir("HIPRC_HEADERS_DIR")?.context(
             "no header snapshots; pass --headers-dir or set HIPRC_HEADERS_DIR \
              (create them with scripts/fetch-rocm-headers.sh), or pass --compat-cudarc",
-        )?;
+        )?,
+    };
     let snapshots = snapshots::load(&headers_dir)?;
     println!("header snapshots: {}", headers_dir.display());
     for snapshot in &snapshots {

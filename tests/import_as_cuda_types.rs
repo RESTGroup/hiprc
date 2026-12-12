@@ -29,7 +29,7 @@ fn driver_type_identities_and_translated_deviceptr() {
         CudaView, CudaViewMut,
     };
     use cudarc::driver::sys::{
-        CUDA_SUCCESS, CUdeviceptr, CUevent_flags, CUevent_wait_flags, CUgraphInstantiate_flags,
+        CUdeviceptr, CUevent_flags, CUevent_wait_flags, CUgraphInstantiate_flags,
         CUmemAllocationHandleType, CUresult, CUstream, cuMemAlloc_v2, cuMemFree_v2,
         cuMemcpyHtoDAsync_v2,
     };
@@ -83,9 +83,8 @@ fn driver_type_identities_and_translated_deviceptr() {
     let _: unsafe fn(CUdeviceptr, *const core::ffi::c_void, usize, CUstream) -> CUresult =
         cuMemcpyHtoDAsync_v2;
 
-    // Renamed associated constants and module-level constants.
+    // Renamed associated constants.
     assert_eq!(CUresult::CUDA_SUCCESS, hipError_t::hipSuccess);
-    assert_eq!(CUDA_SUCCESS, CUresult::CUDA_SUCCESS);
     assert_eq!(
         CUresult::CUDA_ERROR_INVALID_VALUE,
         hipError_t::hipErrorInvalidValue
@@ -120,6 +119,39 @@ fn driver_type_identities_and_translated_deviceptr() {
     let hflags = CUmemAllocationHandleType::CU_MEM_HANDLE_TYPE_POSIX_FILE_DESCRIPTOR
         | CUmemAllocationHandleType::CU_MEM_HANDLE_TYPE_WIN32;
     assert_eq!(hflags.0, 1 | 2);
+
+    // Associated constants on an aliased enum, each gated to the nodes HIP has it on.
+    let attr = cudarc::driver::sys::CUdevice_attribute::CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT;
+    assert_eq!(
+        attr,
+        hiprc::hip::sys::hipDeviceAttribute_t::hipDeviceAttributeMultiprocessorCount
+    );
+    let launch = cudarc::driver::sys::CUlaunchAttributeID::CU_LAUNCH_ATTRIBUTE_COOPERATIVE;
+    assert_eq!(
+        launch,
+        hiprc::hip::sys::hipLaunchAttributeID::hipLaunchAttributeCooperative
+    );
+}
+
+// `cuGraphMemFreeNodeGetParams` takes `*mut CUdeviceptr` in cudarc and
+// `*mut c_void` in hiprc: the generated wrapper casts and keeps the cudarc shape.
+#[cfg(all(
+    feature = "hip",
+    any(
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    )
+))]
+#[test]
+fn deviceptr_out_parameter_is_wrapped() {
+    use cudarc::driver::sys::{CUdeviceptr, CUresult, cuGraphMemFreeNodeGetParams};
+    use hiprc::hip::sys::hipGraphNode_t;
+
+    let _: unsafe fn(hipGraphNode_t, *mut CUdeviceptr) -> CUresult = cuGraphMemFreeNodeGetParams;
 }
 
 #[cfg(feature = "hip")]
@@ -249,6 +281,22 @@ fn nvrtc_type_identities_and_constants() {
     assert_eq!(TypeId::of::<NvrtcError>(), TypeId::of::<HipRtcError>());
     assert_eq!(nvrtcResult::NVRTC_SUCCESS, hiprtcResult::HIPRTC_SUCCESS);
     assert!(nvrtcResult::NVRTC_SUCCESS.result().is_ok());
+
+    // cudarc's `Ptx` conveniences are inherent on `CodeObject`, not compat adapters.
+    let src = Ptx::from_src("extern \"C\" __global__ void k() {}");
+    assert!(src.as_bytes().is_none());
+    assert_eq!(src.to_src(), "extern \"C\" __global__ void k() {}");
+    assert_eq!(Ptx::from_binary(vec![1, 2]).as_bytes(), Some(&[1u8, 2][..]));
+    assert!(Ptx::from_file("missing.co").as_bytes().is_none());
+
+    let opts: cudarc::nvrtc::safe::CompileOptions = Default::default();
+    assert_ne!(
+        opts,
+        cudarc::nvrtc::safe::CompileOptions {
+            name: Some("k".into()),
+            ..Default::default()
+        }
+    );
 }
 
 #[cfg(feature = "rccl")]

@@ -287,12 +287,12 @@ the module where it is declared, because a `use` does not reach submodules.
 | `driver`, `runtime` | `hip` | `hip` | `driver`: `result` and `safe` with aliases and adapters; `runtime`: `result` aliases where names match |
 | `cublas` | `hipblas` | `hipblas` | `result`, `safe`: aliases (error type, `CudaBlas` handle) |
 | `cublaslt` | `hipblaslt` | `hipblaslt` | `result`, `safe`: aliases where names match |
-| `cusolver` | `hipsolver` | `hipsolver` | `result`, `safe`: aliases (status type, `DnHandle`); `culib()` |
+| `cusolver` | `hipsolver` | `hipsolver` | `result`, `safe`: aliases (status type, `DnHandle`) |
 | `cusparse` | `hipsparse` | `hipsparse` | `result`: aliases |
 | `curand` | `hiprand` | `hiprand` | `result`, `safe`: aliases where names match |
 | `cufft` | `hipfft` | `hipfft` | `result`, `safe`: aliases where names match |
-| `cutensor` | `hiptensor` | `hiptensor` | `result`: aliases |
-| `nvrtc` | `hiprtc` | `hiprtc` | `result`, `safe`: adapters; `is_culib_present()` |
+| `cutensor` | `hiptensor` | `hiptensor` | `result`: aliases; `sys`: `cutensorGetCudartVersion` adapter |
+| `nvrtc` | `hiprtc` | `hiprtc` | `result`, `safe`: adapters (`Ptx::to_src`, `CompileOptions`, `compile_ptx_with_opts`) |
 | `nccl` | `rccl` | `rccl` | `result`, `safe`: aliases where names match |
 | `types` | `types` | — | `CudaTypeName` |
 
@@ -310,11 +310,24 @@ often:
 - `CUdeviceptr` is an integer here, as in cudarc. hiprc's own `leak`,
   `upgrade_device_ptr`, and `view_ptr*` methods and structs such as
   `CUDA_MEMCPY2D` keep the pointer; convert with `as usize as *mut c_void`.
+  `DevicePtr` and `DevicePtrMut` are blanket impls over the hiprc traits of
+  the same name: code generic over the hiprc traits, and types with their own
+  hiprc impl, do not meet the cudarc-shaped traits.
 - Constants keep cudarc's names and carry HIP's values. Never hard-code CUDA
   numbers.
 - HIP has no counterpart for some entry points (`cublasLtMatmulAlgoCheck`,
   `cusolverDnXgesvd` on older ABI nodes, the PTX JIT functions), no CUDA
-  contexts (`cuCtx*`, primary contexts), and no cudarc version constants.
+  contexts (`cuCtx*`, primary contexts), no profiler start/stop, and no
+  cudarc version constants.
+- Some names are withheld on purpose, because the nearest HIP name has a
+  different meaning: `nvrtcGetCUBIN{,Size}` (hipRTC returns unlinked LLVM IR);
+  device attributes HIP collapses onto one value (`cudaDevAttrGpuOverlap`, the
+  2D/3D surface and texture extent axes, and
+  `CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR`); and
+  `CUSOLVER_STATUS_IRS_*`. The report lists each as `missing` with the reason.
+- `nvrtc::safe` rejects options HIPRTC cannot express (`prec_sqrt`,
+  `prec_div`, `maxrregcount`) with a compile error instead of ignoring them;
+  `ftz`, `fmad`, and `use_fast_math` map onto the matching Clang flags.
 - Available functions follow hiprc's ABI-node features, not cudarc's
   `cuda-XXXXX` features.
 
@@ -327,15 +340,17 @@ module. Everything else in hiprc keeps normal semver.
 Regenerating the module and the report:
 
 ```text
-scripts/fetch-cudarc-source.sh
+cudarc_dir="$(scripts/fetch-cudarc-source.sh)"
 cargo run --manifest-path bindings_generator/Cargo.toml -- \
-    --compat-cudarc ~/rocm/downloads/hiprc-cudarc/cudarc-0.19.10
+    --compat-cudarc "$cudarc_dir"
 cargo fmt --all
 ```
 
-The pass reads the committed bindings and the cudarc source; it needs no
-header snapshots and runs no bindgen. CI regenerates both and fails on a
-diff, so a new difference can only enter through a reviewed change.
+The script checks the cudarc tarball against the pinned sha256 and caches it
+under `HIPRC_CUDARC_CACHE_DIR`. The pass reads the committed bindings and the
+cudarc source; it needs no header snapshots and runs no bindgen. CI
+regenerates both and fails on a diff or on an unexpected file, so a new
+difference can only enter through a reviewed change.
 
 ## Origins and related projects
 

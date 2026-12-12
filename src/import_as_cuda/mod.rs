@@ -14,14 +14,21 @@
 //!
 //! # Using it from a crate written for cudarc
 //!
-//! Declare the alias in each module that imports `cudarc::…`; a `use` does
-//! not reach submodules.
+//! A crate written against cudarc switches with one cfg-gated alias per
+//! module that imports `cudarc::…`; a `use` does not reach submodules.
 //!
 //! ```
+//! #[cfg(feature = "cuda")]
+//! use cudarc;
+//! #[cfg(not(feature = "cuda"))]
 //! use hiprc::import_as_cuda as cudarc;
+//!
+//! // Every existing `use cudarc::…` line below the alias stays unchanged.
 //! #[cfg(feature = "hip")]
 //! use cudarc::driver::safe::CudaContext;
 //! ```
+//!
+//! The names can also be spelled `hiprc::import_as_cuda::…`.
 
 /// The cudarc release whose names this module follows.
 pub const CUDARC_VERSION: &str = "0.19.10";

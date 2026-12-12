@@ -6,7 +6,7 @@
 use anyhow::{Context, Result, bail, ensure};
 
 use super::cudarc_surface::{
-    CrateSurface, FnSig, ItemKind, NodeMask, ScannedItem, format_cfg_attrs,
+    CrateSurface, ExtraGates, FnSig, ItemKind, NodeMask, ScannedItem, format_cfg_attrs,
 };
 use super::names::{canonical_primitive, is_rust_keyword_or_prim};
 
@@ -311,6 +311,9 @@ pub fn emit_type_definition(entry: &Translation, hip_sys_mod: &str) -> String {
                      ::core::mem::size_of::<{cu}>() == ::core::mem::size_of::<crate::{hip_sys_mod}::{hip}>()\n\
                  );\n\
                  const _: () = assert!(\n\
+                     ::core::mem::size_of::<{cu}>() == ::core::mem::size_of::<usize>()\n\
+                 );\n\
+                 const _: () = assert!(\n\
                      ::core::mem::align_of::<{cu}>() == ::core::mem::align_of::<crate::{hip_sys_mod}::{hip}>()\n\
                  );",
                 cu = entry.cudarc,
@@ -331,9 +334,10 @@ pub fn emit_fn_wrapper(
     convs: &[ParamConv],
     nodes: NodeMask,
     module_mask: NodeMask,
+    extra: ExtraGates,
 ) -> String {
     let mut lines = Vec::new();
-    for attr in format_cfg_attrs(nodes, module_mask, Default::default()) {
+    for attr in format_cfg_attrs(nodes, module_mask, extra) {
         lines.push(attr);
     }
     lines.push("#[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]".to_string());
@@ -350,11 +354,15 @@ pub fn emit_fn_wrapper(
             }
             ParamConv::IntToMutPtr => {
                 params_code.push(format!("{pname}: {}", entry.cudarc));
-                args_code.push(format!("{pname} as usize as *mut ::core::ffi::c_void"));
+                args_code.push(format!(
+                    "::core::ptr::with_exposed_provenance_mut({pname} as usize)"
+                ));
             }
             ParamConv::IntToConstPtr => {
                 params_code.push(format!("{pname}: {}", entry.cudarc));
-                args_code.push(format!("{pname} as usize as *const ::core::ffi::c_void"));
+                args_code.push(format!(
+                    "::core::ptr::with_exposed_provenance({pname} as usize)"
+                ));
             }
             ParamConv::MutPtrCast => {
                 params_code.push(format!("{pname}: *mut {}", entry.cudarc));
@@ -542,6 +550,7 @@ mod tests {
         assert!(def.contains(
             "size_of::<CUdeviceptr>() == ::core::mem::size_of::<crate::hip::sys::hipDeviceptr_t>()"
         ));
+        assert!(def.contains("size_of::<CUdeviceptr>() == ::core::mem::size_of::<usize>()"));
         assert!(def.contains("align_of::<CUdeviceptr>()"));
 
         let sig = FnSig {
@@ -572,12 +581,13 @@ mod tests {
             ],
             NodeMask::all_hiprc(),
             NodeMask::all_hiprc(),
+            ExtraGates::default(),
         );
         assert!(code.contains("pbase: *mut CUdeviceptr"));
         assert!(code.contains("dptr: CUdeviceptr"));
         assert!(code.contains("stream: crate::hip::sys::hipStream_t"));
         assert!(code.contains("-> crate::hip::sys::hipError_t"));
         assert!(code.contains("pbase.cast()"));
-        assert!(code.contains("dptr as usize as *mut ::core::ffi::c_void"));
+        assert!(code.contains("::core::ptr::with_exposed_provenance_mut(dptr as usize)"));
     }
 }

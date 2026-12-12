@@ -25,10 +25,10 @@ impl Drop for Profiler {
 ///
 /// For an RAII wrapper, see [`Profiler`].
 pub fn profiler_start() -> Result<(), HipError> {
-    HipError(unsafe { sys::hipProfilerStart() }).result()
+    unsafe { sys::hipProfilerStart() }.result()
 }
 
 /// Disables profile collection by the active profiling tool.
 pub fn profiler_stop() -> Result<(), HipError> {
-    HipError(unsafe { sys::hipProfilerStop() }).result()
+    unsafe { sys::hipProfilerStop() }.result()
 }

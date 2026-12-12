@@ -61,7 +61,8 @@ pub fn require_lib(module: &str) -> bool {
                 "hipfile" => hiprc::hipfile::sys::is_lib_present(),
                 #[cfg(feature = "hiptensor")]
                 "hiptensor" => hiprc::hiptensor::sys::is_lib_present(),
-                _ => true,
+                // A misspelled name must fail loudly, not skip the test.
+                _ => panic!("require_lib: unknown module `{module}`"),
             }
         };
         if !present {

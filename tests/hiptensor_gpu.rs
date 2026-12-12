@@ -292,16 +292,24 @@ fn version_and_error_helpers() {
 
     let handle = rt::create().expect("handle");
     unsafe { rt::handle_resize_plan_cache(handle, 4) }.expect("resize cache");
-    let written = unsafe { rt::handle_write_plan_cache_to_file(handle, c"hiptensor-cache.txt") };
+    // Keep the plan-cache file out of the working directory.
+    let cache_path = std::env::temp_dir().join(format!(
+        "hiprc-hiptensor-plan-cache-{}.txt",
+        std::process::id()
+    ));
+    let cache_file = std::ffi::CString::new(cache_path.as_os_str().as_encoded_bytes())
+        .expect("temp path contains no NUL byte");
+    let written = unsafe { rt::handle_write_plan_cache_to_file(handle, &cache_file) };
     // An empty cache may legitimately refuse to write; read-back only has to
     // behave when the write succeeded.
     if written.is_ok() {
-        let lines = unsafe { rt::handle_read_plan_cache_from_file(handle, c"hiptensor-cache.txt") };
+        let lines = unsafe { rt::handle_read_plan_cache_from_file(handle, &cache_file) };
         assert!(
             lines.is_ok()
                 || lines.unwrap_err().code() != sys::hiptensorStatus_t::HIPTENSOR_STATUS_SUCCESS
         );
     }
     unsafe { rt::destroy(handle) }.expect("destroy handle");
+    let _ = std::fs::remove_file(&cache_path);
     ctx.check_err().expect("deferred errors");
 }

@@ -3,46 +3,28 @@
 //! [`Ptx`] aliases hiprc's [`CodeObject`](crate::hip::safe::CodeObject): HIP
 //! compiles to HSACO code-object bytes rather than PTX text.
 
-use super::result::NvrtcError;
-use std::ffi::CString;
+use super::result::{self, NvrtcError};
+use super::sys;
+use std::ffi::{CStr, CString};
 
 /// Compiled kernel image or source, aliased to [`crate::hip::safe::CodeObject`].
 pub use crate::hip::safe::CodeObject as Ptx;
 
+#[cfg_attr(docsrs, doc(cfg(all(feature = "import-as-cuda", feature = "hiprtc"))))]
 impl Ptx {
-    /// Creates a [`Ptx`] holding HIP C++ source text.
-    pub fn from_src<S: Into<String>>(src: S) -> Self {
-        Ptx::Src(src.into())
-    }
-
-    /// Creates a [`Ptx`] holding precompiled code-object bytes.
-    pub fn from_binary(data: Vec<u8>) -> Self {
-        Ptx::Bytes(data)
-    }
-
-    /// Creates a [`Ptx`] referencing a code-object or fat-binary file on disk.
-    pub fn from_file<P: Into<std::path::PathBuf>>(path: P) -> Self {
-        Ptx::File(path.into())
-    }
-
-    /// Returns the source text; panics for binary code-object bytes (matching cudarc on CUBIN).
+    /// Returns the source text; panics for binary HSACO code-object bytes.
+    ///
+    /// Note that [`compile_ptx`] and [`compile_ptx_with_opts`] always return
+    /// binary HSACO bytes on HIP, so calling `to_src()` on their output panics.
     pub fn to_src(&self) -> String {
         match self {
             Ptx::Src(src) => src.clone(),
             Ptx::File(path) => {
-                std::fs::read_to_string(path).expect("Unable to read ptx from file.")
+                std::fs::read_to_string(path).expect("Unable to read source text from file.")
             }
             Ptx::Bytes(_) => panic!(
-                "Cannot convert binary CUBIN data to string. Use from_src() or from_file() for PTX data."
+                "Cannot convert binary HSACO code-object bytes to string. Use as_bytes() for compiled HIP code objects, or from_src()/from_file() for source text."
             ),
-        }
-    }
-
-    /// Returns the compiled code-object bytes, if this holds a binary image.
-    pub fn as_bytes(&self) -> Option<&[u8]> {
-        match self {
-            Ptx::Bytes(bytes) => Some(bytes),
-            _ => None,
         }
     }
 }
@@ -50,9 +32,16 @@ impl Ptx {
 /// cudarc-shaped compiler options forwarded to hipRTC.
 ///
 /// Architecture names must use HIP spelling (`gfx1100`, `gfx1201`, …) rather
-/// than `sm_XX`. When `arch` is `None`, the current HIP device's architecture
-/// is queried automatically.
-#[derive(Debug, Clone, Default)]
+/// than `sm_XX`. When `arch` is `None` and `options` contains no
+/// `--offload-arch`, the current HIP device's architecture is queried
+/// automatically.
+///
+/// `ftz`, `fmad`, `use_fast_math`, `include_paths`, `options`, `arch`, and
+/// `name` translate to hipRTC/Clang equivalents. `prec_sqrt`, `prec_div`, and
+/// `maxrregcount` have no exact hipRTC flag and return
+/// `HIPRTC_ERROR_INVALID_OPTION` when set; pass Clang options via `options`
+/// instead.
+#[derive(Debug, Clone, Default, Hash, PartialEq, Eq)]
 pub struct CompileOptions {
     pub ftz: Option<bool>,
     pub prec_sqrt: Option<bool>,
@@ -64,12 +53,12 @@ pub struct CompileOptions {
     pub include_paths: Vec<String>,
     /// Target architecture in HIP spelling (`gfx942`, `gfx1201`, …).
     pub arch: Option<&'static str>,
-    /// Accepted for source compatibility with cudarc.
+    /// Program name passed to `hiprtcCreateProgram` (defaults to `"hiprc_kernel.cpp"`).
     pub name: Option<String>,
 }
 
 /// Failure returned by [`compile_ptx`] and [`compile_ptx_with_opts`].
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CompileError {
     CreationError(NvrtcError),
     CompileError {
@@ -77,7 +66,9 @@ pub enum CompileError {
         options: Vec<String>,
         log: CString,
     },
+    GetLogError(NvrtcError),
     GetPtxError(NvrtcError),
+    DestroyError(NvrtcError),
 }
 
 impl core::fmt::Display for CompileError {
@@ -91,7 +82,9 @@ impl core::fmt::Display for CompileError {
                     log.to_string_lossy()
                 )
             }
+            Self::GetLogError(e) => write!(f, "hiprtc log retrieval failed: {e}"),
             Self::GetPtxError(e) => write!(f, "hiprtc code extraction failed: {e}"),
+            Self::DestroyError(e) => write!(f, "hiprtc program destruction failed: {e}"),
         }
     }
 }
@@ -99,35 +92,84 @@ impl core::fmt::Display for CompileError {
 impl std::error::Error for CompileError {}
 
 impl CompileOptions {
-    fn into_hiprtc(self) -> (crate::hiprtc::safe::CompileOptions, Vec<String>) {
+    fn build_flags(self) -> Result<(Vec<String>, Option<String>), CompileError> {
         let mut flags = Vec::new();
-        let push_bool = |out: &mut Vec<String>, name: &str, v: Option<bool>| {
-            if let Some(v) = v {
-                out.push(format!("--{name}={v}"));
-            }
-        };
-        push_bool(&mut flags, "ftz", self.ftz);
-        push_bool(&mut flags, "prec-sqrt", self.prec_sqrt);
-        push_bool(&mut flags, "prec-div", self.prec_div);
-        push_bool(&mut flags, "fmad", self.fmad);
-        if let Some(n) = self.maxrregcount {
-            flags.push(format!("--maxrregcount={n}"));
+        let mut unsupported = Vec::new();
+
+        if let Some(v) = self.ftz {
+            flags.push(if v {
+                "-fgpu-flush-denormals-to-zero".to_string()
+            } else {
+                "-fno-gpu-flush-denormals-to-zero".to_string()
+            });
+        }
+        if self.prec_sqrt.is_some() {
+            unsupported.push("prec_sqrt");
+        }
+        if self.prec_div.is_some() {
+            unsupported.push("prec_div");
+        }
+        if let Some(v) = self.fmad {
+            flags.push(if v {
+                "-ffp-contract=fast".to_string()
+            } else {
+                "-ffp-contract=off".to_string()
+            });
         }
         if self.use_fast_math == Some(true) {
             flags.push("-ffast-math".to_string());
         }
+        if self.maxrregcount.is_some() {
+            unsupported.push("maxrregcount");
+        }
+        if !unsupported.is_empty() {
+            let msg = format!(
+                "CompileOptions field(s) {} have no exact hipRTC equivalent; pass Clang flags via CompileOptions::options",
+                unsupported.join(", ")
+            );
+            return Err(CompileError::CompileError {
+                nvrtc: NvrtcError(sys::nvrtcResult::HIPRTC_ERROR_INVALID_OPTION),
+                options: flags,
+                log: CString::new(msg).unwrap_or_default(),
+            });
+        }
+
         flags.extend(self.include_paths.into_iter().map(|p| format!("-I{p}")));
         flags.extend(self.options);
 
-        let mut hip_opts = crate::hiprtc::safe::CompileOptions::default();
+        let has_arch_flag = flags
+            .iter()
+            .any(|o| o == "--offload-arch" || o.starts_with("--offload-arch="));
         if let Some(arch) = self.arch {
-            hip_opts = hip_opts.arch(crate::hiprtc::safe::GfxArch::new(arch));
+            flags.push(format!("--offload-arch={arch}"));
+        } else if !has_arch_flag {
+            let arch = detect_current_arch()?;
+            flags.push(format!("--offload-arch={arch}"));
         }
-        for flag in &flags {
-            hip_opts = hip_opts.option(flag.clone());
+        if !flags.iter().any(|o| o.starts_with("-std=")) {
+            flags.push("-std=c++17".to_string());
         }
-        (hip_opts, flags)
+        if flags.iter().any(|o| o.as_bytes().contains(&0)) {
+            return Err(CompileError::CompileError {
+                nvrtc: NvrtcError(sys::nvrtcResult::HIPRTC_ERROR_INVALID_OPTION),
+                options: flags,
+                log: CString::new("compile option contains an interior NUL byte")
+                    .unwrap_or_default(),
+            });
+        }
+        Ok((flags, self.name))
     }
+}
+
+fn detect_current_arch() -> Result<String, CompileError> {
+    let invalid_input = || NvrtcError(sys::nvrtcResult::HIPRTC_ERROR_INVALID_INPUT);
+    let device = crate::hip::result::device::get()
+        .map_err(|_| CompileError::CreationError(invalid_input()))?;
+    let props = crate::hip::result::device::get_properties(device)
+        .map_err(|_| CompileError::CreationError(invalid_input()))?;
+    let name = unsafe { CStr::from_ptr(props.gcnArchName.as_ptr()) };
+    let name = name.to_string_lossy();
+    Ok(name.split(':').next().unwrap_or(&name).to_string())
 }
 
 /// Compiles HIP C++ `src` into a code object using default options.
@@ -140,12 +182,41 @@ pub fn compile_ptx_with_opts<S: AsRef<str>>(
     src: S,
     opts: CompileOptions,
 ) -> Result<Ptx, CompileError> {
-    let (hip_opts, flags) = opts.into_hiprtc();
-    crate::hiprtc::safe::compile_with(hip_opts, src.as_ref()).map_err(|e| {
-        CompileError::CompileError {
-            nvrtc: e.error,
+    let (flags, name) = opts.build_flags()?;
+    let src_c = CString::new(src.as_ref()).map_err(|_| {
+        CompileError::CreationError(NvrtcError(sys::nvrtcResult::HIPRTC_ERROR_INVALID_INPUT))
+    })?;
+    let name_str = name.as_deref().unwrap_or("hiprc_kernel.cpp");
+    let name_c = CString::new(name_str).map_err(|_| {
+        CompileError::CreationError(NvrtcError(sys::nvrtcResult::HIPRTC_ERROR_INVALID_INPUT))
+    })?;
+
+    let prog =
+        result::create_program(&src_c, Some(&name_c)).map_err(CompileError::CreationError)?;
+    let compile_res = unsafe { result::compile_program(prog, &flags) };
+    if let Err(nvrtc) = compile_res {
+        let log_res = unsafe { result::get_program_log(prog) };
+        let _ = unsafe { result::destroy_program(prog) };
+        let log_raw = log_res.map_err(CompileError::GetLogError)?;
+        let log_c = unsafe { CStr::from_ptr(log_raw.as_ptr()) }.to_owned();
+        return Err(CompileError::CompileError {
+            nvrtc,
             options: flags,
-            log: CString::new(e.log.replace('\0', "")).unwrap_or_default(),
+            log: log_c,
+        });
+    }
+
+    let code_res = (|| -> Result<Vec<u8>, NvrtcError> {
+        let mut size = 0usize;
+        unsafe { sys::nvrtcGetPTXSize(prog, &mut size) }.result()?;
+        let mut code = vec![0u8; size];
+        if size > 0 {
+            unsafe { sys::nvrtcGetPTX(prog, code.as_mut_ptr().cast()) }.result()?;
         }
-    })
+        Ok(code)
+    })();
+    let destroy_res = unsafe { result::destroy_program(prog) };
+    let code = code_res.map_err(CompileError::GetPtxError)?;
+    destroy_res.map_err(CompileError::DestroyError)?;
+    Ok(Ptx::Bytes(code))
 }

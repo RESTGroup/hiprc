@@ -7,7 +7,8 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
-| 2026-12-12 | [cudarc-compatible names behind `import-as-cuda`](2026-12-12-cudarc-compat-layer.md) | accepted; supersedes the trait-level compatibility deferral in the initial design record, narrows the raw-accessor rule of the safe-wrapper parity record |
+| 2026-12-13 | [cudarc compat layer: review fixes](2026-12-13-cudarc-compat-review-fixes.md) | accepted; supersedes in part the cudarc-compatible names record: lossy names are withheld, the module mirrors cudarc's surface strictly, native hiprc grows where an adapter stood in, tests and CI |
+| 2026-12-12 | [cudarc-compatible names behind `import-as-cuda`](2026-12-12-cudarc-compat-layer.md) | accepted; supersedes the trait-level compatibility deferral in the initial design record, narrows the raw-accessor rule of the safe-wrapper parity record; amended 2026-12-13 |
 | 2026-12-12 | [Exclude `bindings_generator` from `hiprc` workspace](2026-12-12-standalone-bindings-generator.md) | accepted; supersedes the workspace-member layout note in the initial design record |
 | 2026-12-12 | [FFI bindgen fixes: portable `double2` ABI, bitfield enums, `ncclConfig_t` ownership, and `aarch64` portability](2026-12-12-ffi-bindgen-fixes.md) | accepted; supersedes item 2 of the review-driven FFI fixes record |
 | 2026-12-10 | [DTK family follow-ups: feature closure and hipBLAS base types](2026-12-10-dtk-family-followups.md) | accepted; supersedes parts of the hipSPARSELt, review-driven FFI, and shared-base-type records |

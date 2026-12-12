@@ -1,7 +1,7 @@
 //! cudarc's `driver::result` signatures over `hip::result`.
 //!
 //! Aliases are generated in `result_gen.rs`; the functions below adapt
-//! `CUdeviceptr`, slice transfers, flag enums, and inherent `.result()`.
+//! `CUdeviceptr`, slice transfers, and flag enums.
 #![allow(non_camel_case_types, non_upper_case_globals, non_snake_case)]
 
 include!("result_gen.rs");
@@ -12,16 +12,9 @@ use core::ffi::{c_uchar, c_uint, c_void};
 /// Error wrapper over `CUresult` (`hipError_t`).
 pub use crate::hip::result::HipError as DriverError;
 
-impl sys::CUresult {
-    /// Turns this status code into `Result<(), DriverError>`.
-    pub fn result(self) -> Result<(), DriverError> {
-        DriverError(self).result()
-    }
-}
-
 #[inline]
 fn to_dev_ptr(p: sys::CUdeviceptr) -> *mut c_void {
-    p as usize as *mut c_void
+    core::ptr::with_exposed_provenance_mut(p as usize)
 }
 
 /// Allocates `num_bytes` asynchronously on `stream`.
@@ -34,7 +27,7 @@ pub unsafe fn malloc_async(
     num_bytes: usize,
 ) -> Result<sys::CUdeviceptr, DriverError> {
     unsafe { crate::hip::result::malloc_async(stream, num_bytes) }
-        .map(|p| p as usize as sys::CUdeviceptr)
+        .map(|p| p.expose_provenance() as sys::CUdeviceptr)
 }
 
 /// Frees `dptr` asynchronously on `stream`.
@@ -133,14 +126,11 @@ pub unsafe fn memcpy_dtod_async(
 pub mod event {
     use super::*;
 
+    pub use crate::hip::result::event::{query, synchronize};
+
     /// Creates an event with cudarc's `CUevent_flags`.
     pub fn create(flags: sys::CUevent_flags) -> Result<sys::CUevent, DriverError> {
-        let mut event = core::mem::MaybeUninit::uninit();
-        let status = unsafe {
-            crate::hip::sys::hipEventCreateWithFlags(event.as_mut_ptr(), flags as c_uint)
-        };
-        status.result()?;
-        Ok(unsafe { event.assume_init() })
+        crate::hip::result::event::create_with_flags(flags as c_uint)
     }
 
     /// Records `event` on `stream`.
@@ -165,6 +155,8 @@ pub mod event {
 /// Stream operations matching cudarc's `driver::result::stream`.
 pub mod stream {
     use super::*;
+
+    pub use crate::hip::result::stream::synchronize;
 
     /// Makes `stream` wait on `event` with cudarc's `CUevent_wait_flags`.
     ///

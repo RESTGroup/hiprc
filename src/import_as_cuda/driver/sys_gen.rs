@@ -169,6 +169,7 @@ const _: () = assert!(
     ::core::mem::size_of::<CUdeviceptr>()
         == ::core::mem::size_of::<crate::hip::sys::hipDeviceptr_t>()
 );
+const _: () = assert!(::core::mem::size_of::<CUdeviceptr>() == ::core::mem::size_of::<usize>());
 const _: () = assert!(
     ::core::mem::align_of::<CUdeviceptr>()
         == ::core::mem::align_of::<crate::hip::sys::hipDeviceptr_t>()
@@ -323,6 +324,8 @@ pub use crate::hip::sys::hipJitOption as CUjit_option;
 ))]
 pub use crate::hip::sys::hipKernel_t as CUkernel;
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub use crate::hip::sys::hipKernelNodeAttrID as CUkernelNodeAttrID;
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub use crate::hip::sys::hipKernelNodeAttrValue as CUkernelNodeAttrValue;
 #[cfg(any(
     feature = "rocm-07000",
@@ -336,15 +339,6 @@ pub use crate::hip::sys::hipKernelNodeAttrValue as CUkernelNodeAttrValue;
     feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipLaunchAttribute as CUlaunchAttribute;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub use crate::hip::sys::hipLaunchAttributeID as CUlaunchAttributeID;
 pub use crate::hip::sys::hipLaunchAttributeValue as CUlaunchAttributeValue;
 #[cfg(any(
@@ -432,7 +426,10 @@ pub use crate::hip::sys::hipMemRangeFlags as CUmemRangeFlags;
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipMemRangeHandleType as CUmemRangeHandleType;
 #[cfg(any(
@@ -493,15 +490,6 @@ pub enum CUoccupancy_flags {
 pub use crate::hip::sys::HIPresourceViewFormat as CUresourceViewFormat;
 pub use crate::hip::sys::HIPresourcetype as CUresourcetype;
 pub use crate::hip::sys::hipError_t as CUresult;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub use crate::hip::sys::hipLaunchAttributeID as CUstreamAttrID;
 pub use crate::hip::sys::hipLaunchAttributeValue as CUstreamAttrValue;
 #[cfg(any(
@@ -517,15 +505,6 @@ pub use crate::hip::sys::hipPointer_attribute as CUpointer_attribute;
 pub use crate::hip::sys::hipSharedMemConfig as CUsharedconfig;
 pub use crate::hip::sys::hipStream_t as CUstream;
 pub use crate::hip::sys::hipStreamBatchMemOpParams as CUstreamBatchMemOpParams;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub use crate::hip::sys::hipStreamBatchMemOpType as CUstreamBatchMemOpType;
 pub use crate::hip::sys::hipStreamCallback_t as CUstreamCallback;
 pub use crate::hip::sys::hipStreamCaptureMode as CUstreamCaptureMode;
@@ -561,22 +540,6 @@ pub use crate::hip::sys::hipArray3DGetDescriptor as cuArray3DGetDescriptor_v2;
 pub use crate::hip::sys::hipArrayCreate as cuArrayCreate_v2;
 pub use crate::hip::sys::hipArrayDestroy as cuArrayDestroy;
 pub use crate::hip::sys::hipArrayGetDescriptor as cuArrayGetDescriptor_v2;
-pub use crate::hip::sys::hipCtxCreate as cuCtxCreate_v2;
-pub use crate::hip::sys::hipCtxDestroy as cuCtxDestroy_v2;
-pub use crate::hip::sys::hipCtxDisablePeerAccess as cuCtxDisablePeerAccess;
-pub use crate::hip::sys::hipCtxEnablePeerAccess as cuCtxEnablePeerAccess;
-pub use crate::hip::sys::hipCtxGetApiVersion as cuCtxGetApiVersion;
-pub use crate::hip::sys::hipCtxGetCacheConfig as cuCtxGetCacheConfig;
-pub use crate::hip::sys::hipCtxGetCurrent as cuCtxGetCurrent;
-pub use crate::hip::sys::hipCtxGetDevice as cuCtxGetDevice;
-pub use crate::hip::sys::hipCtxGetFlags as cuCtxGetFlags;
-pub use crate::hip::sys::hipCtxGetSharedMemConfig as cuCtxGetSharedMemConfig;
-pub use crate::hip::sys::hipCtxPopCurrent as cuCtxPopCurrent_v2;
-pub use crate::hip::sys::hipCtxPushCurrent as cuCtxPushCurrent_v2;
-pub use crate::hip::sys::hipCtxSetCacheConfig as cuCtxSetCacheConfig;
-pub use crate::hip::sys::hipCtxSetCurrent as cuCtxSetCurrent;
-pub use crate::hip::sys::hipCtxSetSharedMemConfig as cuCtxSetSharedMemConfig;
-pub use crate::hip::sys::hipCtxSynchronize as cuCtxSynchronize;
 pub use crate::hip::sys::hipDestroyExternalMemory as cuDestroyExternalMemory;
 pub use crate::hip::sys::hipDestroyExternalSemaphore as cuDestroyExternalSemaphore;
 #[cfg(any(
@@ -620,24 +583,16 @@ pub use crate::hip::sys::hipDeviceGetDefaultMemPool as cuDeviceGetDefaultMemPool
 ))]
 pub use crate::hip::sys::hipDeviceGetDevResource as cuDeviceGetDevResource;
 pub use crate::hip::sys::hipDeviceGetGraphMemAttribute as cuDeviceGetGraphMemAttribute;
-pub use crate::hip::sys::hipDeviceGetLimit as cuCtxGetLimit;
 #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub use crate::hip::sys::hipDeviceGetLuid as cuDeviceGetLuid;
 pub use crate::hip::sys::hipDeviceGetMemPool as cuDeviceGetMemPool;
 pub use crate::hip::sys::hipDeviceGetName as cuDeviceGetName;
 pub use crate::hip::sys::hipDeviceGetP2PAttribute as cuDeviceGetP2PAttribute;
 pub use crate::hip::sys::hipDeviceGetPCIBusId as cuDeviceGetPCIBusId;
-pub use crate::hip::sys::hipDeviceGetStreamPriorityRange as cuCtxGetStreamPriorityRange;
 pub use crate::hip::sys::hipDeviceGetUuid as cuDeviceGetUuid;
 pub use crate::hip::sys::hipDeviceGetUuid as cuDeviceGetUuid_v2;
 pub use crate::hip::sys::hipDeviceGraphMemTrim as cuDeviceGraphMemTrim;
-pub use crate::hip::sys::hipDevicePrimaryCtxGetState as cuDevicePrimaryCtxGetState;
-pub use crate::hip::sys::hipDevicePrimaryCtxRelease as cuDevicePrimaryCtxRelease_v2;
-pub use crate::hip::sys::hipDevicePrimaryCtxReset as cuDevicePrimaryCtxReset_v2;
-pub use crate::hip::sys::hipDevicePrimaryCtxRetain as cuDevicePrimaryCtxRetain;
-pub use crate::hip::sys::hipDevicePrimaryCtxSetFlags as cuDevicePrimaryCtxSetFlags_v2;
 pub use crate::hip::sys::hipDeviceSetGraphMemAttribute as cuDeviceSetGraphMemAttribute;
-pub use crate::hip::sys::hipDeviceSetLimit as cuCtxSetLimit;
 pub use crate::hip::sys::hipDeviceSetMemPool as cuDeviceSetMemPool;
 pub use crate::hip::sys::hipDeviceTotalMem as cuDeviceTotalMem_v2;
 pub use crate::hip::sys::hipDriverGetVersion as cuDriverGetVersion;
@@ -703,7 +658,7 @@ pub unsafe fn cuGraphAddMemFreeNode(
             hGraph,
             dependencies,
             numDependencies,
-            dptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dptr as usize),
         )
     }
 }
@@ -727,8 +682,6 @@ pub use crate::hip::sys::hipDrvGraphExecMemcpyNodeSetParams as cuGraphExecMemcpy
     feature = "rocm-10020"
 ))]
 pub use crate::hip::sys::hipDrvGraphExecMemsetNodeSetParams as cuGraphExecMemsetNodeSetParams;
-pub use crate::hip::sys::hipDrvGraphMemcpyNodeGetParams as cuGraphMemcpyNodeGetParams;
-pub use crate::hip::sys::hipDrvGraphMemcpyNodeSetParams as cuGraphMemcpyNodeSetParams;
 pub use crate::hip::sys::hipGraphAddNode as cuGraphAddNode;
 pub use crate::hip::sys::hipGraphBatchMemOpNodeGetParams as cuGraphBatchMemOpNodeGetParams;
 pub use crate::hip::sys::hipGraphBatchMemOpNodeSetParams as cuGraphBatchMemOpNodeSetParams;
@@ -766,11 +719,23 @@ pub use crate::hip::sys::hipGraphInstantiate as cuGraphInstantiate_v2;
 pub use crate::hip::sys::hipGraphInstantiateWithFlags as cuGraphInstantiateWithFlags;
 pub use crate::hip::sys::hipGraphInstantiateWithParams as cuGraphInstantiateWithParams;
 pub use crate::hip::sys::hipGraphKernelNodeCopyAttributes as cuGraphKernelNodeCopyAttributes;
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub use crate::hip::sys::hipGraphKernelNodeGetAttribute as cuGraphKernelNodeGetAttribute;
 pub use crate::hip::sys::hipGraphKernelNodeGetParams as cuGraphKernelNodeGetParams;
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub use crate::hip::sys::hipGraphKernelNodeSetAttribute as cuGraphKernelNodeSetAttribute;
 pub use crate::hip::sys::hipGraphKernelNodeSetParams as cuGraphKernelNodeSetParams;
 pub use crate::hip::sys::hipGraphLaunch as cuGraphLaunch;
 pub use crate::hip::sys::hipGraphMemAllocNodeGetParams as cuGraphMemAllocNodeGetParams;
-pub use crate::hip::sys::hipGraphMemFreeNodeGetParams as cuGraphMemFreeNodeGetParams;
+#[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
+pub unsafe fn cuGraphMemFreeNodeGetParams(
+    node: crate::hip::sys::hipGraphNode_t,
+    dev_ptr: *mut CUdeviceptr,
+) -> crate::hip::sys::hipError_t {
+    unsafe { crate::hip::sys::hipGraphMemFreeNodeGetParams(node, dev_ptr.cast()) }
+}
+pub use crate::hip::sys::hipDrvGraphMemcpyNodeGetParams as cuGraphMemcpyNodeGetParams;
+pub use crate::hip::sys::hipDrvGraphMemcpyNodeSetParams as cuGraphMemcpyNodeSetParams;
 pub use crate::hip::sys::hipGraphMemsetNodeGetParams as cuGraphMemsetNodeGetParams;
 pub use crate::hip::sys::hipGraphMemsetNodeSetParams as cuGraphMemsetNodeSetParams;
 pub use crate::hip::sys::hipGraphNodeFindInClone as cuGraphNodeFindInClone;
@@ -848,7 +813,11 @@ pub use crate::hip::sys::hipImportExternalSemaphore as cuImportExternalSemaphore
 pub use crate::hip::sys::hipInit as cuInit;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuIpcCloseMemHandle(devPtr: CUdeviceptr) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipIpcCloseMemHandle(devPtr as usize as *mut ::core::ffi::c_void) }
+    unsafe {
+        crate::hip::sys::hipIpcCloseMemHandle(::core::ptr::with_exposed_provenance_mut(
+            devPtr as usize,
+        ))
+    }
 }
 pub use crate::hip::sys::hipIpcGetEventHandle as cuIpcGetEventHandle;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
@@ -857,7 +826,10 @@ pub unsafe fn cuIpcGetMemHandle(
     devPtr: CUdeviceptr,
 ) -> crate::hip::sys::hipError_t {
     unsafe {
-        crate::hip::sys::hipIpcGetMemHandle(handle, devPtr as usize as *mut ::core::ffi::c_void)
+        crate::hip::sys::hipIpcGetMemHandle(
+            handle,
+            ::core::ptr::with_exposed_provenance_mut(devPtr as usize),
+        )
     }
 }
 #[cfg(any(
@@ -1025,7 +997,12 @@ pub use crate::hip::sys::hipLibraryLoadFromFile as cuLibraryLoadFromFile;
 pub use crate::hip::sys::hipLibraryUnload as cuLibraryUnload;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuMemAddressFree(devPtr: CUdeviceptr, size: usize) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipMemAddressFree(devPtr as usize as *mut ::core::ffi::c_void, size) }
+    unsafe {
+        crate::hip::sys::hipMemAddressFree(
+            ::core::ptr::with_exposed_provenance_mut(devPtr as usize),
+            size,
+        )
+    }
 }
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuMemAddressReserve(
@@ -1040,7 +1017,7 @@ pub unsafe fn cuMemAddressReserve(
             ptr.cast(),
             size,
             alignment,
-            addr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(addr as usize),
             flags,
         )
     }
@@ -1054,7 +1031,7 @@ pub unsafe fn cuMemAdvise(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemAdvise(
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
             advice,
             device,
@@ -1080,7 +1057,7 @@ pub unsafe fn cuMemAdvise_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemAdvise_v2(
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
             advice,
             location,
@@ -1190,12 +1167,17 @@ pub unsafe fn cuMemFreeAsync(
     dev_ptr: CUdeviceptr,
     stream: crate::hip::sys::hipStream_t,
 ) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipFreeAsync(dev_ptr as usize as *mut ::core::ffi::c_void, stream) }
+    unsafe {
+        crate::hip::sys::hipFreeAsync(
+            ::core::ptr::with_exposed_provenance_mut(dev_ptr as usize),
+            stream,
+        )
+    }
 }
 pub use crate::hip::sys::hipHostFree as cuMemFreeHost;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuMemFree_v2(ptr: CUdeviceptr) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipFree(ptr as usize as *mut ::core::ffi::c_void) }
+    unsafe { crate::hip::sys::hipFree(::core::ptr::with_exposed_provenance_mut(ptr as usize)) }
 }
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuMemGetAccess(
@@ -1204,7 +1186,11 @@ pub unsafe fn cuMemGetAccess(
     ptr: CUdeviceptr,
 ) -> crate::hip::sys::hipError_t {
     unsafe {
-        crate::hip::sys::hipMemGetAccess(flags, location, ptr as usize as *mut ::core::ffi::c_void)
+        crate::hip::sys::hipMemGetAccess(
+            flags,
+            location,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
+        )
     }
 }
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
@@ -1217,7 +1203,7 @@ pub unsafe fn cuMemGetAddressRange_v2(
         crate::hip::sys::hipMemGetAddressRange(
             pbase.cast(),
             psize,
-            dptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dptr as usize),
         )
     }
 }
@@ -1247,7 +1233,7 @@ pub unsafe fn cuMemGetHandleForAddressRange(
     unsafe {
         crate::hip::sys::hipMemGetHandleForAddressRange(
             handle,
-            dptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dptr as usize),
             size,
             type_,
             flags,
@@ -1285,7 +1271,7 @@ pub unsafe fn cuMemMap(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemMap(
-            ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
             size,
             offset,
             handle,
@@ -1304,7 +1290,7 @@ pub unsafe fn cuMemPoolExportPointer(
     unsafe {
         crate::hip::sys::hipMemPoolExportPointer(
             export_data,
-            dev_ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dev_ptr as usize),
         )
     }
 }
@@ -1330,7 +1316,7 @@ pub unsafe fn cuMemPrefetchAsync(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemPrefetchAsync(
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
             device,
             stream,
@@ -1357,7 +1343,7 @@ pub unsafe fn cuMemPrefetchAsync_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemPrefetchAsync_v2(
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
             location,
             flags,
@@ -1408,7 +1394,7 @@ pub unsafe fn cuMemRangeGetAttribute(
             data,
             data_size,
             attribute,
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
         )
     }
@@ -1428,7 +1414,7 @@ pub unsafe fn cuMemRangeGetAttributes(
             data_sizes,
             attributes,
             num_attributes,
-            dev_ptr as usize as *const ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance(dev_ptr as usize),
             count,
         )
     }
@@ -1444,7 +1430,7 @@ pub unsafe fn cuMemSetAccess(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemSetAccess(
-            ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
             size,
             desc,
             count,
@@ -1460,7 +1446,9 @@ pub unsafe fn cuMemSetAccess(
 pub use crate::hip::sys::hipMemSetMemPool as cuMemSetMemPool;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
 pub unsafe fn cuMemUnmap(ptr: CUdeviceptr, size: usize) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipMemUnmap(ptr as usize as *mut ::core::ffi::c_void, size) }
+    unsafe {
+        crate::hip::sys::hipMemUnmap(::core::ptr::with_exposed_provenance_mut(ptr as usize), size)
+    }
 }
 pub use crate::hip::sys::hipDrvMemcpy2DUnaligned as cuMemcpy2DUnaligned_v2;
 pub use crate::hip::sys::hipDrvMemcpy3D as cuMemcpy3D_v2;
@@ -1486,7 +1474,7 @@ pub unsafe fn cuMemcpyAtoD_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemcpyAtoD(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             srcArray,
             srcOffset,
             ByteCount,
@@ -1540,7 +1528,7 @@ pub unsafe fn cuMemcpyDtoA_v2(
         crate::hip::sys::hipMemcpyDtoA(
             dstArray,
             dstOffset,
-            srcDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(srcDevice as usize),
             ByteCount,
         )
     }
@@ -1554,8 +1542,8 @@ pub unsafe fn cuMemcpyDtoDAsync_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemcpyDtoDAsync(
-            dst as usize as *mut ::core::ffi::c_void,
-            src as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dst as usize),
+            ::core::ptr::with_exposed_provenance_mut(src as usize),
             sizeBytes,
             stream,
         )
@@ -1569,8 +1557,8 @@ pub unsafe fn cuMemcpyDtoD_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemcpyDtoD(
-            dst as usize as *mut ::core::ffi::c_void,
-            src as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dst as usize),
+            ::core::ptr::with_exposed_provenance_mut(src as usize),
             sizeBytes,
         )
     }
@@ -1585,7 +1573,7 @@ pub unsafe fn cuMemcpyDtoHAsync_v2(
     unsafe {
         crate::hip::sys::hipMemcpyDtoHAsync(
             dst,
-            src as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(src as usize),
             sizeBytes,
             stream,
         )
@@ -1598,7 +1586,11 @@ pub unsafe fn cuMemcpyDtoH_v2(
     sizeBytes: usize,
 ) -> crate::hip::sys::hipError_t {
     unsafe {
-        crate::hip::sys::hipMemcpyDtoH(dst, src as usize as *mut ::core::ffi::c_void, sizeBytes)
+        crate::hip::sys::hipMemcpyDtoH(
+            dst,
+            ::core::ptr::with_exposed_provenance_mut(src as usize),
+            sizeBytes,
+        )
     }
 }
 pub use crate::hip::sys::hipMemcpyHtoA as cuMemcpyHtoA_v2;
@@ -1612,7 +1604,7 @@ pub unsafe fn cuMemcpyHtoDAsync_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemcpyHtoDAsync(
-            dst as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dst as usize),
             src,
             sizeBytes,
             stream,
@@ -1626,7 +1618,11 @@ pub unsafe fn cuMemcpyHtoD_v2(
     sizeBytes: usize,
 ) -> crate::hip::sys::hipError_t {
     unsafe {
-        crate::hip::sys::hipMemcpyHtoD(dst as usize as *mut ::core::ffi::c_void, src, sizeBytes)
+        crate::hip::sys::hipMemcpyHtoD(
+            ::core::ptr::with_exposed_provenance_mut(dst as usize),
+            src,
+            sizeBytes,
+        )
     }
 }
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
@@ -1638,7 +1634,7 @@ pub unsafe fn cuMemsetD16Async(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD16Async(
-            dest as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dest as usize),
             value,
             count,
             stream,
@@ -1652,7 +1648,11 @@ pub unsafe fn cuMemsetD16_v2(
     count: usize,
 ) -> crate::hip::sys::hipError_t {
     unsafe {
-        crate::hip::sys::hipMemsetD16(dest as usize as *mut ::core::ffi::c_void, value, count)
+        crate::hip::sys::hipMemsetD16(
+            ::core::ptr::with_exposed_provenance_mut(dest as usize),
+            value,
+            count,
+        )
     }
 }
 #[cfg(any(
@@ -1676,7 +1676,7 @@ pub unsafe fn cuMemsetD2D16Async(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D16Async(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             us,
             Width,
@@ -1705,7 +1705,7 @@ pub unsafe fn cuMemsetD2D16_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D16(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             us,
             Width,
@@ -1734,7 +1734,7 @@ pub unsafe fn cuMemsetD2D32Async(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D32Async(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             ui,
             Width,
@@ -1763,7 +1763,7 @@ pub unsafe fn cuMemsetD2D32_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D32(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             ui,
             Width,
@@ -1792,7 +1792,7 @@ pub unsafe fn cuMemsetD2D8Async(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D8Async(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             uc,
             Width,
@@ -1821,7 +1821,7 @@ pub unsafe fn cuMemsetD2D8_v2(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD2D8(
-            dstDevice as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dstDevice as usize),
             dstPitch,
             uc,
             Width,
@@ -1838,7 +1838,7 @@ pub unsafe fn cuMemsetD8Async(
 ) -> crate::hip::sys::hipError_t {
     unsafe {
         crate::hip::sys::hipMemsetD8Async(
-            dest as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dest as usize),
             value,
             count,
             stream,
@@ -1851,7 +1851,13 @@ pub unsafe fn cuMemsetD8_v2(
     value: ::core::ffi::c_uchar,
     count: usize,
 ) -> crate::hip::sys::hipError_t {
-    unsafe { crate::hip::sys::hipMemsetD8(dest as usize as *mut ::core::ffi::c_void, value, count) }
+    unsafe {
+        crate::hip::sys::hipMemsetD8(
+            ::core::ptr::with_exposed_provenance_mut(dest as usize),
+            value,
+            count,
+        )
+    }
 }
 pub use crate::hip::sys::hipMipmappedArrayCreate as cuMipmappedArrayCreate;
 pub use crate::hip::sys::hipMipmappedArrayDestroy as cuMipmappedArrayDestroy;
@@ -1912,7 +1918,7 @@ pub unsafe fn cuPointerGetAttribute(
         crate::hip::sys::hipPointerGetAttribute(
             data,
             attribute,
-            ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
         )
     }
 }
@@ -1928,7 +1934,7 @@ pub unsafe fn cuPointerGetAttributes(
             numAttributes,
             attributes,
             data,
-            ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
         )
     }
 }
@@ -1942,12 +1948,10 @@ pub unsafe fn cuPointerSetAttribute(
         crate::hip::sys::hipPointerSetAttribute(
             value,
             attribute,
-            ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(ptr as usize),
         )
     }
 }
-pub use crate::hip::sys::hipProfilerStart as cuProfilerStart;
-pub use crate::hip::sys::hipProfilerStop as cuProfilerStop;
 pub use crate::hip::sys::hipSignalExternalSemaphoresAsync as cuSignalExternalSemaphoresAsync;
 pub use crate::hip::sys::hipStreamAddCallback as cuStreamAddCallback;
 #[allow(clippy::missing_safety_doc, clippy::too_many_arguments)]
@@ -1960,7 +1964,7 @@ pub unsafe fn cuStreamAttachMemAsync(
     unsafe {
         crate::hip::sys::hipStreamAttachMemAsync(
             stream,
-            dev_ptr as usize as *mut ::core::ffi::c_void,
+            ::core::ptr::with_exposed_provenance_mut(dev_ptr as usize),
             length,
             flags,
         )
@@ -2046,1511 +2050,3 @@ pub use crate::hip::sys::hipWaitExternalSemaphoresAsync as cuWaitExternalSemapho
 pub use crate::hip::sys::is_lib_present as is_culib_present;
 #[cfg(feature = "dynamic-loading")]
 pub use crate::hip::sys::lib as culib;
-pub const CU_GPU_DIRECT_RDMA_WRITES_ORDERING_NONE: CUGPUDirectRDMAWritesOrdering =
-    CUGPUDirectRDMAWritesOrdering::hipGPUDirectRDMAWritesOrderingNone;
-pub const CU_GPU_DIRECT_RDMA_WRITES_ORDERING_OWNER: CUGPUDirectRDMAWritesOrdering =
-    CUGPUDirectRDMAWritesOrdering::hipGPUDirectRDMAWritesOrderingOwner;
-pub const CU_GPU_DIRECT_RDMA_WRITES_ORDERING_ALL_DEVICES: CUGPUDirectRDMAWritesOrdering =
-    CUGPUDirectRDMAWritesOrdering::hipGPUDirectRDMAWritesOrderingAllDevices;
-pub const CU_ACCESS_PROPERTY_NORMAL: CUaccessProperty = CUaccessProperty::hipAccessPropertyNormal;
-pub const CU_ACCESS_PROPERTY_STREAMING: CUaccessProperty =
-    CUaccessProperty::hipAccessPropertyStreaming;
-pub const CU_ACCESS_PROPERTY_PERSISTING: CUaccessProperty =
-    CUaccessProperty::hipAccessPropertyPersisting;
-pub const CU_TR_ADDRESS_MODE_WRAP: CUaddress_mode = CUaddress_mode::HIP_TR_ADDRESS_MODE_WRAP;
-pub const CU_TR_ADDRESS_MODE_CLAMP: CUaddress_mode = CUaddress_mode::HIP_TR_ADDRESS_MODE_CLAMP;
-pub const CU_TR_ADDRESS_MODE_MIRROR: CUaddress_mode = CUaddress_mode::HIP_TR_ADDRESS_MODE_MIRROR;
-pub const CU_TR_ADDRESS_MODE_BORDER: CUaddress_mode = CUaddress_mode::HIP_TR_ADDRESS_MODE_BORDER;
-pub const CU_ARRAY_SPARSE_SUBRESOURCE_TYPE_SPARSE_LEVEL: CUarraySparseSubresourceType =
-    CUarraySparseSubresourceType::hipArraySparseSubresourceTypeSparseLevel;
-pub const CU_ARRAY_SPARSE_SUBRESOURCE_TYPE_MIPTAIL: CUarraySparseSubresourceType =
-    CUarraySparseSubresourceType::hipArraySparseSubresourceTypeMiptail;
-pub const CU_AD_FORMAT_UNSIGNED_INT8: CUarray_format = CUarray_format::HIP_AD_FORMAT_UNSIGNED_INT8;
-pub const CU_AD_FORMAT_UNSIGNED_INT16: CUarray_format =
-    CUarray_format::HIP_AD_FORMAT_UNSIGNED_INT16;
-pub const CU_AD_FORMAT_UNSIGNED_INT32: CUarray_format =
-    CUarray_format::HIP_AD_FORMAT_UNSIGNED_INT32;
-pub const CU_AD_FORMAT_SIGNED_INT8: CUarray_format = CUarray_format::HIP_AD_FORMAT_SIGNED_INT8;
-pub const CU_AD_FORMAT_SIGNED_INT16: CUarray_format = CUarray_format::HIP_AD_FORMAT_SIGNED_INT16;
-pub const CU_AD_FORMAT_SIGNED_INT32: CUarray_format = CUarray_format::HIP_AD_FORMAT_SIGNED_INT32;
-pub const CU_AD_FORMAT_HALF: CUarray_format = CUarray_format::HIP_AD_FORMAT_HALF;
-pub const CU_AD_FORMAT_FLOAT: CUarray_format = CUarray_format::HIP_AD_FORMAT_FLOAT;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_CLUSTER_SCHEDULING_POLICY_DEFAULT: CUclusterSchedulingPolicy =
-    CUclusterSchedulingPolicy::hipClusterSchedulingPolicyDefault;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_CLUSTER_SCHEDULING_POLICY_SPREAD: CUclusterSchedulingPolicy =
-    CUclusterSchedulingPolicy::hipClusterSchedulingPolicySpread;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_CLUSTER_SCHEDULING_POLICY_LOAD_BALANCING: CUclusterSchedulingPolicy =
-    CUclusterSchedulingPolicy::hipClusterSchedulingPolicyLoadBalancing;
-pub const CU_COMPUTEMODE_DEFAULT: CUcomputemode = CUcomputemode::hipComputeModeDefault;
-pub const CU_COMPUTEMODE_PROHIBITED: CUcomputemode = CUcomputemode::hipComputeModeProhibited;
-pub const CU_COMPUTEMODE_EXCLUSIVE_PROCESS: CUcomputemode =
-    CUcomputemode::hipComputeModeExclusiveProcess;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_RESOURCE_TYPE_INVALID: CUdevResourceType =
-    CUdevResourceType::hipDevResourceTypeInvalid;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_RESOURCE_TYPE_SM: CUdevResourceType = CUdevResourceType::hipDevResourceTypeSm;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_RESOURCE_TYPE_WORKQUEUE_CONFIG: CUdevResourceType =
-    CUdevResourceType::hipDevResourceTypeWorkqueueConfig;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_RESOURCE_TYPE_WORKQUEUE: CUdevResourceType =
-    CUdevResourceType::hipDevResourceTypeWorkqueue;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_SM_RESOURCE_GROUP_DEFAULT: CUdevSmResourceGroup_flags =
-    CUdevSmResourceGroup_flags::hipDevSmResourceGroupDefault;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_SM_RESOURCE_GROUP_BACKFILL: CUdevSmResourceGroup_flags =
-    CUdevSmResourceGroup_flags::hipDevSmResourceGroupBackfill;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_SM_RESOURCE_SPLIT_IGNORE_SM_COSCHEDULING: CUdevSmResourceSplitByCount_flags =
-    CUdevSmResourceSplitByCount_flags::hipDevSmResourceSplitIgnoreSmCoscheduling;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEV_SM_RESOURCE_SPLIT_MAX_POTENTIAL_CLUSTER_SIZE: CUdevSmResourceSplitByCount_flags =
-    CUdevSmResourceSplitByCount_flags::hipDevSmResourceSplitMaxPotentialClusterSize;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_WORKQUEUE_SCOPE_DEVICE_CTX: CUdevWorkqueueConfigScope =
-    CUdevWorkqueueConfigScope::hipDevWorkqueueConfigScopeDeviceCtx;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_WORKQUEUE_SCOPE_GREEN_CTX_BALANCED: CUdevWorkqueueConfigScope =
-    CUdevWorkqueueConfigScope::hipDevWorkqueueConfigScopeGreenCtxBalanced;
-pub const CU_DEVICE_P2P_ATTRIBUTE_PERFORMANCE_RANK: CUdevice_P2PAttribute =
-    CUdevice_P2PAttribute::hipDevP2PAttrPerformanceRank;
-pub const CU_DEVICE_P2P_ATTRIBUTE_ACCESS_SUPPORTED: CUdevice_P2PAttribute =
-    CUdevice_P2PAttribute::hipDevP2PAttrAccessSupported;
-pub const CU_DEVICE_P2P_ATTRIBUTE_NATIVE_ATOMIC_SUPPORTED: CUdevice_P2PAttribute =
-    CUdevice_P2PAttribute::hipDevP2PAttrNativeAtomicSupported;
-pub const CU_DEVICE_P2P_ATTRIBUTE_ACCESS_ACCESS_SUPPORTED: CUdevice_P2PAttribute =
-    CUdevice_P2PAttribute::hipDevP2PAttrHipArrayAccessSupported;
-pub const CU_DEVICE_ATTRIBUTE_MAX_THREADS_PER_BLOCK: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxThreadsPerBlock;
-pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_X: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxBlockDimX;
-pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_Y: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxBlockDimY;
-pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_Z: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxBlockDimZ;
-pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_X: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxGridDimX;
-pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_Y: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxGridDimY;
-pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_Z: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxGridDimZ;
-pub const CU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_BLOCK: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSharedMemoryPerBlock;
-pub const CU_DEVICE_ATTRIBUTE_TOTAL_CONSTANT_MEMORY: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeTotalConstantMemory;
-pub const CU_DEVICE_ATTRIBUTE_WARP_SIZE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeWarpSize;
-pub const CU_DEVICE_ATTRIBUTE_MAX_PITCH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxPitch;
-pub const CU_DEVICE_ATTRIBUTE_MAX_REGISTERS_PER_BLOCK: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxRegistersPerBlock;
-pub const CU_DEVICE_ATTRIBUTE_CLOCK_RATE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeClockRate;
-pub const CU_DEVICE_ATTRIBUTE_TEXTURE_ALIGNMENT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeTextureAlignment;
-pub const CU_DEVICE_ATTRIBUTE_GPU_OVERLAP: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeAsyncEngineCount;
-pub const CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMultiprocessorCount;
-pub const CU_DEVICE_ATTRIBUTE_KERNEL_EXEC_TIMEOUT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeKernelExecTimeout;
-pub const CU_DEVICE_ATTRIBUTE_INTEGRATED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeIntegrated;
-pub const CU_DEVICE_ATTRIBUTE_CAN_MAP_HOST_MEMORY: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCanMapHostMemory;
-pub const CU_DEVICE_ATTRIBUTE_COMPUTE_MODE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeComputeMode;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE1D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture1DWidth;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DWidth;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DHeight;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DWidth;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DHeight;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_DEPTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DDepth;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DLayered;
-pub const CU_DEVICE_ATTRIBUTE_SURFACE_ALIGNMENT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeSurfaceAlignment;
-pub const CU_DEVICE_ATTRIBUTE_CONCURRENT_KERNELS: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeConcurrentKernels;
-pub const CU_DEVICE_ATTRIBUTE_PCI_BUS_ID: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributePciBusId;
-pub const CU_DEVICE_ATTRIBUTE_PCI_DEVICE_ID: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributePciDeviceId;
-pub const CU_DEVICE_ATTRIBUTE_TCC_DRIVER: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeTccDriver;
-pub const CU_DEVICE_ATTRIBUTE_MEMORY_CLOCK_RATE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMemoryClockRate;
-pub const CU_DEVICE_ATTRIBUTE_GLOBAL_MEMORY_BUS_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMemoryBusWidth;
-pub const CU_DEVICE_ATTRIBUTE_L2_CACHE_SIZE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeL2CacheSize;
-pub const CU_DEVICE_ATTRIBUTE_MAX_THREADS_PER_MULTIPROCESSOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxThreadsPerMultiProcessor;
-pub const CU_DEVICE_ATTRIBUTE_ASYNC_ENGINE_COUNT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeAsyncEngineCount;
-pub const CU_DEVICE_ATTRIBUTE_UNIFIED_ADDRESSING: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeUnifiedAddressing;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE1D_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture1DLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DGather;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DGather;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_WIDTH_ALTERNATE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DAlt;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_HEIGHT_ALTERNATE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DAlt;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_DEPTH_ALTERNATE: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture3DAlt;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEVICE_ATTRIBUTE_PCI_DOMAIN_ID: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributePciDomainId;
-pub const CU_DEVICE_ATTRIBUTE_TEXTURE_PITCH_ALIGNMENT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeTexturePitchAlignment;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURECUBEMAP_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTextureCubemap;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURECUBEMAP_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTextureCubemapLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE1D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface1D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface2D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface2D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface3D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface3D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_DEPTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface3D;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE1D_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface1DLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface2DLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurface2DLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACECUBEMAP_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurfaceCubemap;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACECUBEMAP_LAYERED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSurfaceCubemapLayered;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE1D_LINEAR_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture1DLinear;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DLinear;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DLinear;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_PITCH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DLinear;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DMipmap;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_HEIGHT: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture2DMipmap;
-pub const CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeComputeCapabilityMajor;
-pub const CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeComputeCapabilityMinor;
-pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE1D_MIPMAPPED_WIDTH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxTexture1DMipmap;
-pub const CU_DEVICE_ATTRIBUTE_STREAM_PRIORITIES_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeStreamPrioritiesSupported;
-pub const CU_DEVICE_ATTRIBUTE_GLOBAL_L1_CACHE_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeGlobalL1CacheSupported;
-pub const CU_DEVICE_ATTRIBUTE_LOCAL_L1_CACHE_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeLocalL1CacheSupported;
-pub const CU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_MULTIPROCESSOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxSharedMemoryPerMultiprocessor;
-pub const CU_DEVICE_ATTRIBUTE_MAX_REGISTERS_PER_MULTIPROCESSOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMaxRegistersPerMultiprocessor;
-pub const CU_DEVICE_ATTRIBUTE_MANAGED_MEMORY: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeManagedMemory;
-pub const CU_DEVICE_ATTRIBUTE_MULTI_GPU_BOARD: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeIsMultiGpuBoard;
-pub const CU_DEVICE_ATTRIBUTE_HOST_NATIVE_ATOMIC_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeHostNativeAtomicSupported;
-pub const CU_DEVICE_ATTRIBUTE_SINGLE_TO_DOUBLE_PRECISION_PERF_RATIO: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeSingleToDoublePrecisionPerfRatio;
-pub const CU_DEVICE_ATTRIBUTE_PAGEABLE_MEMORY_ACCESS: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributePageableMemoryAccess;
-pub const CU_DEVICE_ATTRIBUTE_CONCURRENT_MANAGED_ACCESS: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeConcurrentManagedAccess;
-pub const CU_DEVICE_ATTRIBUTE_COMPUTE_PREEMPTION_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeComputePreemptionSupported;
-pub const CU_DEVICE_ATTRIBUTE_CAN_USE_HOST_POINTER_FOR_REGISTERED_MEM: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCanUseHostPointerForRegisteredMem;
-pub const CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR_V1: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCanUseStreamWaitValue;
-pub const CU_DEVICE_ATTRIBUTE_COOPERATIVE_LAUNCH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCooperativeLaunch;
-pub const CU_DEVICE_ATTRIBUTE_COOPERATIVE_MULTI_DEVICE_LAUNCH: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCooperativeMultiDeviceLaunch;
-pub const CU_DEVICE_ATTRIBUTE_MAX_SHARED_MEMORY_PER_BLOCK_OPTIN: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeSharedMemPerBlockOptin;
-pub const CU_DEVICE_ATTRIBUTE_HOST_REGISTER_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeHostRegisterSupported;
-pub const CU_DEVICE_ATTRIBUTE_PAGEABLE_MEMORY_ACCESS_USES_HOST_PAGE_TABLES: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributePageableMemoryAccessUsesHostPageTables;
-pub const CU_DEVICE_ATTRIBUTE_DIRECT_MANAGED_MEM_ACCESS_FROM_HOST: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeDirectManagedMemAccessFromHost;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_WITH_CUDA_VMM_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeGPUDirectRDMAWithHipVMMSupported;
-pub const CU_DEVICE_ATTRIBUTE_MEMORY_POOLS_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeMemoryPoolsSupported;
-pub const CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeCanUseStreamWaitValue;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeDmaBufSupported;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_DEVICE_ATTRIBUTE_HANDLE_TYPE_FABRIC_SUPPORTED: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeHandleTypeFabricSupported;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_DEVICE_ATTRIBUTE_HOST_NUMA_ID: CUdevice_attribute =
-    CUdevice_attribute::hipDeviceAttributeHostNumaId;
-pub const CU_GET_PROC_ADDRESS_SUCCESS: CUdriverProcAddressQueryResult =
-    CUdriverProcAddressQueryResult::HIP_GET_PROC_ADDRESS_SUCCESS;
-pub const CU_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND: CUdriverProcAddressQueryResult =
-    CUdriverProcAddressQueryResult::HIP_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND;
-pub const CU_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT: CUdriverProcAddressQueryResult =
-    CUdriverProcAddressQueryResult::HIP_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeOpaqueFd;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeOpaqueWin32;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32_KMT: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeOpaqueWin32Kmt;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_D3D12_HEAP: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeD3D12Heap;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_D3D12_RESOURCE: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeD3D12Resource;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_RESOURCE: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeD3D11Resource;
-pub const CU_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_RESOURCE_KMT: CUexternalMemoryHandleType =
-    CUexternalMemoryHandleType::hipExternalMemoryHandleTypeD3D11ResourceKmt;
-pub const CU_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD: CUexternalSemaphoreHandleType =
-    CUexternalSemaphoreHandleType::hipExternalSemaphoreHandleTypeOpaqueFd;
-pub const CU_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32: CUexternalSemaphoreHandleType =
-    CUexternalSemaphoreHandleType::hipExternalSemaphoreHandleTypeOpaqueWin32;
-pub const CU_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_KMT: CUexternalSemaphoreHandleType =
-    CUexternalSemaphoreHandleType::hipExternalSemaphoreHandleTypeOpaqueWin32Kmt;
-pub const CU_EXTERNAL_SEMAPHORE_HANDLE_TYPE_D3D12_FENCE: CUexternalSemaphoreHandleType =
-    CUexternalSemaphoreHandleType::hipExternalSemaphoreHandleTypeD3D12Fence;
-pub const CU_TR_FILTER_MODE_POINT: CUfilter_mode = CUfilter_mode::HIP_TR_FILTER_MODE_POINT;
-pub const CU_TR_FILTER_MODE_LINEAR: CUfilter_mode = CUfilter_mode::HIP_TR_FILTER_MODE_LINEAR;
-pub const CU_FLUSH_GPU_DIRECT_RDMA_WRITES_OPTION_HOST: CUflushGPUDirectRDMAWritesOptions =
-    CUflushGPUDirectRDMAWritesOptions::hipFlushGPUDirectRDMAWritesOptionHost;
-pub const CU_FLUSH_GPU_DIRECT_RDMA_WRITES_OPTION_MEMOPS: CUflushGPUDirectRDMAWritesOptions =
-    CUflushGPUDirectRDMAWritesOptions::hipFlushGPUDirectRDMAWritesOptionMemOps;
-pub const CU_FUNC_CACHE_PREFER_NONE: CUfunc_cache = CUfunc_cache::hipFuncCachePreferNone;
-pub const CU_FUNC_CACHE_PREFER_SHARED: CUfunc_cache = CUfunc_cache::hipFuncCachePreferShared;
-pub const CU_FUNC_CACHE_PREFER_L1: CUfunc_cache = CUfunc_cache::hipFuncCachePreferL1;
-pub const CU_FUNC_CACHE_PREFER_EQUAL: CUfunc_cache = CUfunc_cache::hipFuncCachePreferEqual;
-pub const CU_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK;
-pub const CU_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES;
-pub const CU_FUNC_ATTRIBUTE_CONST_SIZE_BYTES: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_CONST_SIZE_BYTES;
-pub const CU_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES;
-pub const CU_FUNC_ATTRIBUTE_NUM_REGS: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_NUM_REGS;
-pub const CU_FUNC_ATTRIBUTE_PTX_VERSION: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_PTX_VERSION;
-pub const CU_FUNC_ATTRIBUTE_BINARY_VERSION: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_BINARY_VERSION;
-pub const CU_FUNC_ATTRIBUTE_CACHE_MODE_CA: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_CACHE_MODE_CA;
-pub const CU_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES;
-pub const CU_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT;
-pub const CU_FUNC_ATTRIBUTE_MAX: CUfunction_attribute =
-    CUfunction_attribute::HIP_FUNC_ATTRIBUTE_MAX;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_VERBOSE: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsVerbose;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_KERNEL_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsKernelNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_MEMCPY_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsMemcpyNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_MEMSET_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsMemsetNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_HOST_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsHostNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_EVENT_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsEventNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_EXT_SEMAS_SIGNAL_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsExtSemasSignalNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_EXT_SEMAS_WAIT_NODE_PARAMS: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsExtSemasWaitNodeParams;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_KERNEL_NODE_ATTRIBUTES: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsKernelNodeAttributes;
-pub const CU_GRAPH_DEBUG_DOT_FLAGS_HANDLES: CUgraphDebugDot_flags =
-    CUgraphDebugDot_flags::hipGraphDebugDotFlagsHandles;
-pub const CU_GRAPH_DEPENDENCY_TYPE_DEFAULT: CUgraphDependencyType =
-    CUgraphDependencyType::hipGraphDependencyTypeDefault;
-pub const CU_GRAPH_DEPENDENCY_TYPE_PROGRAMMATIC: CUgraphDependencyType =
-    CUgraphDependencyType::hipGraphDependencyTypeProgrammatic;
-pub const CU_GRAPH_EXEC_UPDATE_SUCCESS: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateSuccess;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateError;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_TOPOLOGY_CHANGED: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorTopologyChanged;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_NODE_TYPE_CHANGED: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorNodeTypeChanged;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_FUNCTION_CHANGED: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorFunctionChanged;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_PARAMETERS_CHANGED: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorParametersChanged;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_NOT_SUPPORTED: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorNotSupported;
-pub const CU_GRAPH_EXEC_UPDATE_ERROR_UNSUPPORTED_FUNCTION_CHANGE: CUgraphExecUpdateResult =
-    CUgraphExecUpdateResult::hipGraphExecUpdateErrorUnsupportedFunctionChange;
-pub const CUDA_GRAPH_INSTANTIATE_SUCCESS: CUgraphInstantiateResult =
-    CUgraphInstantiateResult::hipGraphInstantiateSuccess;
-pub const CUDA_GRAPH_INSTANTIATE_ERROR: CUgraphInstantiateResult =
-    CUgraphInstantiateResult::hipGraphInstantiateError;
-pub const CUDA_GRAPH_INSTANTIATE_INVALID_STRUCTURE: CUgraphInstantiateResult =
-    CUgraphInstantiateResult::hipGraphInstantiateInvalidStructure;
-pub const CUDA_GRAPH_INSTANTIATE_NODE_OPERATION_NOT_SUPPORTED: CUgraphInstantiateResult =
-    CUgraphInstantiateResult::hipGraphInstantiateNodeOperationNotSupported;
-pub const CUDA_GRAPH_INSTANTIATE_MULTIPLE_CTXS_NOT_SUPPORTED: CUgraphInstantiateResult =
-    CUgraphInstantiateResult::hipGraphInstantiateMultipleDevicesNotSupported;
-pub const CU_GRAPH_MEM_ATTR_USED_MEM_CURRENT: CUgraphMem_attribute =
-    CUgraphMem_attribute::hipGraphMemAttrUsedMemCurrent;
-pub const CU_GRAPH_MEM_ATTR_USED_MEM_HIGH: CUgraphMem_attribute =
-    CUgraphMem_attribute::hipGraphMemAttrUsedMemHigh;
-pub const CU_GRAPH_MEM_ATTR_RESERVED_MEM_CURRENT: CUgraphMem_attribute =
-    CUgraphMem_attribute::hipGraphMemAttrReservedMemCurrent;
-pub const CU_GRAPH_MEM_ATTR_RESERVED_MEM_HIGH: CUgraphMem_attribute =
-    CUgraphMem_attribute::hipGraphMemAttrReservedMemHigh;
-pub const CU_GRAPH_NODE_TYPE_KERNEL: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeKernel;
-pub const CU_GRAPH_NODE_TYPE_MEMCPY: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeMemcpy;
-pub const CU_GRAPH_NODE_TYPE_MEMSET: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeMemset;
-pub const CU_GRAPH_NODE_TYPE_HOST: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeHost;
-pub const CU_GRAPH_NODE_TYPE_GRAPH: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeGraph;
-pub const CU_GRAPH_NODE_TYPE_EMPTY: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeEmpty;
-pub const CU_GRAPH_NODE_TYPE_WAIT_EVENT: CUgraphNodeType =
-    CUgraphNodeType::hipGraphNodeTypeWaitEvent;
-pub const CU_GRAPH_NODE_TYPE_EVENT_RECORD: CUgraphNodeType =
-    CUgraphNodeType::hipGraphNodeTypeEventRecord;
-pub const CU_GRAPH_NODE_TYPE_EXT_SEMAS_SIGNAL: CUgraphNodeType =
-    CUgraphNodeType::hipGraphNodeTypeExtSemaphoreSignal;
-pub const CU_GRAPH_NODE_TYPE_EXT_SEMAS_WAIT: CUgraphNodeType =
-    CUgraphNodeType::hipGraphNodeTypeExtSemaphoreWait;
-pub const CU_GRAPH_NODE_TYPE_MEM_ALLOC: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeMemAlloc;
-pub const CU_GRAPH_NODE_TYPE_MEM_FREE: CUgraphNodeType = CUgraphNodeType::hipGraphNodeTypeMemFree;
-pub const CU_GRAPH_NODE_TYPE_BATCH_MEM_OP: CUgraphNodeType =
-    CUgraphNodeType::hipGraphNodeTypeBatchMemOp;
-pub const CU_GRAPHICS_REGISTER_FLAGS_NONE: CUgraphicsRegisterFlags =
-    CUgraphicsRegisterFlags::hipGraphicsRegisterFlagsNone;
-pub const CU_GRAPHICS_REGISTER_FLAGS_READ_ONLY: CUgraphicsRegisterFlags =
-    CUgraphicsRegisterFlags::hipGraphicsRegisterFlagsReadOnly;
-pub const CU_GRAPHICS_REGISTER_FLAGS_WRITE_DISCARD: CUgraphicsRegisterFlags =
-    CUgraphicsRegisterFlags::hipGraphicsRegisterFlagsWriteDiscard;
-pub const CU_GRAPHICS_REGISTER_FLAGS_SURFACE_LDST: CUgraphicsRegisterFlags =
-    CUgraphicsRegisterFlags::hipGraphicsRegisterFlagsSurfaceLoadStore;
-pub const CU_GRAPHICS_REGISTER_FLAGS_TEXTURE_GATHER: CUgraphicsRegisterFlags =
-    CUgraphicsRegisterFlags::hipGraphicsRegisterFlagsTextureGather;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_CUBIN: CUjitInputType = CUjitInputType::hipJitInputCubin;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_PTX: CUjitInputType = CUjitInputType::hipJitInputPtx;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_FATBINARY: CUjitInputType = CUjitInputType::hipJitInputFatBinary;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_OBJECT: CUjitInputType = CUjitInputType::hipJitInputObject;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_LIBRARY: CUjitInputType = CUjitInputType::hipJitInputLibrary;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_INPUT_NVVM: CUjitInputType = CUjitInputType::hipJitInputNvvm;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_NUM_INPUT_TYPES: CUjitInputType = CUjitInputType::hipJitNumLegacyInputTypes;
-pub const CU_JIT_MAX_REGISTERS: CUjit_option = CUjit_option::hipJitOptionMaxRegisters;
-pub const CU_JIT_THREADS_PER_BLOCK: CUjit_option = CUjit_option::hipJitOptionThreadsPerBlock;
-pub const CU_JIT_WALL_TIME: CUjit_option = CUjit_option::hipJitOptionWallTime;
-pub const CU_JIT_INFO_LOG_BUFFER: CUjit_option = CUjit_option::hipJitOptionInfoLogBuffer;
-pub const CU_JIT_INFO_LOG_BUFFER_SIZE_BYTES: CUjit_option =
-    CUjit_option::hipJitOptionInfoLogBufferSizeBytes;
-pub const CU_JIT_ERROR_LOG_BUFFER: CUjit_option = CUjit_option::hipJitOptionErrorLogBuffer;
-pub const CU_JIT_ERROR_LOG_BUFFER_SIZE_BYTES: CUjit_option =
-    CUjit_option::hipJitOptionErrorLogBufferSizeBytes;
-pub const CU_JIT_OPTIMIZATION_LEVEL: CUjit_option = CUjit_option::hipJitOptionOptimizationLevel;
-pub const CU_JIT_TARGET_FROM_CUCONTEXT: CUjit_option = CUjit_option::hipJitOptionTargetFromContext;
-pub const CU_JIT_TARGET: CUjit_option = CUjit_option::hipJitOptionTarget;
-pub const CU_JIT_FALLBACK_STRATEGY: CUjit_option = CUjit_option::hipJitOptionFallbackStrategy;
-pub const CU_JIT_GENERATE_DEBUG_INFO: CUjit_option = CUjit_option::hipJitOptionGenerateDebugInfo;
-pub const CU_JIT_LOG_VERBOSE: CUjit_option = CUjit_option::hipJitOptionLogVerbose;
-pub const CU_JIT_GENERATE_LINE_INFO: CUjit_option = CUjit_option::hipJitOptionGenerateLineInfo;
-pub const CU_JIT_CACHE_MODE: CUjit_option = CUjit_option::hipJitOptionCacheMode;
-pub const CU_JIT_NEW_SM3X_OPT: CUjit_option = CUjit_option::hipJitOptionSm3xOpt;
-pub const CU_JIT_FAST_COMPILE: CUjit_option = CUjit_option::hipJitOptionFastCompile;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_GLOBAL_SYMBOL_NAMES: CUjit_option = CUjit_option::hipJitOptionGlobalSymbolNames;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_GLOBAL_SYMBOL_ADDRESSES: CUjit_option =
-    CUjit_option::hipJitOptionGlobalSymbolAddresses;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_GLOBAL_SYMBOL_COUNT: CUjit_option = CUjit_option::hipJitOptionGlobalSymbolCount;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_LTO: CUjit_option = CUjit_option::hipJitOptionLto;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_FTZ: CUjit_option = CUjit_option::hipJitOptionFtz;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_PREC_DIV: CUjit_option = CUjit_option::hipJitOptionPrecDiv;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_PREC_SQRT: CUjit_option = CUjit_option::hipJitOptionPrecSqrt;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_FMA: CUjit_option = CUjit_option::hipJitOptionFma;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_POSITION_INDEPENDENT_CODE: CUjit_option =
-    CUjit_option::hipJitOptionPositionIndependentCode;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_MIN_CTA_PER_SM: CUjit_option = CUjit_option::hipJitOptionMinCTAPerSM;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_MAX_THREADS_PER_BLOCK: CUjit_option = CUjit_option::hipJitOptionMaxThreadsPerBlock;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_JIT_OVERRIDE_DIRECTIVE_VALUES: CUjit_option =
-    CUjit_option::hipJitOptionOverrideDirectiveValues;
-pub const CU_JIT_NUM_OPTIONS: CUjit_option = CUjit_option::hipJitOptionNumOptions;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_IGNORE: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeIgnore;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_ACCESS_POLICY_WINDOW: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeAccessPolicyWindow;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_COOPERATIVE: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeCooperative;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_SYNCHRONIZATION_POLICY: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeSynchronizationPolicy;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_CLUSTER_DIMENSION: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeClusterDimension;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeClusterSchedulingPolicyPreference;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_PRIORITY: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributePriority;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_MEM_SYNC_DOMAIN_MAP: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeMemSyncDomainMap;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_LAUNCH_ATTRIBUTE_MEM_SYNC_DOMAIN: CUlaunchAttributeID =
-    CUlaunchAttributeID::hipLaunchAttributeMemSyncDomain;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_LAUNCH_MEM_SYNC_DOMAIN_DEFAULT: CUlaunchMemSyncDomain =
-    CUlaunchMemSyncDomain::hipLaunchMemSyncDomainDefault;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_LAUNCH_MEM_SYNC_DOMAIN_REMOTE: CUlaunchMemSyncDomain =
-    CUlaunchMemSyncDomain::hipLaunchMemSyncDomainRemote;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_LIBRARY_HOST_UNIVERSAL_FUNCTION_AND_DATA_TABLE: CUlibraryOption =
-    CUlibraryOption::hipLibraryHostUniversalFunctionAndDataTable;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_LIBRARY_BINARY_IS_PRESERVED: CUlibraryOption =
-    CUlibraryOption::hipLibraryBinaryIsPreserved;
-pub const CU_LIMIT_STACK_SIZE: CUlimit = CUlimit::hipLimitStackSize;
-pub const CU_LIMIT_PRINTF_FIFO_SIZE: CUlimit = CUlimit::hipLimitPrintfFifoSize;
-pub const CU_LIMIT_MALLOC_HEAP_SIZE: CUlimit = CUlimit::hipLimitMallocHeapSize;
-pub const CU_MEM_ACCESS_FLAGS_PROT_NONE: CUmemAccess_flags =
-    CUmemAccess_flags::hipMemAccessFlagsProtNone;
-pub const CU_MEM_ACCESS_FLAGS_PROT_READ: CUmemAccess_flags =
-    CUmemAccess_flags::hipMemAccessFlagsProtRead;
-pub const CU_MEM_ACCESS_FLAGS_PROT_READWRITE: CUmemAccess_flags =
-    CUmemAccess_flags::hipMemAccessFlagsProtReadWrite;
-pub const CU_MEM_ALLOC_GRANULARITY_MINIMUM: CUmemAllocationGranularity_flags =
-    CUmemAllocationGranularity_flags::hipMemAllocationGranularityMinimum;
-pub const CU_MEM_ALLOC_GRANULARITY_RECOMMENDED: CUmemAllocationGranularity_flags =
-    CUmemAllocationGranularity_flags::hipMemAllocationGranularityRecommended;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_MEM_HANDLE_TYPE_FABRIC: CUmemAllocationHandleType =
-    CUmemAllocationHandleType::hipMemHandleTypeFabric;
-pub const CU_MEM_HANDLE_TYPE_NONE: CUmemAllocationHandleType =
-    CUmemAllocationHandleType::hipMemHandleTypeNone;
-pub const CU_MEM_HANDLE_TYPE_POSIX_FILE_DESCRIPTOR: CUmemAllocationHandleType =
-    CUmemAllocationHandleType::hipMemHandleTypePosixFileDescriptor;
-pub const CU_MEM_HANDLE_TYPE_WIN32: CUmemAllocationHandleType =
-    CUmemAllocationHandleType::hipMemHandleTypeWin32;
-pub const CU_MEM_HANDLE_TYPE_WIN32_KMT: CUmemAllocationHandleType =
-    CUmemAllocationHandleType::hipMemHandleTypeWin32Kmt;
-pub const CU_MEM_ALLOCATION_TYPE_INVALID: CUmemAllocationType =
-    CUmemAllocationType::hipMemAllocationTypeInvalid;
-pub const CU_MEM_ALLOCATION_TYPE_PINNED: CUmemAllocationType =
-    CUmemAllocationType::hipMemAllocationTypePinned;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_MEM_ALLOCATION_TYPE_MANAGED: CUmemAllocationType =
-    CUmemAllocationType::hipMemAllocationTypeManaged;
-pub const CU_MEM_ALLOCATION_TYPE_MAX: CUmemAllocationType =
-    CUmemAllocationType::hipMemAllocationTypeMax;
-pub const CU_MEM_HANDLE_TYPE_GENERIC: CUmemHandleType = CUmemHandleType::hipMemHandleTypeGeneric;
-pub const CU_MEM_LOCATION_TYPE_INVALID: CUmemLocationType =
-    CUmemLocationType::hipMemLocationTypeInvalid;
-pub const CU_MEM_LOCATION_TYPE_DEVICE: CUmemLocationType =
-    CUmemLocationType::hipMemLocationTypeDevice;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_MEM_LOCATION_TYPE_HOST: CUmemLocationType = CUmemLocationType::hipMemLocationTypeHost;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_MEM_LOCATION_TYPE_HOST_NUMA: CUmemLocationType =
-    CUmemLocationType::hipMemLocationTypeHostNuma;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_MEM_LOCATION_TYPE_HOST_NUMA_CURRENT: CUmemLocationType =
-    CUmemLocationType::hipMemLocationTypeHostNumaCurrent;
-pub const CU_MEM_OPERATION_TYPE_MAP: CUmemOperationType =
-    CUmemOperationType::hipMemOperationTypeMap;
-pub const CU_MEM_OPERATION_TYPE_UNMAP: CUmemOperationType =
-    CUmemOperationType::hipMemOperationTypeUnmap;
-pub const CU_MEMPOOL_ATTR_REUSE_FOLLOW_EVENT_DEPENDENCIES: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolReuseFollowEventDependencies;
-pub const CU_MEMPOOL_ATTR_REUSE_ALLOW_OPPORTUNISTIC: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolReuseAllowOpportunistic;
-pub const CU_MEMPOOL_ATTR_REUSE_ALLOW_INTERNAL_DEPENDENCIES: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolReuseAllowInternalDependencies;
-pub const CU_MEMPOOL_ATTR_RELEASE_THRESHOLD: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolAttrReleaseThreshold;
-pub const CU_MEMPOOL_ATTR_RESERVED_MEM_CURRENT: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolAttrReservedMemCurrent;
-pub const CU_MEMPOOL_ATTR_RESERVED_MEM_HIGH: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolAttrReservedMemHigh;
-pub const CU_MEMPOOL_ATTR_USED_MEM_CURRENT: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolAttrUsedMemCurrent;
-pub const CU_MEMPOOL_ATTR_USED_MEM_HIGH: CUmemPool_attribute =
-    CUmemPool_attribute::hipMemPoolAttrUsedMemHigh;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEM_RANGE_FLAG_DMA_BUF_MAPPING_TYPE_PCIE: CUmemRangeFlags =
-    CUmemRangeFlags::hipMemRangeFlagDmaBufMappingTypePcie;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_MEM_RANGE_HANDLE_TYPE_DMA_BUF_FD: CUmemRangeHandleType =
-    CUmemRangeHandleType::hipMemRangeHandleTypeDmaBufFd;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_MEM_RANGE_HANDLE_TYPE_MAX: CUmemRangeHandleType =
-    CUmemRangeHandleType::hipMemRangeHandleTypeMax;
-pub const CU_MEM_ADVISE_SET_READ_MOSTLY: CUmem_advise = CUmem_advise::hipMemAdviseSetReadMostly;
-pub const CU_MEM_ADVISE_UNSET_READ_MOSTLY: CUmem_advise = CUmem_advise::hipMemAdviseUnsetReadMostly;
-pub const CU_MEM_ADVISE_SET_PREFERRED_LOCATION: CUmem_advise =
-    CUmem_advise::hipMemAdviseSetPreferredLocation;
-pub const CU_MEM_ADVISE_UNSET_PREFERRED_LOCATION: CUmem_advise =
-    CUmem_advise::hipMemAdviseUnsetPreferredLocation;
-pub const CU_MEM_ADVISE_SET_ACCESSED_BY: CUmem_advise = CUmem_advise::hipMemAdviseSetAccessedBy;
-pub const CU_MEM_ADVISE_UNSET_ACCESSED_BY: CUmem_advise = CUmem_advise::hipMemAdviseUnsetAccessedBy;
-pub const CU_MEM_RANGE_ATTRIBUTE_READ_MOSTLY: CUmem_range_attribute =
-    CUmem_range_attribute::hipMemRangeAttributeReadMostly;
-pub const CU_MEM_RANGE_ATTRIBUTE_PREFERRED_LOCATION: CUmem_range_attribute =
-    CUmem_range_attribute::hipMemRangeAttributePreferredLocation;
-pub const CU_MEM_RANGE_ATTRIBUTE_ACCESSED_BY: CUmem_range_attribute =
-    CUmem_range_attribute::hipMemRangeAttributeAccessedBy;
-pub const CU_MEM_RANGE_ATTRIBUTE_LAST_PREFETCH_LOCATION: CUmem_range_attribute =
-    CUmem_range_attribute::hipMemRangeAttributeLastPrefetchLocation;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_OPERAND_TYPE_POINTER: CUmemcpy3DOperandType =
-    CUmemcpy3DOperandType::hipMemcpyOperandTypePointer;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_OPERAND_TYPE_ARRAY: CUmemcpy3DOperandType =
-    CUmemcpy3DOperandType::hipMemcpyOperandTypeArray;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_OPERAND_TYPE_MAX: CUmemcpy3DOperandType =
-    CUmemcpy3DOperandType::hipMemcpyOperandTypeMax;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_FLAG_DEFAULT: CUmemcpyFlags = CUmemcpyFlags::hipMemcpyFlagDefault;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_FLAG_PREFER_OVERLAP_WITH_COMPUTE: CUmemcpyFlags =
-    CUmemcpyFlags::hipMemcpyFlagPreferOverlapWithCompute;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_SRC_ACCESS_ORDER_INVALID: CUmemcpySrcAccessOrder =
-    CUmemcpySrcAccessOrder::hipMemcpySrcAccessOrderInvalid;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_SRC_ACCESS_ORDER_STREAM: CUmemcpySrcAccessOrder =
-    CUmemcpySrcAccessOrder::hipMemcpySrcAccessOrderStream;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_SRC_ACCESS_ORDER_DURING_API_CALL: CUmemcpySrcAccessOrder =
-    CUmemcpySrcAccessOrder::hipMemcpySrcAccessOrderDuringApiCall;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_SRC_ACCESS_ORDER_ANY: CUmemcpySrcAccessOrder =
-    CUmemcpySrcAccessOrder::hipMemcpySrcAccessOrderAny;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CU_MEMCPY_SRC_ACCESS_ORDER_MAX: CUmemcpySrcAccessOrder =
-    CUmemcpySrcAccessOrder::hipMemcpySrcAccessOrderMax;
-pub const CU_MEMORYTYPE_HOST: CUmemorytype = CUmemorytype::hipMemoryTypeHost;
-pub const CU_MEMORYTYPE_DEVICE: CUmemorytype = CUmemorytype::hipMemoryTypeDevice;
-pub const CU_MEMORYTYPE_ARRAY: CUmemorytype = CUmemorytype::hipMemoryTypeArray;
-pub const CU_MEMORYTYPE_UNIFIED: CUmemorytype = CUmemorytype::hipMemoryTypeUnified;
-pub const CU_POINTER_ATTRIBUTE_CONTEXT: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_CONTEXT;
-pub const CU_POINTER_ATTRIBUTE_MEMORY_TYPE: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_MEMORY_TYPE;
-pub const CU_POINTER_ATTRIBUTE_DEVICE_POINTER: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_DEVICE_POINTER;
-pub const CU_POINTER_ATTRIBUTE_HOST_POINTER: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_HOST_POINTER;
-pub const CU_POINTER_ATTRIBUTE_P2P_TOKENS: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_P2P_TOKENS;
-pub const CU_POINTER_ATTRIBUTE_SYNC_MEMOPS: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_SYNC_MEMOPS;
-pub const CU_POINTER_ATTRIBUTE_BUFFER_ID: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_BUFFER_ID;
-pub const CU_POINTER_ATTRIBUTE_IS_MANAGED: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_IS_MANAGED;
-pub const CU_POINTER_ATTRIBUTE_DEVICE_ORDINAL: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_DEVICE_ORDINAL;
-pub const CU_POINTER_ATTRIBUTE_IS_LEGACY_CUDA_IPC_CAPABLE: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_IS_LEGACY_HIP_IPC_CAPABLE;
-pub const CU_POINTER_ATTRIBUTE_RANGE_START_ADDR: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_RANGE_START_ADDR;
-pub const CU_POINTER_ATTRIBUTE_RANGE_SIZE: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_RANGE_SIZE;
-pub const CU_POINTER_ATTRIBUTE_MAPPED: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_MAPPED;
-pub const CU_POINTER_ATTRIBUTE_ALLOWED_HANDLE_TYPES: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_ALLOWED_HANDLE_TYPES;
-pub const CU_POINTER_ATTRIBUTE_IS_GPU_DIRECT_RDMA_CAPABLE: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_IS_GPU_DIRECT_RDMA_CAPABLE;
-pub const CU_POINTER_ATTRIBUTE_ACCESS_FLAGS: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_ACCESS_FLAGS;
-pub const CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE: CUpointer_attribute =
-    CUpointer_attribute::HIP_POINTER_ATTRIBUTE_MEMPOOL_HANDLE;
-pub const CU_RES_VIEW_FORMAT_NONE: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_NONE;
-pub const CU_RES_VIEW_FORMAT_UINT_1X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_1X8;
-pub const CU_RES_VIEW_FORMAT_UINT_2X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_2X8;
-pub const CU_RES_VIEW_FORMAT_UINT_4X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_4X8;
-pub const CU_RES_VIEW_FORMAT_SINT_1X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_1X8;
-pub const CU_RES_VIEW_FORMAT_SINT_2X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_2X8;
-pub const CU_RES_VIEW_FORMAT_SINT_4X8: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_4X8;
-pub const CU_RES_VIEW_FORMAT_UINT_1X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_1X16;
-pub const CU_RES_VIEW_FORMAT_UINT_2X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_2X16;
-pub const CU_RES_VIEW_FORMAT_UINT_4X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_4X16;
-pub const CU_RES_VIEW_FORMAT_SINT_1X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_1X16;
-pub const CU_RES_VIEW_FORMAT_SINT_2X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_2X16;
-pub const CU_RES_VIEW_FORMAT_SINT_4X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_4X16;
-pub const CU_RES_VIEW_FORMAT_UINT_1X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_1X32;
-pub const CU_RES_VIEW_FORMAT_UINT_2X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_2X32;
-pub const CU_RES_VIEW_FORMAT_UINT_4X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UINT_4X32;
-pub const CU_RES_VIEW_FORMAT_SINT_1X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_1X32;
-pub const CU_RES_VIEW_FORMAT_SINT_2X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_2X32;
-pub const CU_RES_VIEW_FORMAT_SINT_4X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SINT_4X32;
-pub const CU_RES_VIEW_FORMAT_FLOAT_1X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_1X16;
-pub const CU_RES_VIEW_FORMAT_FLOAT_2X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_2X16;
-pub const CU_RES_VIEW_FORMAT_FLOAT_4X16: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_4X16;
-pub const CU_RES_VIEW_FORMAT_FLOAT_1X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_1X32;
-pub const CU_RES_VIEW_FORMAT_FLOAT_2X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_2X32;
-pub const CU_RES_VIEW_FORMAT_FLOAT_4X32: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_FLOAT_4X32;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC1: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC1;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC2: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC2;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC3: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC3;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC4: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC4;
-pub const CU_RES_VIEW_FORMAT_SIGNED_BC4: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SIGNED_BC4;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC5: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC5;
-pub const CU_RES_VIEW_FORMAT_SIGNED_BC5: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SIGNED_BC5;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC6H: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC6H;
-pub const CU_RES_VIEW_FORMAT_SIGNED_BC6H: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_SIGNED_BC6H;
-pub const CU_RES_VIEW_FORMAT_UNSIGNED_BC7: CUresourceViewFormat =
-    CUresourceViewFormat::HIP_RES_VIEW_FORMAT_UNSIGNED_BC7;
-pub const CU_RESOURCE_TYPE_ARRAY: CUresourcetype = CUresourcetype::HIP_RESOURCE_TYPE_ARRAY;
-pub const CU_RESOURCE_TYPE_MIPMAPPED_ARRAY: CUresourcetype =
-    CUresourcetype::HIP_RESOURCE_TYPE_MIPMAPPED_ARRAY;
-pub const CU_RESOURCE_TYPE_LINEAR: CUresourcetype = CUresourcetype::HIP_RESOURCE_TYPE_LINEAR;
-pub const CU_RESOURCE_TYPE_PITCH2D: CUresourcetype = CUresourcetype::HIP_RESOURCE_TYPE_PITCH2D;
-pub const CUDA_SUCCESS: CUresult = CUresult::hipSuccess;
-pub const CUDA_ERROR_INVALID_VALUE: CUresult = CUresult::hipErrorInvalidValue;
-pub const CUDA_ERROR_OUT_OF_MEMORY: CUresult = CUresult::hipErrorOutOfMemory;
-pub const CUDA_ERROR_NOT_INITIALIZED: CUresult = CUresult::hipErrorNotInitialized;
-pub const CUDA_ERROR_DEINITIALIZED: CUresult = CUresult::hipErrorDeinitialized;
-pub const CUDA_ERROR_PROFILER_DISABLED: CUresult = CUresult::hipErrorProfilerDisabled;
-pub const CUDA_ERROR_PROFILER_NOT_INITIALIZED: CUresult = CUresult::hipErrorProfilerNotInitialized;
-pub const CUDA_ERROR_PROFILER_ALREADY_STARTED: CUresult = CUresult::hipErrorProfilerAlreadyStarted;
-pub const CUDA_ERROR_PROFILER_ALREADY_STOPPED: CUresult = CUresult::hipErrorProfilerAlreadyStopped;
-pub const CUDA_ERROR_NO_DEVICE: CUresult = CUresult::hipErrorNoDevice;
-pub const CUDA_ERROR_INVALID_DEVICE: CUresult = CUresult::hipErrorInvalidDevice;
-pub const CUDA_ERROR_INVALID_IMAGE: CUresult = CUresult::hipErrorInvalidImage;
-pub const CUDA_ERROR_INVALID_CONTEXT: CUresult = CUresult::hipErrorInvalidContext;
-pub const CUDA_ERROR_CONTEXT_ALREADY_CURRENT: CUresult = CUresult::hipErrorContextAlreadyCurrent;
-pub const CUDA_ERROR_MAP_FAILED: CUresult = CUresult::hipErrorMapFailed;
-pub const CUDA_ERROR_UNMAP_FAILED: CUresult = CUresult::hipErrorUnmapFailed;
-pub const CUDA_ERROR_ARRAY_IS_MAPPED: CUresult = CUresult::hipErrorArrayIsMapped;
-pub const CUDA_ERROR_ALREADY_MAPPED: CUresult = CUresult::hipErrorAlreadyMapped;
-pub const CUDA_ERROR_NO_BINARY_FOR_GPU: CUresult = CUresult::hipErrorNoBinaryForGpu;
-pub const CUDA_ERROR_ALREADY_ACQUIRED: CUresult = CUresult::hipErrorAlreadyAcquired;
-pub const CUDA_ERROR_NOT_MAPPED: CUresult = CUresult::hipErrorNotMapped;
-pub const CUDA_ERROR_NOT_MAPPED_AS_ARRAY: CUresult = CUresult::hipErrorNotMappedAsArray;
-pub const CUDA_ERROR_NOT_MAPPED_AS_POINTER: CUresult = CUresult::hipErrorNotMappedAsPointer;
-pub const CUDA_ERROR_ECC_UNCORRECTABLE: CUresult = CUresult::hipErrorECCNotCorrectable;
-pub const CUDA_ERROR_UNSUPPORTED_LIMIT: CUresult = CUresult::hipErrorUnsupportedLimit;
-pub const CUDA_ERROR_CONTEXT_ALREADY_IN_USE: CUresult = CUresult::hipErrorContextAlreadyInUse;
-pub const CUDA_ERROR_PEER_ACCESS_UNSUPPORTED: CUresult = CUresult::hipErrorPeerAccessUnsupported;
-pub const CUDA_ERROR_INVALID_PTX: CUresult = CUresult::hipErrorInvalidKernelFile;
-pub const CUDA_ERROR_INVALID_GRAPHICS_CONTEXT: CUresult = CUresult::hipErrorInvalidGraphicsContext;
-pub const CUDA_ERROR_INVALID_SOURCE: CUresult = CUresult::hipErrorInvalidSource;
-pub const CUDA_ERROR_FILE_NOT_FOUND: CUresult = CUresult::hipErrorFileNotFound;
-pub const CUDA_ERROR_SHARED_OBJECT_SYMBOL_NOT_FOUND: CUresult =
-    CUresult::hipErrorSharedObjectSymbolNotFound;
-pub const CUDA_ERROR_SHARED_OBJECT_INIT_FAILED: CUresult = CUresult::hipErrorSharedObjectInitFailed;
-pub const CUDA_ERROR_OPERATING_SYSTEM: CUresult = CUresult::hipErrorOperatingSystem;
-pub const CUDA_ERROR_INVALID_HANDLE: CUresult = CUresult::hipErrorInvalidHandle;
-pub const CUDA_ERROR_ILLEGAL_STATE: CUresult = CUresult::hipErrorIllegalState;
-pub const CUDA_ERROR_NOT_FOUND: CUresult = CUresult::hipErrorNotFound;
-pub const CUDA_ERROR_NOT_READY: CUresult = CUresult::hipErrorNotReady;
-pub const CUDA_ERROR_ILLEGAL_ADDRESS: CUresult = CUresult::hipErrorIllegalAddress;
-pub const CUDA_ERROR_LAUNCH_OUT_OF_RESOURCES: CUresult = CUresult::hipErrorLaunchOutOfResources;
-pub const CUDA_ERROR_LAUNCH_TIMEOUT: CUresult = CUresult::hipErrorLaunchTimeOut;
-pub const CUDA_ERROR_PEER_ACCESS_ALREADY_ENABLED: CUresult =
-    CUresult::hipErrorPeerAccessAlreadyEnabled;
-pub const CUDA_ERROR_PEER_ACCESS_NOT_ENABLED: CUresult = CUresult::hipErrorPeerAccessNotEnabled;
-pub const CUDA_ERROR_PRIMARY_CONTEXT_ACTIVE: CUresult = CUresult::hipErrorSetOnActiveProcess;
-pub const CUDA_ERROR_CONTEXT_IS_DESTROYED: CUresult = CUresult::hipErrorContextIsDestroyed;
-pub const CUDA_ERROR_ASSERT: CUresult = CUresult::hipErrorAssert;
-pub const CUDA_ERROR_HOST_MEMORY_ALREADY_REGISTERED: CUresult =
-    CUresult::hipErrorHostMemoryAlreadyRegistered;
-pub const CUDA_ERROR_HOST_MEMORY_NOT_REGISTERED: CUresult =
-    CUresult::hipErrorHostMemoryNotRegistered;
-pub const CUDA_ERROR_LAUNCH_FAILED: CUresult = CUresult::hipErrorLaunchFailure;
-pub const CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE: CUresult =
-    CUresult::hipErrorCooperativeLaunchTooLarge;
-pub const CUDA_ERROR_NOT_SUPPORTED: CUresult = CUresult::hipErrorNotSupported;
-pub const CUDA_ERROR_STREAM_CAPTURE_UNSUPPORTED: CUresult =
-    CUresult::hipErrorStreamCaptureUnsupported;
-pub const CUDA_ERROR_STREAM_CAPTURE_INVALIDATED: CUresult =
-    CUresult::hipErrorStreamCaptureInvalidated;
-pub const CUDA_ERROR_STREAM_CAPTURE_MERGE: CUresult = CUresult::hipErrorStreamCaptureMerge;
-pub const CUDA_ERROR_STREAM_CAPTURE_UNMATCHED: CUresult = CUresult::hipErrorStreamCaptureUnmatched;
-pub const CUDA_ERROR_STREAM_CAPTURE_UNJOINED: CUresult = CUresult::hipErrorStreamCaptureUnjoined;
-pub const CUDA_ERROR_STREAM_CAPTURE_ISOLATION: CUresult = CUresult::hipErrorStreamCaptureIsolation;
-pub const CUDA_ERROR_STREAM_CAPTURE_IMPLICIT: CUresult = CUresult::hipErrorStreamCaptureImplicit;
-pub const CUDA_ERROR_CAPTURED_EVENT: CUresult = CUresult::hipErrorCapturedEvent;
-pub const CUDA_ERROR_STREAM_CAPTURE_WRONG_THREAD: CUresult =
-    CUresult::hipErrorStreamCaptureWrongThread;
-pub const CUDA_ERROR_GRAPH_EXEC_UPDATE_FAILURE: CUresult = CUresult::hipErrorGraphExecUpdateFailure;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CUDA_ERROR_INVALID_CLUSTER_SIZE: CUresult = CUresult::hipErrorInvalidClusterSize;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CUDA_ERROR_INVALID_RESOURCE_TYPE: CUresult = CUresult::hipErrorInvalidResourceType;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CUDA_ERROR_INVALID_RESOURCE_CONFIGURATION: CUresult =
-    CUresult::hipErrorInvalidResourceConfiguration;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CUDA_ERROR_STREAM_DETACHED: CUresult = CUresult::hipErrorStreamDetached;
-pub const CUDA_ERROR_UNKNOWN: CUresult = CUresult::hipErrorUnknown;
-pub const CU_SHARED_MEM_CONFIG_DEFAULT_BANK_SIZE: CUsharedconfig =
-    CUsharedconfig::hipSharedMemBankSizeDefault;
-pub const CU_SHARED_MEM_CONFIG_FOUR_BYTE_BANK_SIZE: CUsharedconfig =
-    CUsharedconfig::hipSharedMemBankSizeFourByte;
-pub const CU_SHARED_MEM_CONFIG_EIGHT_BYTE_BANK_SIZE: CUsharedconfig =
-    CUsharedconfig::hipSharedMemBankSizeEightByte;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_ATTRIBUTE_ACCESS_POLICY_WINDOW: CUstreamAttrID =
-    CUstreamAttrID::hipLaunchAttributeAccessPolicyWindow;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_ATTRIBUTE_SYNCHRONIZATION_POLICY: CUstreamAttrID =
-    CUstreamAttrID::hipLaunchAttributeSynchronizationPolicy;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_WAIT_VALUE_32: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpWaitValue32;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_WRITE_VALUE_32: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpWriteValue32;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_WAIT_VALUE_64: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpWaitValue64;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_WRITE_VALUE_64: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpWriteValue64;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_BARRIER: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpBarrier;
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub const CU_STREAM_MEM_OP_FLUSH_REMOTE_WRITES: CUstreamBatchMemOpType =
-    CUstreamBatchMemOpType::hipStreamMemOpFlushRemoteWrites;
-pub const CU_STREAM_CAPTURE_MODE_GLOBAL: CUstreamCaptureMode =
-    CUstreamCaptureMode::hipStreamCaptureModeGlobal;
-pub const CU_STREAM_CAPTURE_MODE_THREAD_LOCAL: CUstreamCaptureMode =
-    CUstreamCaptureMode::hipStreamCaptureModeThreadLocal;
-pub const CU_STREAM_CAPTURE_MODE_RELAXED: CUstreamCaptureMode =
-    CUstreamCaptureMode::hipStreamCaptureModeRelaxed;
-pub const CU_STREAM_CAPTURE_STATUS_NONE: CUstreamCaptureStatus =
-    CUstreamCaptureStatus::hipStreamCaptureStatusNone;
-pub const CU_STREAM_CAPTURE_STATUS_ACTIVE: CUstreamCaptureStatus =
-    CUstreamCaptureStatus::hipStreamCaptureStatusActive;
-pub const CU_STREAM_CAPTURE_STATUS_INVALIDATED: CUstreamCaptureStatus =
-    CUstreamCaptureStatus::hipStreamCaptureStatusInvalidated;
-pub const CU_STREAM_ADD_CAPTURE_DEPENDENCIES: CUstreamUpdateCaptureDependencies_flags =
-    CUstreamUpdateCaptureDependencies_flags::hipStreamAddCaptureDependencies;
-pub const CU_STREAM_SET_CAPTURE_DEPENDENCIES: CUstreamUpdateCaptureDependencies_flags =
-    CUstreamUpdateCaptureDependencies_flags::hipStreamSetCaptureDependencies;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_SYNC_POLICY_AUTO: CUsynchronizationPolicy = CUsynchronizationPolicy::hipSyncPolicyAuto;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_SYNC_POLICY_SPIN: CUsynchronizationPolicy = CUsynchronizationPolicy::hipSyncPolicySpin;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_SYNC_POLICY_YIELD: CUsynchronizationPolicy =
-    CUsynchronizationPolicy::hipSyncPolicyYield;
-#[cfg(any(
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CU_SYNC_POLICY_BLOCKING_SYNC: CUsynchronizationPolicy =
-    CUsynchronizationPolicy::hipSyncPolicyBlockingSync;
-pub const CU_GRAPH_USER_OBJECT_MOVE: CUuserObjectRetain_flags =
-    CUuserObjectRetain_flags::hipGraphUserObjectMove;
-pub const CU_USER_OBJECT_NO_DESTRUCTOR_SYNC: CUuserObject_flags =
-    CUuserObject_flags::hipUserObjectNoDestructorSync;

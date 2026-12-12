@@ -14,6 +14,9 @@ use super::{CompatModuleSpec, HandWrittenAdapter};
 pub struct ResultModuleOutput {
     pub code: Option<String>,
     pub rows: Vec<ParityRow>,
+    /// Aliased items inside hand-written submodules (`sub::item`) whose code
+    /// emission was deferred to hand-written `result.rs`, verified later.
+    pub handwritten_sub_aliases: Vec<String>,
 }
 
 /// Analyzes `<spec.cudarc_mod>::result` against `<spec.hip_mod>::result` and
@@ -44,6 +47,7 @@ pub fn process_module(
     let mut rows = Vec::new();
     let mut root_aliases = Vec::new();
     let mut submod_blocks = Vec::new();
+    let mut handwritten_sub_aliases = Vec::new();
 
     process_scope(
         spec,
@@ -70,6 +74,7 @@ pub fn process_module(
         let cu_sub = format!("{cu_root}::{sub}");
         let hip_sub = format!("{hip_root}::{sub}");
         let mut sub_aliases = Vec::new();
+        let row_start = rows.len();
         process_scope(
             spec,
             &cu_sub,
@@ -83,7 +88,13 @@ pub fn process_module(
             &mut sub_aliases,
             &mut rows,
         );
-        if !has_handwritten_sub && !sub_aliases.is_empty() {
+        if has_handwritten_sub {
+            for r in &rows[row_start..] {
+                if r.status == ParityStatus::Aliased {
+                    handwritten_sub_aliases.push(r.item.clone());
+                }
+            }
+        } else if !sub_aliases.is_empty() {
             let mut block = format!("pub mod {sub} {{\n");
             for line in sub_aliases {
                 for l in line.lines() {
@@ -98,7 +109,7 @@ pub fn process_module(
     }
 
     // Record any hand-written `result` method adapters not directly listed as
-    // top-level items (such as `CUresult::result` or `nvrtcResult::result`).
+    // top-level items.
     let reported: BTreeSet<String> = rows.iter().map(|r| r.item.clone()).collect();
     for ad in adapters {
         if ad.module == spec.cudarc_mod && ad.tier == "result" && !reported.contains(ad.item) {
@@ -127,7 +138,11 @@ pub fn process_module(
         Some(s)
     };
 
-    ResultModuleOutput { code, rows }
+    ResultModuleOutput {
+        code,
+        rows,
+        handwritten_sub_aliases,
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -236,6 +251,19 @@ fn process_scope(
                 }
             }
             (ck, hk) if ck == hk => {
+                if let Some(reason) =
+                    generic_arity_mismatch(&cu_def.trait_generics, &hdef.trait_generics)
+                {
+                    rows_out.push(ParityRow {
+                        module: spec.cudarc_mod.to_string(),
+                        tier: "result".to_string(),
+                        item: report_item,
+                        status: ParityStatus::ShapeDiffers,
+                        target_or_reason: format!("`{hdef_mod}::{hip_actual_name}`: {reason}"),
+                        nodes: hnodes.describe(module_mask),
+                    });
+                    continue;
+                }
                 let alias = emit_alias(hip_mod, hip_actual_name, name, hnodes, module_mask, hextra);
                 aliases_out.push(alias);
                 rows_out.push(ParityRow {
@@ -376,12 +404,69 @@ pub fn compare_higher_fn(
     }
 }
 
+/// Compares generic parameter counts by kind (`(lifetimes, types, consts)`).
+pub fn generic_arity_mismatch(cu_generics: &str, hip_generics: &str) -> Option<String> {
+    let cu = count_generic_kinds(cu_generics);
+    let hip = count_generic_kinds(hip_generics);
+    if cu == hip {
+        None
+    } else {
+        Some(format!(
+            "generics differ: cu `{cu_generics}` vs hip `{hip_generics}`"
+        ))
+    }
+}
+
+fn count_generic_kinds(generics: &str) -> (usize, usize, usize) {
+    let inner = generics
+        .trim()
+        .strip_prefix('<')
+        .and_then(|s| s.strip_suffix('>'))
+        .unwrap_or("")
+        .trim();
+    if inner.is_empty() {
+        return (0, 0, 0);
+    }
+    let (mut lifetimes, mut types, mut consts) = (0, 0, 0);
+    let mut depth = 0usize;
+    let mut start = 0usize;
+    for (i, ch) in inner.char_indices() {
+        match ch {
+            '<' | '(' | '[' => depth += 1,
+            '>' | ')' | ']' => depth = depth.saturating_sub(1),
+            ',' if depth == 0 => {
+                classify_generic_param(&inner[start..i], &mut lifetimes, &mut types, &mut consts);
+                start = i + 1;
+            }
+            _ => {}
+        }
+    }
+    classify_generic_param(&inner[start..], &mut lifetimes, &mut types, &mut consts);
+    (lifetimes, types, consts)
+}
+
+fn classify_generic_param(raw: &str, lifetimes: &mut usize, types: &mut usize, consts: &mut usize) {
+    let p = raw.trim();
+    if p.is_empty() {
+        return;
+    }
+    if p.starts_with('\'') {
+        *lifetimes += 1;
+    } else if p.starts_with("const ") {
+        *consts += 1;
+    } else {
+        *types += 1;
+    }
+}
+
 fn normalize_receiver(s: &str) -> String {
-    let toks: Vec<&str> = s
+    // Strip lifetime annotations whether written `& 'b self` or `&'b self`.
+    let spaced = s.replace("&'", "& '");
+    let toks: Vec<&str> = spaced
         .split_whitespace()
         .filter(|t| !t.starts_with('\''))
         .collect();
-    toks.join(" ")
+    toks.join(" ").replace("& ", "&")
 }
 
 fn generic_param_idents(generics: &str) -> BTreeSet<String> {
@@ -526,4 +611,37 @@ pub fn count_by_status(rows: &[ParityRow]) -> BTreeMap<ParityStatus, usize> {
         *map.entry(r.status).or_default() += 1;
     }
     map
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generic_arity_counts_kinds_and_ignores_bounds() {
+        assert_eq!(count_generic_kinds(""), (0, 0, 0));
+        assert_eq!(count_generic_kinds("<'a, T, const N: usize>"), (1, 1, 1));
+        assert_eq!(
+            count_generic_kinds("<'a, 'b, T: Clone, U: Into<Vec<u8>>>"),
+            (2, 2, 0)
+        );
+        assert!(generic_arity_mismatch("<'a>", "<>").is_some());
+        assert!(generic_arity_mismatch("<'a, T>", "<T, 'a>").is_none());
+    }
+
+    #[test]
+    fn receiver_lifetimes_are_stripped_in_both_spellings() {
+        for receiver in ["&'a self", "&'b self", "& 'b self", "&self", "& self"] {
+            assert_eq!(
+                normalize_receiver(receiver),
+                normalize_receiver("&self"),
+                "{receiver}"
+            );
+        }
+        assert_eq!(
+            normalize_receiver("&'a mut self"),
+            normalize_receiver("&mut self")
+        );
+        assert_ne!(normalize_receiver("&mut self"), normalize_receiver("&self"));
+    }
 }

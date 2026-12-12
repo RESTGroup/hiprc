@@ -55,17 +55,27 @@ impl std::fmt::Display for HipRtcError {
 
 impl std::error::Error for HipRtcError {}
 
+impl sys::hiprtcResult {
+    /// Treats `HIPRTC_SUCCESS` as `Ok(())`.
+    pub fn result(self) -> HipRtcResult<()> {
+        HipRtcError(self).result()
+    }
+}
+
 /// Converts a raw status code into a result.
+#[deprecated(note = "use the inherent `.result()` method on `hiprtcResult` or `HipRtcError`")]
 pub trait HipRtcErrorCheck {
     fn result(self) -> HipRtcResult<()>;
 }
 
+#[allow(deprecated)]
 impl HipRtcErrorCheck for sys::hiprtcResult {
     fn result(self) -> HipRtcResult<()> {
         HipRtcError(self).result()
     }
 }
 
+#[allow(deprecated)]
 impl HipRtcErrorCheck for HipRtcError {
     fn result(self) -> HipRtcResult<()> {
         HipRtcError::result(self)
@@ -180,10 +190,13 @@ impl Program {
         if size == 0 {
             return Ok(String::new());
         }
-        let mut buffer = vec![0 as c_char; size];
-        unsafe { sys::hiprtcGetProgramLog(self.program, buffer.as_mut_ptr()) }.result()?;
-        let text = unsafe { CStr::from_ptr(buffer.as_ptr()) };
-        Ok(text.to_string_lossy().into_owned())
+        // hiprtcGetProgramLog does not promise a trailing NUL byte.
+        let mut buffer = vec![0u8; size];
+        unsafe { sys::hiprtcGetProgramLog(self.program, buffer.as_mut_ptr().cast()) }.result()?;
+        while buffer.last() == Some(&0) {
+            buffer.pop();
+        }
+        Ok(String::from_utf8_lossy(&buffer).into_owned())
     }
 
     /// The compiled AMDGPU code object.

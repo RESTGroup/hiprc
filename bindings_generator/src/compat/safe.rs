@@ -2,10 +2,12 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::cudarc_surface::{CrateSurface, ItemKind, NodeMask, ScannedItem, bare_type_ident};
+use super::cudarc_surface::{
+    CrateSurface, FnSig, ItemKind, NodeMask, ScannedItem, bare_type_ident,
+};
 use super::names::NameMap;
 use super::report::{ParityRow, ParityStatus};
-use super::result::{HigherCmp, compare_higher_fn, emit_alias};
+use super::result::{HigherCmp, compare_higher_fn, emit_alias, generic_arity_mismatch};
 use super::table::{Translation, for_module};
 use super::{CompatModuleSpec, HandWrittenAdapter};
 
@@ -224,6 +226,19 @@ pub fn process_module(
                 }
             }
             (ck, hk) if ck == hk => {
+                if let Some(reason) =
+                    generic_arity_mismatch(&cu_def.trait_generics, &hdef.trait_generics)
+                {
+                    rows.push(ParityRow {
+                        module: spec.cudarc_mod.to_string(),
+                        tier: "safe".to_string(),
+                        item: name.clone(),
+                        status: ParityStatus::ShapeDiffers,
+                        target_or_reason: format!("`{hdef_mod}::{hip_actual}`: {reason}"),
+                        nodes: hnodes.describe(module_mask),
+                    });
+                    continue;
+                }
                 aliases.push(emit_alias(
                     reexport_mod,
                     hip_actual,
@@ -262,8 +277,8 @@ pub fn process_module(
     }
 
     // Compare inherent methods on cudarc safe types against hiprc safe types.
-    let cu_methods = cudarc.subtree_inherent_methods(&cu_safe);
-    let hip_methods = hiprc.subtree_inherent_methods(&hip_safe);
+    let cu_methods = cudarc.subtree_inherent_methods(&[cu_safe.as_str()]);
+    let hip_methods = hiprc.subtree_inherent_methods(&[hip_safe.as_str()]);
     let reported_items: BTreeSet<String> = rows.iter().map(|r| r.item.clone()).collect();
 
     for (cu_ty, methods) in &cu_methods {
@@ -275,7 +290,18 @@ pub fn process_module(
             .get(cu_base)
             .cloned()
             .unwrap_or_else(|| names.map_safe(spec.cudarc_mod, cu_base, spec.hipify_domains));
-        let hmap = hip_methods.get(&hip_ty);
+        // A type aliased from another module (e.g. `hip::safe::CodeObject` for
+        // `nvrtc::safe::Ptx`) brings its inherent methods along.
+        let (howner, hmap): (String, Option<BTreeMap<String, FnSig>>) =
+            if let Some(m) = hip_methods.get(&hip_ty) {
+                (hip_safe.clone(), Some(m.clone()))
+            } else {
+                hiprc
+                    .crate_inherent_methods(&hip_ty)
+                    .map(|(owner, m)| (owner, Some(m)))
+                    .unwrap_or((hip_safe.clone(), None))
+            };
+        let hmap = hmap.as_ref();
 
         for (mname, csig) in methods {
             let item_label = format!("{cu_base}::{mname}");
@@ -302,7 +328,7 @@ pub fn process_module(
                     tier: "safe".to_string(),
                     item: item_label,
                     status: ParityStatus::Missing,
-                    target_or_reason: format!("absent on `{hip_safe}::{hip_ty}`"),
+                    target_or_reason: format!("absent on `{howner}::{hip_ty}`"),
                     nodes: "—".to_string(),
                 });
                 continue;
@@ -310,9 +336,9 @@ pub fn process_module(
             match compare_higher_fn(spec, csig, hsig, hiprc, names, Some(&hip_ty)) {
                 HigherCmp::Match(note) => {
                     let reason = if note.is_empty() {
-                        format!("`{hip_safe}::{hip_ty}::{mname}`")
+                        format!("`{howner}::{hip_ty}::{mname}`")
                     } else {
-                        format!("`{hip_safe}::{hip_ty}::{mname}` ({note})")
+                        format!("`{howner}::{hip_ty}::{mname}` ({note})")
                     };
                     rows.push(ParityRow {
                         module: spec.cudarc_mod.to_string(),
@@ -329,7 +355,7 @@ pub fn process_module(
                         tier: "safe".to_string(),
                         item: item_label,
                         status: ParityStatus::SignatureDiffers,
-                        target_or_reason: format!("`{hip_safe}::{hip_ty}::{mname}`: {why}"),
+                        target_or_reason: format!("`{howner}::{hip_ty}::{mname}`: {why}"),
                         nodes: module_mask.describe(module_mask),
                     });
                 }

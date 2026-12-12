@@ -241,6 +241,8 @@ impl crate::hip::sys::hipDataType {
 ))]
 #[doc(hidden)]
 impl crate::hip::sys::hipDevResourceType {
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEV_RESOURCE_TYPE_INVALID: Self = Self::HIP_DEV_RESOURCE_TYPE_INVALID;
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
@@ -248,6 +250,8 @@ impl crate::hip::sys::hipDevResourceType {
         feature = "rocm-10020"
     ))]
     pub const CU_DEV_RESOURCE_TYPE_INVALID: Self = Self::hipDevResourceTypeInvalid;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEV_RESOURCE_TYPE_SM: Self = Self::HIP_DEV_RESOURCE_TYPE_SM;
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
@@ -358,13 +362,14 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         Self::hipDeviceAttributeAsyncEngineCount;
     pub const CU_DEVICE_ATTRIBUTE_CAN_MAP_HOST_MEMORY: Self =
         Self::hipDeviceAttributeCanMapHostMemory;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_CAN_USE_64_BIT_STREAM_MEM_OPS: Self =
+        Self::hipDeviceAttributeCanUse64BitStreamMemOps;
     pub const CU_DEVICE_ATTRIBUTE_CAN_USE_HOST_POINTER_FOR_REGISTERED_MEM: Self =
         Self::hipDeviceAttributeCanUseHostPointerForRegisteredMem;
-    pub const CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR: Self =
-        Self::hipDeviceAttributeCanUseStreamWaitValue;
-    pub const CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR_V1: Self =
-        Self::hipDeviceAttributeCanUseStreamWaitValue;
     pub const CU_DEVICE_ATTRIBUTE_CLOCK_RATE: Self = Self::hipDeviceAttributeClockRate;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_CLUSTER_LAUNCH: Self = Self::hipDeviceAttributeClusterLaunch;
     pub const CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR: Self =
         Self::hipDeviceAttributeComputeCapabilityMajor;
     pub const CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR: Self =
@@ -380,6 +385,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         Self::hipDeviceAttributeCooperativeLaunch;
     pub const CU_DEVICE_ATTRIBUTE_COOPERATIVE_MULTI_DEVICE_LAUNCH: Self =
         Self::hipDeviceAttributeCooperativeMultiDeviceLaunch;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_D3D12_CIG_SUPPORTED: Self =
+        Self::hipDeviceAttributeD3d12CigSupported;
     pub const CU_DEVICE_ATTRIBUTE_DIRECT_MANAGED_MEM_ACCESS_FROM_HOST: Self =
         Self::hipDeviceAttributeDirectManagedMemAccessFromHost;
     #[cfg(any(
@@ -392,10 +400,19 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         feature = "dtk-26100"
     ))]
     pub const CU_DEVICE_ATTRIBUTE_DMA_BUF_SUPPORTED: Self = Self::hipDeviceAttributeDmaBufSupported;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_GENERIC_COMPRESSION_SUPPORTED: Self =
+        Self::hipDeviceAttributeGenericCompressionSupported;
     pub const CU_DEVICE_ATTRIBUTE_GLOBAL_L1_CACHE_SUPPORTED: Self =
         Self::hipDeviceAttributeGlobalL1CacheSupported;
     pub const CU_DEVICE_ATTRIBUTE_GLOBAL_MEMORY_BUS_WIDTH: Self =
         Self::hipDeviceAttributeMemoryBusWidth;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_FLUSH_WRITES_OPTIONS: Self =
+        Self::hipDeviceAttributeGpuDirectRdmaFlushWritesOptions;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_SUPPORTED: Self =
+        Self::hipDeviceAttributeGpuDirectRdmaSupported;
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
@@ -404,7 +421,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     ))]
     pub const CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_WITH_CUDA_VMM_SUPPORTED: Self =
         Self::hipDeviceAttributeGPUDirectRDMAWithHipVMMSupported;
-    pub const CU_DEVICE_ATTRIBUTE_GPU_OVERLAP: Self = Self::hipDeviceAttributeAsyncEngineCount;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_GPU_DIRECT_RDMA_WRITES_ORDERING: Self =
+        Self::hipDeviceAttributeGpuDirectRdmaWritesOrdering;
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
@@ -416,6 +435,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     ))]
     pub const CU_DEVICE_ATTRIBUTE_HANDLE_TYPE_FABRIC_SUPPORTED: Self =
         Self::hipDeviceAttributeHandleTypeFabricSupported;
+    #[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+    pub const CU_DEVICE_ATTRIBUTE_HOST_ALLOC_DMA_BUF_SUPPORTED: Self =
+        Self::hipDeviceAttributeHostAllocDmaBufSupported;
     pub const CU_DEVICE_ATTRIBUTE_HOST_NATIVE_ATOMIC_SUPPORTED: Self =
         Self::hipDeviceAttributeHostNativeAtomicSupported;
     #[cfg(any(
@@ -432,6 +454,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const CU_DEVICE_ATTRIBUTE_HOST_REGISTER_SUPPORTED: Self =
         Self::hipDeviceAttributeHostRegisterSupported;
     pub const CU_DEVICE_ATTRIBUTE_INTEGRATED: Self = Self::hipDeviceAttributeIntegrated;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_IPC_EVENT_SUPPORTED: Self =
+        Self::hipDeviceAttributeIpcEventSupported;
     pub const CU_DEVICE_ATTRIBUTE_KERNEL_EXEC_TIMEOUT: Self =
         Self::hipDeviceAttributeKernelExecTimeout;
     pub const CU_DEVICE_ATTRIBUTE_L2_CACHE_SIZE: Self = Self::hipDeviceAttributeL2CacheSize;
@@ -442,20 +467,6 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         Self::hipDeviceAttributeMaxSurface1DLayered;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE1D_WIDTH: Self =
         Self::hipDeviceAttributeMaxSurface1D;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxSurface2D;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxSurface2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_WIDTH: Self =
-        Self::hipDeviceAttributeMaxSurface2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_WIDTH: Self =
-        Self::hipDeviceAttributeMaxSurface2D;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_DEPTH: Self =
-        Self::hipDeviceAttributeMaxSurface3D;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxSurface3D;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_WIDTH: Self =
-        Self::hipDeviceAttributeMaxSurface3D;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACECUBEMAP_LAYERED_WIDTH: Self =
         Self::hipDeviceAttributeMaxSurfaceCubemapLayered;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACECUBEMAP_WIDTH: Self =
@@ -468,54 +479,32 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         Self::hipDeviceAttributeMaxTexture1DMipmap;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE1D_WIDTH: Self =
         Self::hipDeviceAttributeMaxTexture1DWidth;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_ARRAY_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_ARRAY_WIDTH: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxTexture2DGather;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_WIDTH: Self =
-        Self::hipDeviceAttributeMaxTexture2DGather;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_HEIGHT: Self =
         Self::hipDeviceAttributeMaxTexture2DHeight;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_WIDTH: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_PITCH: Self =
-        Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_WIDTH: Self =
-        Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_HEIGHT: Self =
-        Self::hipDeviceAttributeMaxTexture2DMipmap;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_WIDTH: Self =
-        Self::hipDeviceAttributeMaxTexture2DMipmap;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_WIDTH: Self =
         Self::hipDeviceAttributeMaxTexture2DWidth;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_DEPTH: Self =
         Self::hipDeviceAttributeMaxTexture3DDepth;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_DEPTH_ALTERNATE: Self =
-        Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_HEIGHT: Self =
         Self::hipDeviceAttributeMaxTexture3DHeight;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_HEIGHT_ALTERNATE: Self =
-        Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_WIDTH: Self =
         Self::hipDeviceAttributeMaxTexture3DWidth;
-    pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_WIDTH_ALTERNATE: Self =
-        Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURECUBEMAP_LAYERED_WIDTH: Self =
         Self::hipDeviceAttributeMaxTextureCubemapLayered;
     pub const CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURECUBEMAP_WIDTH: Self =
         Self::hipDeviceAttributeMaxTextureCubemap;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MAX_ACCESS_POLICY_WINDOW_SIZE: Self =
+        Self::hipDeviceAttributeMaxAccessPolicyWindowSize;
     pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_X: Self = Self::hipDeviceAttributeMaxBlockDimX;
     pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_Y: Self = Self::hipDeviceAttributeMaxBlockDimY;
     pub const CU_DEVICE_ATTRIBUTE_MAX_BLOCK_DIM_Z: Self = Self::hipDeviceAttributeMaxBlockDimZ;
     pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_X: Self = Self::hipDeviceAttributeMaxGridDimX;
     pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_Y: Self = Self::hipDeviceAttributeMaxGridDimY;
     pub const CU_DEVICE_ATTRIBUTE_MAX_GRID_DIM_Z: Self = Self::hipDeviceAttributeMaxGridDimZ;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MAX_PERSISTING_L2_CACHE_SIZE: Self =
+        Self::hipDeviceAttributeMaxPersistingL2CacheSize;
     pub const CU_DEVICE_ATTRIBUTE_MAX_PITCH: Self = Self::hipDeviceAttributeMaxPitch;
     pub const CU_DEVICE_ATTRIBUTE_MAX_REGISTERS_PER_BLOCK: Self =
         Self::hipDeviceAttributeMaxRegistersPerBlock;
@@ -534,9 +523,24 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const CU_DEVICE_ATTRIBUTE_MEMORY_CLOCK_RATE: Self = Self::hipDeviceAttributeMemoryClockRate;
     pub const CU_DEVICE_ATTRIBUTE_MEMORY_POOLS_SUPPORTED: Self =
         Self::hipDeviceAttributeMemoryPoolsSupported;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MEMPOOL_SUPPORTED_HANDLE_TYPES: Self =
+        Self::hipDeviceAttributeMempoolSupportedHandleTypes;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MEM_SYNC_DOMAIN_COUNT: Self =
+        Self::hipDeviceAttributeMemSyncDomainCount;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MPS_ENABLED: Self = Self::hipDeviceAttributeMpsEnabled;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_MULTICAST_SUPPORTED: Self =
+        Self::hipDeviceAttributeMulticastSupported;
     pub const CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT: Self =
         Self::hipDeviceAttributeMultiprocessorCount;
     pub const CU_DEVICE_ATTRIBUTE_MULTI_GPU_BOARD: Self = Self::hipDeviceAttributeIsMultiGpuBoard;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_NUMA_CONFIG: Self = Self::hipDeviceAttributeNumaConfig;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_NUMA_ID: Self = Self::hipDeviceAttributeNumaId;
     pub const CU_DEVICE_ATTRIBUTE_PAGEABLE_MEMORY_ACCESS: Self =
         Self::hipDeviceAttributePageableMemoryAccess;
     pub const CU_DEVICE_ATTRIBUTE_PAGEABLE_MEMORY_ACCESS_USES_HOST_PAGE_TABLES: Self =
@@ -552,8 +556,14 @@ impl crate::hip::sys::hipDeviceAttribute_t {
         feature = "rocm-10020"
     ))]
     pub const CU_DEVICE_ATTRIBUTE_PCI_DOMAIN_ID: Self = Self::hipDeviceAttributePciDomainId;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_READ_ONLY_HOST_REGISTER_SUPPORTED: Self =
+        Self::hipDeviceAttributeReadOnlyHostRegisterSupported;
     pub const CU_DEVICE_ATTRIBUTE_REGISTERS_PER_BLOCK: Self =
         Self::hipDeviceAttributeMaxRegistersPerBlock;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_RESERVED_SHARED_MEMORY_PER_BLOCK: Self =
+        Self::hipDeviceAttributeReservedSharedMemoryPerBlock;
     pub const CU_DEVICE_ATTRIBUTE_SHARED_MEMORY_PER_BLOCK: Self =
         Self::hipDeviceAttributeMaxSharedMemoryPerBlock;
     pub const CU_DEVICE_ATTRIBUTE_SINGLE_TO_DOUBLE_PRECISION_PERF_RATIO: Self =
@@ -563,20 +573,31 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const CU_DEVICE_ATTRIBUTE_SURFACE_ALIGNMENT: Self =
         Self::hipDeviceAttributeSurfaceAlignment;
     pub const CU_DEVICE_ATTRIBUTE_TCC_DRIVER: Self = Self::hipDeviceAttributeTccDriver;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_TENSOR_MAP_ACCESS_SUPPORTED: Self =
+        Self::hipDeviceAttributeTensorMapAccessSupported;
     pub const CU_DEVICE_ATTRIBUTE_TEXTURE_ALIGNMENT: Self =
         Self::hipDeviceAttributeTextureAlignment;
     pub const CU_DEVICE_ATTRIBUTE_TEXTURE_PITCH_ALIGNMENT: Self =
         Self::hipDeviceAttributeTexturePitchAlignment;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_TIMELINE_SEMAPHORE_INTEROP_SUPPORTED: Self =
+        Self::hipDeviceAttributeTimelineSemaphoreInteropSupported;
     pub const CU_DEVICE_ATTRIBUTE_TOTAL_CONSTANT_MEMORY: Self =
         Self::hipDeviceAttributeTotalConstantMemory;
     pub const CU_DEVICE_ATTRIBUTE_UNIFIED_ADDRESSING: Self =
         Self::hipDeviceAttributeUnifiedAddressing;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_DEVICE_ATTRIBUTE_UNIFIED_FUNCTION_POINTERS: Self =
+        Self::hipDeviceAttributeUnifiedFunctionPointers;
     pub const CU_DEVICE_ATTRIBUTE_WARP_SIZE: Self = Self::hipDeviceAttributeWarpSize;
     pub const cudaDevAttrAsyncEngineCount: Self = Self::hipDeviceAttributeAsyncEngineCount;
     pub const cudaDevAttrCanMapHostMemory: Self = Self::hipDeviceAttributeCanMapHostMemory;
     pub const cudaDevAttrCanUseHostPointerForRegisteredMem: Self =
         Self::hipDeviceAttributeCanUseHostPointerForRegisteredMem;
     pub const cudaDevAttrClockRate: Self = Self::hipDeviceAttributeClockRate;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrClusterLaunch: Self = Self::hipDeviceAttributeClusterLaunch;
     pub const cudaDevAttrComputeCapabilityMajor: Self =
         Self::hipDeviceAttributeComputeCapabilityMajor;
     pub const cudaDevAttrComputeCapabilityMinor: Self =
@@ -590,10 +611,18 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrCooperativeLaunch: Self = Self::hipDeviceAttributeCooperativeLaunch;
     pub const cudaDevAttrDirectManagedMemAccessFromHost: Self =
         Self::hipDeviceAttributeDirectManagedMemAccessFromHost;
+    #[cfg(feature = "rocm-10020")]
+    pub const cudaDevAttrGPUDirectRDMAFlushWritesOptions: Self =
+        Self::hipDeviceAttributeGPUDirectRDMAFlushWritesOptions;
+    #[cfg(feature = "rocm-10020")]
+    pub const cudaDevAttrGPUDirectRDMASupported: Self =
+        Self::hipDeviceAttributeGPUDirectRDMASupported;
+    #[cfg(feature = "rocm-10020")]
+    pub const cudaDevAttrGPUDirectRDMAWritesOrdering: Self =
+        Self::hipDeviceAttributeGPUDirectRDMAWritesOrdering;
     pub const cudaDevAttrGlobalL1CacheSupported: Self =
         Self::hipDeviceAttributeGlobalL1CacheSupported;
     pub const cudaDevAttrGlobalMemoryBusWidth: Self = Self::hipDeviceAttributeMemoryBusWidth;
-    pub const cudaDevAttrGpuOverlap: Self = Self::hipDeviceAttributeAsyncEngineCount;
     pub const cudaDevAttrHostNativeAtomicSupported: Self =
         Self::hipDeviceAttributeHostNativeAtomicSupported;
     #[cfg(any(
@@ -616,12 +645,18 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrLocalL1CacheSupported: Self =
         Self::hipDeviceAttributeLocalL1CacheSupported;
     pub const cudaDevAttrManagedMemory: Self = Self::hipDeviceAttributeManagedMemory;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrMaxAccessPolicyWindowSize: Self =
+        Self::hipDeviceAttributeMaxAccessPolicyWindowSize;
     pub const cudaDevAttrMaxBlockDimX: Self = Self::hipDeviceAttributeMaxBlockDimX;
     pub const cudaDevAttrMaxBlockDimY: Self = Self::hipDeviceAttributeMaxBlockDimY;
     pub const cudaDevAttrMaxBlockDimZ: Self = Self::hipDeviceAttributeMaxBlockDimZ;
     pub const cudaDevAttrMaxGridDimX: Self = Self::hipDeviceAttributeMaxGridDimX;
     pub const cudaDevAttrMaxGridDimY: Self = Self::hipDeviceAttributeMaxGridDimY;
     pub const cudaDevAttrMaxGridDimZ: Self = Self::hipDeviceAttributeMaxGridDimZ;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrMaxPersistingL2CacheSize: Self =
+        Self::hipDeviceAttributeMaxPersistingL2CacheSize;
     pub const cudaDevAttrMaxPitch: Self = Self::hipDeviceAttributeMaxPitch;
     pub const cudaDevAttrMaxRegistersPerBlock: Self = Self::hipDeviceAttributeMaxRegistersPerBlock;
     pub const cudaDevAttrMaxRegistersPerMultiprocessor: Self =
@@ -635,15 +670,6 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrMaxSurface1DLayeredWidth: Self =
         Self::hipDeviceAttributeMaxSurface1DLayered;
     pub const cudaDevAttrMaxSurface1DWidth: Self = Self::hipDeviceAttributeMaxSurface1D;
-    pub const cudaDevAttrMaxSurface2DHeight: Self = Self::hipDeviceAttributeMaxSurface2D;
-    pub const cudaDevAttrMaxSurface2DLayeredHeight: Self =
-        Self::hipDeviceAttributeMaxSurface2DLayered;
-    pub const cudaDevAttrMaxSurface2DLayeredWidth: Self =
-        Self::hipDeviceAttributeMaxSurface2DLayered;
-    pub const cudaDevAttrMaxSurface2DWidth: Self = Self::hipDeviceAttributeMaxSurface2D;
-    pub const cudaDevAttrMaxSurface3DDepth: Self = Self::hipDeviceAttributeMaxSurface3D;
-    pub const cudaDevAttrMaxSurface3DHeight: Self = Self::hipDeviceAttributeMaxSurface3D;
-    pub const cudaDevAttrMaxSurface3DWidth: Self = Self::hipDeviceAttributeMaxSurface3D;
     pub const cudaDevAttrMaxSurfaceCubemapLayeredWidth: Self =
         Self::hipDeviceAttributeMaxSurfaceCubemapLayered;
     pub const cudaDevAttrMaxSurfaceCubemapWidth: Self = Self::hipDeviceAttributeMaxSurfaceCubemap;
@@ -653,39 +679,34 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrMaxTexture1DMipmappedWidth: Self =
         Self::hipDeviceAttributeMaxTexture1DMipmap;
     pub const cudaDevAttrMaxTexture1DWidth: Self = Self::hipDeviceAttributeMaxTexture1DWidth;
-    pub const cudaDevAttrMaxTexture2DGatherHeight: Self =
-        Self::hipDeviceAttributeMaxTexture2DGather;
-    pub const cudaDevAttrMaxTexture2DGatherWidth: Self = Self::hipDeviceAttributeMaxTexture2DGather;
     pub const cudaDevAttrMaxTexture2DHeight: Self = Self::hipDeviceAttributeMaxTexture2DHeight;
-    pub const cudaDevAttrMaxTexture2DLayeredHeight: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const cudaDevAttrMaxTexture2DLayeredWidth: Self =
-        Self::hipDeviceAttributeMaxTexture2DLayered;
-    pub const cudaDevAttrMaxTexture2DLinearHeight: Self =
-        Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const cudaDevAttrMaxTexture2DLinearPitch: Self = Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const cudaDevAttrMaxTexture2DLinearWidth: Self = Self::hipDeviceAttributeMaxTexture2DLinear;
-    pub const cudaDevAttrMaxTexture2DMipmappedHeight: Self =
-        Self::hipDeviceAttributeMaxTexture2DMipmap;
-    pub const cudaDevAttrMaxTexture2DMipmappedWidth: Self =
-        Self::hipDeviceAttributeMaxTexture2DMipmap;
     pub const cudaDevAttrMaxTexture2DWidth: Self = Self::hipDeviceAttributeMaxTexture2DWidth;
     pub const cudaDevAttrMaxTexture3DDepth: Self = Self::hipDeviceAttributeMaxTexture3DDepth;
-    pub const cudaDevAttrMaxTexture3DDepthAlt: Self = Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const cudaDevAttrMaxTexture3DHeight: Self = Self::hipDeviceAttributeMaxTexture3DHeight;
-    pub const cudaDevAttrMaxTexture3DHeightAlt: Self = Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const cudaDevAttrMaxTexture3DWidth: Self = Self::hipDeviceAttributeMaxTexture3DWidth;
-    pub const cudaDevAttrMaxTexture3DWidthAlt: Self = Self::hipDeviceAttributeMaxTexture3DAlt;
     pub const cudaDevAttrMaxTextureCubemapLayeredWidth: Self =
         Self::hipDeviceAttributeMaxTextureCubemapLayered;
     pub const cudaDevAttrMaxTextureCubemapWidth: Self = Self::hipDeviceAttributeMaxTextureCubemap;
     pub const cudaDevAttrMaxThreadsPerBlock: Self = Self::hipDeviceAttributeMaxThreadsPerBlock;
     pub const cudaDevAttrMaxThreadsPerMultiProcessor: Self =
         Self::hipDeviceAttributeMaxThreadsPerMultiProcessor;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrMaxTimelineSemaphoreInteropSupported: Self =
+        Self::hipDeviceAttributeTimelineSemaphoreInteropSupported;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrMemSyncDomainCount: Self = Self::hipDeviceAttributeMemSyncDomainCount;
     pub const cudaDevAttrMemoryClockRate: Self = Self::hipDeviceAttributeMemoryClockRate;
+    pub const cudaDevAttrMemoryPoolSupportedHandleTypes: Self =
+        Self::hipDeviceAttributeMemoryPoolSupportedHandleTypes;
     pub const cudaDevAttrMemoryPoolsSupported: Self = Self::hipDeviceAttributeMemoryPoolsSupported;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrMpsEnabled: Self = Self::hipDeviceAttributeMpsEnabled;
     pub const cudaDevAttrMultiGpuBoardGroupID: Self = Self::hipDeviceAttributeMultiGpuBoardGroupID;
     pub const cudaDevAttrMultiProcessorCount: Self = Self::hipDeviceAttributeMultiprocessorCount;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrNumaConfig: Self = Self::hipDeviceAttributeNumaConfig;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrNumaId: Self = Self::hipDeviceAttributeNumaId;
     pub const cudaDevAttrPageableMemoryAccess: Self = Self::hipDeviceAttributePageableMemoryAccess;
     pub const cudaDevAttrPageableMemoryAccessUsesHostPageTables: Self =
         Self::hipDeviceAttributePageableMemoryAccessUsesHostPageTables;
@@ -702,6 +723,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrPciDomainId: Self = Self::hipDeviceAttributePciDomainId;
     pub const cudaDevAttrReserved94: Self = Self::hipDeviceAttributeCanUseStreamWaitValue;
     pub const cudaDevAttrReserved96: Self = Self::hipDeviceAttributeCooperativeMultiDeviceLaunch;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrReservedSharedMemoryPerBlock: Self =
+        Self::hipDeviceAttributeReservedSharedMemoryPerBlock;
     pub const cudaDevAttrSingleToDoublePrecisionPerfRatio: Self =
         Self::hipDeviceAttributeSingleToDoublePrecisionPerfRatio;
     pub const cudaDevAttrStreamPrioritiesSupported: Self =
@@ -711,6 +735,9 @@ impl crate::hip::sys::hipDeviceAttribute_t {
     pub const cudaDevAttrTextureAlignment: Self = Self::hipDeviceAttributeTextureAlignment;
     pub const cudaDevAttrTexturePitchAlignment: Self =
         Self::hipDeviceAttributeTexturePitchAlignment;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaDevAttrTimelineSemaphoreInteropSupported: Self =
+        Self::hipDeviceAttributeTimelineSemaphoreInteropSupported;
     pub const cudaDevAttrTotalConstantMemory: Self = Self::hipDeviceAttributeTotalConstantMemory;
     pub const cudaDevAttrUnifiedAddressing: Self = Self::hipDeviceAttributeUnifiedAddressing;
     pub const cudaDevAttrWarpSize: Self = Self::hipDeviceAttributeWarpSize;
@@ -1138,6 +1165,14 @@ impl crate::hip::sys::hipFuncCache_t {
 impl crate::hip::sys::hipFunction_attribute {
     pub const CU_FUNC_ATTRIBUTE_BINARY_VERSION: Self = Self::HIP_FUNC_ATTRIBUTE_BINARY_VERSION;
     pub const CU_FUNC_ATTRIBUTE_CACHE_MODE_CA: Self = Self::HIP_FUNC_ATTRIBUTE_CACHE_MODE_CA;
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub const CU_FUNC_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE: Self =
+        Self::HIP_FUNC_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE;
     pub const CU_FUNC_ATTRIBUTE_CONST_SIZE_BYTES: Self = Self::HIP_FUNC_ATTRIBUTE_CONST_SIZE_BYTES;
     pub const CU_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES: Self = Self::HIP_FUNC_ATTRIBUTE_LOCAL_SIZE_BYTES;
     pub const CU_FUNC_ATTRIBUTE_MAX: Self = Self::HIP_FUNC_ATTRIBUTE_MAX;
@@ -1145,10 +1180,42 @@ impl crate::hip::sys::hipFunction_attribute {
         Self::HIP_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES;
     pub const CU_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK: Self =
         Self::HIP_FUNC_ATTRIBUTE_MAX_THREADS_PER_BLOCK;
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub const CU_FUNC_ATTRIBUTE_NON_PORTABLE_CLUSTER_SIZE_ALLOWED: Self =
+        Self::HIP_FUNC_ATTRIBUTE_NON_PORTABLE_CLUSTER_SIZE_ALLOWED;
     pub const CU_FUNC_ATTRIBUTE_NUM_REGS: Self = Self::HIP_FUNC_ATTRIBUTE_NUM_REGS;
     pub const CU_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT: Self =
         Self::HIP_FUNC_ATTRIBUTE_PREFERRED_SHARED_MEMORY_CARVEOUT;
     pub const CU_FUNC_ATTRIBUTE_PTX_VERSION: Self = Self::HIP_FUNC_ATTRIBUTE_PTX_VERSION;
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub const CU_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_DEPTH: Self =
+        Self::HIP_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_DEPTH;
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub const CU_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_HEIGHT: Self =
+        Self::HIP_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_HEIGHT;
+    #[cfg(any(
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
+    pub const CU_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_WIDTH: Self =
+        Self::HIP_FUNC_ATTRIBUTE_REQUIRED_CLUSTER_WIDTH;
     pub const CU_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES: Self =
         Self::HIP_FUNC_ATTRIBUTE_SHARED_SIZE_BYTES;
 }
@@ -1604,15 +1671,6 @@ impl crate::hip::sys::hipJitOption {
 }
 
 #[cfg(feature = "hip")]
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 #[doc(hidden)]
 impl crate::hip::sys::hipLaunchAttributeID {
     pub const CU_LAUNCH_ATTRIBUTE_ACCESS_POLICY_WINDOW: Self =
@@ -1621,7 +1679,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_CLUSTER_DIMENSION: Self =
         Self::hipLaunchAttributeClusterDimension;
@@ -1629,7 +1690,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE: Self =
         Self::hipLaunchAttributeClusterSchedulingPolicyPreference;
@@ -1638,7 +1702,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_IGNORE: Self = Self::hipLaunchAttributeIgnore;
     #[cfg(any(
@@ -1646,7 +1713,8 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_MEM_SYNC_DOMAIN: Self = Self::hipLaunchAttributeMemSyncDomain;
     #[cfg(any(
@@ -1654,7 +1722,8 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_MEM_SYNC_DOMAIN_MAP: Self =
         Self::hipLaunchAttributeMemSyncDomainMap;
@@ -1664,7 +1733,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const CU_LAUNCH_ATTRIBUTE_SYNCHRONIZATION_POLICY: Self =
         Self::hipLaunchAttributeSynchronizationPolicy;
@@ -1675,7 +1747,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const CU_STREAM_ATTRIBUTE_SYNCHRONIZATION_POLICY: Self =
         Self::hipLaunchAttributeSynchronizationPolicy;
@@ -1685,14 +1760,20 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeClusterDimension: Self = Self::hipLaunchAttributeClusterDimension;
     #[cfg(any(
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeClusterSchedulingPolicyPreference: Self =
         Self::hipLaunchAttributeClusterSchedulingPolicyPreference;
@@ -1701,7 +1782,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeIgnore: Self = Self::hipLaunchAttributeIgnore;
     #[cfg(any(
@@ -1709,7 +1793,8 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeMemSyncDomain: Self = Self::hipLaunchAttributeMemSyncDomain;
     #[cfg(any(
@@ -1717,16 +1802,26 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeMemSyncDomainMap: Self = Self::hipLaunchAttributeMemSyncDomainMap;
     pub const cudaLaunchAttributePriority: Self = Self::hipLaunchAttributePriority;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaLaunchAttributeProgrammaticEvent: Self =
+        Self::hipLaunchAttributeProgrammaticEvent;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const cudaLaunchAttributeProgrammaticStreamSerialization: Self =
+        Self::hipLaunchAttributeProgrammaticStreamSerialization;
     #[cfg(any(
         feature = "rocm-07020",
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const cudaLaunchAttributeSynchronizationPolicy: Self =
         Self::hipLaunchAttributeSynchronizationPolicy;
@@ -1737,7 +1832,10 @@ impl crate::hip::sys::hipLaunchAttributeID {
         feature = "rocm-07140",
         feature = "rocm-10000",
         feature = "rocm-10010",
-        feature = "rocm-10020"
+        feature = "rocm-10020",
+        feature = "dtk-25040",
+        feature = "dtk-26040",
+        feature = "dtk-26100"
     ))]
     pub const cudaStreamAttributeSynchronizationPolicy: Self =
         Self::hipLaunchAttributeSynchronizationPolicy;
@@ -2029,11 +2127,35 @@ impl crate::hip::sys::hipMemRangeFlags {
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 #[doc(hidden)]
 impl crate::hip::sys::hipMemRangeHandleType {
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_MEM_RANGE_HANDLE_TYPE_DMA_BUF_FD: Self =
+        Self::HIP_MEM_RANGE_HANDLE_TYPE_DMA_BUF_FD;
+    #[cfg(any(
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
     pub const CU_MEM_RANGE_HANDLE_TYPE_DMA_BUF_FD: Self = Self::hipMemRangeHandleTypeDmaBufFd;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CU_MEM_RANGE_HANDLE_TYPE_MAX: Self = Self::HIP_MEM_RANGE_HANDLE_TYPE_MAX;
+    #[cfg(any(
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020"
+    ))]
     pub const CU_MEM_RANGE_HANDLE_TYPE_MAX: Self = Self::hipMemRangeHandleTypeMax;
 }
 
@@ -2241,22 +2363,86 @@ impl crate::hip::sys::hipSharedMemConfig {
 }
 
 #[cfg(feature = "hip")]
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 #[doc(hidden)]
 impl crate::hip::sys::hipStreamBatchMemOpType {
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_BARRIER: Self = Self::HIP_STREAM_MEM_OP_BARRIER;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_BARRIER: Self = Self::hipStreamMemOpBarrier;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_FLUSH_REMOTE_WRITES: Self =
+        Self::HIP_STREAM_MEM_OP_FLUSH_REMOTE_WRITES;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_FLUSH_REMOTE_WRITES: Self = Self::hipStreamMemOpFlushRemoteWrites;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_WAIT_VALUE_32: Self = Self::HIP_STREAM_MEM_OP_WAIT_VALUE_32;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_WAIT_VALUE_32: Self = Self::hipStreamMemOpWaitValue32;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_WAIT_VALUE_64: Self = Self::HIP_STREAM_MEM_OP_WAIT_VALUE_64;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_WAIT_VALUE_64: Self = Self::hipStreamMemOpWaitValue64;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_WRITE_VALUE_32: Self = Self::HIP_STREAM_MEM_OP_WRITE_VALUE_32;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_WRITE_VALUE_32: Self = Self::hipStreamMemOpWriteValue32;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040"))]
+    pub const CU_STREAM_MEM_OP_WRITE_VALUE_64: Self = Self::HIP_STREAM_MEM_OP_WRITE_VALUE_64;
+    #[cfg(any(
+        feature = "rocm-06040",
+        feature = "rocm-07000",
+        feature = "rocm-07020",
+        feature = "rocm-07140",
+        feature = "rocm-10000",
+        feature = "rocm-10010",
+        feature = "rocm-10020",
+        feature = "dtk-26100"
+    ))]
     pub const CU_STREAM_MEM_OP_WRITE_VALUE_64: Self = Self::hipStreamMemOpWriteValue64;
 }
 
@@ -2446,7 +2632,6 @@ impl crate::hipblas_common::sys::hipblasStatus_t {
     pub const CUBLAS_STATUS_EXECUTION_FAILED: Self = Self::HIPBLAS_STATUS_EXECUTION_FAILED;
     pub const CUBLAS_STATUS_INTERNAL_ERROR: Self = Self::HIPBLAS_STATUS_INTERNAL_ERROR;
     pub const CUBLAS_STATUS_INVALID_VALUE: Self = Self::HIPBLAS_STATUS_INVALID_VALUE;
-    pub const CUBLAS_STATUS_LICENSE_ERROR: Self = Self::HIPBLAS_STATUS_UNKNOWN;
     pub const CUBLAS_STATUS_MAPPING_ERROR: Self = Self::HIPBLAS_STATUS_MAPPING_ERROR;
     pub const CUBLAS_STATUS_NOT_INITIALIZED: Self = Self::HIPBLAS_STATUS_NOT_INITIALIZED;
     pub const CUBLAS_STATUS_NOT_SUPPORTED: Self = Self::HIPBLAS_STATUS_NOT_SUPPORTED;
@@ -2844,7 +3029,13 @@ impl crate::hipsolver::sys::hipsolverDeterministicMode_t {
 }
 
 #[cfg(feature = "hipsolver")]
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+#[cfg(any(
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 #[doc(hidden)]
 impl crate::hipsolver::sys::hipsolverDirectMode_t {
     pub const CUBLAS_DIRECT_BACKWARD: Self = Self::HIPBLAS_DIRECT_BACKWARD;
@@ -2981,17 +3172,20 @@ impl crate::hipsolver::sys::hipsolverStatus_t {
     #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
     pub const CUSOLVER_STATUS_IRS_INFOS_NOT_INITIALIZED: Self =
         Self::HIPSOLVER_STATUS_IRS_INFOS_NOT_INITIALIZED;
-    pub const CUSOLVER_STATUS_IRS_INTERNAL_ERROR: Self = Self::HIPSOLVER_STATUS_INTERNAL_ERROR;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CUSOLVER_STATUS_IRS_INTERNAL_ERROR: Self = Self::HIPSOLVER_STATUS_IRS_INTERNAL_ERROR;
     #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
     pub const CUSOLVER_STATUS_IRS_MATRIX_SINGULAR: Self =
         Self::HIPSOLVER_STATUS_IRS_MATRIX_SINGULAR;
-    pub const CUSOLVER_STATUS_IRS_NOT_SUPPORTED: Self = Self::HIPSOLVER_STATUS_NOT_SUPPORTED;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CUSOLVER_STATUS_IRS_NOT_SUPPORTED: Self = Self::HIPSOLVER_STATUS_IRS_NOT_SUPPORTED;
     #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
     pub const CUSOLVER_STATUS_IRS_NRHS_NOT_SUPPORTED_FOR_REFINE_GMRES: Self =
         Self::HIPSOLVER_STATUS_IRS_NRHS_NOT_SUPPORTED_FOR_REFINE_GMRES;
     #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
     pub const CUSOLVER_STATUS_IRS_OUT_OF_RANGE: Self = Self::HIPSOLVER_STATUS_IRS_OUT_OF_RANGE;
-    pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID: Self = Self::HIPSOLVER_STATUS_INVALID_VALUE;
+    #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+    pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID: Self = Self::HIPSOLVER_STATUS_IRS_PARAMS_INVALID;
     #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
     pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID_MAXITER: Self =
         Self::HIPSOLVER_STATUS_IRS_PARAMS_INVALID_MAXITER;
@@ -3014,7 +3208,13 @@ impl crate::hipsolver::sys::hipsolverStatus_t {
 }
 
 #[cfg(feature = "hipsolver")]
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+#[cfg(any(
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 #[doc(hidden)]
 impl crate::hipsolver::sys::hipsolverStorevMode_t {
     pub const CUBLAS_STOREV_COLUMNWISE: Self = Self::HIPBLAS_STOREV_COLUMNWISE;

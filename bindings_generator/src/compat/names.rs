@@ -64,15 +64,74 @@ const GLOBAL_OVERRIDES: &[(&str, &str)] = &[
     ("CUdeviceptr_v2", "c_ulonglong"),
     ("CU_EVENT_WAIT_DEFAULT", "hipEventWaitDefault"),
     ("CU_EVENT_WAIT_EXTERNAL", "hipEventWaitExternal"),
-    ("CU_EVENT_SCHED_AUTO", "hipEventScheduleAuto"),
-    ("CU_EVENT_SCHED_SPIN", "hipEventScheduleSpin"),
-    ("CU_EVENT_SCHED_YIELD", "hipEventScheduleYield"),
-    (
-        "CU_EVENT_SCHED_BLOCKING_SYNC",
-        "hipEventScheduleBlockingSync",
-    ),
     ("CUTENSOR_STATUS_CUDA_ERROR", "HIPTENSOR_STATUS_HIP_ERROR"),
     ("CUTENSOR_STATUS_CUBLAS_ERROR", "HIPTENSOR_STATUS_CK_ERROR"),
+];
+
+/// Enum variants excluded from HIPIFY mapping because HIPIFY maps them to a
+/// semantically different or collapsed HIP variant.
+const DENYLISTED_VARIANTS: &[&str] = &[
+    // Distinct licensing error collapsed onto HIPBLAS_STATUS_UNKNOWN.
+    "CUBLAS_STATUS_LICENSE_ERROR",
+    // Boolean query mapped to count-returning hipDeviceAttributeAsyncEngineCount.
+    "CU_DEVICE_ATTRIBUTE_GPU_OVERLAP",
+    "cudaDevAttrGpuOverlap",
+    // Distinct 2D/3D surface/texture axes collapsed onto a single HIP attribute
+    // (runtime names and the driver enum variants they alias).
+    "cudaDevAttrMaxSurface2DHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_HEIGHT",
+    "cudaDevAttrMaxSurface2DWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_WIDTH",
+    "cudaDevAttrMaxSurface2DLayeredHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_HEIGHT",
+    "cudaDevAttrMaxSurface2DLayeredWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE2D_LAYERED_WIDTH",
+    "cudaDevAttrMaxSurface3DDepth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_DEPTH",
+    "cudaDevAttrMaxSurface3DHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_HEIGHT",
+    "cudaDevAttrMaxSurface3DWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_SURFACE3D_WIDTH",
+    "cudaDevAttrMaxTexture2DGatherHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_HEIGHT",
+    "cudaDevAttrMaxTexture2DGatherWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_GATHER_WIDTH",
+    "cudaDevAttrMaxTexture2DArrayHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_ARRAY_HEIGHT",
+    "cudaDevAttrMaxTexture2DArrayWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_ARRAY_WIDTH",
+    "cudaDevAttrMaxTexture2DLayeredHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_HEIGHT",
+    "cudaDevAttrMaxTexture2DLayeredWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LAYERED_WIDTH",
+    "cudaDevAttrMaxTexture2DLinearHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_HEIGHT",
+    "cudaDevAttrMaxTexture2DLinearPitch",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_PITCH",
+    "cudaDevAttrMaxTexture2DLinearWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_LINEAR_WIDTH",
+    "cudaDevAttrMaxTexture2DMipmappedHeight",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_HEIGHT",
+    "cudaDevAttrMaxTexture2DMipmappedWidth",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE2D_MIPMAPPED_WIDTH",
+    "cudaDevAttrMaxTexture3DDepthAlt",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_DEPTH_ALTERNATE",
+    "cudaDevAttrMaxTexture3DHeightAlt",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_HEIGHT_ALTERNATE",
+    "cudaDevAttrMaxTexture3DWidthAlt",
+    "CU_DEVICE_ATTRIBUTE_MAXIMUM_TEXTURE3D_WIDTH_ALTERNATE",
+    // CUDA 13 swapped the values of these two names onto one HIP attribute.
+    "CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR",
+    "CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR_V1",
+    "CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR_V2",
+];
+
+/// Variants whose HIPIFY fallback collapses them onto generic error codes when
+/// the exact prefix-renamed HIP variant is absent on the current ABI node.
+const NO_HIPIFY_FALLBACK_VARIANTS: &[&str] = &[
+    "CUSOLVER_STATUS_IRS_INTERNAL_ERROR",
+    "CUSOLVER_STATUS_IRS_PARAMS_INVALID",
+    "CUSOLVER_STATUS_IRS_NOT_SUPPORTED",
 ];
 
 /// Module-specific FFI type overrides where cudarc re-declares a shared type
@@ -137,7 +196,8 @@ impl NameMap {
         Ok(Self::from_tsv(&text))
     }
 
-    /// Parses a HIPIFY TSV string directly (also used by unit tests).
+    /// Parses a HIPIFY TSV string directly (3-column `domain\tcuda\thip` or
+    /// 7+-column raw HIPIFY tables).
     pub fn from_tsv(text: &str) -> Self {
         let mut by_domain: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
         for line in text.lines() {
@@ -145,11 +205,18 @@ impl NameMap {
                 continue;
             }
             let cols: Vec<&str> = line.split('\t').collect();
-            if cols.len() >= 7 && !cols[6].is_empty() {
+            let hip = if cols.len() >= 7 {
+                cols[6]
+            } else if cols.len() >= 3 {
+                cols[2]
+            } else {
+                ""
+            };
+            if !hip.is_empty() {
                 by_domain
                     .entry(cols[0].to_string())
                     .or_default()
-                    .insert(cols[1].to_string(), cols[6].to_string());
+                    .insert(cols[1].to_string(), hip.to_string());
             }
         }
         Self { by_domain }
@@ -157,6 +224,40 @@ impl NameMap {
 
     pub fn is_version_constant(name: &str) -> bool {
         VERSION_CONSTANTS.contains(&name)
+    }
+
+    /// Returns a reason when a cudarc FFI item is explicitly withheld because
+    /// the HIP counterpart is a non-goal, deprecated stub, or semantic trap.
+    pub fn denylisted_ffi_reason(
+        compat_mod: &str,
+        name: &str,
+        is_fn: bool,
+    ) -> Option<&'static str> {
+        if compat_mod == "nvrtc" && matches!(name, "nvrtcGetCUBIN" | "nvrtcGetCUBINSize") {
+            return Some(
+                "hiprtcGetBitcode returns unlinked LLVM IR (needs -fgpu-rdc), not a loadable code object",
+            );
+        }
+        if is_fn
+            && compat_mod == "driver"
+            && (name.starts_with("cuCtx") || name.starts_with("cuDevicePrimaryCtx"))
+        {
+            return Some("CUDA context APIs are a non-goal on HIP");
+        }
+        if is_fn
+            && matches!(compat_mod, "driver" | "runtime")
+            && matches!(
+                name,
+                "cuProfilerStart" | "cuProfilerStop" | "cudaProfilerStart" | "cudaProfilerStop"
+            )
+        {
+            return Some("deprecated HIP stub returning hipErrorNotSupported");
+        }
+        None
+    }
+
+    pub fn is_denylisted_variant(variant: &str) -> bool {
+        DENYLISTED_VARIANTS.contains(&variant)
     }
 
     /// Maps a cudarc FFI symbol in `compat_mod` (`"driver"`, `"cutensor"`, ...)
@@ -196,33 +297,67 @@ impl NameMap {
         (name.to_string(), "identity")
     }
 
-    /// Maps an enum variant in `compat_mod`, applying module-specific rules
-    /// (such as `cutensor`'s `CUDA_(R|C)_ -> HIPTENSOR_\1_`) when HIPIFY misses.
+    /// Maps an enum variant in `compat_mod`, preferring exact HIP variant names
+    /// over lossy HIPIFY fallbacks and rejecting denylisted variants.
     pub fn map_variant(
         &self,
         compat_mod: &str,
         variant: &str,
         primary_domains: &[&str],
         hip_variants: &BTreeSet<String>,
-    ) -> String {
-        let (mapped, _) = self.map_ffi(compat_mod, variant, primary_domains);
-        if hip_variants.contains(&mapped) {
-            return mapped;
-        }
-        if compat_mod == "cutensor" {
-            if let Some(rest) = variant.strip_prefix("CUDA_R_") {
-                let alt = format!("HIPTENSOR_R_{rest}");
-                if hip_variants.contains(&alt) {
-                    return alt;
-                }
-            } else if let Some(rest) = variant.strip_prefix("CUDA_C_") {
-                let alt = format!("HIPTENSOR_C_{rest}");
-                if hip_variants.contains(&alt) {
-                    return alt;
-                }
+    ) -> Option<String> {
+        let exact = |cand: String| hip_variants.contains(&cand).then_some(cand);
+        for &(m, cu, hip) in MODULE_OVERRIDES {
+            if m == compat_mod && cu == variant && hip_variants.contains(hip) {
+                return Some(hip.to_string());
             }
         }
-        mapped
+        for &(cu, hip) in GLOBAL_OVERRIDES {
+            if cu == variant && hip_variants.contains(hip) {
+                return Some(hip.to_string());
+            }
+        }
+        if let Some(v) = exact(variant.to_string()) {
+            return Some(v);
+        }
+        // Prefer an exact prefix-renamed variant present on this ABI node over
+        // HIPIFY's ROCm-only approximate collapses (e.g. DTK HIPSOLVER_STATUS_IRS_*).
+        if let Some(p) = prefix_rename(compat_mod, variant)
+            && let Some(v) = exact(p)
+        {
+            return Some(v);
+        }
+        if compat_mod == "driver"
+            && let Some(rest) = variant.strip_prefix("CU_")
+            && let Some(v) = exact(format!("HIP_{rest}"))
+        {
+            return Some(v);
+        }
+        if compat_mod == "cutensor"
+            && let Some(p) = match variant.strip_prefix("CUDA_R_") {
+                Some(rest) => Some(format!("HIPTENSOR_R_{rest}")),
+                None => variant
+                    .strip_prefix("CUDA_C_")
+                    .map(|rest| format!("HIPTENSOR_C_{rest}")),
+            }
+            && let Some(v) = exact(p)
+        {
+            return Some(v);
+        }
+        // Explicitly withheld names stay withheld, whatever a heuristic finds.
+        if Self::is_denylisted_variant(variant) {
+            return None;
+        }
+        if let Some(p) = exact_variant_candidate(compat_mod, variant)
+            && let Some(v) = exact(p)
+        {
+            return Some(v);
+        }
+        if NO_HIPIFY_FALLBACK_VARIANTS.contains(&variant) {
+            return None;
+        }
+        let (mapped, _) = self.map_ffi(compat_mod, variant, primary_domains);
+        exact(mapped)
     }
 
     /// Maps a safe/result tier type, trait, or function name.
@@ -254,6 +389,37 @@ fn looks_like_ffi_ident(name: &str) -> bool {
     ]
     .iter()
     .any(|p| name.starts_with(p))
+}
+
+/// cudarc names that legitimately share one HIP variant with another cudarc
+/// name: CUDA-side aliases of one value, as `(hip type, cudarc name)`.
+pub const MANY_TO_ONE_ALLOWLIST: &[(&str, &str)] = &[
+    ("hipblasGemmAlgo_t", "CUBLAS_GEMM_DFALT"),
+    ("hipblasOperation_t", "CUBLAS_OP_HERMITAN"),
+    ("hipsparseCsr2CscAlg_t", "CUSPARSE_CSR2CSC_ALG1"),
+    ("hipDataType", "CUDA_R_8F_UE4M3"),
+];
+
+/// Exact HIP spelling of a driver (`CU_DEVICE_ATTRIBUTE_X_Y`) or runtime
+/// (`cudaDevAttrXY`) device-attribute name as `hipDeviceAttributeXY`.
+pub fn exact_variant_candidate(compat_mod: &str, variant: &str) -> Option<String> {
+    let pascal = match compat_mod {
+        "driver" => {
+            let rest = variant.strip_prefix("CU_DEVICE_ATTRIBUTE_")?;
+            let mut out = String::with_capacity(rest.len());
+            for word in rest.split('_').filter(|w| !w.is_empty()) {
+                let mut chars = word.chars();
+                if let Some(first) = chars.next() {
+                    out.extend(first.to_uppercase());
+                    out.push_str(&chars.as_str().to_lowercase());
+                }
+            }
+            out
+        }
+        "runtime" => variant.strip_prefix("cudaDevAttr")?.to_string(),
+        _ => return None,
+    };
+    Some(format!("hipDeviceAttribute{pascal}"))
 }
 
 /// Family-based prefix substitution when HIPIFY lacks an entry.
@@ -393,12 +559,107 @@ mod tests {
             .collect();
         assert_eq!(
             map.map_variant("cutensor", "CUDA_R_32F", &["CUTENSOR_API->HIP"], &hip_vars),
-            "HIPTENSOR_R_32F"
+            Some("HIPTENSOR_R_32F".to_string())
         );
         assert_eq!(
             map.map_variant("cutensor", "CUDA_C_64F", &["CUTENSOR_API->HIP"], &hip_vars),
-            "HIPTENSOR_C_64F"
+            Some("HIPTENSOR_C_64F".to_string())
         );
+    }
+
+    #[test]
+    fn denylisted_and_exact_variants_behave_safely() {
+        let map = NameMap::from_tsv(
+            "CUDA_Runtime_API_functions->HIP\tcudaDevAttrMaxSurface2DWidth\thipDeviceAttributeMaxSurface2D\n\
+             CUSOLVER_API->HIP\tCUSOLVER_STATUS_IRS_PARAMS_INVALID\tHIPSOLVER_STATUS_INVALID_VALUE\n",
+        );
+        let attr_vars: BTreeSet<String> = ["hipDeviceAttributeMaxSurface2D"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        assert_eq!(
+            map.map_variant(
+                "runtime",
+                "cudaDevAttrMaxSurface2DWidth",
+                &[RUNTIME_DOMAIN],
+                &attr_vars
+            ),
+            None
+        );
+
+        // Withheld names stay withheld even when an exact spelling exists.
+        let nor_vars: BTreeSet<String> = ["hipDeviceAttributeCanUseStreamWaitValueNor"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        assert_eq!(
+            map.map_variant(
+                "driver",
+                "CU_DEVICE_ATTRIBUTE_CAN_USE_STREAM_WAIT_VALUE_NOR",
+                &[DRIVER_DOMAIN],
+                &nor_vars
+            ),
+            None
+        );
+
+        // On DTK, exact HIPSOLVER_STATUS_IRS_PARAMS_INVALID wins over HIPIFY's approximate collapse.
+        let dtk_vars: BTreeSet<String> = [
+            "HIPSOLVER_STATUS_INVALID_VALUE",
+            "HIPSOLVER_STATUS_IRS_PARAMS_INVALID",
+        ]
+        .into_iter()
+        .map(String::from)
+        .collect();
+        assert_eq!(
+            map.map_variant(
+                "cusolver",
+                "CUSOLVER_STATUS_IRS_PARAMS_INVALID",
+                &["CUSOLVER_API->HIP"],
+                &dtk_vars
+            ),
+            Some("HIPSOLVER_STATUS_IRS_PARAMS_INVALID".to_string())
+        );
+
+        // On ROCm (no IRS variant), lossy HIPIFY collapse is blocked.
+        let rocm_vars: BTreeSet<String> = ["HIPSOLVER_STATUS_INVALID_VALUE"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        assert_eq!(
+            map.map_variant(
+                "cusolver",
+                "CUSOLVER_STATUS_IRS_PARAMS_INVALID",
+                &["CUSOLVER_API->HIP"],
+                &rocm_vars
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn denylisted_ffi_items_are_withheld() {
+        assert!(NameMap::denylisted_ffi_reason("nvrtc", "nvrtcGetCUBIN", true).is_some());
+        assert!(NameMap::denylisted_ffi_reason("driver", "cuCtxCreate_v2", true).is_some());
+        assert!(
+            NameMap::denylisted_ffi_reason("driver", "cuDevicePrimaryCtxRelease_v2", true)
+                .is_some()
+        );
+        assert!(NameMap::denylisted_ffi_reason("driver", "cuProfilerStart", true).is_some());
+        assert!(NameMap::denylisted_ffi_reason("driver", "CUctx_flags", false).is_none());
+    }
+
+    #[test]
+    fn device_attribute_names_have_exact_candidates() {
+        let exact = |m: &'static str, v: &str| exact_variant_candidate(m, v);
+        assert_eq!(
+            exact("driver", "CU_DEVICE_ATTRIBUTE_GPU_OVERLAP").as_deref(),
+            Some("hipDeviceAttributeGpuOverlap")
+        );
+        assert_eq!(
+            exact("runtime", "cudaDevAttrClockRate").as_deref(),
+            Some("hipDeviceAttributeClockRate")
+        );
+        assert!(exact("cublas", "cudaDevAttrClockRate").is_none());
     }
 
     #[test]

@@ -6,19 +6,19 @@ pub use crate::hip::sys::hipDataType as cudaDataType_t;
 pub use crate::hip::sys::hipDoubleComplex as cuDoubleComplex;
 pub use crate::hip::sys::hipFloatComplex as cuFloatComplex;
 pub use crate::hip::sys::hipStream_t as cudaStream_t;
-#[cfg(any(
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
 pub use crate::hipblas::sys::hipblasDiagType_t as cublasDiagType_t;
 pub use crate::hipblas::sys::hipblasFillMode_t as cublasFillMode_t;
 pub use crate::hipblas::sys::hipblasSideMode_t as cublasSideMode_t;
 pub use crate::hipblas_common::sys::hipblasOperation_t as cublasOperation_t;
 pub use crate::hipsolver::sys::hipsolverAlgMode_t as cusolverAlgMode_t;
 pub use crate::hipsolver::sys::hipsolverDeterministicMode_t as cusolverDeterministicMode_t;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+#[cfg(any(
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub use crate::hipsolver::sys::hipsolverDirectMode_t as cusolverDirectMode_t;
 pub use crate::hipsolver::sys::hipsolverDnCCgels as cusolverDnCCgels;
 pub use crate::hipsolver::sys::hipsolverDnCCgels_bufferSize as cusolverDnCCgels_bufferSize;
@@ -705,7 +705,13 @@ pub use crate::hipsolver::sys::hipsolverSpZcsrlsvqrHost as cusolverSpZcsrlsvqrHo
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub use crate::hipsolver::sys::hipsolverSpZcsrzfdHost as cusolverSpZcsrzfdHost;
 pub use crate::hipsolver::sys::hipsolverStatus_t as cusolverStatus_t;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+#[cfg(any(
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub use crate::hipsolver::sys::hipsolverStorevMode_t as cusolverStorevMode_t;
 #[cfg(feature = "dynamic-loading")]
 pub use crate::hipsolver::sys::lib as culib;
@@ -719,269 +725,3 @@ pub use crate::hipsolver::sys::hipsolverSyevjInfo_t as syevjInfo_t;
 #[cfg(feature = "dynamic-loading")]
 pub use crate::hipsolver::sys::is_lib_present as is_culib_present;
 pub use crate::hipsparse::sys::hipsparseMatDescr_t as cusparseMatDescr_t;
-#[cfg(any(
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CUBLAS_DIAG_NON_UNIT: cublasDiagType_t = cublasDiagType_t::HIPBLAS_DIAG_NON_UNIT;
-#[cfg(any(
-    feature = "rocm-10020",
-    feature = "dtk-25040",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
-))]
-pub const CUBLAS_DIAG_UNIT: cublasDiagType_t = cublasDiagType_t::HIPBLAS_DIAG_UNIT;
-pub const CUBLAS_FILL_MODE_LOWER: cublasFillMode_t = cublasFillMode_t::HIPBLAS_FILL_MODE_LOWER;
-pub const CUBLAS_FILL_MODE_UPPER: cublasFillMode_t = cublasFillMode_t::HIPBLAS_FILL_MODE_UPPER;
-pub const CUBLAS_FILL_MODE_FULL: cublasFillMode_t = cublasFillMode_t::HIPBLAS_FILL_MODE_FULL;
-pub const CUBLAS_OP_N: cublasOperation_t = cublasOperation_t::HIPBLAS_OP_N;
-pub const CUBLAS_OP_T: cublasOperation_t = cublasOperation_t::HIPBLAS_OP_T;
-pub const CUBLAS_OP_C: cublasOperation_t = cublasOperation_t::HIPBLAS_OP_C;
-pub const CUBLAS_SIDE_LEFT: cublasSideMode_t = cublasSideMode_t::HIPBLAS_SIDE_LEFT;
-pub const CUBLAS_SIDE_RIGHT: cublasSideMode_t = cublasSideMode_t::HIPBLAS_SIDE_RIGHT;
-pub const CUDA_R_16F: cudaDataType = cudaDataType::HIP_R_16F;
-pub const CUDA_C_16F: cudaDataType = cudaDataType::HIP_C_16F;
-pub const CUDA_R_16BF: cudaDataType = cudaDataType::HIP_R_16BF;
-pub const CUDA_C_16BF: cudaDataType = cudaDataType::HIP_C_16BF;
-pub const CUDA_R_32F: cudaDataType = cudaDataType::HIP_R_32F;
-pub const CUDA_C_32F: cudaDataType = cudaDataType::HIP_C_32F;
-pub const CUDA_R_64F: cudaDataType = cudaDataType::HIP_R_64F;
-pub const CUDA_C_64F: cudaDataType = cudaDataType::HIP_C_64F;
-pub const CUDA_R_4I: cudaDataType = cudaDataType::HIP_R_4I;
-pub const CUDA_C_4I: cudaDataType = cudaDataType::HIP_C_4I;
-pub const CUDA_R_4U: cudaDataType = cudaDataType::HIP_R_4U;
-pub const CUDA_C_4U: cudaDataType = cudaDataType::HIP_C_4U;
-pub const CUDA_R_8I: cudaDataType = cudaDataType::HIP_R_8I;
-pub const CUDA_C_8I: cudaDataType = cudaDataType::HIP_C_8I;
-pub const CUDA_R_8U: cudaDataType = cudaDataType::HIP_R_8U;
-pub const CUDA_C_8U: cudaDataType = cudaDataType::HIP_C_8U;
-pub const CUDA_R_16I: cudaDataType = cudaDataType::HIP_R_16I;
-pub const CUDA_C_16I: cudaDataType = cudaDataType::HIP_C_16I;
-pub const CUDA_R_16U: cudaDataType = cudaDataType::HIP_R_16U;
-pub const CUDA_C_16U: cudaDataType = cudaDataType::HIP_C_16U;
-pub const CUDA_R_32I: cudaDataType = cudaDataType::HIP_R_32I;
-pub const CUDA_C_32I: cudaDataType = cudaDataType::HIP_C_32I;
-pub const CUDA_R_32U: cudaDataType = cudaDataType::HIP_R_32U;
-pub const CUDA_C_32U: cudaDataType = cudaDataType::HIP_C_32U;
-pub const CUDA_R_64I: cudaDataType = cudaDataType::HIP_R_64I;
-pub const CUDA_C_64I: cudaDataType = cudaDataType::HIP_C_64I;
-pub const CUDA_R_64U: cudaDataType = cudaDataType::HIP_R_64U;
-pub const CUDA_C_64U: cudaDataType = cudaDataType::HIP_C_64U;
-pub const CUDA_R_8F_E4M3: cudaDataType = cudaDataType::HIP_R_8F_E4M3;
-pub const CUDA_R_8F_E5M2: cudaDataType = cudaDataType::HIP_R_8F_E5M2;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CUDA_R_8F_UE8M0: cudaDataType = cudaDataType::HIP_R_8F_UE8M0;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CUDA_R_6F_E2M3: cudaDataType = cudaDataType::HIP_R_6F_E2M3;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CUDA_R_6F_E3M2: cudaDataType = cudaDataType::HIP_R_6F_E3M2;
-#[cfg(any(
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26100"
-))]
-pub const CUDA_R_4F_E2M1: cudaDataType = cudaDataType::HIP_R_4F_E2M1;
-pub const CUSOLVER_ALG_0: cusolverAlgMode_t = cusolverAlgMode_t::HIPSOLVER_ALG_0;
-pub const CUSOLVER_ALG_1: cusolverAlgMode_t = cusolverAlgMode_t::HIPSOLVER_ALG_1;
-pub const CUSOLVER_DETERMINISTIC_RESULTS: cusolverDeterministicMode_t =
-    cusolverDeterministicMode_t::HIPSOLVER_DETERMINISTIC_RESULTS;
-pub const CUSOLVER_ALLOW_NON_DETERMINISTIC_RESULTS: cusolverDeterministicMode_t =
-    cusolverDeterministicMode_t::HIPSOLVER_ALLOW_NON_DETERMINISTIC_RESULTS;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-pub const CUBLAS_DIRECT_FORWARD: cusolverDirectMode_t =
-    cusolverDirectMode_t::HIPBLAS_DIRECT_FORWARD;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-pub const CUBLAS_DIRECT_BACKWARD: cusolverDirectMode_t =
-    cusolverDirectMode_t::HIPBLAS_DIRECT_BACKWARD;
-pub const CUSOLVERDN_GETRF: cusolverDnFunction_t = cusolverDnFunction_t::HIPSOLVERDN_GETRF;
-pub const CUSOLVER_EIG_MODE_NOVECTOR: cusolverEigMode_t =
-    cusolverEigMode_t::HIPSOLVER_EIG_MODE_NOVECTOR;
-pub const CUSOLVER_EIG_MODE_VECTOR: cusolverEigMode_t =
-    cusolverEigMode_t::HIPSOLVER_EIG_MODE_VECTOR;
-pub const CUSOLVER_EIG_RANGE_ALL: cusolverEigRange_t = cusolverEigRange_t::HIPSOLVER_EIG_RANGE_ALL;
-pub const CUSOLVER_EIG_RANGE_I: cusolverEigRange_t = cusolverEigRange_t::HIPSOLVER_EIG_RANGE_I;
-pub const CUSOLVER_EIG_RANGE_V: cusolverEigRange_t = cusolverEigRange_t::HIPSOLVER_EIG_RANGE_V;
-pub const CUSOLVER_EIG_TYPE_1: cusolverEigType_t = cusolverEigType_t::HIPSOLVER_EIG_TYPE_1;
-pub const CUSOLVER_EIG_TYPE_2: cusolverEigType_t = cusolverEigType_t::HIPSOLVER_EIG_TYPE_2;
-pub const CUSOLVER_EIG_TYPE_3: cusolverEigType_t = cusolverEigType_t::HIPSOLVER_EIG_TYPE_3;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_NOT_SET: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_NOT_SET;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_NONE: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_NONE;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_CLASSICAL: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_CLASSICAL;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_CLASSICAL_GMRES: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_CLASSICAL_GMRES;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_GMRES: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_GMRES;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_GMRES_GMRES: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_GMRES_GMRES;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_IRS_REFINE_GMRES_NOPCOND: cusolverIRSRefinement_t =
-    cusolverIRSRefinement_t::HIPSOLVER_IRS_REFINE_GMRES_NOPCOND;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_PREC_DD: cusolverIRSRefinement_t = cusolverIRSRefinement_t::HIPSOLVER_PREC_DD;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_PREC_SS: cusolverIRSRefinement_t = cusolverIRSRefinement_t::HIPSOLVER_PREC_SS;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_PREC_SHT: cusolverIRSRefinement_t = cusolverIRSRefinement_t::HIPSOLVER_PREC_SHT;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_8I: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_8I;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_8U: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_8U;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_64F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_64F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_32F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_32F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_16F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_16F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_16BF: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_16BF;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_TF32: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_TF32;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_R_AP: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_R_AP;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_8I: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_8I;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_8U: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_8U;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_64F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_64F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_32F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_32F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_16F: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_16F;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_16BF: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_16BF;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_TF32: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_TF32;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_C_AP: cusolverPrecType_t = cusolverPrecType_t::HIPSOLVER_C_AP;
-pub const CUSOLVERRF_FACTORIZATION_ALG0: cusolverRfFactorization_t =
-    cusolverRfFactorization_t::HIPSOLVERRF_FACTORIZATION_ALG0;
-pub const CUSOLVERRF_FACTORIZATION_ALG1: cusolverRfFactorization_t =
-    cusolverRfFactorization_t::HIPSOLVERRF_FACTORIZATION_ALG1;
-pub const CUSOLVERRF_FACTORIZATION_ALG2: cusolverRfFactorization_t =
-    cusolverRfFactorization_t::HIPSOLVERRF_FACTORIZATION_ALG2;
-pub const CUSOLVERRF_MATRIX_FORMAT_CSR: cusolverRfMatrixFormat_t =
-    cusolverRfMatrixFormat_t::HIPSOLVERRF_MATRIX_FORMAT_CSR;
-pub const CUSOLVERRF_MATRIX_FORMAT_CSC: cusolverRfMatrixFormat_t =
-    cusolverRfMatrixFormat_t::HIPSOLVERRF_MATRIX_FORMAT_CSC;
-pub const CUSOLVERRF_NUMERIC_BOOST_NOT_USED: cusolverRfNumericBoostReport_t =
-    cusolverRfNumericBoostReport_t::HIPSOLVERRF_NUMERIC_BOOST_NOT_USED;
-pub const CUSOLVERRF_NUMERIC_BOOST_USED: cusolverRfNumericBoostReport_t =
-    cusolverRfNumericBoostReport_t::HIPSOLVERRF_NUMERIC_BOOST_USED;
-pub const CUSOLVERRF_RESET_VALUES_FAST_MODE_OFF: cusolverRfResetValuesFastMode_t =
-    cusolverRfResetValuesFastMode_t::HIPSOLVERRF_RESET_VALUES_FAST_MODE_OFF;
-pub const CUSOLVERRF_RESET_VALUES_FAST_MODE_ON: cusolverRfResetValuesFastMode_t =
-    cusolverRfResetValuesFastMode_t::HIPSOLVERRF_RESET_VALUES_FAST_MODE_ON;
-pub const CUSOLVERRF_TRIANGULAR_SOLVE_ALG1: cusolverRfTriangularSolve_t =
-    cusolverRfTriangularSolve_t::HIPSOLVERRF_TRIANGULAR_SOLVE_ALG1;
-pub const CUSOLVERRF_TRIANGULAR_SOLVE_ALG2: cusolverRfTriangularSolve_t =
-    cusolverRfTriangularSolve_t::HIPSOLVERRF_TRIANGULAR_SOLVE_ALG2;
-pub const CUSOLVERRF_TRIANGULAR_SOLVE_ALG3: cusolverRfTriangularSolve_t =
-    cusolverRfTriangularSolve_t::HIPSOLVERRF_TRIANGULAR_SOLVE_ALG3;
-pub const CUSOLVERRF_UNIT_DIAGONAL_STORED_L: cusolverRfUnitDiagonal_t =
-    cusolverRfUnitDiagonal_t::HIPSOLVERRF_UNIT_DIAGONAL_STORED_L;
-pub const CUSOLVERRF_UNIT_DIAGONAL_STORED_U: cusolverRfUnitDiagonal_t =
-    cusolverRfUnitDiagonal_t::HIPSOLVERRF_UNIT_DIAGONAL_STORED_U;
-pub const CUSOLVERRF_UNIT_DIAGONAL_ASSUMED_L: cusolverRfUnitDiagonal_t =
-    cusolverRfUnitDiagonal_t::HIPSOLVERRF_UNIT_DIAGONAL_ASSUMED_L;
-pub const CUSOLVERRF_UNIT_DIAGONAL_ASSUMED_U: cusolverRfUnitDiagonal_t =
-    cusolverRfUnitDiagonal_t::HIPSOLVERRF_UNIT_DIAGONAL_ASSUMED_U;
-pub const CUSOLVER_STATUS_SUCCESS: cusolverStatus_t = cusolverStatus_t::HIPSOLVER_STATUS_SUCCESS;
-pub const CUSOLVER_STATUS_NOT_INITIALIZED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_NOT_INITIALIZED;
-pub const CUSOLVER_STATUS_ALLOC_FAILED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_ALLOC_FAILED;
-pub const CUSOLVER_STATUS_INVALID_VALUE: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_INVALID_VALUE;
-pub const CUSOLVER_STATUS_ARCH_MISMATCH: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_ARCH_MISMATCH;
-pub const CUSOLVER_STATUS_MAPPING_ERROR: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_MAPPING_ERROR;
-pub const CUSOLVER_STATUS_EXECUTION_FAILED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_EXECUTION_FAILED;
-pub const CUSOLVER_STATUS_INTERNAL_ERROR: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_INTERNAL_ERROR;
-pub const CUSOLVER_STATUS_MATRIX_TYPE_NOT_SUPPORTED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_MATRIX_TYPE_NOT_SUPPORTED;
-pub const CUSOLVER_STATUS_NOT_SUPPORTED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_NOT_SUPPORTED;
-pub const CUSOLVER_STATUS_ZERO_PIVOT: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_ZERO_PIVOT;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_PARAMS_NOT_INITIALIZED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_PARAMS_NOT_INITIALIZED;
-pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_INVALID_VALUE;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID_PREC: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_PARAMS_INVALID_PREC;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID_REFINE: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_PARAMS_INVALID_REFINE;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_PARAMS_INVALID_MAXITER: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_PARAMS_INVALID_MAXITER;
-pub const CUSOLVER_STATUS_IRS_INTERNAL_ERROR: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_INTERNAL_ERROR;
-pub const CUSOLVER_STATUS_IRS_NOT_SUPPORTED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_NOT_SUPPORTED;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_OUT_OF_RANGE: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_OUT_OF_RANGE;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_NRHS_NOT_SUPPORTED_FOR_REFINE_GMRES: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_NRHS_NOT_SUPPORTED_FOR_REFINE_GMRES;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_INFOS_NOT_INITIALIZED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_INFOS_NOT_INITIALIZED;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_INFOS_NOT_DESTROYED: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_INFOS_NOT_DESTROYED;
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub const CUSOLVER_STATUS_IRS_MATRIX_SINGULAR: cusolverStatus_t =
-    cusolverStatus_t::HIPSOLVER_STATUS_IRS_MATRIX_SINGULAR;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-pub const CUBLAS_STOREV_COLUMNWISE: cusolverStorevMode_t =
-    cusolverStorevMode_t::HIPBLAS_STOREV_COLUMNWISE;
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
-pub const CUBLAS_STOREV_ROWWISE: cusolverStorevMode_t =
-    cusolverStorevMode_t::HIPBLAS_STOREV_ROWWISE;

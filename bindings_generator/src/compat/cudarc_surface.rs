@@ -43,6 +43,11 @@ impl NodeMask {
         self.0 == 0
     }
 
+    /// Nodes of `self` that are not in `other`.
+    pub fn minus(self, other: Self) -> Self {
+        Self(self.0 & !other.0)
+    }
+
     pub fn union(self, other: Self) -> Self {
         Self(self.0 | other.0)
     }
@@ -153,7 +158,9 @@ impl ExtraGates {
 pub fn format_cfg_attrs(nodes: NodeMask, module_mask: NodeMask, extra: ExtraGates) -> Vec<String> {
     let mut attrs = Vec::new();
     let eff = nodes.intersect(module_mask);
-    if !eff.is_empty() && eff != module_mask {
+    if eff.is_empty() {
+        attrs.push("#[cfg(any())]".to_string());
+    } else if eff != module_mask {
         let feats = eff.feature_names();
         if feats.len() == 1 {
             attrs.push(format!("#[cfg(feature = \"{}\")]", feats[0]));
@@ -435,12 +442,15 @@ impl CrateSurface {
         name: &str,
         seen: &mut BTreeSet<(String, String)>,
     ) -> Option<(String, Vec<ScannedItem>)> {
+        // Merge direct `items` and cfg-disjoint `pub use` branches sharing the same name
+        // (e.g. ROCm `pub enum` + DTK `pub use self::*_enum as ...`).
+        let mut merged: Vec<ScannedItem> = Vec::new();
+        let mut target_mod = String::new();
         if let Some(defs) = self.items.get(&(module.to_string(), name.to_string())) {
-            return Some((module.to_string(), defs.clone()));
+            target_mod = module.to_string();
+            merged.extend(defs.iter().cloned());
         }
         if let Some(uses) = self.uses.get(&(module.to_string(), name.to_string())) {
-            let mut merged: Vec<ScannedItem> = Vec::new();
-            let mut target_mod = String::new();
             for u in uses {
                 if let Some((tm, tn)) = split_use_target(module, &u.target)
                     && let Some((found_mod, defs)) = self.resolve_inner(&tm, &tn, seen)
@@ -462,9 +472,9 @@ impl CrateSurface {
                     }
                 }
             }
-            if !merged.is_empty() {
-                return Some((target_mod, merged));
-            }
+        }
+        if !merged.is_empty() {
+            return Some((target_mod, merged));
         }
         if let Some(globs) = self.globs.get(module) {
             for g in globs {
@@ -493,10 +503,20 @@ impl CrateSurface {
     }
 
     /// Resolves `name` across a list of candidate modules in priority order.
+    ///
+    /// When an earlier module re-exports a symbol from a defining module that is
+    /// also in `modules`, resolve from the defining module directly so narrowed
+    /// cross-module `pub use` gates cannot drop ABI nodes.
     pub fn lookup(&self, name: &str, modules: &[&str]) -> Option<(String, Vec<ScannedItem>)> {
         for m in modules {
-            if let Some(found) = self.resolve(m, name) {
-                return Some(found);
+            if let Some((found_mod, defs)) = self.resolve(m, name) {
+                if found_mod != *m
+                    && modules.contains(&found_mod.as_str())
+                    && let Some(direct) = self.resolve(&found_mod, name)
+                {
+                    return Some(direct);
+                }
+                return Some((found_mod, defs));
             }
         }
         None
@@ -610,14 +630,15 @@ impl CrateSurface {
         (has_bitor, consts)
     }
 
-    /// Returns all inherent methods for a module subtree (e.g. `hip::safe` and its submodules).
+    /// Returns all inherent methods for the given module subtrees (each prefix
+    /// covers the module and its submodules).
     pub fn subtree_inherent_methods(
         &self,
-        prefix: &str,
+        prefixes: &[&str],
     ) -> BTreeMap<String, BTreeMap<String, FnSig>> {
         let mut out: BTreeMap<String, BTreeMap<String, FnSig>> = BTreeMap::new();
         for (m, impls) in &self.impls {
-            if !module_in_subtree(m, prefix) {
+            if !prefixes.iter().any(|p| module_in_subtree(m, p)) {
                 continue;
             }
             for imp in impls {
@@ -633,9 +654,33 @@ impl CrateSurface {
         }
         out
     }
+
+    /// Inherent methods of the one type named `ty` in the crate, with the module
+    /// tree owning it; `None` when the name is implemented in several trees.
+    pub fn crate_inherent_methods(&self, ty: &str) -> Option<(String, BTreeMap<String, FnSig>)> {
+        let mut owner: Option<String> = None;
+        let mut methods: BTreeMap<String, FnSig> = BTreeMap::new();
+        for (m, impls) in &self.impls {
+            for imp in impls {
+                if imp.trait_ty.is_some() || bare_type_ident(&imp.self_ty) != ty {
+                    continue;
+                }
+                let root = m.split("::").take(2).collect::<Vec<_>>().join("::");
+                match &owner {
+                    None => owner = Some(root),
+                    Some(o) if *o == root => {}
+                    Some(_) => return None,
+                }
+                for (name, sig, _, _) in &imp.methods {
+                    methods.entry(name.clone()).or_insert_with(|| sig.clone());
+                }
+            }
+        }
+        owner.map(|o| (o, methods))
+    }
 }
 
-fn module_in_subtree(module: &str, prefix: &str) -> bool {
+pub fn module_in_subtree(module: &str, prefix: &str) -> bool {
     module == prefix || module.starts_with(&format!("{prefix}::"))
 }
 
@@ -1831,4 +1876,90 @@ pub fn path_str(ts: TokenStream) -> String {
         out.push_str(&s);
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scan_hiprc(tag: &str, src: &str) -> (std::path::PathBuf, CrateSurface) {
+        let dir = std::env::temp_dir().join(format!("hiprc-surface-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("src")).unwrap();
+        std::fs::write(dir.join("src/lib.rs"), src).unwrap();
+        let surface = CrateSurface::scan_hiprc(&dir.join("src")).unwrap();
+        (dir, surface)
+    }
+
+    fn nodes_of(defs: &[ScannedItem]) -> NodeMask {
+        defs.iter()
+            .fold(NodeMask::EMPTY, |acc, d| acc.union(d.nodes))
+    }
+
+    #[test]
+    fn empty_node_sets_get_an_explicit_never_cfg() {
+        assert_eq!(
+            format_cfg_attrs(
+                NodeMask::EMPTY,
+                NodeMask::all_hiprc(),
+                ExtraGates::default()
+            ),
+            vec!["#[cfg(any())]".to_string()]
+        );
+        assert!(
+            format_cfg_attrs(
+                NodeMask::all_hiprc(),
+                NodeMask::all_hiprc(),
+                ExtraGates::default()
+            )
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn split_enum_and_reexport_definitions_are_unioned() {
+        let (dir, s) = scan_hiprc(
+            "split",
+            "pub mod hip {\n\
+             \x20   pub mod sys {\n\
+             \x20       #[cfg(feature = \"rocm-10020\")]\n\
+             \x20       pub enum hipFoo { hipFooA = 0 }\n\
+             \x20       #[cfg(feature = \"dtk-26100\")]\n\
+             \x20       pub mod foo_enum { pub enum hipFooEnum { HIP_FOO_A = 0 } }\n\
+             \x20       #[cfg(feature = \"dtk-26100\")]\n\
+             \x20       pub use self::foo_enum::hipFooEnum as hipFoo;\n\
+             \x20   }\n\
+             }\n",
+        );
+        let (found, defs) = s.lookup("hipFoo", &["hip::sys"]).expect("resolved");
+        assert_eq!(found, "hip::sys");
+        let feats = nodes_of(&defs).feature_names();
+        assert!(
+            feats.contains(&"rocm-10020") && feats.contains(&"dtk-26100"),
+            "{feats:?}"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn lookup_prefers_the_defining_module_over_narrowed_reexports() {
+        let (dir, s) = scan_hiprc(
+            "narrow",
+            "pub mod hipblas {\n\
+             \x20   pub mod sys { pub enum libraryPropertyType_t { major = 0 } }\n\
+             }\n\
+             pub mod cusparse {\n\
+             \x20   pub mod sys {\n\
+             \x20       #[cfg(feature = \"dtk-26100\")]\n\
+             \x20       pub use crate::hipblas::sys::libraryPropertyType_t;\n\
+             \x20   }\n\
+             }\n",
+        );
+        let (found, defs) = s
+            .lookup("libraryPropertyType_t", &["cusparse::sys", "hipblas::sys"])
+            .expect("resolved");
+        assert_eq!(found, "hipblas::sys");
+        assert_eq!(nodes_of(&defs), NodeMask::all_hiprc());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

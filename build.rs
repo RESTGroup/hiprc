@@ -365,6 +365,7 @@ fn main() {
         println!("cargo:rerun-if-env-changed={var}");
     }
     println!("cargo:rustc-check-cfg=cfg(hiprc_family, values(\"rocm\", \"dtk\"))");
+    println!("cargo:rustc-check-cfg=cfg(docsrs)");
 
     // Resolve the ABI node: an explicit feature is authoritative because it
     // also selects the generated cfg gates; otherwise a DTK hint, then the

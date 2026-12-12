@@ -16,6 +16,14 @@ categories = [
     "memory-management",
     "science",
 ]
+# Repository-only material; `docs/` stays because crate docs refer to it.
+exclude = [
+    "/.agents",
+    "/.github",
+    "/AGENTS.md",
+    "/bindings_generator",
+    "/scripts",
+]
 
 [package.metadata.docs.rs]
 features = [
@@ -40,6 +48,7 @@ features = [
     "rocprofiler",
     "import-as-cuda",
 ]
+rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
 default = [

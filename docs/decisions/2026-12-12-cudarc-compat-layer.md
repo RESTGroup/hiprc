@@ -8,6 +8,11 @@ the raw-accessor bullet of
 [Generated result tier](2026-12-09-generated-result-tier.md) and on
 [Exclude `bindings_generator` from `hiprc` workspace](2026-12-12-standalone-bindings-generator.md).
 
+Amended by [2026-12-13 cudarc compat layer: review fixes](2026-12-13-cudarc-compat-review-fixes.md):
+lossy names are withheld instead of aliased, the module mirrors cudarc's
+surface strictly, native hiprc grows where an adapter stood in, and the
+tests, CI, and line counts changed.
+
 ## Context
 
 hiprc follows the design of cudarc, and `hip::safe` already mirrors cudarc

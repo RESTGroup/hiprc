@@ -132,6 +132,8 @@
 //! and Igor Ying Zhang (张颖). See
 //! [FUNDING.md](https://github.com/RESTGroup/hiprc/blob/main/FUNDING.md).
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 pub mod types;
 
 #[cfg(feature = "hip")]

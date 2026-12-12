@@ -47,11 +47,16 @@ then:
 ## Compat layer (`import-as-cuda`)
 
 ```text
-scripts/fetch-cudarc-source.sh
-cargo run --manifest-path bindings_generator/Cargo.toml -- \
-    --compat-cudarc ~/rocm/downloads/hiprc-cudarc/cudarc-0.19.10
+cudarc_dir="$(scripts/fetch-cudarc-source.sh)"
+cargo run --manifest-path bindings_generator/Cargo.toml -- --compat-cudarc "$cudarc_dir"
 cargo fmt --all
 ```
+
+`../scripts/fetch-cudarc-source.sh` downloads the pinned cudarc crate tarball
+into `HIPRC_CUDARC_CACHE_DIR` (default `~/rocm/downloads/hiprc-cudarc`),
+checks it against the pinned sha256, extracts it, writes a `SOURCE`
+provenance file, and prints the directory. The generator refuses a directory
+whose `SOURCE` disagrees with the pin (`CUDARC_PIN` in `src/compat/mod.rs`).
 
 In `--compat-cudarc <dir>` (or `HIPRC_CUDARC_DIR`) mode the generator runs only
 the compatibility pass: it reads the committed `src/*/sys`, `result`, and
@@ -60,4 +65,13 @@ the compatibility pass: it reads the committed `src/*/sys`, `result`, and
 writes `src/import_as_cuda/mod.rs`, `src/import_as_cuda/variant_consts.rs`,
 `src/import_as_cuda/**/*_gen.rs`, and `docs/compat/cudarc-<version>.md`.
 `--only <module>` narrows emission to one compat module (skipping the full
-crate report).
+crate report). The pass fails, rather than emitting a lossy layer, when
+
+- two cudarc names with different values would share one HIP variant (unless
+  allowlisted as cudarc's own aliases);
+- a hand-written compat file exports an item missing from the adapter registry
+  in `src/compat/mod.rs`.
+
+Names HIPIFY maps onto a HIP variant with a different meaning are withheld
+(`DENYLISTED_VARIANTS` and `denylisted_ffi_reason` in `src/compat/names.rs`)
+and reported as `missing` with the reason.

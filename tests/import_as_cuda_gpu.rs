@@ -116,6 +116,16 @@ extern "C" __global__ void add_one(float* x, int n) {
     }
 }
 "#;
+    // Options HIPRTC cannot express are rejected before any GPU work.
+    let unsupported = CompileOptions {
+        prec_sqrt: Some(true),
+        ..Default::default()
+    };
+    assert!(matches!(
+        compile_ptx_with_opts(src, unsupported),
+        Err(cudarc::nvrtc::safe::CompileError::CompileError { .. })
+    ));
+
     let ptx = compile_ptx_with_opts(src, CompileOptions::default()).expect("compile_ptx_with_opts");
     assert!(ptx.as_bytes().is_some_and(|b| !b.is_empty()));
 
@@ -186,16 +196,15 @@ fn cusolver_dnhandle_and_helpers() {
     use cudarc::driver::safe::CudaContext;
 
     #[cfg(feature = "dynamic-loading")]
-    {
-        assert!(cudarc::cusolver::is_culib_present());
-        assert!(unsafe { cudarc::cusolver::sys::is_culib_present() });
-    }
+    assert!(unsafe { cudarc::cusolver::sys::is_culib_present() });
 
     let ctx = CudaContext::new(0).expect("context");
     let stream = ctx.default_stream();
     let handle = DnHandle::new(stream).expect("DnHandle::new");
     assert!(!handle.cu().is_null());
-    assert!(format!("{handle:?}").contains("DnHandle"));
+    // `Debug` is the native impl, shared through the alias.
+    let dbg = format!("{handle:?}");
+    assert!(dbg.contains("HipsolverHandle"), "{dbg}");
     drop(handle);
     ctx.check_err().expect("deferred errors");
 }

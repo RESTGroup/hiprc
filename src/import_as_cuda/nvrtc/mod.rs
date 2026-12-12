@@ -7,9 +7,3 @@ pub mod result;
 pub mod safe;
 pub mod sys;
 pub use safe::*;
-
-/// Returns whether the hipRTC shared library can be loaded.
-#[cfg(feature = "dynamic-loading")]
-pub fn is_culib_present() -> bool {
-    unsafe { sys::is_culib_present() }
-}

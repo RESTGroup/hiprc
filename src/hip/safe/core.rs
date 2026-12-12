@@ -519,6 +519,31 @@ pub enum CodeObject {
     File(PathBuf),
 }
 
+impl CodeObject {
+    /// Creates a [`CodeObject`] holding HIP C++ source text.
+    pub fn from_src<S: Into<String>>(src: S) -> Self {
+        Self::Src(src.into())
+    }
+
+    /// Creates a [`CodeObject`] holding precompiled code-object bytes.
+    pub fn from_binary(data: Vec<u8>) -> Self {
+        Self::Bytes(data)
+    }
+
+    /// Creates a [`CodeObject`] referencing a code-object or fat-binary file on disk.
+    pub fn from_file<P: Into<PathBuf>>(path: P) -> Self {
+        Self::File(path.into())
+    }
+
+    /// Returns the compiled code-object bytes, if this holds a binary image.
+    pub fn as_bytes(&self) -> Option<&[u8]> {
+        match self {
+            Self::Bytes(bytes) => Some(bytes),
+            _ => None,
+        }
+    }
+}
+
 impl From<Vec<u8>> for CodeObject {
     fn from(value: Vec<u8>) -> Self {
         Self::Bytes(value)
