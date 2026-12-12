@@ -3,6 +3,62 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- `import-as-cuda` feature (`hiprc::import_as_cuda`), re-exporting hiprc under
+  the names of cudarc 0.19.10 across `driver`, `runtime`, `cublas`, `cublaslt`,
+  `cusolver`, `cusparse`, `curand`, `cufft`, `cutensor`, `nvrtc`, `nccl`, and
+  `types`, with a full item-by-item parity report in
+  `docs/compat/cudarc-0.19.10.md`. The module tracks the pinned cudarc release
+  (`import_as_cuda::CUDARC_VERSION`) and promises no API stability across hiprc
+  releases.
+- Inherent `.result()` methods on `hip::sys::hipError_t` and
+  `hiprtc::sys::hiprtcResult`.
+- `hip::safe::CodeObject::{from_src, from_binary, from_file, as_bytes}`.
+- `Debug` derive on `hipsolver::safe::HipsolverHandle`.
+- `Copy` and `Clone` derives on `hiprand::sys::__half`.
+
+### Changed
+
+- Updated `libloading` from `0.8` to `0.9` (public dependency via
+  `sys::lib() -> &'static libloading::Library`).
+- `hip::sys::hipMemAllocationHandleType` and `hipblas::sys::hipblasGemmFlags_t`
+  are now `#[repr(transparent)]` bitfield newtypes instead of closed Rust
+  enums, making bitwise flag combinations sound while keeping `Type::VARIANT`
+  constant paths valid.
+- `hip::sys::double2` is now `#[repr(C, align(16))] struct double2 { pub x: f64, pub y: f64 }`
+  (retaining `const fn new`, `x()`, and `y()`) instead of a `__m128d` tuple
+  struct, matching the x86_64 SysV calling convention for by-value `double2`
+  FFI calls and removing `#![allow(improper_ctypes)]` from every `sys` module.
+- `rocprofiler::sys::ncclConfig_t` now binds its own 88-byte `ncclConfig_v22800`
+  layout locally instead of aliasing `rccl::sys::ncclConfig_t` (72-byte
+  `ncclConfig_v22700`), and `rocprofiler::sys::uint3` is normalized to a
+  `#[repr(C)]` `{ x, y, z }` struct.
+- Removed leaked `__BindgenOpaqueArray*` helpers and unused `__hip_internal_*`
+  types from generated `sys` modules.
+- Removed the root `[workspace]` table from `Cargo.toml` so `hiprc` is a
+  standalone single-package crate; `bindings_generator` is its own standalone
+  workspace and is excluded from published crate packages along with other
+  repository-only files.
+- Enabled `docs.rs` `doc_cfg` metadata (`--cfg docsrs`) and included
+  `import-as-cuda` in `[package.metadata.docs.rs]`.
+
+### Deprecated
+
+- `hip::result::HipErrorCheck` and `hiprtc::result::HipRtcErrorCheck`: call the
+  inherent `.result()` method on `hipError_t` and `hiprtcResult` instead.
+
+### Fixed
+
+- Fixed `aarch64-unknown-linux-gnu` compilation by using `std::ffi::c_char` in
+  `hip::result` and `hiprtc::result` and selecting the Debian multiarch library
+  search directory from `CARGO_CFG_TARGET_ARCH` in `build.rs`.
+- Bounded the read in `hiprtc::result::Program::log` to the buffer returned by
+  `hiprtcGetProgramLog`, avoiding out-of-bounds scanning when the log contains
+  no NUL terminator.
+
 ## [0.1.1] - 2026-12-11
 
 ### Added
