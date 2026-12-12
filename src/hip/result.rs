@@ -80,17 +80,27 @@ impl std::fmt::Display for HipError {
 
 impl std::error::Error for HipError {}
 
+impl sys::hipError_t {
+    /// Converts this status code into a result, treating `hipSuccess` as `Ok(())`.
+    pub fn result(self) -> HipResult<()> {
+        HipError(self).result()
+    }
+}
+
 /// Converts a raw status code into a [`HipResult`].
+#[deprecated(note = "use the inherent `.result()` method on `hipError_t` or `HipError`")]
 pub trait HipErrorCheck {
     fn result(self) -> HipResult<()>;
 }
 
+#[allow(deprecated)]
 impl HipErrorCheck for sys::hipError_t {
     fn result(self) -> HipResult<()> {
         HipError(self).result()
     }
 }
 
+#[allow(deprecated)]
 impl HipErrorCheck for HipError {
     fn result(self) -> HipResult<()> {
         HipError::result(self)

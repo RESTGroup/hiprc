@@ -102,6 +102,24 @@
 //! Not every module has a `safe` tier; the module table in `README.md` lists
 //! the implemented scope.
 //!
+//! # cudarc-compatible names
+//!
+//! With the `import-as-cuda` feature, `hiprc::import_as_cuda` re-exports hiprc
+//! under the names of cudarc 0.19.10: for example
+//! `import_as_cuda::driver::safe::CudaContext` is `hip::HipContext`. A crate
+//! written against cudarc adds one cfg-gated alias
+//! (`use hiprc::import_as_cuda as cudarc;`) in each module that imports
+//! `cudarc::…`, and keeps its existing `use` lines.
+//!
+//! It is not a drop-in replacement: the names are cudarc's, the types, values
+//! and behavior are HIP's. Every difference is enumerated in
+//! `docs/compat/cudarc-<version>.md` in the repository.
+//!
+//! **No API stability.** `import_as_cuda` follows the cudarc release named by
+//! `import_as_cuda::CUDARC_VERSION` and promises no API stability across hiprc
+//! releases, not even patch releases. The rest of this crate keeps normal
+//! semver. Pin hiprc exactly if you use this module.
+//!
 //! # Acknowledgments
 //!
 //! hiprc significantly follows the design and spirit of
@@ -113,6 +131,8 @@
 //! 22503020, and by the REST development team in the groups of Xin Xu (徐昕)
 //! and Igor Ying Zhang (张颖). See
 //! [FUNDING.md](https://github.com/RESTGroup/hiprc/blob/main/FUNDING.md).
+
+#![cfg_attr(docsrs, feature(doc_cfg))]
 
 pub mod types;
 
@@ -140,6 +160,8 @@ pub mod hipsparse;
 pub mod hipsparselt;
 #[cfg(feature = "hiptensor")]
 pub mod hiptensor;
+#[cfg(feature = "import-as-cuda")]
+pub mod import_as_cuda;
 #[cfg(feature = "miopen")]
 pub mod miopen;
 #[cfg(feature = "rccl")]

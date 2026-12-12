@@ -11,6 +11,7 @@ use crate::hip::safe::HipStream;
 use std::sync::Arc;
 
 /// A hipSOLVER handle bound to a stream's device.
+#[derive(Debug)]
 pub struct HipsolverHandle {
     handle: sys::hipsolverHandle_t,
     stream: Arc<HipStream>,

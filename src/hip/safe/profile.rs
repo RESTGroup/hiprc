@@ -1,6 +1,6 @@
 //! Profiler control.
 
-use crate::hip::result::{HipError, HipErrorCheck};
+use crate::hip::result::HipError;
 use crate::hip::sys;
 
 /// Starts profiling on creation and stops it on drop.

@@ -28,6 +28,11 @@ Amended by [2026-12-12 Exclude `bindings_generator` from `hiprc` workspace](2026
 `hiprc` drops its root `[workspace]` table and keeps `bindings_generator` as a
 standalone crate, matching `cudarc`.
 
+Amended by [2026-12-12 cudarc-compatible names behind `import-as-cuda`](2026-12-12-cudarc-compat-layer.md):
+"trait-level cudarc compatibility" is no longer only the consumer's job. hiprc
+ships `import_as_cuda`, generated cudarc-compatible names behind the
+`import-as-cuda` feature, with no API stability promised across releases.
+
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 
 ## Positioning

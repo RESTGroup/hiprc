@@ -18,6 +18,8 @@ env:
   MODULES_DTK: hip,hiprtc,hipblas,hipblaslt,hipfft,hiprand,hipsolver,hipsparse,rocblas,rocsolver,miopen,rccl,roctx
   LOADING: fallback-dynamic-loading
 
+# Every configuration below is built natively and again with `import-as-cuda`
+# in the same job, so the compat layer is covered without doubling the matrix.
 jobs:
   check:
     name: check / ${{ matrix.features }}
@@ -40,6 +42,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES"
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES,import-as-cuda"
 
   check-hiptensor:
     name: check / hiptensor / ${{ matrix.features }}
@@ -57,6 +60,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES_TENSOR"
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$MODULES_TENSOR,import-as-cuda"
 
   check-hiptensor-72:
     name: check / hiptensor / rocm-07020
@@ -65,27 +69,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "rocm-07020,$LOADING,$MODULES_TENSOR_72"
-
-  check-hiptensor-rejects-old:
-    name: check / hiptensor rejected below rocm-07020
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: hiptensor + rocm-06040 must fail to build
-        run: |
-          if cargo check --no-default-features --features "rocm-06040,$LOADING,$MODULES_TENSOR_72"; then
-            echo "::error::hiptensor built against rocm-06040 but the C API needs ROCm 7.2+"
-            exit 1
-          fi
-
-  check-hipfile:
-    name: check / hipfile
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo check --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_FILE"
+      - run: cargo check --all-targets --no-default-features --features "rocm-07020,$LOADING,$MODULES_TENSOR_72,import-as-cuda"
 
   check-dtk:
     name: check / DTK / ${{ matrix.features }}
@@ -101,13 +85,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$LOADING,$MODULES_DTK"
+      - run: cargo check --all-targets --no-default-features --features "${{ matrix.features }},$LOADING,$MODULES_DTK,import-as-cuda"
 
-  check-dtk-rejects:
-    name: check / DTK unsupported modules are rejected
+  # Small one-off checks share one runner: no default features, hipFile at its
+  # floor, and builds that must be rejected.
+  edge-cases:
+    name: check / edge cases
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - name: no default features
+        run: |
+          cargo check --no-default-features --features rocm-07140
+          cargo check --no-default-features --features rocm-07140,import-as-cuda
+      - name: hipfile at rocm-07140
+        run: cargo check --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_FILE"
+      - name: hiptensor + rocm-06040 must fail
+        run: |
+          if cargo check --no-default-features --features "rocm-06040,$LOADING,$MODULES_TENSOR_72"; then
+            echo "::error::hiptensor built against rocm-06040 but the C API needs ROCm 7.2+"
+            exit 1
+          fi
       - name: DTK 26.10 + hiptensor must fail
         run: |
           if cargo check --no-default-features --features "dtk-26100,$LOADING,hip,hiptensor"; then
@@ -126,15 +125,26 @@ jobs:
             echo "::error::ROCm and DTK ABI features were accepted together"
             exit 1
           fi
+      - name: hipfile + rocm-07020 must fail
+        run: |
+          if cargo check --no-default-features --features "rocm-07020,$LOADING,hip,hipfile"; then
+            echo "::error::hipfile built against rocm-07020 but hipFile needs ROCm 7.14+"
+            exit 1
+          fi
 
-  no-default-features:
-    name: check / no default features
+  # `CUdeviceptr` and the pointer-provenance wrappers assume 64-bit pointers.
+  check-aarch64:
+    name: check / aarch64
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo check --no-default-features --features rocm-07140
+        with:
+          targets: aarch64-unknown-linux-gnu
+      - run: cargo check --target aarch64-unknown-linux-gnu --all-targets --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR"
+      - run: cargo check --target aarch64-unknown-linux-gnu --all-targets --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR,import-as-cuda"
 
+  # Native and import-as-cuda builds are both held to the same quality gates.
   clippy:
     name: clippy
     runs-on: ubuntu-latest
@@ -144,6 +154,7 @@ jobs:
         with:
           components: clippy
       - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_TENSOR" -- -D warnings
+      - run: cargo clippy --all-targets --no-default-features --features "rocm-07140,$LOADING,$MODULES_TENSOR,import-as-cuda" -- -D warnings
 
   fmt:
     name: rustfmt
@@ -165,6 +176,9 @@ jobs:
       - run: cargo doc --no-deps --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR"
         env:
           RUSTDOCFLAGS: -D warnings
+      - run: cargo doc --no-deps --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR,import-as-cuda"
+        env:
+          RUSTDOCFLAGS: -D warnings
 
   test-cpu:
     name: test / CPU-facing suites
@@ -173,6 +187,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --lib --tests --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR" -- --test-threads=1
+      - run: cargo test --lib --tests --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR,import-as-cuda" -- --test-threads=1
 
   doctest:
     name: test / doctests
@@ -181,6 +196,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --doc --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR"
+      - run: cargo test --doc --no-default-features --features "rocm-10020,$LOADING,f16,$MODULES_TENSOR,import-as-cuda"
 
   generator:
     name: generator
@@ -192,6 +208,32 @@ jobs:
           components: clippy
       - run: cargo test --manifest-path bindings_generator/Cargo.toml
       - run: cargo clippy --manifest-path bindings_generator/Cargo.toml --all-targets -- -D warnings
+
+  compat-drift:
+    name: compat / drift check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      # The script re-hashes a cached tarball against the pinned checksum.
+      - uses: actions/cache@v4
+        with:
+          path: ~/rocm/downloads/hiprc-cudarc/sources
+          key: cudarc-tarball-${{ hashFiles('scripts/fetch-cudarc-source.sh', 'bindings_generator/src/compat/mod.rs') }}
+      - name: regenerate import_as_cuda and parity report
+        run: |
+          cudarc_dir="$(scripts/fetch-cudarc-source.sh)"
+          cargo run --manifest-path bindings_generator/Cargo.toml -- --compat-cudarc "$cudarc_dir"
+          cargo fmt --all
+          git diff --exit-code src/import_as_cuda docs/compat
+          # `git diff` sees tracked files only; new output files are drift too.
+          untracked="$(git ls-files --others --exclude-standard src/import_as_cuda docs/compat)"
+          if [ -n "$untracked" ]; then
+            echo "::error::regeneration left untracked files: $untracked"
+            exit 1
+          fi
 
   publish-dry-run:
     name: cargo publish --dry-run
@@ -208,19 +250,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.88.0
       - run: cargo check --all-targets --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR"
-
-  check-hipfile-rejects-old:
-    name: check / hipfile rejected below rocm-07140
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: hipfile + rocm-07020 must fail to build
-        run: |
-          if cargo check --no-default-features --features "rocm-07020,$LOADING,hip,hipfile"; then
-            echo "::error::hipfile built against rocm-07020 but hipFile needs ROCm 7.14+"
-            exit 1
-          fi
+      - run: cargo check --all-targets --no-default-features --features "rocm-10020,$LOADING,$MODULES_TENSOR,import-as-cuda"
 
   link-flags:
     name: link flags / dynamic-linking hipfft

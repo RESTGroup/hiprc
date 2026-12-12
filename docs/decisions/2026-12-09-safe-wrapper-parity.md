@@ -2,6 +2,12 @@
 
 Status: accepted.
 
+Narrowed by [2026-12-12 cudarc-compatible names behind `import-as-cuda`](2026-12-12-cudarc-compat-layer.md):
+"HIP-native raw accessors rather than CUDA-named aliases" applies to `hip::safe`
+itself. The `import_as_cuda` module may add feature-gated CUDA-named raw
+accessors (`cu_stream`, `cu_event`, `cu_function`, `DnHandle::cu`) as inherent
+methods on `hip::safe` types.
+
 ## Context
 
 An audit against cudarc's current safe layer found that hiprc's `hip::safe`
