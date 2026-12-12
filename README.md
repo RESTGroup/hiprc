@@ -195,7 +195,7 @@ DTK header snapshots. No installation is needed to generate bindings:
 scripts/fetch-rocm-headers.sh        # 6.4.4, 7.0.2, 7.2.4, 7.14, 10.0, 10.1, 10.2
 scripts/fetch-rocm-headers.sh 10.0   # one release
 scripts/fetch-rocm-headers.sh --dtk 26.10  # one DTK release
-cargo run -p bindings_generator -- \
+cargo run --manifest-path bindings_generator/Cargo.toml -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 cargo fmt --all -- --check
 ```

@@ -301,7 +301,7 @@ pub fn generate_result(
         //!
         //! One wrapper per `sys` entry point: same name, same signature, the
         //! status return mapped to [`Result`]. Regenerate with
-        //! `cargo run -p bindings_generator`; do not hand-edit.
+        //! `cargo run --manifest-path bindings_generator/Cargo.toml`; do not hand-edit.
         #![allow(clippy::missing_safety_doc)]
         #![allow(clippy::too_many_arguments)]
         // The C entry points and their parameter names are mirrored verbatim.

@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+# Standalone crate; kept out of any parent workspace.
+[workspace]
+
 [dependencies]
 anyhow = "1"
 bindgen = "0.73"

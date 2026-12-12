@@ -17,10 +17,6 @@ categories = [
     "science",
 ]
 
-[workspace]
-members = [".", "bindings_generator"]
-resolver = "2"
-
 [package.metadata.docs.rs]
 features = [
     "rocm-10020",
