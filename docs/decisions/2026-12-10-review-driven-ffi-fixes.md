@@ -2,7 +2,10 @@
 
 Status: accepted. Superseded in part 2026-12-10: feature closure now makes
 `hipsparselt` depend on `hipsparse`; see
-[DTK family follow-ups](2026-12-10-dtk-family-followups.md).
+[DTK family follow-ups](2026-12-10-dtk-family-followups.md). Superseded in
+part 2026-12-12: `double2` is now a portable `#[repr(C, align(16))]` struct
+without `#![allow(improper_ctypes)]` or x86_64 host assumptions; see
+[FFI bindgen fixes](2026-12-12-ffi-bindgen-fixes.md).
 
 ## Context
 

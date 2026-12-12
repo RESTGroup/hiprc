@@ -3,7 +3,6 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -24,8 +23,6 @@ fn load<F: Copy>(name: &str) -> F {
             .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
     }
 }
-pub use crate::hip::sys::__BindgenOpaqueArray8;
-pub use crate::hip::sys::__BindgenOpaqueArray16;
 pub use crate::hip::sys::double2;
 pub use crate::hip::sys::float2;
 pub use crate::hip::sys::hipComplex;
@@ -138,15 +135,9 @@ pub enum hipblasFillMode_t {
 pub enum hipblasGemmAlgo_t {
     HIPBLAS_GEMM_DEFAULT = 160,
 }
-#[repr(u32)]
+#[repr(transparent)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
-pub enum hipblasGemmFlags_t {
-    HIPBLAS_GEMM_FLAGS_NONE = 0,
-    HIPBLAS_GEMM_FLAGS_USE_CU_EFFICIENCY = 2,
-    HIPBLAS_GEMM_FLAGS_FP16_ALT_IMPL = 4,
-    HIPBLAS_GEMM_FLAGS_CHECK_SOLUTION_INDEX = 8,
-    HIPBLAS_GEMM_FLAGS_FP16_ALT_IMPL_RNZ = 16,
-}
+pub struct hipblasGemmFlags_t(pub ::std::os::raw::c_uint);
 pub type hipblasHalf = u16;
 pub type hipblasHandle_t = *mut ::std::os::raw::c_void;
 pub type hipblasInt8 = i8;
@@ -266,6 +257,39 @@ pub const hipblaseVersionMinor: u32 = 1;
 pub const hipblaseVersionMinor: u32 = 3;
 #[cfg(feature = "dtk-26100")]
 pub const hipblaseVersionMinor: u32 = 2;
+impl ::std::ops::BitAnd<hipblasGemmFlags_t> for hipblasGemmFlags_t {
+    type Output = Self;
+    #[inline]
+    fn bitand(self, other: Self) -> Self {
+        hipblasGemmFlags_t(self.0 & other.0)
+    }
+}
+impl ::std::ops::BitAndAssign for hipblasGemmFlags_t {
+    #[inline]
+    fn bitand_assign(&mut self, rhs: hipblasGemmFlags_t) {
+        self.0 &= rhs.0;
+    }
+}
+impl ::std::ops::BitOr<hipblasGemmFlags_t> for hipblasGemmFlags_t {
+    type Output = Self;
+    #[inline]
+    fn bitor(self, other: Self) -> Self {
+        hipblasGemmFlags_t(self.0 | other.0)
+    }
+}
+impl ::std::ops::BitOrAssign for hipblasGemmFlags_t {
+    #[inline]
+    fn bitor_assign(&mut self, rhs: hipblasGemmFlags_t) {
+        self.0 |= rhs.0;
+    }
+}
+impl hipblasGemmFlags_t {
+    pub const HIPBLAS_GEMM_FLAGS_NONE: hipblasGemmFlags_t = hipblasGemmFlags_t(0);
+    pub const HIPBLAS_GEMM_FLAGS_USE_CU_EFFICIENCY: hipblasGemmFlags_t = hipblasGemmFlags_t(2);
+    pub const HIPBLAS_GEMM_FLAGS_FP16_ALT_IMPL: hipblasGemmFlags_t = hipblasGemmFlags_t(4);
+    pub const HIPBLAS_GEMM_FLAGS_CHECK_SOLUTION_INDEX: hipblasGemmFlags_t = hipblasGemmFlags_t(8);
+    pub const HIPBLAS_GEMM_FLAGS_FP16_ALT_IMPL_RNZ: hipblasGemmFlags_t = hipblasGemmFlags_t(16);
+}
 #[cfg(feature = "rocm-06040")]
 pub unsafe fn hipblasAxpyBatchedEx(
     handle: hipblasHandle_t,

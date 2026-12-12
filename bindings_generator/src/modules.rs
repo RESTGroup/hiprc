@@ -27,6 +27,9 @@ pub struct ModuleConfig {
     /// Type names blocked outright, for declarations that would drag
     /// platform-internal structs (glibc `FILE`) into the bindings.
     pub block_types: &'static [&'static str],
+    /// C bitmask enum names to emit as `#[repr(transparent)]` bitfield newtypes
+    /// instead of closed Rust enums.
+    pub bitfield_enums: &'static [&'static str],
     pub allow_types: &'static [&'static str],
     pub allow_vars: &'static [&'static str],
     /// Logical library name used for runtime candidate lookup.
@@ -40,10 +43,9 @@ pub struct ModuleConfig {
     /// When set, `result.rs` is generated from `sys` with this status type;
     /// when empty, `result.rs` is hand-written.
     pub result_status_type: Option<&'static str>,
-    /// Reused names whose declaration bodies may differ from the owner's
-    /// (e.g. an SDK-vendored copy of an upstream header); the type identity
-    /// still resolves to the owner.
-    pub reuse_body_skip: &'static [&'static str],
+    /// Type names intentionally kept local to this module even when another
+    /// module owns the same name (e.g. a vendored header with a newer layout).
+    pub local_types: &'static [&'static str],
 }
 
 pub const MODULES: &[ModuleConfig] = &[
@@ -54,12 +56,14 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_types: &["^hip.*", "^ihip.*", "^__hip.*"],
         allow_vars: &["^hip.*"],
         block_functions: &["^hip_impl_.*"],
-        block_types: &[],
+        // Exclude C++ STL polyfill helpers pulled in by `^__hip.*`.
+        block_types: &["^__hip_internal.*"],
+        bitfield_enums: &["hipMemAllocationHandleType"],
         logical_lib: "amdhip64",
         sonames: &["libamdhip64.so.7", "libamdhip64.so.6", "libamdhip64.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRuntime,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -77,11 +81,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &[],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipblas_common",
         sonames: &[],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -92,11 +97,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hiprtc.*"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hiprtc",
         sonames: &["libhiprtc.so.7", "libhiprtc.so.6", "libhiprtc.so"],
         pre_v7_rewrite: PreV7Rewrite::HipRtc,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipJitOption", "hipJitInputType"],
@@ -110,11 +116,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hipblas.*"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &["hipblasGemmFlags_t"],
         logical_lib: "hipblas",
         sonames: &["libhipblas.so.3", "libhipblas.so.2", "libhipblas.so"],
         pre_v7_rewrite: PreV7Rewrite::HipComplex,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -127,8 +134,6 @@ pub const MODULES: &[ModuleConfig] = &[
                     "hipDoubleComplex",
                     "float2",
                     "double2",
-                    "__BindgenOpaqueArray8",
-                    "__BindgenOpaqueArray16",
                 ],
             },
             Reuse {
@@ -149,11 +154,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hipblasLt.*", "^HIPBLASLT.*"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipblaslt",
         sonames: &["libhipblaslt.so.1", "libhipblaslt.so.0", "libhipblaslt.so"],
         pre_v7_rewrite: PreV7Rewrite::HipBlasLtFp8,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -177,11 +183,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hipfft.*", "^HIPFFT.*", "^MAX_HIP.*"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipfft",
         sonames: &["libhipfft.so.0", "libhipfft.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -197,8 +204,6 @@ pub const MODULES: &[ModuleConfig] = &[
                 "hipLibrary_t",
                 "ihipLibrary_t",
                 "hipLibraryOption_e",
-                "__BindgenOpaqueArray8",
-                "__BindgenOpaqueArray16",
             ],
         }],
     },
@@ -210,11 +215,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^hiprand.*"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hiprand",
         sonames: &["libhiprand.so.1", "libhiprand.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -243,11 +249,12 @@ pub const MODULES: &[ModuleConfig] = &[
             "__off64_t",
             "__uint64_t",
         ],
+        bitfield_enums: &[],
         logical_lib: "hiptensor",
         sonames: &["libhiptensor.so.0", "libhiptensor.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -263,11 +270,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &[],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "roctx64",
         sonames: &["libroctx64.so.4", "libroctx64.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[],
     },
     ModuleConfig {
@@ -281,11 +289,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^NCCL_[A-Z_]*$"],
         block_functions: &["^pnccl.*"],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "rccl",
         sonames: &["librccl.so.1", "librccl.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t"],
@@ -301,11 +310,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^HIPFILE_[A-Z_]*$", "^HIP_FILE_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipfile",
         sonames: &["libhipfile.so.0", "libhipfile.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &["hipStream_t", "ihipStream_t", "hipError_t"],
@@ -322,11 +332,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^HIPSPARSE_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipsparse",
         sonames: &["libhipsparse.so.4", "libhipsparse.so.3", "libhipsparse.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: Some("hipsparseStatus_t"),
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[Reuse {
             owner: "hip",
             types: &[
@@ -334,8 +345,6 @@ pub const MODULES: &[ModuleConfig] = &[
                 "ihipStream_t",
                 "hipDataType",
                 "hipLibraryPropertyType",
-                "__BindgenOpaqueArray8",
-                "__BindgenOpaqueArray16",
                 "float2",
                 "double2",
                 "hipComplex",
@@ -355,11 +364,12 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^HIPSPARSELT_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipsparselt",
         sonames: &["libhipsparselt.so.0", "libhipsparselt.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: None,
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
@@ -393,19 +403,18 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^HIP_SOLVER_[A-Z_]*$", "^HIPSPARSE_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "hipsolver",
         sonames: &["libhipsolver.so.1", "libhipsolver.so.0", "libhipsolver.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
         result_status_type: Some("hipsolverStatus_t"),
-        reuse_body_skip: &[],
+        local_types: &[],
         reuse: &[
             Reuse {
                 owner: "hip",
                 types: &[
                     "hipStream_t",
                     "ihipStream_t",
-                    "__BindgenOpaqueArray8",
-                    "__BindgenOpaqueArray16",
                     "float2",
                     "double2",
                     "hipDoubleComplex",
@@ -451,6 +460,7 @@ pub const MODULES: &[ModuleConfig] = &[
             "rocblas_set_optimal_device_memory_size_impl",
         ],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "rocblas",
         sonames: &[
             "librocblas.so.5",
@@ -464,7 +474,7 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t", "hipEvent_t", "ihipEvent_t"],
         }],
         result_status_type: Some("rocblas_status"),
-        reuse_body_skip: &[],
+        local_types: &[],
     },
     ModuleConfig {
         // rocSOLVER is the native backend under hipsolver; result-only.
@@ -475,6 +485,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^ROCSOLVER_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "rocsolver",
         sonames: &["librocsolver.so.0", "librocsolver.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
@@ -489,7 +500,7 @@ pub const MODULES: &[ModuleConfig] = &[
             },
         ],
         result_status_type: Some("rocsolver_status"),
-        reuse_body_skip: &[],
+        local_types: &[],
     },
     ModuleConfig {
         // MIOpen diverges from cuDNN: sys + generated result only for now;
@@ -501,6 +512,7 @@ pub const MODULES: &[ModuleConfig] = &[
         allow_vars: &["^MIOPEN_[A-Z_]*$"],
         block_functions: &[],
         block_types: &[],
+        bitfield_enums: &[],
         logical_lib: "MIOpen",
         sonames: &["libMIOpen.so.1", "libMIOpen.so"],
         pre_v7_rewrite: PreV7Rewrite::None,
@@ -509,7 +521,7 @@ pub const MODULES: &[ModuleConfig] = &[
             types: &["hipStream_t", "ihipStream_t"],
         }],
         result_status_type: Some("miopenStatus_t"),
-        reuse_body_skip: &[],
+        local_types: &[],
     },
     ModuleConfig {
         // rocprofiler-sdk is ROCm 7.14+ only; sys + generated result, no
@@ -518,9 +530,8 @@ pub const MODULES: &[ModuleConfig] = &[
         header: "rocprofiler-sdk/rocprofiler.h",
         allow_functions: &["^rocprofiler_[a-z].*"],
         allow_types: &["^rocprofiler.*"],
-        // The SDK bundles its own nccl.h copy; its local ncclConfig_v22800
-        // struct is dropped in favor of rccl's declaration.
-        block_types: &["ncclConfig_v22800"],
+        block_types: &[],
+        bitfield_enums: &[],
         allow_vars: &["^ROCPROFILER_[A-Z_]*$", "^ROCPROFILER_SDK_[A-Z_]*$"],
         block_functions: &[],
         logical_lib: "rocprofiler-sdk",
@@ -549,8 +560,9 @@ pub const MODULES: &[ModuleConfig] = &[
             },
             Reuse {
                 // RCCL datatypes appear in the collector tracing records;
-                // the SDK's bundled nccl.h carries its own ncclConfig_t
-                // spelling, so only the shared set is claimed.
+                // the SDK's vendored nccl.h defines ncclConfig_v22800 (88 B)
+                // while rccl binds ncclConfig_v22700 (72 B), so ncclConfig_t
+                // stays local to rocprofiler.
                 owner: "rccl",
                 types: &[
                     "ncclDataType_t",
@@ -560,7 +572,6 @@ pub const MODULES: &[ModuleConfig] = &[
                     "ncclComm",
                     "ncclUniqueId",
                     "ncclComm_t",
-                    "ncclConfig_t",
                 ],
             },
             Reuse {
@@ -607,6 +618,6 @@ pub const MODULES: &[ModuleConfig] = &[
             },
         ],
         result_status_type: Some("rocprofiler_status_t"),
-        reuse_body_skip: &["ncclConfig_t"],
+        local_types: &["ncclConfig_t"],
     },
 ];

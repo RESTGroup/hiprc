@@ -13,6 +13,8 @@
 use anyhow::{Context, Result};
 use bindgen::{Builder, EnumVariation};
 use clap::Parser;
+use proc_macro2::TokenTree;
+use quote::{ToTokens, quote};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -256,6 +258,9 @@ fn run_bindgen(
     for pattern in module.block_types {
         builder = builder.blocklist_type(pattern);
     }
+    for pattern in effective_bitfield_enums(module) {
+        builder = builder.bitfield_enum(pattern);
+    }
     for pattern in module.allow_types {
         builder = builder.allowlist_type(pattern);
     }
@@ -285,33 +290,59 @@ fn run_bindgen(
         normalize_dtk(module, output)?;
     }
 
+    if module.name == "hiprand" {
+        normalize_half_copy(output)?;
+    }
+
+    strip_unused_opaque_arrays(output)?;
+
     Ok(())
 }
 
-/// Replaces bindgen's opaque-array fallback for the HIP vector typedefs with
-/// ABI-correct definitions.
+/// Returns `bitfield_enums` for `module` and its transitive reuse owners so
+/// reused bitfield types keep identical representations across modules.
+fn effective_bitfield_enums(module: &ModuleConfig) -> Vec<&'static str> {
+    fn collect(module: &ModuleConfig, out: &mut Vec<&'static str>) {
+        for &pattern in module.bitfield_enums {
+            if !out.contains(&pattern) {
+                out.push(pattern);
+            }
+        }
+        for reuse in module.reuse {
+            if let Some(owner) = MODULES.iter().find(|m| m.name == reuse.owner) {
+                collect(owner, out);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    collect(module, &mut out);
+    out
+}
+
+/// Replaces bindgen's opaque-array fallbacks for HIP C++ vector templates
+/// (`float2`, `double2`, `uint3`) with ABI-correct structs.
 ///
-/// `float2` and `double2` are `__attribute__((ext_vector_type(N)))` in the HIP
-/// headers. Bindgen cannot model extended vector types; its byte-array
-/// placeholder keeps the size and alignment but not the machine-level ABI
-/// class, so by-value parameters (the hipSPARSE compress tolerances) are
-/// passed differently from C. Every module that includes the HIP headers emits
-/// the same two typedefs, so each copy is rewritten to keep the cross-module
-/// reuse validation exact.
+/// Bindgen turns `HIP_vector_type<T, N>` into `__BindgenOpaqueArray*` byte/word
+/// arrays, which have integer SysV ABI class instead of SSE for `float2` and
+/// `double2`. Both C++ `HIP_vector_base<double, 2>` (the 7.0+ `alignas(16)`
+/// struct and the 6.4/DTK union) pass in two XMM registers on x86_64, matching
+/// a flat `#[repr(C, align(16))]` struct of two `f64` fields.
 fn normalize_vector_types(output: &Path) -> Result<()> {
     const FLOAT_OLD: &str = "pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;";
     const DOUBLE_OLD: &str = "pub type double2 = __BindgenOpaqueArray16<[u8; 16usize]>;";
+    const UINT3_OLD: &str = "pub type uint3 = __BindgenOpaqueArray<[u32; 3usize]>;";
 
     let text = std::fs::read_to_string(output)
         .with_context(|| format!("failed to read {}", output.display()))?;
     let has_float = text.contains(FLOAT_OLD);
     let has_double = text.contains(DOUBLE_OLD);
+    let has_uint3 = text.contains(UINT3_OLD);
     anyhow::ensure!(
         has_float == has_double,
         "{}: found only one of the HIP vector typedefs; bindgen output changed",
         output.display()
     );
-    if !has_float {
+    if !has_float && !has_uint3 {
         return Ok(());
     }
 
@@ -323,47 +354,176 @@ pub struct float2 {
     pub x: f32,
     pub y: f32,
 }";
-    // `repr(transparent)` inherits the field's ABI, so the argument is passed
-    // in one SSE register like the C extended-vector type. A flat struct of
-    // two `f64` would be passed in two SSE registers instead.
     let double_new = "\
 /// HIP `double2`, the storage behind `hipDoubleComplex`.
-#[repr(transparent)]
-#[derive(Clone, Copy, Debug)]
-pub struct double2(core::arch::x86_64::__m128d);
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[repr(C, align(16))]
+pub struct double2 {
+    pub x: f64,
+    pub y: f64,
+}
 
 impl double2 {
     /// Builds a `double2` from its two lanes.
-    pub fn new(x: f64, y: f64) -> Self {
-        Self(unsafe { core::arch::x86_64::_mm_set_pd(y, x) })
+    pub const fn new(x: f64, y: f64) -> Self {
+        Self { x, y }
     }
 
     /// Returns the first lane.
-    pub fn x(self) -> f64 {
-        unsafe { core::arch::x86_64::_mm_cvtsd_f64(self.0) }
+    pub const fn x(self) -> f64 {
+        self.x
     }
 
     /// Returns the second lane.
-    pub fn y(self) -> f64 {
-        let high = unsafe { core::arch::x86_64::_mm_unpackhi_pd(self.0, self.0) };
-        unsafe { core::arch::x86_64::_mm_cvtsd_f64(high) }
+    pub const fn y(self) -> f64 {
+        self.y
     }
-}
-
-impl Default for double2 {
-    fn default() -> Self {
-        Self(unsafe { core::arch::x86_64::_mm_setzero_pd() })
-    }
+}";
+    let uint3_new = "\
+/// HIP `uint3`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[repr(C)]
+pub struct uint3 {
+    pub x: ::std::os::raw::c_uint,
+    pub y: ::std::os::raw::c_uint,
+    pub z: ::std::os::raw::c_uint,
 }";
     let normalized = text
         .replace(FLOAT_OLD, float_new)
-        .replace(DOUBLE_OLD, double_new);
+        .replace(DOUBLE_OLD, double_new)
+        .replace(UINT3_OLD, uint3_new);
     anyhow::ensure!(
-        !normalized.contains(FLOAT_OLD) && !normalized.contains(DOUBLE_OLD),
+        !normalized.contains(FLOAT_OLD)
+            && !normalized.contains(DOUBLE_OLD)
+            && !normalized.contains(UINT3_OLD),
         "{}: HIP vector typedef normalization did not replace every occurrence",
         output.display()
     );
     write_atomic(output, normalized)?;
+    Ok(())
+}
+
+/// Adds `Copy` and `Clone` to `hiprand`'s trivial `__half` wrapper.
+///
+/// Bindgen omits `Copy`/`Clone` because `hip_fp16_gcc.h` declares C++
+/// assignment operators on `struct __half`, even though the layout is a single
+/// `unsigned short` and `std::is_trivially_copyable_v<__half>` is true.
+fn normalize_half_copy(output: &Path) -> Result<()> {
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    let mut file =
+        syn::parse_file(&text).with_context(|| format!("failed to parse {}", output.display()))?;
+    let mut found = false;
+    for item in &mut file.items {
+        let syn::Item::Struct(item_struct) = item else {
+            continue;
+        };
+        if item_struct.ident != "__half" {
+            continue;
+        }
+        let syn::Fields::Named(fields) = &item_struct.fields else {
+            anyhow::bail!("{}: unexpected `__half` field shape", output.display());
+        };
+        anyhow::ensure!(
+            fields.named.len() == 1
+                && fields.named[0].ident.as_ref().is_some_and(|id| id == "__x")
+                && fields.named[0].ty.to_token_stream().to_string()
+                    == ":: std :: os :: raw :: c_ushort",
+            "{}: `__half` layout changed; verify Copy soundness",
+            output.display()
+        );
+        let has_copy = item_struct.attrs.iter().any(|attr| {
+            attr.path().is_ident("derive") && attr.to_token_stream().to_string().contains("Copy")
+        });
+        if !has_copy {
+            let mut updated = false;
+            for attr in &mut item_struct.attrs {
+                if attr.path().is_ident("derive") {
+                    let mut traits: syn::punctuated::Punctuated<syn::Path, syn::Token![,]> =
+                        attr.parse_args_with(syn::punctuated::Punctuated::parse_terminated)?;
+                    traits.push(syn::parse_quote!(Copy));
+                    traits.push(syn::parse_quote!(Clone));
+                    *attr = syn::parse_quote!(#[derive(#traits)]);
+                    updated = true;
+                    break;
+                }
+            }
+            if !updated {
+                item_struct
+                    .attrs
+                    .push(syn::parse_quote!(#[derive(Copy, Clone)]));
+            }
+        }
+        found = true;
+        break;
+    }
+    anyhow::ensure!(
+        found,
+        "{}: could not find `pub struct __half`",
+        output.display()
+    );
+    write_atomic(output, quote!(#file).to_string())?;
+    Ok(())
+}
+
+/// Drops bindgen's `__BindgenOpaqueArray*` helper definitions when normalization
+/// has replaced every reference to them.
+fn strip_unused_opaque_arrays(output: &Path) -> Result<()> {
+    const HELPERS: [&str; 3] = [
+        "__BindgenOpaqueArray",
+        "__BindgenOpaqueArray8",
+        "__BindgenOpaqueArray16",
+    ];
+    let text = std::fs::read_to_string(output)
+        .with_context(|| format!("failed to read {}", output.display()))?;
+    if !HELPERS.iter().any(|name| text.contains(name)) {
+        return Ok(());
+    }
+
+    let mut file =
+        syn::parse_file(&text).with_context(|| format!("failed to parse {}", output.display()))?;
+
+    let helper_of = |item: &syn::Item| -> Option<&'static str> {
+        match item {
+            syn::Item::Struct(s) => HELPERS.iter().copied().find(|&h| s.ident == h),
+            syn::Item::Impl(imp) => {
+                let syn::Type::Path(path) = imp.self_ty.as_ref() else {
+                    return None;
+                };
+                let ident = &path.path.segments.last()?.ident;
+                HELPERS.iter().copied().find(|&h| ident == h)
+            }
+            _ => None,
+        }
+    };
+
+    fn stream_contains_ident(stream: proc_macro2::TokenStream, target: &str) -> bool {
+        stream.into_iter().any(|tt| match tt {
+            TokenTree::Ident(id) => id == target,
+            TokenTree::Group(group) => stream_contains_ident(group.stream(), target),
+            _ => false,
+        })
+    }
+
+    let mut unused = Vec::new();
+    for &helper in &HELPERS {
+        let referenced = file.items.iter().any(|item| {
+            helper_of(item) != Some(helper) && stream_contains_ident(item.to_token_stream(), helper)
+        });
+        if !referenced {
+            unused.push(helper);
+        }
+    }
+    if unused.is_empty() {
+        return Ok(());
+    }
+
+    let before = file.items.len();
+    file.items
+        .retain(|item| !helper_of(item).is_some_and(|h| unused.contains(&h)));
+    if file.items.len() != before {
+        write_atomic(output, quote!(#file).to_string())?;
+    }
     Ok(())
 }
 
@@ -760,17 +920,73 @@ mod tests {
     fn vector_typedefs_become_c_layout_structs() {
         let path = scratch(
             "vector-types",
-            "pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;\n\
+            "pub struct __BindgenOpaqueArray8<T>(pub T);\n\
+             pub struct __BindgenOpaqueArray16<T>(pub T);\n\
+             impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray8<[T; N]> {\n\
+                 fn default() -> Self { Self([<T as Default>::default(); N]) }\n\
+             }\n\
+             impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray16<[T; N]> {\n\
+                 fn default() -> Self { Self([<T as Default>::default(); N]) }\n\
+             }\n\
+             pub type float2 = __BindgenOpaqueArray8<[u8; 8usize]>;\n\
              pub type double2 = __BindgenOpaqueArray16<[u8; 16usize]>;\n",
         );
         normalize_vector_types(&path).expect("normalize");
+        strip_unused_opaque_arrays(&path).expect("strip opaque arrays");
         let text = std::fs::read_to_string(&path).expect("read scratch file");
-        assert!(text.contains("pub struct float2 {"));
-        assert!(text.contains("#[repr(C, align(8))]"));
-        assert!(text.contains("pub struct double2(core::arch::x86_64::__m128d);"));
-        assert!(text.contains("#[repr(transparent)]"));
-        assert!(!text.contains("__BindgenOpaqueArray8<[u8; 8usize]>"));
-        assert!(!text.contains("__BindgenOpaqueArray16<[u8; 16usize]>"));
+        assert!(text.contains("pub struct float2"));
+        assert!(text.contains("align (8)") || text.contains("align(8)"));
+        assert!(text.contains("pub struct double2"));
+        assert!(text.contains("align (16)") || text.contains("align(16)"));
+        assert!(text.contains("pub x : f64") || text.contains("pub x: f64"));
+        assert!(!text.contains("__m128d"));
+        assert!(!text.contains("__BindgenOpaqueArray8"));
+        assert!(!text.contains("__BindgenOpaqueArray16"));
+        std::fs::remove_file(&path).ok();
+    }
+
+    #[test]
+    fn uint3_typedef_becomes_c_layout_struct() {
+        let path = scratch(
+            "uint3-type",
+            "pub struct __BindgenOpaqueArray<T>(pub T);\n\
+             pub type uint3 = __BindgenOpaqueArray<[u32; 3usize]>;\n",
+        );
+        normalize_vector_types(&path).expect("normalize");
+        strip_unused_opaque_arrays(&path).expect("strip opaque arrays");
+        let text = std::fs::read_to_string(&path).expect("read scratch file");
+        assert!(text.contains("pub struct uint3"));
+        assert!(!text.contains("__BindgenOpaqueArray"));
+        std::fs::remove_file(&path).ok();
+    }
+
+    #[test]
+    fn referenced_opaque_array_helper_is_retained() {
+        let path = scratch(
+            "live-opaque-array",
+            "pub struct __BindgenOpaqueArray<T>(pub T);\n\
+             pub type custom_vec = __BindgenOpaqueArray<[u32; 4usize]>;\n",
+        );
+        strip_unused_opaque_arrays(&path).expect("strip opaque arrays");
+        let text = std::fs::read_to_string(&path).expect("read scratch file");
+        assert!(text.contains("pub struct __BindgenOpaqueArray"));
+        std::fs::remove_file(&path).ok();
+    }
+
+    #[test]
+    fn half_struct_gains_copy_and_clone() {
+        let path = scratch(
+            "half-copy",
+            "#[repr(C)]\n\
+             #[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq)]\n\
+             pub struct __half {\n\
+                 pub __x: ::std::os::raw::c_ushort,\n\
+             }\n",
+        );
+        normalize_half_copy(&path).expect("normalize half");
+        let text = std::fs::read_to_string(&path).expect("read scratch file");
+        assert!(text.contains("Copy"));
+        assert!(text.contains("Clone"));
         std::fs::remove_file(&path).ok();
     }
 

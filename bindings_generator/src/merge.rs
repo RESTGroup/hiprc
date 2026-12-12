@@ -664,8 +664,9 @@ pub fn merge_bindings(
         owner_features(declarations).is_none_or(|features| features.is_superset(&own))
     });
 
+    let local_types: BTreeSet<&str> = module.local_types.iter().copied().collect();
     for name in &collected.type_names {
-        if reuse.contains_key(name.as_str()) {
+        if reuse.contains_key(name.as_str()) || local_types.contains(name.as_str()) {
             continue;
         }
         for (owner, items) in owners {
@@ -700,18 +701,15 @@ pub fn merge_bindings(
 
     let mut reuse_items = Vec::new();
     let mut type_items = Vec::new();
-    let body_skip: std::collections::BTreeSet<&str> =
-        module.reuse_body_skip.iter().copied().collect();
     for (name, versions) in &collected.types {
         let runs = runs(versions);
         let wildcard_matched = wildcard_reuse.iter().any(|matched| matched == name);
         let owner_declares = owners
             .get(reuse.get(name.as_str()).map(String::as_str).unwrap_or(""))
             .is_some_and(|owner| owner.provides(name));
-        let skip_bodies = body_skip.contains(name.as_str());
         if let Some(owner) = reuse
             .get(name.as_str())
-            .filter(|_| owner_declares || !wildcard_matched || skip_bodies)
+            .filter(|_| owner_declares || !wildcard_matched)
         {
             let mut current = Vec::new();
             let owner_ident = format_ident!("{}", owner);
@@ -723,9 +721,7 @@ pub fn merge_bindings(
                     #gate pub use crate::#owner_ident::sys::#name_ident;
                 });
             }
-            if !skip_bodies {
-                check_reused(module, owner, name, &current, owners)?;
-            }
+            check_reused(module, owner, name, &current, owners)?;
         } else {
             for (indices, item) in runs {
                 let gate = gate_for(&features_for(&indices, snapshots, &axes));
@@ -851,9 +847,6 @@ pub fn merge_bindings(
         #![allow(non_snake_case)]
         #![allow(dead_code)]
         #![allow(clippy::all)]
-        // `double2` is a transparent wrapper over an x86_64 SIMD type, which
-        // keeps the C extended-vector ABI per the `repr(transparent)` guarantee.
-        #![allow(improper_ctypes)]
 
         /// Newest ROCm version these bindings were generated from.
         pub const BINDINGS_ROCM_VERSION: &str = #rocm_version;

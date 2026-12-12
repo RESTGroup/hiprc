@@ -679,9 +679,15 @@ fn dynamic_linking(
     detected_root: Option<&Path>,
     family: AbiFamily,
 ) {
+    let target_arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    let multiarch_sub = match target_arch.as_str() {
+        "x86_64" => Some("lib/x86_64-linux-gnu"),
+        "aarch64" => Some("lib/aarch64-linux-gnu"),
+        _ => None,
+    };
     let mut search = Vec::new();
     for root in link_search_roots(detected_root, family) {
-        for sub in ["lib", "lib64", "lib/x86_64-linux-gnu"] {
+        for sub in ["lib", "lib64"].into_iter().chain(multiarch_sub) {
             let path = root.join(sub);
             if path.is_dir() {
                 search.push(path);

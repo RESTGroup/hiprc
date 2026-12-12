@@ -3,7 +3,6 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -27,7 +26,7 @@ fn load<F: Copy>(name: &str) -> F {
 pub use crate::hip::sys::hipStream_t;
 pub use crate::hip::sys::ihipStream_t;
 #[repr(C)]
-#[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq)]
+#[derive(Debug, Hash, PartialOrd, Ord, PartialEq, Eq, Copy, Clone)]
 pub struct __half {
     pub __x: ::std::os::raw::c_ushort,
 }

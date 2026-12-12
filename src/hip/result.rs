@@ -5,7 +5,7 @@
 #![allow(clippy::missing_safety_doc)]
 
 use crate::hip::sys;
-use std::ffi::{CStr, CString};
+use std::ffi::{CStr, CString, c_char};
 
 /// Result type for HIP API calls.
 pub type HipResult<T> = Result<T, HipError>;
@@ -155,7 +155,7 @@ pub mod device {
     }
 
     pub fn get_name(device: i32) -> HipResult<String> {
-        let mut buf = [0i8; 256];
+        let mut buf = [0 as c_char; 256];
         unsafe { sys::hipDeviceGetName(buf.as_mut_ptr(), buf.len() as i32, device) }.result()?;
         let text = unsafe { CStr::from_ptr(buf.as_ptr()) };
         Ok(text.to_string_lossy().into_owned())
