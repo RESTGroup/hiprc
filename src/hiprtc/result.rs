@@ -1,7 +1,7 @@
 //! Thin `Result` wrappers over [`crate::hiprtc::sys`].
 
 use crate::hiprtc::sys;
-use std::ffi::{CStr, CString};
+use std::ffi::{CStr, CString, c_char};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Result type for hipRTC calls.
@@ -129,8 +129,8 @@ impl Program {
             .map(|(name, _)| CString::new(name.as_str()))
             .collect::<Result<_, _>>()
             .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_INPUT))?;
-        let header_ptrs: Vec<*const i8> = header_data.iter().map(|h| h.as_ptr()).collect();
-        let name_ptrs: Vec<*const i8> = header_names.iter().map(|n| n.as_ptr()).collect();
+        let header_ptrs: Vec<*const c_char> = header_data.iter().map(|h| h.as_ptr()).collect();
+        let name_ptrs: Vec<*const c_char> = header_names.iter().map(|n| n.as_ptr()).collect();
 
         let mut program = std::ptr::null_mut();
         unsafe {
@@ -165,7 +165,8 @@ impl Program {
             .map(|option| CString::new(option.as_str()))
             .collect::<Result<_, _>>()
             .map_err(|_| HipRtcError(sys::hiprtcResult::HIPRTC_ERROR_INVALID_OPTION))?;
-        let option_ptrs: Vec<*const i8> = options.iter().map(|option| option.as_ptr()).collect();
+        let option_ptrs: Vec<*const c_char> =
+            options.iter().map(|option| option.as_ptr()).collect();
         unsafe {
             sys::hiprtcCompileProgram(self.program, options.len() as i32, option_ptrs.as_ptr())
         }
@@ -179,7 +180,7 @@ impl Program {
         if size == 0 {
             return Ok(String::new());
         }
-        let mut buffer = vec![0i8; size];
+        let mut buffer = vec![0 as c_char; size];
         unsafe { sys::hiprtcGetProgramLog(self.program, buffer.as_mut_ptr()) }.result()?;
         let text = unsafe { CStr::from_ptr(buffer.as_ptr()) };
         Ok(text.to_string_lossy().into_owned())

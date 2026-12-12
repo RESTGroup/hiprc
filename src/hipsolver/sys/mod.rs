@@ -3,7 +3,6 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -24,8 +23,6 @@ fn load<F: Copy>(name: &str) -> F {
             .unwrap_or_else(|e| panic!("Missing symbol {name}: {e}"))
     }
 }
-pub use crate::hip::sys::__BindgenOpaqueArray8;
-pub use crate::hip::sys::__BindgenOpaqueArray16;
 pub use crate::hip::sys::double2;
 pub use crate::hip::sys::float2;
 #[cfg(feature = "rocm-06040")]

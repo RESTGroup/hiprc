@@ -3,7 +3,6 @@
 #![allow(non_snake_case)]
 #![allow(dead_code)]
 #![allow(clippy::all)]
-#![allow(improper_ctypes)]
 #[doc = r" Newest ROCm version these bindings were generated from."]
 pub const BINDINGS_ROCM_VERSION: &str = "10.2.0";
 #[doc = r" ROCm header snapshots these bindings were generated from."]
@@ -1851,13 +1850,6 @@ pub use crate::rccl::sys::ncclComm;
     feature = "rocm-10020"
 ))]
 pub use crate::rccl::sys::ncclComm_t;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub use crate::rccl::sys::ncclConfig_t;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -4184,15 +4176,6 @@ pub struct _RocdecVp9SliceParams {
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-#[derive(PartialEq, Eq, Copy, Clone, Debug, Hash)]
-#[repr(C)]
-pub struct __BindgenOpaqueArray<T>(pub T);
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 #[repr(C)]
 #[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct hipDeviceProp_tR0000 {
@@ -6319,6 +6302,42 @@ pub type hsa_wavefront_t = hsa_wavefront_s;
     feature = "rocm-10020"
 ))]
 pub type mscclAlgoHandle_t = ::std::os::raw::c_int;
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
+pub type ncclConfig_t = ncclConfig_v22800;
+#[cfg(any(
+    feature = "rocm-07140",
+    feature = "rocm-10000",
+    feature = "rocm-10010",
+    feature = "rocm-10020"
+))]
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
+pub struct ncclConfig_v22800 {
+    pub size: usize,
+    pub magic: ::std::os::raw::c_uint,
+    pub version: ::std::os::raw::c_uint,
+    pub blocking: ::std::os::raw::c_int,
+    pub cgaClusterSize: ::std::os::raw::c_int,
+    pub minCTAs: ::std::os::raw::c_int,
+    pub maxCTAs: ::std::os::raw::c_int,
+    pub netName: *const ::std::os::raw::c_char,
+    pub splitShare: ::std::os::raw::c_int,
+    pub trafficClass: ::std::os::raw::c_int,
+    pub commName: *const ::std::os::raw::c_char,
+    pub collnetEnable: ::std::os::raw::c_int,
+    pub CTAPolicy: ::std::os::raw::c_int,
+    pub shrinkShare: ::std::os::raw::c_int,
+    pub nvlsCTAs: ::std::os::raw::c_int,
+    pub nChannelsPerNetPeer: ::std::os::raw::c_int,
+    pub nvlinkCentricSched: ::std::os::raw::c_int,
+    pub graphUsageMode: ::std::os::raw::c_int,
+    pub numRmaCtx: ::std::os::raw::c_int,
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -28951,17 +28970,13 @@ pub type roctx_thread_id_t = u64;
     feature = "rocm-10010",
     feature = "rocm-10020"
 ))]
-pub type uint3 = __BindgenOpaqueArray<[u32; 3usize]>;
-#[cfg(any(
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-impl<T: Copy + Default, const N: usize> Default for __BindgenOpaqueArray<[T; N]> {
-    fn default() -> Self {
-        Self([<T as Default>::default(); N])
-    }
+#[doc = " HIP `uint3`."]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[repr(C)]
+pub struct uint3 {
+    pub x: ::std::os::raw::c_uint,
+    pub y: ::std::os::raw::c_uint,
+    pub z: ::std::os::raw::c_uint,
 }
 #[cfg(any(
     feature = "rocm-07140",

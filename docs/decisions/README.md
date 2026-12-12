@@ -7,6 +7,7 @@ wins; older records stay for their rationale. Newest first.
 
 | Date | Record | Status |
 | --- | --- | --- |
+| 2026-12-12 | [FFI bindgen fixes: portable `double2` ABI, bitfield enums, `ncclConfig_t` ownership, and `aarch64` portability](2026-12-12-ffi-bindgen-fixes.md) | accepted; supersedes item 2 of the review-driven FFI fixes record |
 | 2026-12-10 | [DTK family follow-ups: feature closure and hipBLAS base types](2026-12-10-dtk-family-followups.md) | accepted; supersedes parts of the hipSPARSELt, review-driven FFI, and shared-base-type records |
 | 2026-12-10 | [DTK is a second ABI family](2026-12-10-dtk-abi-family.md) | accepted |
 | 2026-12-10 | [ABI-node features use arithmetic version codes](2026-12-10-abi-node-feature-names.md) | accepted; extended by the DTK record |

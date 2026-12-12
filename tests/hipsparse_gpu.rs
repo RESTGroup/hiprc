@@ -155,3 +155,102 @@ fn spmv_matches_reference() {
     }
     ctx.check_err().expect("deferred errors");
 }
+
+#[test]
+fn z_compress_passes_double2_by_value() {
+    if common::require_devices(1) || common::require_lib("hipsparse") {
+        return;
+    }
+    let ctx = HipContext::new(0).expect("context");
+    let stream = ctx.default_stream();
+
+    let mut handle = core::mem::MaybeUninit::uninit();
+    unsafe {
+        rt::hipsparseCreate(handle.as_mut_ptr()).expect("create");
+    }
+    let handle = unsafe { handle.assume_init() };
+    let mut descr = core::mem::MaybeUninit::uninit();
+    unsafe {
+        rt::hipsparseCreateMatDescr(descr.as_mut_ptr()).expect("create mat descr");
+    }
+    let descr = unsafe { descr.assume_init() };
+
+    unsafe {
+        rt::hipsparseSetStream(handle, stream.hip_stream()).expect("set stream");
+        rt::hipsparseSetPointerMode(
+            handle,
+            sys::hipsparsePointerMode_t::HIPSPARSE_POINTER_MODE_HOST,
+        )
+        .expect("pointer mode");
+    }
+
+    // 2x2 dense CSR: row 0 = [(1, 0), (5, 0)], row 1 = [(0.5, 0), (4, 0)].
+    // With tol = (2.0, 0.0), only (5, 0) and (4, 0) survive compression.
+    let row_ptr_a = stream.clone_htod(&[0i32, 2, 4]).expect("row_ptr_a");
+    let col_ind_a = stream.clone_htod(&[0i32, 1, 0, 1]).expect("col_ind_a");
+    let val_a_host = [
+        hiprc::types::Complex64::new(1.0, 0.0),
+        hiprc::types::Complex64::new(5.0, 0.0),
+        hiprc::types::Complex64::new(0.5, 0.0),
+        hiprc::types::Complex64::new(4.0, 0.0),
+    ];
+    let val_a = stream.clone_htod(&val_a_host).expect("val_a");
+    let nnz_per_row: HipSlice<i32> = stream.alloc_zeros(2).expect("nnz_per_row");
+    let mut nnz_c = -1i32;
+    let tol = sys::hipDoubleComplex { x: 2.0, y: 0.0 };
+
+    unsafe {
+        rt::hipsparseZnnz_compress(
+            handle,
+            2,
+            descr,
+            val_a.device_ptr_raw().cast(),
+            row_ptr_a.device_ptr_raw().cast(),
+            nnz_per_row.device_ptr_raw().cast(),
+            &mut nnz_c,
+            tol,
+        )
+        .expect("hipsparseZnnz_compress");
+    }
+    stream.synchronize().expect("sync nnz_compress");
+
+    let per_row = stream.clone_dtoh(&nnz_per_row).expect("dtoh nnz_per_row");
+    assert_eq!(per_row, vec![1, 1]);
+    assert_eq!(nnz_c, 2);
+
+    let val_c: HipSlice<hiprc::types::Complex64> = stream.alloc_zeros(2).expect("val_c");
+    let col_ind_c: HipSlice<i32> = stream.alloc_zeros(2).expect("col_ind_c");
+    let row_ptr_c: HipSlice<i32> = stream.alloc_zeros(3).expect("row_ptr_c");
+    unsafe {
+        rt::hipsparseZcsr2csr_compress(
+            handle,
+            2,
+            2,
+            descr,
+            val_a.device_ptr_raw().cast(),
+            col_ind_a.device_ptr_raw().cast(),
+            row_ptr_a.device_ptr_raw().cast(),
+            4,
+            nnz_per_row.device_ptr_raw().cast(),
+            val_c.device_ptr_raw().cast(),
+            col_ind_c.device_ptr_raw().cast(),
+            row_ptr_c.device_ptr_raw().cast(),
+            tol,
+        )
+        .expect("hipsparseZcsr2csr_compress");
+    }
+    stream.synchronize().expect("sync csr2csr_compress");
+
+    let found_val = stream.clone_dtoh(&val_c).expect("dtoh val_c");
+    let found_col = stream.clone_dtoh(&col_ind_c).expect("dtoh col_ind_c");
+    let found_row = stream.clone_dtoh(&row_ptr_c).expect("dtoh row_ptr_c");
+    assert_eq!(found_row, vec![0, 1, 2]);
+    assert_eq!(found_col, vec![1, 1]);
+    assert_eq!(found_val, vec![val_a_host[1], val_a_host[3]]);
+
+    unsafe {
+        rt::hipsparseDestroyMatDescr(descr).expect("destroy mat descr");
+        rt::hipsparseDestroy(handle).expect("destroy handle");
+    }
+    ctx.check_err().expect("deferred errors");
+}
