@@ -24,6 +24,10 @@ declares Rust 1.88 as MSRV, and the docs.rs metadata selects one ABI node
 declarations collide. The `hiprtcLink*` entry points are bound at `sys` level;
 the JIT-link/fatbin helper remains deferred.
 
+Amended by [2026-12-12 Exclude `bindings_generator` from `hiprc` workspace](2026-12-12-standalone-bindings-generator.md):
+`hiprc` drops its root `[workspace]` table and keeps `bindings_generator` as a
+standalone crate, matching `cudarc`.
+
 Three-round grilling on writing hiprc (Rust HIP/ROCm FFI binding + wrapper, cudarc counterpart). Grounding notes: cudarc v0.19.10 comprehension, ROCm 7.14 survey, and ROCm release history were produced during this session as local scratch records (not git-tracked). ROCm/HIP facts cited below are established there.
 
 ## Positioning

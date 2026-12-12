@@ -5,11 +5,15 @@ header snapshots. Do not edit those files by hand; change the generator and
 rerun it. No ROCm installation is required.
 
 ```text
-cargo run -p bindings_generator -- \
+cargo run --manifest-path bindings_generator/Cargo.toml -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
-cargo run -p bindings_generator -- \
+cargo run --manifest-path bindings_generator/Cargo.toml -- \
     --headers-dir ~/rocm/downloads/hiprc-rocm-headers --only hip
 ```
+
+`bindings_generator` is a standalone crate outside `hiprc`'s workspace; the
+commands above run from the repository root, or run `cargo run -- ...` from
+this directory.
 
 Snapshots are produced by `../scripts/fetch-rocm-headers.sh`. By default it
 downloads the official `-dev` component packages from the ROCm/Radeon

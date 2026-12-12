@@ -1,9 +1,9 @@
 //! Generates the committed `sys` bindings from ROCm header snapshots.
 //!
-//! Usage (from the workspace root):
+//! Usage (from the repository root):
 //!
 //! ```text
-//! cargo run -p bindings_generator -- \
+//! cargo run --manifest-path bindings_generator/Cargo.toml -- \
 //!     --headers-dir ~/rocm/downloads/hiprc-rocm-headers
 //! ```
 //!
@@ -71,7 +71,7 @@ fn main() -> Result<()> {
     let args = Args::parse();
     let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("bindings_generator lives in the workspace");
+        .expect("bindings_generator lives under the hiprc repository root");
     let headers_dir = args
         .headers_dir
         .or_else(|| std::env::var_os("HIPRC_HEADERS_DIR").map(PathBuf::from))
