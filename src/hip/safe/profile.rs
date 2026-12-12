@@ -1,6 +1,6 @@
 //! Profiler control.
 
-use crate::hip::result::{HipError, HipErrorCheck};
+use crate::hip::result::HipError;
 use crate::hip::sys;
 
 /// Starts profiling on creation and stops it on drop.
@@ -25,10 +25,10 @@ impl Drop for Profiler {
 ///
 /// For an RAII wrapper, see [`Profiler`].
 pub fn profiler_start() -> Result<(), HipError> {
-    unsafe { sys::hipProfilerStart() }.result()
+    HipError(unsafe { sys::hipProfilerStart() }).result()
 }
 
 /// Disables profile collection by the active profiling tool.
 pub fn profiler_stop() -> Result<(), HipError> {
-    unsafe { sys::hipProfilerStop() }.result()
+    HipError(unsafe { sys::hipProfilerStop() }).result()
 }

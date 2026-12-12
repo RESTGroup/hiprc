@@ -43,3 +43,21 @@ then:
 - writes a single `mod.rs` per module.
 
 `--print-env` lists the resolved snapshots and exits.
+
+## Compat layer (`import-as-cuda`)
+
+```text
+scripts/fetch-cudarc-source.sh
+cargo run --manifest-path bindings_generator/Cargo.toml -- \
+    --compat-cudarc ~/rocm/downloads/hiprc-cudarc/cudarc-0.19.10
+cargo fmt --all
+```
+
+In `--compat-cudarc <dir>` (or `HIPRC_CUDARC_DIR`) mode the generator runs only
+the compatibility pass: it reads the committed `src/*/sys`, `result`, and
+`safe` modules together with the pinned cudarc source and
+`data/hipify_map.tsv`, requires no header snapshots and runs no bindgen, and
+writes `src/import_as_cuda/mod.rs`, `src/import_as_cuda/variant_consts.rs`,
+`src/import_as_cuda/**/*_gen.rs`, and `docs/compat/cudarc-<version>.md`.
+`--only <module>` narrows emission to one compat module (skipping the full
+crate report).

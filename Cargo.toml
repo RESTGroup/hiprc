@@ -38,6 +38,7 @@ features = [
     "rocsolver",
     "miopen",
     "rocprofiler",
+    "import-as-cuda",
 ]
 
 [features]
@@ -103,6 +104,9 @@ rocprofiler = ["hip", "hipfile", "rccl", "roctx"]
 # Scalar type support in safe layers.
 f16 = ["dep:half"]
 
+# cudarc-compatible names (no semver promise; see docs/compat/).
+import-as-cuda = []
+
 [[example]]
 name = "alloc"
 required-features = ["hip"]
@@ -129,7 +133,7 @@ required-features = ["hip"]
 
 [dependencies]
 half = { version = "2", optional = true }
-libloading = "0.8"
+libloading = "0.9"
 
 [dev-dependencies]
 half = "2"

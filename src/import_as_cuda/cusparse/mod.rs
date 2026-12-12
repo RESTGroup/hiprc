@@ -1,0 +1,4 @@
+//! `cudarc::cusparse`: `hipsparse` under cudarc's names.
+
+pub mod result;
+pub mod sys;
