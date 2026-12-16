@@ -89,6 +89,35 @@ pub fn render_report(input: &ReportInput<'_>) -> String {
     );
     let _ = writeln!(out);
 
+    let _ = writeln!(out, "## Semantic exceptions");
+    let _ = writeln!(out);
+    let _ = writeln!(
+        out,
+        "The parity tables enumerate names and signatures, not behavioral equivalence:"
+    );
+    let _ = writeln!(out);
+    let _ = writeln!(
+        out,
+        "- CUDA contexts (`cuCtx*`, primary contexts) have no HIP counterpart; `CudaContext` is a device handle."
+    );
+    let _ = writeln!(
+        out,
+        "- `driver::result::stream::null` returns HIP's default stream; HIP defines its ordering, not CUDA legacy-stream transitivity."
+    );
+    let _ = writeln!(
+        out,
+        "- Events are context-scoped: unlike CUDA cross-context event operations, HIP record/wait requires the same device context."
+    );
+    let _ = writeln!(
+        out,
+        "- Peer access is device-scoped (`hipDevice*PeerAccess`, `hipMemcpyPeerAsync`) rather than context-scoped; context-shaped CUDA APIs remain intentionally missing."
+    );
+    let _ = writeln!(
+        out,
+        "- Constants and flags carry HIP values even when cudarc's names are preserved."
+    );
+    let _ = writeln!(out);
+
     // Translation table section (Rule T7).
     let _ = writeln!(out, "## Translation table");
     let _ = writeln!(out);

@@ -63,6 +63,73 @@ fn all_devices_copy() {
 }
 
 #[test]
+fn peer_access_wrappers_copy_between_devices() {
+    if common::require_devices(2) {
+        return;
+    }
+    use hiprc::hip::result;
+
+    let source = 0i32;
+    let dest = 1i32;
+    result::device::can_access_peer(source, dest).expect("query reverse capability");
+    if !result::device::can_access_peer(dest, source).expect("query peer capability") {
+        println!("skip: device {dest} cannot directly access device {source}");
+        return;
+    }
+
+    result::device::set(source).expect("select source");
+    let host = vec![1.25f32, -2.5, 3.75, 4.0];
+    let bytes = core::mem::size_of_val(host.as_slice());
+    let src_ptr = unsafe { result::malloc(bytes) }.expect("source allocation");
+    unsafe {
+        result::memcpy_htod_async(src_ptr, host.as_ptr().cast(), bytes, result::stream::null())
+    }
+    .expect("host to source");
+    unsafe { result::stream::synchronize(result::stream::null()) }.expect("source sync");
+
+    result::device::set(dest).expect("select destination");
+    let dst_ptr = unsafe { result::malloc(bytes) }.expect("destination allocation");
+    let newly_enabled = match result::device::enable_peer_access(source, 0) {
+        Ok(()) => true,
+        Err(err) if err.code() == hiprc::hip::sys::hipError_t::hipErrorPeerAccessAlreadyEnabled => {
+            false
+        }
+        Err(err) => panic!("enable peer access: {err}"),
+    };
+    unsafe {
+        result::memcpy_peer_async(
+            dst_ptr,
+            dest,
+            src_ptr.cast_const(),
+            source,
+            bytes,
+            result::stream::null(),
+        )
+    }
+    .expect("peer copy");
+    unsafe { result::stream::synchronize(result::stream::null()) }.expect("destination sync");
+    let mut back = vec![0.0f32; host.len()];
+    unsafe {
+        result::memcpy_dtoh_async(
+            back.as_mut_ptr().cast(),
+            dst_ptr.cast_const(),
+            bytes,
+            result::stream::null(),
+        )
+    }
+    .expect("destination to host");
+    unsafe { result::stream::synchronize(result::stream::null()) }.expect("readback sync");
+    assert_eq!(back, host);
+
+    unsafe { result::free(dst_ptr) }.expect("free destination");
+    if newly_enabled {
+        result::device::disable_peer_access(source).expect("disable peer access");
+    }
+    result::device::set(source).expect("restore source");
+    unsafe { result::free(src_ptr) }.expect("free source");
+}
+
+#[test]
 fn pinned_memory_and_views() {
     if common::require_devices(1) {
         return;

@@ -29,6 +29,14 @@
 //! ```
 //!
 //! The names can also be spelled `hiprc::import_as_cuda::…`.
+//!
+//! # Semantic differences
+//!
+//! Names and signatures do not imply CUDA behavior. HIP has no CUDA
+//! contexts, and peer access is device-scoped rather than context-scoped.
+//! The default stream follows HIP's ordering rules; cross-device event
+//! ordering is not CUDA's. `docs/compat/cudarc-0.19.10.md`
+//! records these exceptions separately from the symbol table.
 
 /// The cudarc release whose names this module follows.
 pub const CUDARC_VERSION: &str = "0.19.10";
