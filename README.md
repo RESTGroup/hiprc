@@ -320,6 +320,12 @@ often:
   `cusolverDnXgesvd` on older ABI nodes, the PTX JIT functions), no CUDA
   contexts (`cuCtx*`, primary contexts), no profiler start/stop, and no
   cudarc version constants.
+- Names and signatures do not imply behavior. `driver::result::stream::null`
+  returns HIP's default stream under HIP's ordering rules, not a promise of
+  CUDA legacy-stream transitivity. Events require the same device context;
+  CUDA cross-context event operations are unsupported. Peer access is
+  device-scoped (`hipDevice*PeerAccess`, `hipMemcpyPeerAsync`) rather than
+  context-scoped, so context-shaped peer APIs and `cu_ctx` remain missing.
 - Some names are withheld on purpose, because the nearest HIP name has a
   different meaning: `nvrtcGetCUBIN{,Size}` (hipRTC returns unlinked LLVM IR);
   device attributes HIP collapses onto one value (`cudaDevAttrGpuOverlap`, the

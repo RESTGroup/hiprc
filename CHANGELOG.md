@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.1] - 2026-12-16
+
+### Added
+
+- `hip::result::device::{can_access_peer, enable_peer_access, disable_peer_access}`
+  and `hip::result::memcpy_peer_async` as typed peer-access wrappers.
+- `hip::result::stream::null`, returning the default HIP stream handle.
+- `import_as_cuda::driver::result::stream::null`, returning the HIP default
+  stream under cudarc's name.
+
+### Changed
+
+- The `import-as-cuda` module documentation, parity report, and README now
+  distinguish symbol compatibility from semantic differences: absent CUDA
+  contexts, context-scoped events, peer-access scope, and default-stream
+  ordering.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

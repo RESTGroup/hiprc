@@ -156,6 +156,26 @@ pub mod device {
         unsafe { sys::hipSetDevice(device).result() }
     }
 
+    /// Returns whether contexts on `device` can directly access allocations on `peer_device`.
+    pub fn can_access_peer(device: i32, peer_device: i32) -> HipResult<bool> {
+        let mut can_access = 0;
+        unsafe { sys::hipDeviceCanAccessPeer(&mut can_access, device, peer_device) }.result()?;
+        Ok(can_access != 0)
+    }
+
+    /// Enables direct access from the current device to `peer_device`.
+    ///
+    /// Select the destination device with [`set`] first. An already-enabled
+    /// access is reported as `hipErrorPeerAccessAlreadyEnabled`.
+    pub fn enable_peer_access(peer_device: i32, flags: u32) -> HipResult<()> {
+        unsafe { sys::hipDeviceEnablePeerAccess(peer_device, flags).result() }
+    }
+
+    /// Disables direct access from the current device to `peer_device`.
+    pub fn disable_peer_access(peer_device: i32) -> HipResult<()> {
+        unsafe { sys::hipDeviceDisablePeerAccess(peer_device).result() }
+    }
+
     pub fn synchronize() -> HipResult<()> {
         unsafe { sys::hipDeviceSynchronize().result() }
     }
@@ -234,6 +254,11 @@ pub fn mem_get_info() -> HipResult<(usize, usize)> {
 /// Stream management.
 pub mod stream {
     use super::*;
+
+    /// Returns the default (null) HIP stream handle.
+    pub fn null() -> sys::hipStream_t {
+        std::ptr::null_mut()
+    }
 
     pub fn create() -> HipResult<sys::hipStream_t> {
         create_with_flags(0)
@@ -441,6 +466,20 @@ pub unsafe fn memcpy_dtod_async(
         )
     }
     .result()
+}
+
+/// Asynchronous peer copy between devices.
+///
+/// The stream belongs to `dst_device`'s context.
+pub unsafe fn memcpy_peer_async(
+    dst: *mut std::ffi::c_void,
+    dst_device: i32,
+    src: *const std::ffi::c_void,
+    src_device: i32,
+    size: usize,
+    stream: sys::hipStream_t,
+) -> HipResult<()> {
+    unsafe { sys::hipMemcpyPeerAsync(dst, dst_device, src, src_device, size, stream).result() }
 }
 
 /// Synchronous memset.

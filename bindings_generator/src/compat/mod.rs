@@ -252,6 +252,12 @@ pub const HAND_WRITTEN_ADAPTERS: &[HandWrittenAdapter] = &[
     HandWrittenAdapter {
         module: "driver",
         tier: "result",
+        item: "stream::null",
+        reason: "returns the HIP default-stream handle",
+    },
+    HandWrittenAdapter {
+        module: "driver",
+        tier: "result",
         item: "stream::destroy",
         reason: "forwards to `hip::result::stream::destroy`",
     },
@@ -901,6 +907,14 @@ fn render_root_mod_rs(cudarc_version: &str) -> String {
          //! ```\n\
          //!\n\
          //! The names can also be spelled `hiprc::import_as_cuda::…`.\n\
+         //!\n\
+         //! # Semantic differences\n\
+         //!\n\
+         //! Names and signatures do not imply CUDA behavior. HIP has no CUDA\n\
+         //! contexts, and peer access is device-scoped rather than context-scoped.\n\
+         //! The default stream follows HIP's ordering rules; cross-device event\n\
+         //! ordering is not CUDA's. `docs/compat/cudarc-{cudarc_version}.md`\n\
+         //! records these exceptions separately from the symbol table.\n\
          \n\
          /// The cudarc release whose names this module follows.\n\
          pub const CUDARC_VERSION: &str = \"{cudarc_version}\";\n\

@@ -158,6 +158,14 @@ pub mod stream {
 
     pub use crate::hip::result::stream::synchronize;
 
+    /// Returns the HIP default (null) stream handle.
+    ///
+    /// Named for cudarc compatibility; HIP defines this stream's ordering,
+    /// not CUDA's legacy-stream semantics.
+    pub fn null() -> sys::CUstream {
+        crate::hip::result::stream::null()
+    }
+
     /// Makes `stream` wait on `event` with cudarc's `CUevent_wait_flags`.
     ///
     /// # Safety

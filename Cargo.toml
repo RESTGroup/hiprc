@@ -1,11 +1,11 @@
 [package]
 name = "hiprc"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.88"
 authors = ["ajz34"]
 license = "MIT OR Apache-2.0"
-description = "Rust HIP/ROCm FFI bindings and safe wrappers"
+description = "Rust language HIP FFI binding and wrapper (AMD ROCm, Hygon DTK)"
 repository = "https://github.com/RESTGroup/hiprc"
 documentation = "https://docs.rs/hiprc"
 readme = "README.md"

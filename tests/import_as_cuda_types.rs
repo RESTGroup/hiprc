@@ -63,6 +63,8 @@ fn driver_type_identities_and_translated_deviceptr() {
     );
     assert_eq!(TypeId::of::<CUstream>(), TypeId::of::<hipStream_t>());
     assert_eq!(TypeId::of::<CUresult>(), TypeId::of::<hipError_t>());
+    let default_stream: CUstream = cudarc::driver::result::stream::null();
+    assert!(default_stream.is_null());
     assert_eq!(
         TypeId::of::<CUmemAllocationHandleType>(),
         TypeId::of::<hipMemAllocationHandleType>()
