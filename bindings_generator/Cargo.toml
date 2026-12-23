@@ -13,5 +13,5 @@ bindgen = "0.73"
 clap = { version = "4", features = ["derive"] }
 proc-macro2 = "1"
 quote = "1"
-syn = { version = "2", features = ["full", "extra-traits"] }
+syn = { version = "2", features = ["full", "extra-traits", "visit-mut"] }
 prettyplease = "0.2"

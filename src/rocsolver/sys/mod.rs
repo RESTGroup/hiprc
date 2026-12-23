@@ -16181,7 +16181,10 @@ pub unsafe fn rocsolver_csytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn rocsolver_csytrs(
     handle: rocblas_handle,
@@ -16222,53 +16225,6 @@ pub unsafe fn rocsolver_csytrs(
                 A: *mut rocblas_float_complex,
                 lda: rocblas_int,
                 ipiv: *mut rocblas_int,
-                B: *mut rocblas_float_complex,
-                ldb: rocblas_int,
-            ) -> rocblas_status;
-        }
-        unsafe { rocsolver_csytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn rocsolver_csytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut rocblas_float_complex,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
-    B: *mut rocblas_float_complex,
-    ldb: rocblas_int,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            rocblas_handle,
-            rocblas_fill,
-            rocblas_int,
-            rocblas_int,
-            *mut rocblas_float_complex,
-            rocblas_int,
-            *const rocblas_int,
-            *mut rocblas_float_complex,
-            rocblas_int,
-        ) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("rocsolver_csytrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocsolver_csytrs(
-                handle: rocblas_handle,
-                uplo: rocblas_fill,
-                n: rocblas_int,
-                nrhs: rocblas_int,
-                A: *mut rocblas_float_complex,
-                lda: rocblas_int,
-                ipiv: *const rocblas_int,
                 B: *mut rocblas_float_complex,
                 ldb: rocblas_int,
             ) -> rocblas_status;
@@ -34417,7 +34373,10 @@ pub unsafe fn rocsolver_dsytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn rocsolver_dsytrs(
     handle: rocblas_handle,
@@ -34458,53 +34417,6 @@ pub unsafe fn rocsolver_dsytrs(
                 A: *mut f64,
                 lda: rocblas_int,
                 ipiv: *mut rocblas_int,
-                B: *mut f64,
-                ldb: rocblas_int,
-            ) -> rocblas_status;
-        }
-        unsafe { rocsolver_dsytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn rocsolver_dsytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut f64,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
-    B: *mut f64,
-    ldb: rocblas_int,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            rocblas_handle,
-            rocblas_fill,
-            rocblas_int,
-            rocblas_int,
-            *mut f64,
-            rocblas_int,
-            *const rocblas_int,
-            *mut f64,
-            rocblas_int,
-        ) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("rocsolver_dsytrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocsolver_dsytrs(
-                handle: rocblas_handle,
-                uplo: rocblas_fill,
-                n: rocblas_int,
-                nrhs: rocblas_int,
-                A: *mut f64,
-                lda: rocblas_int,
-                ipiv: *const rocblas_int,
                 B: *mut f64,
                 ldb: rocblas_int,
             ) -> rocblas_status;
@@ -52488,7 +52400,10 @@ pub unsafe fn rocsolver_ssytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn rocsolver_ssytrs(
     handle: rocblas_handle,
@@ -52529,53 +52444,6 @@ pub unsafe fn rocsolver_ssytrs(
                 A: *mut f32,
                 lda: rocblas_int,
                 ipiv: *mut rocblas_int,
-                B: *mut f32,
-                ldb: rocblas_int,
-            ) -> rocblas_status;
-        }
-        unsafe { rocsolver_ssytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn rocsolver_ssytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut f32,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
-    B: *mut f32,
-    ldb: rocblas_int,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            rocblas_handle,
-            rocblas_fill,
-            rocblas_int,
-            rocblas_int,
-            *mut f32,
-            rocblas_int,
-            *const rocblas_int,
-            *mut f32,
-            rocblas_int,
-        ) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("rocsolver_ssytrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocsolver_ssytrs(
-                handle: rocblas_handle,
-                uplo: rocblas_fill,
-                n: rocblas_int,
-                nrhs: rocblas_int,
-                A: *mut f32,
-                lda: rocblas_int,
-                ipiv: *const rocblas_int,
                 B: *mut f32,
                 ldb: rocblas_int,
             ) -> rocblas_status;
@@ -68686,7 +68554,10 @@ pub unsafe fn rocsolver_zsytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn rocsolver_zsytrs(
     handle: rocblas_handle,
@@ -68727,53 +68598,6 @@ pub unsafe fn rocsolver_zsytrs(
                 A: *mut rocblas_double_complex,
                 lda: rocblas_int,
                 ipiv: *mut rocblas_int,
-                B: *mut rocblas_double_complex,
-                ldb: rocblas_int,
-            ) -> rocblas_status;
-        }
-        unsafe { rocsolver_zsytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn rocsolver_zsytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut rocblas_double_complex,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
-    B: *mut rocblas_double_complex,
-    ldb: rocblas_int,
-) -> rocblas_status {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            rocblas_handle,
-            rocblas_fill,
-            rocblas_int,
-            rocblas_int,
-            *mut rocblas_double_complex,
-            rocblas_int,
-            *const rocblas_int,
-            *mut rocblas_double_complex,
-            rocblas_int,
-        ) -> rocblas_status;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("rocsolver_zsytrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn rocsolver_zsytrs(
-                handle: rocblas_handle,
-                uplo: rocblas_fill,
-                n: rocblas_int,
-                nrhs: rocblas_int,
-                A: *mut rocblas_double_complex,
-                lda: rocblas_int,
-                ipiv: *const rocblas_int,
                 B: *mut rocblas_double_complex,
                 ldb: rocblas_int,
             ) -> rocblas_status;

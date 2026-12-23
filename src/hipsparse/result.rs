@@ -2711,37 +2711,7 @@ pub unsafe fn hipsparseConstSpVecGetValues(
 ) -> HipsparseResult<()> {
     unsafe { sys::hipsparseConstSpVecGetValues(spVecDescr, values) }.result()
 }
-#[cfg(feature = "dtk-25040")]
-/// Thin wrapper over [`sys::hipsparseConstrainedGeMM`].
-pub unsafe fn hipsparseConstrainedGeMM(
-    handle: hipsparseHandle_t,
-    opA: hipsparseOperation_t,
-    opB: hipsparseOperation_t,
-    alpha: *const ::std::os::raw::c_void,
-    A: hipsparseDnMatDescr_t,
-    B: hipsparseDnMatDescr_t,
-    beta: *const ::std::os::raw::c_void,
-    C: hipsparseSpMatDescr_t,
-    computeType: hipDataType,
-    tempBuffer: *mut ::std::os::raw::c_void,
-) -> HipsparseResult<()> {
-    unsafe {
-        sys::hipsparseConstrainedGeMM(
-            handle,
-            opA,
-            opB,
-            alpha,
-            A,
-            B,
-            beta,
-            C,
-            computeType,
-            tempBuffer,
-        )
-    }
-    .result()
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 /// Thin wrapper over [`sys::hipsparseConstrainedGeMM`].
 pub unsafe fn hipsparseConstrainedGeMM(
     handle: hipsparseHandle_t,
@@ -2771,37 +2741,7 @@ pub unsafe fn hipsparseConstrainedGeMM(
     }
     .result()
 }
-#[cfg(feature = "dtk-25040")]
-/// Thin wrapper over [`sys::hipsparseConstrainedGeMM_bufferSize`].
-pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
-    handle: hipsparseHandle_t,
-    opA: hipsparseOperation_t,
-    opB: hipsparseOperation_t,
-    alpha: *const ::std::os::raw::c_void,
-    A: hipsparseDnMatDescr_t,
-    B: hipsparseDnMatDescr_t,
-    beta: *const ::std::os::raw::c_void,
-    C: hipsparseSpMatDescr_t,
-    computeType: hipDataType,
-    bufferSize: *mut usize,
-) -> HipsparseResult<()> {
-    unsafe {
-        sys::hipsparseConstrainedGeMM_bufferSize(
-            handle,
-            opA,
-            opB,
-            alpha,
-            A,
-            B,
-            beta,
-            C,
-            computeType,
-            bufferSize,
-        )
-    }
-    .result()
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 /// Thin wrapper over [`sys::hipsparseConstrainedGeMM_bufferSize`].
 pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
     handle: hipsparseHandle_t,
@@ -3178,47 +3118,14 @@ pub unsafe fn hipsparseCreateConstDnVec(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
 pub unsafe fn hipsparseCreateConstSlicedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
-    rows: i64,
-    cols: i64,
-    nnz: i64,
-    sellValuesSize: i64,
-    sliceSize: i64,
-    sellSliceOffsets: *const ::std::os::raw::c_void,
-    sellColInd: *const ::std::os::raw::c_void,
-    sellValues: *const ::std::os::raw::c_void,
-    sellSliceOffsetsType: hipsparseIndexType_t,
-    sellColIndType: hipsparseIndexType_t,
-    idxBase: hipsparseIndexBase_t,
-    valueType: hipDataType,
-) -> HipsparseResult<()> {
-    unsafe {
-        sys::hipsparseCreateConstSlicedEll(
-            spMatDescr,
-            rows,
-            cols,
-            nnz,
-            sellValuesSize,
-            sliceSize,
-            sellSliceOffsets,
-            sellColInd,
-            sellValues,
-            sellSliceOffsetsType,
-            sellColIndType,
-            idxBase,
-            valueType,
-        )
-    }
-    .result()
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-/// Thin wrapper over [`sys::hipsparseCreateConstSlicedEll`].
-pub unsafe fn hipsparseCreateConstSlicedEll(
-    spMatDescr: *mut hipsparseSpMatDescr_t,
     rows: i64,
     cols: i64,
     nnz: i64,

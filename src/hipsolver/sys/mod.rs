@@ -356,7 +356,12 @@ impl hipsolverStorevMode_t {
     pub const HIPSOLVER_STOREV_ROWWISE: hipsolverStorevMode_t =
         hipsolverStorevMode_t::HIPBLAS_STOREV_ROWWISE;
 }
-#[cfg(feature = "rocm-10020")]
+#[cfg(any(
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub use self::hipblasDiagType_t as hipsolverDiagType_t;
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub use self::hipblasDirectMode_t as hipsolverDirectMode_t;
@@ -3023,7 +3028,7 @@ pub unsafe fn hipsolverCheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -3043,7 +3048,7 @@ pub unsafe fn hipsolverCheevdx(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
@@ -3072,7 +3077,7 @@ pub unsafe fn hipsolverCheevdx(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -3109,7 +3114,7 @@ pub unsafe fn hipsolverCheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -3127,7 +3132,7 @@ pub unsafe fn hipsolverCheevdx_bufferSize(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipFloatComplex,
             ::std::os::raw::c_int,
@@ -3154,7 +3159,7 @@ pub unsafe fn hipsolverCheevdx_bufferSize(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -3563,7 +3568,7 @@ pub unsafe fn hipsolverChegvdx(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -3586,7 +3591,7 @@ pub unsafe fn hipsolverChegvdx(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
@@ -3619,7 +3624,7 @@ pub unsafe fn hipsolverChegvdx(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -3660,7 +3665,7 @@ pub unsafe fn hipsolverChegvdx_bufferSize(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -3681,7 +3686,7 @@ pub unsafe fn hipsolverChegvdx_bufferSize(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipFloatComplex,
             ::std::os::raw::c_int,
@@ -3711,7 +3716,7 @@ pub unsafe fn hipsolverChegvdx_bufferSize(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -7960,7 +7965,7 @@ pub unsafe fn hipsolverDgetrs_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCCgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -7978,7 +7983,7 @@ pub unsafe fn hipsolverDnCCgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8005,7 +8010,7 @@ pub unsafe fn hipsolverDnCCgels(
     {
         unsafe extern "C" {
             fn hipsolverDnCCgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8029,7 +8034,7 @@ pub unsafe fn hipsolverDnCCgels(
     }
 }
 pub unsafe fn hipsolverDnCCgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8045,7 +8050,7 @@ pub unsafe fn hipsolverDnCCgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8066,7 +8071,7 @@ pub unsafe fn hipsolverDnCCgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCCgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8086,7 +8091,7 @@ pub unsafe fn hipsolverDnCCgels_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCCgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8104,7 +8109,7 @@ pub unsafe fn hipsolverDnCCgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8131,7 +8136,7 @@ pub unsafe fn hipsolverDnCCgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnCCgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8155,7 +8160,7 @@ pub unsafe fn hipsolverDnCCgesv(
     }
 }
 pub unsafe fn hipsolverDnCCgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8171,7 +8176,7 @@ pub unsafe fn hipsolverDnCCgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8196,7 +8201,7 @@ pub unsafe fn hipsolverDnCCgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCCgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8219,7 +8224,7 @@ pub unsafe fn hipsolverDnCCgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCEgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8237,7 +8242,7 @@ pub unsafe fn hipsolverDnCEgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8264,7 +8269,7 @@ pub unsafe fn hipsolverDnCEgels(
     {
         unsafe extern "C" {
             fn hipsolverDnCEgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8289,7 +8294,7 @@ pub unsafe fn hipsolverDnCEgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCEgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8305,7 +8310,7 @@ pub unsafe fn hipsolverDnCEgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8326,7 +8331,7 @@ pub unsafe fn hipsolverDnCEgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCEgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8347,7 +8352,7 @@ pub unsafe fn hipsolverDnCEgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCEgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8365,7 +8370,7 @@ pub unsafe fn hipsolverDnCEgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8392,7 +8397,7 @@ pub unsafe fn hipsolverDnCEgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnCEgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8417,7 +8422,7 @@ pub unsafe fn hipsolverDnCEgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCEgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8433,7 +8438,7 @@ pub unsafe fn hipsolverDnCEgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8458,7 +8463,7 @@ pub unsafe fn hipsolverDnCEgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCEgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8481,7 +8486,7 @@ pub unsafe fn hipsolverDnCEgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCKgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8499,7 +8504,7 @@ pub unsafe fn hipsolverDnCKgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8526,7 +8531,7 @@ pub unsafe fn hipsolverDnCKgels(
     {
         unsafe extern "C" {
             fn hipsolverDnCKgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8551,7 +8556,7 @@ pub unsafe fn hipsolverDnCKgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCKgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8567,7 +8572,7 @@ pub unsafe fn hipsolverDnCKgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8588,7 +8593,7 @@ pub unsafe fn hipsolverDnCKgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCKgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8609,7 +8614,7 @@ pub unsafe fn hipsolverDnCKgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCKgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8627,7 +8632,7 @@ pub unsafe fn hipsolverDnCKgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8654,7 +8659,7 @@ pub unsafe fn hipsolverDnCKgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnCKgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8679,7 +8684,7 @@ pub unsafe fn hipsolverDnCKgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCKgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8695,7 +8700,7 @@ pub unsafe fn hipsolverDnCKgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8720,7 +8725,7 @@ pub unsafe fn hipsolverDnCKgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCKgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8743,7 +8748,7 @@ pub unsafe fn hipsolverDnCKgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCYgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8761,7 +8766,7 @@ pub unsafe fn hipsolverDnCYgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8788,7 +8793,7 @@ pub unsafe fn hipsolverDnCYgels(
     {
         unsafe extern "C" {
             fn hipsolverDnCYgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8813,7 +8818,7 @@ pub unsafe fn hipsolverDnCYgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCYgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -8829,7 +8834,7 @@ pub unsafe fn hipsolverDnCYgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -8850,7 +8855,7 @@ pub unsafe fn hipsolverDnCYgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCYgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -8871,7 +8876,7 @@ pub unsafe fn hipsolverDnCYgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCYgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8889,7 +8894,7 @@ pub unsafe fn hipsolverDnCYgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8916,7 +8921,7 @@ pub unsafe fn hipsolverDnCYgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnCYgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -8941,7 +8946,7 @@ pub unsafe fn hipsolverDnCYgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCYgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -8957,7 +8962,7 @@ pub unsafe fn hipsolverDnCYgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -8982,7 +8987,7 @@ pub unsafe fn hipsolverDnCYgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCYgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9004,7 +9009,7 @@ pub unsafe fn hipsolverDnCYgesv_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCgebrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -9020,7 +9025,7 @@ pub unsafe fn hipsolverDnCgebrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -9041,7 +9046,7 @@ pub unsafe fn hipsolverDnCgebrd(
     {
         unsafe extern "C" {
             fn hipsolverDnCgebrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9059,7 +9064,7 @@ pub unsafe fn hipsolverDnCgebrd(
     }
 }
 pub unsafe fn hipsolverDnCgebrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -9067,7 +9072,7 @@ pub unsafe fn hipsolverDnCgebrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -9080,7 +9085,7 @@ pub unsafe fn hipsolverDnCgebrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCgebrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -9090,7 +9095,7 @@ pub unsafe fn hipsolverDnCgebrd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCgeqrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -9103,7 +9108,7 @@ pub unsafe fn hipsolverDnCgeqrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -9121,7 +9126,7 @@ pub unsafe fn hipsolverDnCgeqrf(
     {
         unsafe extern "C" {
             fn hipsolverDnCgeqrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9136,7 +9141,7 @@ pub unsafe fn hipsolverDnCgeqrf(
     }
 }
 pub unsafe fn hipsolverDnCgeqrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -9146,7 +9151,7 @@ pub unsafe fn hipsolverDnCgeqrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -9161,7 +9166,7 @@ pub unsafe fn hipsolverDnCgeqrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCgeqrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9173,7 +9178,7 @@ pub unsafe fn hipsolverDnCgeqrf_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCgesvd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
     m: ::std::os::raw::c_int,
@@ -9193,7 +9198,7 @@ pub unsafe fn hipsolverDnCgesvd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_int,
@@ -9222,7 +9227,7 @@ pub unsafe fn hipsolverDnCgesvd(
     {
         unsafe extern "C" {
             fn hipsolverDnCgesvd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
                 m: ::std::os::raw::c_int,
@@ -9248,7 +9253,7 @@ pub unsafe fn hipsolverDnCgesvd(
     }
 }
 pub unsafe fn hipsolverDnCgesvd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -9256,7 +9261,7 @@ pub unsafe fn hipsolverDnCgesvd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -9269,7 +9274,7 @@ pub unsafe fn hipsolverDnCgesvd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCgesvd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -9279,7 +9284,7 @@ pub unsafe fn hipsolverDnCgesvd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCgesvdaStridedBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -9304,7 +9309,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -9358,7 +9363,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnCgesvdaStridedBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -9409,7 +9414,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched(
     }
 }
 pub unsafe fn hipsolverDnCgesvdaStridedBatched_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -9431,7 +9436,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -9480,7 +9485,7 @@ pub unsafe fn hipsolverDnCgesvdaStridedBatched_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCgesvdaStridedBatched_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -9869,7 +9874,7 @@ pub unsafe fn hipsolverDnCgesvdj_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCgetrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -9881,7 +9886,7 @@ pub unsafe fn hipsolverDnCgetrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -9898,7 +9903,7 @@ pub unsafe fn hipsolverDnCgetrf(
     {
         unsafe extern "C" {
             fn hipsolverDnCgetrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9912,7 +9917,7 @@ pub unsafe fn hipsolverDnCgetrf(
     }
 }
 pub unsafe fn hipsolverDnCgetrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -9922,7 +9927,7 @@ pub unsafe fn hipsolverDnCgetrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -9937,7 +9942,7 @@ pub unsafe fn hipsolverDnCgetrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCgetrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -9948,67 +9953,8 @@ pub unsafe fn hipsolverDnCgetrf_bufferSize(
         unsafe { hipsolverDnCgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnCgetrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     trans: hipsolverOperation_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -10022,7 +9968,7 @@ pub unsafe fn hipsolverDnCgetrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -10041,7 +9987,7 @@ pub unsafe fn hipsolverDnCgetrs(
     {
         unsafe extern "C" {
             fn hipsolverDnCgetrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 trans: hipsolverOperation_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -10056,727 +10002,10 @@ pub unsafe fn hipsolverDnCgetrs(
         unsafe { hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
     }
 }
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCheevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCheevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCheevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnCheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnCheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -10784,14 +10013,13 @@ pub unsafe fn hipsolverDnCheevj(
     work: *mut hipFloatComplex,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
@@ -10799,23 +10027,18 @@ pub unsafe fn hipsolverDnCheevj(
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevj") });
-        unsafe {
-            _f(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
-            )
-        }
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnCheevj(
+            fn hipsolverDnCheevd(
                 handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -10823,17 +10046,198 @@ pub unsafe fn hipsolverDnCheevj(
                 work: *mut hipFloatComplex,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnCheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+    }
+}
+pub unsafe fn hipsolverDnCheevd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevd_bufferSize") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnCheevd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnCheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+}
+pub unsafe fn hipsolverDnCheevdx(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut hipFloatComplex,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f32,
+            *mut hipFloatComplex,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnCheevdx(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f32,
+                work: *mut hipFloatComplex,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnCheevj(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+            hipsolverDnCheevdx(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnCheevdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnCheevdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnCheevdx_bufferSize(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnCheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -10894,101 +10298,6 @@ pub unsafe fn hipsolverDnCheevj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevjBatched(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevjBatched") });
-        unsafe {
-            _f(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevjBatched(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevjBatched(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCheevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -11074,78 +10383,6 @@ pub unsafe fn hipsolverDnCheevjBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevjBatched_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevjBatched_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCheevjBatched_bufferSize(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                lwork,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -11208,62 +10445,6 @@ pub unsafe fn hipsolverDnCheevjBatched_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnCheevj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCheevj_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCheevj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnCheevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -11310,794 +10491,11 @@ pub unsafe fn hipsolverDnCheevj_bufferSize(
         unsafe { hipsolverDnCheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnChegvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChegvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnChegvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChegvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnChegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnChegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnChegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnChegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnChegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -12107,7 +10505,6 @@ pub unsafe fn hipsolverDnChegvj(
     work: *mut hipFloatComplex,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -12115,7 +10512,7 @@ pub unsafe fn hipsolverDnChegvj(
             hipsolverDnHandle_t,
             hipsolverEigType_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
@@ -12125,24 +10522,23 @@ pub unsafe fn hipsolverDnChegvj(
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvj") });
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd") });
         unsafe {
             _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnChegvj(
+            fn hipsolverDnChegvd(
                 handle: hipsolverDnHandle_t,
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -12152,17 +10548,233 @@ pub unsafe fn hipsolverDnChegvj(
                 work: *mut hipFloatComplex,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnChegvj(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+            hipsolverDnChegvd(
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnChegvd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvd_bufferSize") });
+        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnChegvd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                B: *const hipFloatComplex,
+                ldb: ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnChegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+        }
+    }
+}
+pub unsafe fn hipsolverDnChegvdx(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut hipFloatComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut hipFloatComplex,
+            ::std::os::raw::c_int,
+            *mut hipFloatComplex,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f32,
+            *mut hipFloatComplex,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnChegvdx(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                B: *mut hipFloatComplex,
+                ldb: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f32,
+                work: *mut hipFloatComplex,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnChegvdx(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+}
+pub unsafe fn hipsolverDnChegvdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipFloatComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipFloatComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            *const hipFloatComplex,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnChegvdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipFloatComplex,
+                lda: ::std::os::raw::c_int,
+                B: *const hipFloatComplex,
+                ldb: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnChegvdx_bufferSize(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnChegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -12232,79 +10844,6 @@ pub unsafe fn hipsolverDnChegvj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnChegvj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChegvj_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChegvj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnChegvj_bufferSize(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnChegvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -12368,70 +10907,8 @@ pub unsafe fn hipsolverDnChegvj_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnChetrd(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    D: *mut f32,
-    E: *mut f32,
-    tau: *mut hipFloatComplex,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            *mut hipFloatComplex,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChetrd") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChetrd(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                D: *mut f32,
-                E: *mut f32,
-                tau: *mut hipFloatComplex,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChetrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -12446,7 +10923,7 @@ pub unsafe fn hipsolverDnChetrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -12466,7 +10943,7 @@ pub unsafe fn hipsolverDnChetrd(
     {
         unsafe extern "C" {
             fn hipsolverDnChetrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -12482,64 +10959,8 @@ pub unsafe fn hipsolverDnChetrd(
         unsafe { hipsolverDnChetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnChetrd_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    D: *const f32,
-    E: *const f32,
-    tau: *const hipFloatComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const f32,
-            *const f32,
-            *const hipFloatComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnChetrd_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnChetrd_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                D: *const f32,
-                E: *const f32,
-                tau: *const hipFloatComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnChetrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipFloatComplex,
@@ -12552,7 +10973,7 @@ pub unsafe fn hipsolverDnChetrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipFloatComplex,
@@ -12570,7 +10991,7 @@ pub unsafe fn hipsolverDnChetrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnChetrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipFloatComplex,
@@ -12584,61 +11005,8 @@ pub unsafe fn hipsolverDnChetrd_bufferSize(
         unsafe { hipsolverDnChetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotrf") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -12650,7 +11018,7 @@ pub unsafe fn hipsolverDnCpotrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -12667,7 +11035,7 @@ pub unsafe fn hipsolverDnCpotrf(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -12680,58 +11048,8 @@ pub unsafe fn hipsolverDnCpotrf(
         unsafe { hipsolverDnCpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotrfBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotrfBatched") });
-        unsafe { _f(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotrfBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotrfBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut *mut hipFloatComplex,
@@ -12742,7 +11060,7 @@ pub unsafe fn hipsolverDnCpotrfBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut hipFloatComplex,
@@ -12758,7 +11076,7 @@ pub unsafe fn hipsolverDnCpotrfBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotrfBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut *mut hipFloatComplex,
@@ -12770,55 +11088,8 @@ pub unsafe fn hipsolverDnCpotrfBatched(
         unsafe { hipsolverDnCpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotrf_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotrf_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotrf_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -12828,7 +11099,7 @@ pub unsafe fn hipsolverDnCpotrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -12843,7 +11114,7 @@ pub unsafe fn hipsolverDnCpotrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -12854,61 +11125,8 @@ pub unsafe fn hipsolverDnCpotrf_bufferSize(
         unsafe { hipsolverDnCpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotri(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotri") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotri(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotri(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -12920,7 +11138,7 @@ pub unsafe fn hipsolverDnCpotri(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -12937,7 +11155,7 @@ pub unsafe fn hipsolverDnCpotri(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotri(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -12950,55 +11168,8 @@ pub unsafe fn hipsolverDnCpotri(
         unsafe { hipsolverDnCpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotri_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotri_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotri_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotri_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -13008,7 +11179,7 @@ pub unsafe fn hipsolverDnCpotri_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -13023,7 +11194,7 @@ pub unsafe fn hipsolverDnCpotri_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotri_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -13034,64 +11205,8 @@ pub unsafe fn hipsolverDnCpotri_bufferSize(
         unsafe { hipsolverDnCpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotrs(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotrs(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -13104,7 +11219,7 @@ pub unsafe fn hipsolverDnCpotrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13122,7 +11237,7 @@ pub unsafe fn hipsolverDnCpotrs(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -13136,69 +11251,8 @@ pub unsafe fn hipsolverDnCpotrs(
         unsafe { hipsolverDnCpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCpotrsBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *mut *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut *mut hipFloatComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCpotrsBatched") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCpotrsBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *mut *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut *mut hipFloatComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCpotrsBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -13212,7 +11266,7 @@ pub unsafe fn hipsolverDnCpotrsBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13231,7 +11285,7 @@ pub unsafe fn hipsolverDnCpotrsBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnCpotrsBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -13248,10 +11302,10 @@ pub unsafe fn hipsolverDnCpotrsBatched(
         }
     }
 }
-pub unsafe fn hipsolverDnCreate(handle: *mut hipsolverHandle_t) -> hipsolverStatus_t {
+pub unsafe fn hipsolverDnCreate(handle: *mut hipsolverDnHandle_t) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(*mut hipsolverHandle_t) -> hipsolverStatus_t;
+        type _F = unsafe extern "C" fn(*mut hipsolverDnHandle_t) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCreate") });
         unsafe { _f(handle) }
@@ -13259,7 +11313,7 @@ pub unsafe fn hipsolverDnCreate(handle: *mut hipsolverHandle_t) -> hipsolverStat
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnCreate(handle: *mut hipsolverHandle_t) -> hipsolverStatus_t;
+            fn hipsolverDnCreate(handle: *mut hipsolverDnHandle_t) -> hipsolverStatus_t;
         }
         unsafe { hipsolverDnCreate(handle) }
     }
@@ -13312,64 +11366,8 @@ pub unsafe fn hipsolverDnCreateSyevjInfo(info: *mut hipsolverSyevjInfo_t) -> hip
         unsafe { hipsolverDnCreateSyevjInfo(info) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCsytrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    ipiv: *mut ::std::os::raw::c_int,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCsytrf") });
-        unsafe { _f(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCsytrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                ipiv: *mut ::std::os::raw::c_int,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCsytrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -13382,7 +11380,7 @@ pub unsafe fn hipsolverDnCsytrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -13400,7 +11398,7 @@ pub unsafe fn hipsolverDnCsytrf(
     {
         unsafe extern "C" {
             fn hipsolverDnCsytrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -13415,7 +11413,7 @@ pub unsafe fn hipsolverDnCsytrf(
     }
 }
 pub unsafe fn hipsolverDnCsytrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
     lda: ::std::os::raw::c_int,
@@ -13424,7 +11422,7 @@ pub unsafe fn hipsolverDnCsytrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
             ::std::os::raw::c_int,
@@ -13438,7 +11436,7 @@ pub unsafe fn hipsolverDnCsytrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCsytrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
                 lda: ::std::os::raw::c_int,
@@ -13448,70 +11446,8 @@ pub unsafe fn hipsolverDnCsytrf_bufferSize(
         unsafe { hipsolverDnCsytrf_bufferSize(handle, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCungbr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCungbr") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCungbr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCungbr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -13526,7 +11462,7 @@ pub unsafe fn hipsolverDnCungbr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13546,7 +11482,7 @@ pub unsafe fn hipsolverDnCungbr(
     {
         unsafe extern "C" {
             fn hipsolverDnCungbr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -13562,64 +11498,8 @@ pub unsafe fn hipsolverDnCungbr(
         unsafe { hipsolverDnCungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCungbr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCungbr_bufferSize") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCungbr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCungbr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -13632,7 +11512,7 @@ pub unsafe fn hipsolverDnCungbr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13650,7 +11530,7 @@ pub unsafe fn hipsolverDnCungbr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCungbr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -13665,7 +11545,7 @@ pub unsafe fn hipsolverDnCungbr_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnCungqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -13679,7 +11559,7 @@ pub unsafe fn hipsolverDnCungqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13698,7 +11578,7 @@ pub unsafe fn hipsolverDnCungqr(
     {
         unsafe extern "C" {
             fn hipsolverDnCungqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -13714,7 +11594,7 @@ pub unsafe fn hipsolverDnCungqr(
     }
 }
 pub unsafe fn hipsolverDnCungqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -13726,7 +11606,7 @@ pub unsafe fn hipsolverDnCungqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -13743,7 +11623,7 @@ pub unsafe fn hipsolverDnCungqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCungqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -13756,64 +11636,8 @@ pub unsafe fn hipsolverDnCungqr_bufferSize(
         unsafe { hipsolverDnCungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCungtr(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCungtr") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCungtr(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCungtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipFloatComplex,
@@ -13826,7 +11650,7 @@ pub unsafe fn hipsolverDnCungtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipFloatComplex,
@@ -13844,7 +11668,7 @@ pub unsafe fn hipsolverDnCungtr(
     {
         unsafe extern "C" {
             fn hipsolverDnCungtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipFloatComplex,
@@ -13858,58 +11682,8 @@ pub unsafe fn hipsolverDnCungtr(
         unsafe { hipsolverDnCungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCungtr_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCungtr_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCungtr_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCungtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipFloatComplex,
@@ -13920,7 +11694,7 @@ pub unsafe fn hipsolverDnCungtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipFloatComplex,
@@ -13936,7 +11710,7 @@ pub unsafe fn hipsolverDnCungtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCungtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipFloatComplex,
@@ -13948,87 +11722,8 @@ pub unsafe fn hipsolverDnCungtr_bufferSize(
         unsafe { hipsolverDnCungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCunmqr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    C: *mut hipFloatComplex,
-    ldc: ::std::os::raw::c_int,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCunmqr") });
-        unsafe {
-            _f(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCunmqr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                C: *mut hipFloatComplex,
-                ldc: ::std::os::raw::c_int,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCunmqr(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCunmqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -14046,7 +11741,7 @@ pub unsafe fn hipsolverDnCunmqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -14073,7 +11768,7 @@ pub unsafe fn hipsolverDnCunmqr(
     {
         unsafe extern "C" {
             fn hipsolverDnCunmqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -14096,75 +11791,8 @@ pub unsafe fn hipsolverDnCunmqr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCunmqr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    C: *const hipFloatComplex,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCunmqr_bufferSize") });
-        unsafe { _f(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCunmqr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                C: *const hipFloatComplex,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCunmqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCunmqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -14180,7 +11808,7 @@ pub unsafe fn hipsolverDnCunmqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -14201,7 +11829,7 @@ pub unsafe fn hipsolverDnCunmqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCunmqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -14220,87 +11848,8 @@ pub unsafe fn hipsolverDnCunmqr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCunmtr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *mut hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *mut hipFloatComplex,
-    C: *mut hipFloatComplex,
-    ldc: ::std::os::raw::c_int,
-    work: *mut hipFloatComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCunmtr") });
-        unsafe {
-            _f(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCunmtr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *mut hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *mut hipFloatComplex,
-                C: *mut hipFloatComplex,
-                ldc: ::std::os::raw::c_int,
-                work: *mut hipFloatComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCunmtr(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCunmtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -14318,7 +11867,7 @@ pub unsafe fn hipsolverDnCunmtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -14345,7 +11894,7 @@ pub unsafe fn hipsolverDnCunmtr(
     {
         unsafe extern "C" {
             fn hipsolverDnCunmtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -14368,77 +11917,8 @@ pub unsafe fn hipsolverDnCunmtr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnCunmtr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *const hipFloatComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipFloatComplex,
-    C: *const hipFloatComplex,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *const hipFloatComplex,
-            *const hipFloatComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnCunmtr_bufferSize") });
-        unsafe { _f(handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnCunmtr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *const hipFloatComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipFloatComplex,
-                C: *const hipFloatComplex,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnCunmtr_bufferSize(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnCunmtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -14454,7 +11934,7 @@ pub unsafe fn hipsolverDnCunmtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -14475,7 +11955,7 @@ pub unsafe fn hipsolverDnCunmtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnCunmtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -14498,7 +11978,7 @@ pub unsafe fn hipsolverDnCunmtr_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDBgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -14516,7 +11996,7 @@ pub unsafe fn hipsolverDnDBgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -14543,7 +12023,7 @@ pub unsafe fn hipsolverDnDBgels(
     {
         unsafe extern "C" {
             fn hipsolverDnDBgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -14568,7 +12048,7 @@ pub unsafe fn hipsolverDnDBgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDBgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -14584,7 +12064,7 @@ pub unsafe fn hipsolverDnDBgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -14605,7 +12085,7 @@ pub unsafe fn hipsolverDnDBgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDBgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -14626,7 +12106,7 @@ pub unsafe fn hipsolverDnDBgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDBgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -14644,7 +12124,7 @@ pub unsafe fn hipsolverDnDBgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -14671,7 +12151,7 @@ pub unsafe fn hipsolverDnDBgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnDBgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -14696,7 +12176,7 @@ pub unsafe fn hipsolverDnDBgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDBgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -14712,7 +12192,7 @@ pub unsafe fn hipsolverDnDBgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -14737,7 +12217,7 @@ pub unsafe fn hipsolverDnDBgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDBgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -14759,7 +12239,7 @@ pub unsafe fn hipsolverDnDBgesv_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDDgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -14777,7 +12257,7 @@ pub unsafe fn hipsolverDnDDgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -14804,7 +12284,7 @@ pub unsafe fn hipsolverDnDDgels(
     {
         unsafe extern "C" {
             fn hipsolverDnDDgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -14828,7 +12308,7 @@ pub unsafe fn hipsolverDnDDgels(
     }
 }
 pub unsafe fn hipsolverDnDDgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -14844,7 +12324,7 @@ pub unsafe fn hipsolverDnDDgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -14865,7 +12345,7 @@ pub unsafe fn hipsolverDnDDgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDDgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -14885,7 +12365,7 @@ pub unsafe fn hipsolverDnDDgels_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDDgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -14903,7 +12383,7 @@ pub unsafe fn hipsolverDnDDgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -14930,7 +12410,7 @@ pub unsafe fn hipsolverDnDDgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnDDgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -14954,7 +12434,7 @@ pub unsafe fn hipsolverDnDDgesv(
     }
 }
 pub unsafe fn hipsolverDnDDgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -14970,7 +12450,7 @@ pub unsafe fn hipsolverDnDDgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -14995,7 +12475,7 @@ pub unsafe fn hipsolverDnDDgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDDgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15018,7 +12498,7 @@ pub unsafe fn hipsolverDnDDgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDHgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15036,7 +12516,7 @@ pub unsafe fn hipsolverDnDHgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15063,7 +12543,7 @@ pub unsafe fn hipsolverDnDHgels(
     {
         unsafe extern "C" {
             fn hipsolverDnDHgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15088,7 +12568,7 @@ pub unsafe fn hipsolverDnDHgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDHgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15104,7 +12584,7 @@ pub unsafe fn hipsolverDnDHgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15125,7 +12605,7 @@ pub unsafe fn hipsolverDnDHgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDHgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15146,7 +12626,7 @@ pub unsafe fn hipsolverDnDHgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDHgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15164,7 +12644,7 @@ pub unsafe fn hipsolverDnDHgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15191,7 +12671,7 @@ pub unsafe fn hipsolverDnDHgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnDHgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15216,7 +12696,7 @@ pub unsafe fn hipsolverDnDHgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDHgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15232,7 +12712,7 @@ pub unsafe fn hipsolverDnDHgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15257,7 +12737,7 @@ pub unsafe fn hipsolverDnDHgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDHgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15280,7 +12760,7 @@ pub unsafe fn hipsolverDnDHgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDSgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15298,7 +12778,7 @@ pub unsafe fn hipsolverDnDSgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15325,7 +12805,7 @@ pub unsafe fn hipsolverDnDSgels(
     {
         unsafe extern "C" {
             fn hipsolverDnDSgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15350,7 +12830,7 @@ pub unsafe fn hipsolverDnDSgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDSgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15366,7 +12846,7 @@ pub unsafe fn hipsolverDnDSgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15387,7 +12867,7 @@ pub unsafe fn hipsolverDnDSgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDSgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15408,7 +12888,7 @@ pub unsafe fn hipsolverDnDSgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDSgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15426,7 +12906,7 @@ pub unsafe fn hipsolverDnDSgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15453,7 +12933,7 @@ pub unsafe fn hipsolverDnDSgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnDSgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15478,7 +12958,7 @@ pub unsafe fn hipsolverDnDSgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDSgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15494,7 +12974,7 @@ pub unsafe fn hipsolverDnDSgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15519,7 +12999,7 @@ pub unsafe fn hipsolverDnDSgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDSgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15542,7 +13022,7 @@ pub unsafe fn hipsolverDnDSgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDXgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15560,7 +13040,7 @@ pub unsafe fn hipsolverDnDXgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15587,7 +13067,7 @@ pub unsafe fn hipsolverDnDXgels(
     {
         unsafe extern "C" {
             fn hipsolverDnDXgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15612,7 +13092,7 @@ pub unsafe fn hipsolverDnDXgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDXgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -15628,7 +13108,7 @@ pub unsafe fn hipsolverDnDXgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -15649,7 +13129,7 @@ pub unsafe fn hipsolverDnDXgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDXgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -15670,7 +13150,7 @@ pub unsafe fn hipsolverDnDXgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDXgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15688,7 +13168,7 @@ pub unsafe fn hipsolverDnDXgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15715,7 +13195,7 @@ pub unsafe fn hipsolverDnDXgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnDXgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15740,7 +13220,7 @@ pub unsafe fn hipsolverDnDXgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDXgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15756,7 +13236,7 @@ pub unsafe fn hipsolverDnDXgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15781,7 +13261,7 @@ pub unsafe fn hipsolverDnDXgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDXgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15802,10 +13282,10 @@ pub unsafe fn hipsolverDnDXgesv_bufferSize(
         }
     }
 }
-pub unsafe fn hipsolverDnDestroy(handle: hipsolverHandle_t) -> hipsolverStatus_t {
+pub unsafe fn hipsolverDnDestroy(handle: hipsolverDnHandle_t) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipsolverHandle_t) -> hipsolverStatus_t;
+        type _F = unsafe extern "C" fn(hipsolverDnHandle_t) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDestroy") });
         unsafe { _f(handle) }
@@ -15813,7 +13293,7 @@ pub unsafe fn hipsolverDnDestroy(handle: hipsolverHandle_t) -> hipsolverStatus_t
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnDestroy(handle: hipsolverHandle_t) -> hipsolverStatus_t;
+            fn hipsolverDnDestroy(handle: hipsolverDnHandle_t) -> hipsolverStatus_t;
         }
         unsafe { hipsolverDnDestroy(handle) }
     }
@@ -15867,7 +13347,7 @@ pub unsafe fn hipsolverDnDestroySyevjInfo(info: hipsolverSyevjInfo_t) -> hipsolv
     }
 }
 pub unsafe fn hipsolverDnDgebrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15883,7 +13363,7 @@ pub unsafe fn hipsolverDnDgebrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15904,7 +13384,7 @@ pub unsafe fn hipsolverDnDgebrd(
     {
         unsafe extern "C" {
             fn hipsolverDnDgebrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15922,7 +13402,7 @@ pub unsafe fn hipsolverDnDgebrd(
     }
 }
 pub unsafe fn hipsolverDnDgebrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -15930,7 +13410,7 @@ pub unsafe fn hipsolverDnDgebrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -15943,7 +13423,7 @@ pub unsafe fn hipsolverDnDgebrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDgebrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -15953,7 +13433,7 @@ pub unsafe fn hipsolverDnDgebrd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDgeqrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -15966,7 +13446,7 @@ pub unsafe fn hipsolverDnDgeqrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -15984,7 +13464,7 @@ pub unsafe fn hipsolverDnDgeqrf(
     {
         unsafe extern "C" {
             fn hipsolverDnDgeqrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -15999,7 +13479,7 @@ pub unsafe fn hipsolverDnDgeqrf(
     }
 }
 pub unsafe fn hipsolverDnDgeqrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -16009,7 +13489,7 @@ pub unsafe fn hipsolverDnDgeqrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -16024,7 +13504,7 @@ pub unsafe fn hipsolverDnDgeqrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDgeqrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -16036,7 +13516,7 @@ pub unsafe fn hipsolverDnDgeqrf_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDgesvd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
     m: ::std::os::raw::c_int,
@@ -16056,7 +13536,7 @@ pub unsafe fn hipsolverDnDgesvd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_int,
@@ -16085,7 +13565,7 @@ pub unsafe fn hipsolverDnDgesvd(
     {
         unsafe extern "C" {
             fn hipsolverDnDgesvd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
                 m: ::std::os::raw::c_int,
@@ -16111,7 +13591,7 @@ pub unsafe fn hipsolverDnDgesvd(
     }
 }
 pub unsafe fn hipsolverDnDgesvd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -16119,7 +13599,7 @@ pub unsafe fn hipsolverDnDgesvd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -16132,7 +13612,7 @@ pub unsafe fn hipsolverDnDgesvd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDgesvd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -16142,7 +13622,7 @@ pub unsafe fn hipsolverDnDgesvd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDgesvdaStridedBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -16167,7 +13647,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -16221,7 +13701,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnDgesvdaStridedBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -16272,7 +13752,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched(
     }
 }
 pub unsafe fn hipsolverDnDgesvdaStridedBatched_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -16294,7 +13774,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -16343,7 +13823,7 @@ pub unsafe fn hipsolverDnDgesvdaStridedBatched_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDgesvdaStridedBatched_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -16732,7 +14212,7 @@ pub unsafe fn hipsolverDnDgesvdj_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDgetrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -16744,7 +14224,7 @@ pub unsafe fn hipsolverDnDgetrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -16761,7 +14241,7 @@ pub unsafe fn hipsolverDnDgetrf(
     {
         unsafe extern "C" {
             fn hipsolverDnDgetrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -16775,7 +14255,7 @@ pub unsafe fn hipsolverDnDgetrf(
     }
 }
 pub unsafe fn hipsolverDnDgetrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -16785,7 +14265,7 @@ pub unsafe fn hipsolverDnDgetrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f64,
@@ -16800,7 +14280,7 @@ pub unsafe fn hipsolverDnDgetrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDgetrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -16811,67 +14291,8 @@ pub unsafe fn hipsolverDnDgetrf_bufferSize(
         unsafe { hipsolverDnDgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnDgetrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     trans: hipsolverOperation_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -16885,7 +14306,7 @@ pub unsafe fn hipsolverDnDgetrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -16904,7 +14325,7 @@ pub unsafe fn hipsolverDnDgetrs(
     {
         unsafe extern "C" {
             fn hipsolverDnDgetrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 trans: hipsolverOperation_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -16919,120 +14340,8 @@ pub unsafe fn hipsolverDnDgetrs(
         unsafe { hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
     }
 }
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDorgbr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDorgbr") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDorgbr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDorgbr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -17047,7 +14356,7 @@ pub unsafe fn hipsolverDnDorgbr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -17067,7 +14376,7 @@ pub unsafe fn hipsolverDnDorgbr(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgbr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -17083,64 +14392,8 @@ pub unsafe fn hipsolverDnDorgbr(
         unsafe { hipsolverDnDorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDorgbr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDorgbr_bufferSize") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDorgbr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDorgbr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -17153,7 +14406,7 @@ pub unsafe fn hipsolverDnDorgbr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -17171,7 +14424,7 @@ pub unsafe fn hipsolverDnDorgbr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgbr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -17186,7 +14439,7 @@ pub unsafe fn hipsolverDnDorgbr_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnDorgqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -17200,7 +14453,7 @@ pub unsafe fn hipsolverDnDorgqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -17219,7 +14472,7 @@ pub unsafe fn hipsolverDnDorgqr(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -17235,7 +14488,7 @@ pub unsafe fn hipsolverDnDorgqr(
     }
 }
 pub unsafe fn hipsolverDnDorgqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -17247,7 +14500,7 @@ pub unsafe fn hipsolverDnDorgqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -17264,7 +14517,7 @@ pub unsafe fn hipsolverDnDorgqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -17277,64 +14530,8 @@ pub unsafe fn hipsolverDnDorgqr_bufferSize(
         unsafe { hipsolverDnDorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDorgtr(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDorgtr") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDorgtr(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDorgtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -17347,7 +14544,7 @@ pub unsafe fn hipsolverDnDorgtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -17365,7 +14562,7 @@ pub unsafe fn hipsolverDnDorgtr(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -17379,58 +14576,8 @@ pub unsafe fn hipsolverDnDorgtr(
         unsafe { hipsolverDnDorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDorgtr_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDorgtr_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDorgtr_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDorgtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f64,
@@ -17441,7 +14588,7 @@ pub unsafe fn hipsolverDnDorgtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f64,
@@ -17457,7 +14604,7 @@ pub unsafe fn hipsolverDnDorgtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDorgtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f64,
@@ -17469,87 +14616,8 @@ pub unsafe fn hipsolverDnDorgtr_bufferSize(
         unsafe { hipsolverDnDorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDormqr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    C: *mut f64,
-    ldc: ::std::os::raw::c_int,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDormqr") });
-        unsafe {
-            _f(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDormqr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                C: *mut f64,
-                ldc: ::std::os::raw::c_int,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDormqr(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDormqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -17567,7 +14635,7 @@ pub unsafe fn hipsolverDnDormqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -17594,7 +14662,7 @@ pub unsafe fn hipsolverDnDormqr(
     {
         unsafe extern "C" {
             fn hipsolverDnDormqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -17617,75 +14685,8 @@ pub unsafe fn hipsolverDnDormqr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDormqr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    C: *const f64,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *const f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDormqr_bufferSize") });
-        unsafe { _f(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDormqr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                C: *const f64,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDormqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDormqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -17701,7 +14702,7 @@ pub unsafe fn hipsolverDnDormqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -17722,7 +14723,7 @@ pub unsafe fn hipsolverDnDormqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDormqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -17741,87 +14742,8 @@ pub unsafe fn hipsolverDnDormqr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDormtr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    tau: *mut f64,
-    C: *mut f64,
-    ldc: ::std::os::raw::c_int,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDormtr") });
-        unsafe {
-            _f(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDormtr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                tau: *mut f64,
-                C: *mut f64,
-                ldc: ::std::os::raw::c_int,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDormtr(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDormtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -17839,7 +14761,7 @@ pub unsafe fn hipsolverDnDormtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -17866,7 +14788,7 @@ pub unsafe fn hipsolverDnDormtr(
     {
         unsafe extern "C" {
             fn hipsolverDnDormtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -17889,77 +14811,8 @@ pub unsafe fn hipsolverDnDormtr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDormtr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    tau: *const f64,
-    C: *const f64,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *const f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDormtr_bufferSize") });
-        unsafe { _f(handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDormtr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                tau: *const f64,
-                C: *const f64,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDormtr_bufferSize(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDormtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -17975,7 +14828,7 @@ pub unsafe fn hipsolverDnDormtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -17996,7 +14849,7 @@ pub unsafe fn hipsolverDnDormtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDormtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -18017,61 +14870,8 @@ pub unsafe fn hipsolverDnDormtr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotrf") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -18083,7 +14883,7 @@ pub unsafe fn hipsolverDnDpotrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -18100,7 +14900,7 @@ pub unsafe fn hipsolverDnDpotrf(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -18113,58 +14913,8 @@ pub unsafe fn hipsolverDnDpotrf(
         unsafe { hipsolverDnDpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotrfBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut *mut f64,
-    lda: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotrfBatched") });
-        unsafe { _f(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotrfBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut *mut f64,
-                lda: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotrfBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut *mut f64,
@@ -18175,7 +14925,7 @@ pub unsafe fn hipsolverDnDpotrfBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut f64,
@@ -18191,7 +14941,7 @@ pub unsafe fn hipsolverDnDpotrfBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotrfBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut *mut f64,
@@ -18203,55 +14953,8 @@ pub unsafe fn hipsolverDnDpotrfBatched(
         unsafe { hipsolverDnDpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotrf_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotrf_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotrf_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -18261,7 +14964,7 @@ pub unsafe fn hipsolverDnDpotrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -18276,7 +14979,7 @@ pub unsafe fn hipsolverDnDpotrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -18287,61 +14990,8 @@ pub unsafe fn hipsolverDnDpotrf_bufferSize(
         unsafe { hipsolverDnDpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotri(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotri") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotri(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotri(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -18353,7 +15003,7 @@ pub unsafe fn hipsolverDnDpotri(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -18370,7 +15020,7 @@ pub unsafe fn hipsolverDnDpotri(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotri(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -18383,55 +15033,8 @@ pub unsafe fn hipsolverDnDpotri(
         unsafe { hipsolverDnDpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotri_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotri_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotri_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotri_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -18441,7 +15044,7 @@ pub unsafe fn hipsolverDnDpotri_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -18456,7 +15059,7 @@ pub unsafe fn hipsolverDnDpotri_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotri_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -18467,64 +15070,8 @@ pub unsafe fn hipsolverDnDpotri_bufferSize(
         unsafe { hipsolverDnDpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotrs(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotrs(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -18537,7 +15084,7 @@ pub unsafe fn hipsolverDnDpotrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -18555,7 +15102,7 @@ pub unsafe fn hipsolverDnDpotrs(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -18569,69 +15116,8 @@ pub unsafe fn hipsolverDnDpotrs(
         unsafe { hipsolverDnDpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDpotrsBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *mut *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut *mut f64,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut *mut f64,
-            ::std::os::raw::c_int,
-            *mut *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDpotrsBatched") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDpotrsBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *mut *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut *mut f64,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDpotrsBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -18645,7 +15131,7 @@ pub unsafe fn hipsolverDnDpotrsBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -18664,7 +15150,7 @@ pub unsafe fn hipsolverDnDpotrsBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnDpotrsBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -18681,677 +15167,10 @@ pub unsafe fn hipsolverDnDpotrsBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDsyevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsyevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsyevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnDsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnDsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -19359,14 +15178,13 @@ pub unsafe fn hipsolverDnDsyevj(
     work: *mut f64,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
             ::std::os::raw::c_int,
@@ -19374,23 +15192,18 @@ pub unsafe fn hipsolverDnDsyevj(
             *mut f64,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevj") });
-        unsafe {
-            _f(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
-            )
-        }
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnDsyevj(
+            fn hipsolverDnDsyevd(
                 handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
                 lda: ::std::os::raw::c_int,
@@ -19398,17 +15211,198 @@ pub unsafe fn hipsolverDnDsyevj(
                 work: *mut f64,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnDsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+    }
+}
+pub unsafe fn hipsolverDnDsyevd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevd_bufferSize") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsyevd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f64,
+                lda: ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnDsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+}
+pub unsafe fn hipsolverDnDsyevdx(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut f64,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f64,
+            *mut f64,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsyevdx(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut f64,
+                lda: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f64,
+                work: *mut f64,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnDsyevj(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+            hipsolverDnDsyevdx(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnDsyevdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsyevdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f64,
+                lda: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnDsyevdx_bufferSize(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnDsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -19469,101 +15463,6 @@ pub unsafe fn hipsolverDnDsyevj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevjBatched(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevjBatched") });
-        unsafe {
-            _f(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevjBatched(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevjBatched(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDsyevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -19649,78 +15548,6 @@ pub unsafe fn hipsolverDnDsyevjBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevjBatched_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevjBatched_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsyevjBatched_bufferSize(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                lwork,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -19783,62 +15610,6 @@ pub unsafe fn hipsolverDnDsyevjBatched_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsyevj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsyevj_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsyevj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -19885,794 +15656,11 @@ pub unsafe fn hipsolverDnDsyevj_bufferSize(
         unsafe { hipsolverDnDsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDsygvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsygvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsygvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsygvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnDsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    B: *mut f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                B: *mut f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnDsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -20682,7 +15670,6 @@ pub unsafe fn hipsolverDnDsygvj(
     work: *mut f64,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -20690,7 +15677,7 @@ pub unsafe fn hipsolverDnDsygvj(
             hipsolverDnHandle_t,
             hipsolverEigType_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
             ::std::os::raw::c_int,
@@ -20700,24 +15687,23 @@ pub unsafe fn hipsolverDnDsygvj(
             *mut f64,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvj") });
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd") });
         unsafe {
             _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnDsygvj(
+            fn hipsolverDnDsygvd(
                 handle: hipsolverDnHandle_t,
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
                 lda: ::std::os::raw::c_int,
@@ -20727,17 +15713,233 @@ pub unsafe fn hipsolverDnDsygvj(
                 work: *mut f64,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnDsygvj(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+            hipsolverDnDsygvd(
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnDsygvd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvd_bufferSize") });
+        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsygvd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f64,
+                lda: ::std::os::raw::c_int,
+                B: *const f64,
+                ldb: ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnDsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+        }
+    }
+}
+pub unsafe fn hipsolverDnDsygvdx(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f64,
+    lda: ::std::os::raw::c_int,
+    B: *mut f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut f64,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut f64,
+            ::std::os::raw::c_int,
+            *mut f64,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f64,
+            *mut f64,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsygvdx(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut f64,
+                lda: ::std::os::raw::c_int,
+                B: *mut f64,
+                ldb: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f64,
+                work: *mut f64,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnDsygvdx(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+}
+pub unsafe fn hipsolverDnDsygvdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f64,
+    lda: ::std::os::raw::c_int,
+    B: *const f64,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            *const f64,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnDsygvdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f64,
+                lda: ::std::os::raw::c_int,
+                B: *const f64,
+                ldb: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnDsygvdx_bufferSize(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnDsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -20807,79 +16009,6 @@ pub unsafe fn hipsolverDnDsygvj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnDsygvj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    B: *const f64,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsygvj_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsygvj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                B: *const f64,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnDsygvj_bufferSize(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnDsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -20943,70 +16072,8 @@ pub unsafe fn hipsolverDnDsygvj_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDsytrd(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    D: *mut f64,
-    E: *mut f64,
-    tau: *mut f64,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            *mut f64,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsytrd") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsytrd(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                D: *mut f64,
-                E: *mut f64,
-                tau: *mut f64,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsytrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -21021,7 +16088,7 @@ pub unsafe fn hipsolverDnDsytrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -21041,7 +16108,7 @@ pub unsafe fn hipsolverDnDsytrd(
     {
         unsafe extern "C" {
             fn hipsolverDnDsytrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -21057,64 +16124,8 @@ pub unsafe fn hipsolverDnDsytrd(
         unsafe { hipsolverDnDsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDsytrd_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f64,
-    lda: ::std::os::raw::c_int,
-    D: *const f64,
-    E: *const f64,
-    tau: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f64,
-            ::std::os::raw::c_int,
-            *const f64,
-            *const f64,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsytrd_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsytrd_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f64,
-                lda: ::std::os::raw::c_int,
-                D: *const f64,
-                E: *const f64,
-                tau: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsytrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f64,
@@ -21127,7 +16138,7 @@ pub unsafe fn hipsolverDnDsytrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f64,
@@ -21145,7 +16156,7 @@ pub unsafe fn hipsolverDnDsytrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDsytrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f64,
@@ -21159,64 +16170,8 @@ pub unsafe fn hipsolverDnDsytrd_bufferSize(
         unsafe { hipsolverDnDsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnDsytrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f64,
-    lda: ::std::os::raw::c_int,
-    ipiv: *mut ::std::os::raw::c_int,
-    work: *mut f64,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnDsytrf") });
-        unsafe { _f(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnDsytrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f64,
-                lda: ::std::os::raw::c_int,
-                ipiv: *mut ::std::os::raw::c_int,
-                work: *mut f64,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnDsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnDsytrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
@@ -21229,7 +16184,7 @@ pub unsafe fn hipsolverDnDsytrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
@@ -21247,7 +16202,7 @@ pub unsafe fn hipsolverDnDsytrf(
     {
         unsafe extern "C" {
             fn hipsolverDnDsytrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
@@ -21262,7 +16217,7 @@ pub unsafe fn hipsolverDnDsytrf(
     }
 }
 pub unsafe fn hipsolverDnDsytrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -21271,7 +16226,7 @@ pub unsafe fn hipsolverDnDsytrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             *mut f64,
             ::std::os::raw::c_int,
@@ -21285,7 +16240,7 @@ pub unsafe fn hipsolverDnDsytrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnDsytrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
                 lda: ::std::os::raw::c_int,
@@ -21296,13 +16251,13 @@ pub unsafe fn hipsolverDnDsytrf_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnGetDeterministicMode(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     mode: *mut hipsolverDeterministicMode_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             *mut hipsolverDeterministicMode_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
@@ -21313,7 +16268,7 @@ pub unsafe fn hipsolverDnGetDeterministicMode(
     {
         unsafe extern "C" {
             fn hipsolverDnGetDeterministicMode(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 mode: *mut hipsolverDeterministicMode_t,
             ) -> hipsolverStatus_t;
         }
@@ -21321,12 +16276,12 @@ pub unsafe fn hipsolverDnGetDeterministicMode(
     }
 }
 pub unsafe fn hipsolverDnGetStream(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     streamId: *mut hipStream_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipsolverHandle_t, *mut hipStream_t) -> hipsolverStatus_t;
+        type _F = unsafe extern "C" fn(hipsolverDnHandle_t, *mut hipStream_t) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnGetStream") });
         unsafe { _f(handle, streamId) }
@@ -21335,7 +16290,7 @@ pub unsafe fn hipsolverDnGetStream(
     {
         unsafe extern "C" {
             fn hipsolverDnGetStream(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 streamId: *mut hipStream_t,
             ) -> hipsolverStatus_t;
         }
@@ -22089,7 +17044,7 @@ pub unsafe fn hipsolverDnIRSXgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSBgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22107,7 +17062,7 @@ pub unsafe fn hipsolverDnSBgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22134,7 +17089,7 @@ pub unsafe fn hipsolverDnSBgels(
     {
         unsafe extern "C" {
             fn hipsolverDnSBgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22159,7 +17114,7 @@ pub unsafe fn hipsolverDnSBgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSBgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22175,7 +17130,7 @@ pub unsafe fn hipsolverDnSBgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22196,7 +17151,7 @@ pub unsafe fn hipsolverDnSBgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSBgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22217,7 +17172,7 @@ pub unsafe fn hipsolverDnSBgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSBgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22235,7 +17190,7 @@ pub unsafe fn hipsolverDnSBgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22262,7 +17217,7 @@ pub unsafe fn hipsolverDnSBgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnSBgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22287,7 +17242,7 @@ pub unsafe fn hipsolverDnSBgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSBgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22303,7 +17258,7 @@ pub unsafe fn hipsolverDnSBgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22328,7 +17283,7 @@ pub unsafe fn hipsolverDnSBgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSBgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22351,7 +17306,7 @@ pub unsafe fn hipsolverDnSBgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSHgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22369,7 +17324,7 @@ pub unsafe fn hipsolverDnSHgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22396,7 +17351,7 @@ pub unsafe fn hipsolverDnSHgels(
     {
         unsafe extern "C" {
             fn hipsolverDnSHgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22421,7 +17376,7 @@ pub unsafe fn hipsolverDnSHgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSHgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22437,7 +17392,7 @@ pub unsafe fn hipsolverDnSHgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22458,7 +17413,7 @@ pub unsafe fn hipsolverDnSHgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSHgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22479,7 +17434,7 @@ pub unsafe fn hipsolverDnSHgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSHgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22497,7 +17452,7 @@ pub unsafe fn hipsolverDnSHgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22524,7 +17479,7 @@ pub unsafe fn hipsolverDnSHgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnSHgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22549,7 +17504,7 @@ pub unsafe fn hipsolverDnSHgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSHgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22565,7 +17520,7 @@ pub unsafe fn hipsolverDnSHgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22590,7 +17545,7 @@ pub unsafe fn hipsolverDnSHgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSHgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22612,7 +17567,7 @@ pub unsafe fn hipsolverDnSHgesv_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSSgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22630,7 +17585,7 @@ pub unsafe fn hipsolverDnSSgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22657,7 +17612,7 @@ pub unsafe fn hipsolverDnSSgels(
     {
         unsafe extern "C" {
             fn hipsolverDnSSgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22681,7 +17636,7 @@ pub unsafe fn hipsolverDnSSgels(
     }
 }
 pub unsafe fn hipsolverDnSSgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22697,7 +17652,7 @@ pub unsafe fn hipsolverDnSSgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22718,7 +17673,7 @@ pub unsafe fn hipsolverDnSSgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSSgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22738,7 +17693,7 @@ pub unsafe fn hipsolverDnSSgels_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSSgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22756,7 +17711,7 @@ pub unsafe fn hipsolverDnSSgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22783,7 +17738,7 @@ pub unsafe fn hipsolverDnSSgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnSSgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22807,7 +17762,7 @@ pub unsafe fn hipsolverDnSSgesv(
     }
 }
 pub unsafe fn hipsolverDnSSgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -22823,7 +17778,7 @@ pub unsafe fn hipsolverDnSSgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -22848,7 +17803,7 @@ pub unsafe fn hipsolverDnSSgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSSgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -22871,7 +17826,7 @@ pub unsafe fn hipsolverDnSSgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSXgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22889,7 +17844,7 @@ pub unsafe fn hipsolverDnSXgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22916,7 +17871,7 @@ pub unsafe fn hipsolverDnSXgels(
     {
         unsafe extern "C" {
             fn hipsolverDnSXgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22941,7 +17896,7 @@ pub unsafe fn hipsolverDnSXgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSXgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -22957,7 +17912,7 @@ pub unsafe fn hipsolverDnSXgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -22978,7 +17933,7 @@ pub unsafe fn hipsolverDnSXgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSXgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -22999,7 +17954,7 @@ pub unsafe fn hipsolverDnSXgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSXgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -23017,7 +17972,7 @@ pub unsafe fn hipsolverDnSXgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -23044,7 +17999,7 @@ pub unsafe fn hipsolverDnSXgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnSXgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -23069,7 +18024,7 @@ pub unsafe fn hipsolverDnSXgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSXgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut f32,
@@ -23085,7 +18040,7 @@ pub unsafe fn hipsolverDnSXgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -23110,7 +18065,7 @@ pub unsafe fn hipsolverDnSXgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSXgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -23160,13 +18115,13 @@ pub unsafe fn hipsolverDnSetAdvOptions(
     }
 }
 pub unsafe fn hipsolverDnSetDeterministicMode(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     mode: hipsolverDeterministicMode_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDeterministicMode_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
@@ -23177,7 +18132,7 @@ pub unsafe fn hipsolverDnSetDeterministicMode(
     {
         unsafe extern "C" {
             fn hipsolverDnSetDeterministicMode(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 mode: hipsolverDeterministicMode_t,
             ) -> hipsolverStatus_t;
         }
@@ -23185,12 +18140,12 @@ pub unsafe fn hipsolverDnSetDeterministicMode(
     }
 }
 pub unsafe fn hipsolverDnSetStream(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     streamId: hipStream_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipsolverHandle_t, hipStream_t) -> hipsolverStatus_t;
+        type _F = unsafe extern "C" fn(hipsolverDnHandle_t, hipStream_t) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSetStream") });
         unsafe { _f(handle, streamId) }
@@ -23199,7 +18154,7 @@ pub unsafe fn hipsolverDnSetStream(
     {
         unsafe extern "C" {
             fn hipsolverDnSetStream(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 streamId: hipStream_t,
             ) -> hipsolverStatus_t;
         }
@@ -23207,7 +18162,7 @@ pub unsafe fn hipsolverDnSetStream(
     }
 }
 pub unsafe fn hipsolverDnSgebrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -23223,7 +18178,7 @@ pub unsafe fn hipsolverDnSgebrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -23244,7 +18199,7 @@ pub unsafe fn hipsolverDnSgebrd(
     {
         unsafe extern "C" {
             fn hipsolverDnSgebrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -23262,7 +18217,7 @@ pub unsafe fn hipsolverDnSgebrd(
     }
 }
 pub unsafe fn hipsolverDnSgebrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -23270,7 +18225,7 @@ pub unsafe fn hipsolverDnSgebrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -23283,7 +18238,7 @@ pub unsafe fn hipsolverDnSgebrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSgebrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -23293,7 +18248,7 @@ pub unsafe fn hipsolverDnSgebrd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSgeqrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -23306,7 +18261,7 @@ pub unsafe fn hipsolverDnSgeqrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -23324,7 +18279,7 @@ pub unsafe fn hipsolverDnSgeqrf(
     {
         unsafe extern "C" {
             fn hipsolverDnSgeqrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -23339,7 +18294,7 @@ pub unsafe fn hipsolverDnSgeqrf(
     }
 }
 pub unsafe fn hipsolverDnSgeqrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -23349,7 +18304,7 @@ pub unsafe fn hipsolverDnSgeqrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -23364,7 +18319,7 @@ pub unsafe fn hipsolverDnSgeqrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSgeqrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -23376,7 +18331,7 @@ pub unsafe fn hipsolverDnSgeqrf_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSgesvd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
     m: ::std::os::raw::c_int,
@@ -23396,7 +18351,7 @@ pub unsafe fn hipsolverDnSgesvd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_int,
@@ -23425,7 +18380,7 @@ pub unsafe fn hipsolverDnSgesvd(
     {
         unsafe extern "C" {
             fn hipsolverDnSgesvd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
                 m: ::std::os::raw::c_int,
@@ -23451,7 +18406,7 @@ pub unsafe fn hipsolverDnSgesvd(
     }
 }
 pub unsafe fn hipsolverDnSgesvd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -23459,7 +18414,7 @@ pub unsafe fn hipsolverDnSgesvd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -23472,7 +18427,7 @@ pub unsafe fn hipsolverDnSgesvd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSgesvd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -23482,7 +18437,7 @@ pub unsafe fn hipsolverDnSgesvd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSgesvdaStridedBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -23507,7 +18462,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -23561,7 +18516,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnSgesvdaStridedBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -23612,7 +18567,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched(
     }
 }
 pub unsafe fn hipsolverDnSgesvdaStridedBatched_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -23634,7 +18589,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -23683,7 +18638,7 @@ pub unsafe fn hipsolverDnSgesvdaStridedBatched_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSgesvdaStridedBatched_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -24072,7 +19027,7 @@ pub unsafe fn hipsolverDnSgesvdj_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSgetrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -24084,7 +19039,7 @@ pub unsafe fn hipsolverDnSgetrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -24101,7 +19056,7 @@ pub unsafe fn hipsolverDnSgetrf(
     {
         unsafe extern "C" {
             fn hipsolverDnSgetrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -24115,7 +19070,7 @@ pub unsafe fn hipsolverDnSgetrf(
     }
 }
 pub unsafe fn hipsolverDnSgetrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -24125,7 +19080,7 @@ pub unsafe fn hipsolverDnSgetrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut f32,
@@ -24140,7 +19095,7 @@ pub unsafe fn hipsolverDnSgetrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSgetrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -24151,67 +19106,8 @@ pub unsafe fn hipsolverDnSgetrf_bufferSize(
         unsafe { hipsolverDnSgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnSgetrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     trans: hipsolverOperation_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -24225,7 +19121,7 @@ pub unsafe fn hipsolverDnSgetrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -24244,7 +19140,7 @@ pub unsafe fn hipsolverDnSgetrs(
     {
         unsafe extern "C" {
             fn hipsolverDnSgetrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 trans: hipsolverOperation_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -24259,120 +19155,8 @@ pub unsafe fn hipsolverDnSgetrs(
         unsafe { hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
     }
 }
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSorgbr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSorgbr") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSorgbr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSorgbr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -24387,7 +19171,7 @@ pub unsafe fn hipsolverDnSorgbr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -24407,7 +19191,7 @@ pub unsafe fn hipsolverDnSorgbr(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgbr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -24423,64 +19207,8 @@ pub unsafe fn hipsolverDnSorgbr(
         unsafe { hipsolverDnSorgbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSorgbr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSorgbr_bufferSize") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSorgbr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSorgbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSorgbr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -24493,7 +19221,7 @@ pub unsafe fn hipsolverDnSorgbr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -24511,7 +19239,7 @@ pub unsafe fn hipsolverDnSorgbr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgbr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -24526,7 +19254,7 @@ pub unsafe fn hipsolverDnSorgbr_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnSorgqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -24540,7 +19268,7 @@ pub unsafe fn hipsolverDnSorgqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -24559,7 +19287,7 @@ pub unsafe fn hipsolverDnSorgqr(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -24575,7 +19303,7 @@ pub unsafe fn hipsolverDnSorgqr(
     }
 }
 pub unsafe fn hipsolverDnSorgqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -24587,7 +19315,7 @@ pub unsafe fn hipsolverDnSorgqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -24604,7 +19332,7 @@ pub unsafe fn hipsolverDnSorgqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -24617,64 +19345,8 @@ pub unsafe fn hipsolverDnSorgqr_bufferSize(
         unsafe { hipsolverDnSorgqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSorgtr(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSorgtr") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSorgtr(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSorgtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -24687,7 +19359,7 @@ pub unsafe fn hipsolverDnSorgtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -24705,7 +19377,7 @@ pub unsafe fn hipsolverDnSorgtr(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -24719,58 +19391,8 @@ pub unsafe fn hipsolverDnSorgtr(
         unsafe { hipsolverDnSorgtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSorgtr_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSorgtr_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSorgtr_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSorgtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f32,
@@ -24781,7 +19403,7 @@ pub unsafe fn hipsolverDnSorgtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f32,
@@ -24797,7 +19419,7 @@ pub unsafe fn hipsolverDnSorgtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSorgtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f32,
@@ -24809,87 +19431,8 @@ pub unsafe fn hipsolverDnSorgtr_bufferSize(
         unsafe { hipsolverDnSorgtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSormqr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    C: *mut f32,
-    ldc: ::std::os::raw::c_int,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSormqr") });
-        unsafe {
-            _f(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSormqr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                C: *mut f32,
-                ldc: ::std::os::raw::c_int,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSormqr(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSormqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -24907,7 +19450,7 @@ pub unsafe fn hipsolverDnSormqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -24934,7 +19477,7 @@ pub unsafe fn hipsolverDnSormqr(
     {
         unsafe extern "C" {
             fn hipsolverDnSormqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -24957,75 +19500,8 @@ pub unsafe fn hipsolverDnSormqr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSormqr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    C: *const f32,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *const f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSormqr_bufferSize") });
-        unsafe { _f(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSormqr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                C: *const f32,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSormqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSormqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -25041,7 +19517,7 @@ pub unsafe fn hipsolverDnSormqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -25062,7 +19538,7 @@ pub unsafe fn hipsolverDnSormqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSormqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -25081,87 +19557,8 @@ pub unsafe fn hipsolverDnSormqr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSormtr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    tau: *mut f32,
-    C: *mut f32,
-    ldc: ::std::os::raw::c_int,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSormtr") });
-        unsafe {
-            _f(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSormtr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                tau: *mut f32,
-                C: *mut f32,
-                ldc: ::std::os::raw::c_int,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSormtr(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSormtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -25179,7 +19576,7 @@ pub unsafe fn hipsolverDnSormtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -25206,7 +19603,7 @@ pub unsafe fn hipsolverDnSormtr(
     {
         unsafe extern "C" {
             fn hipsolverDnSormtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -25229,77 +19626,8 @@ pub unsafe fn hipsolverDnSormtr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSormtr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    tau: *const f32,
-    C: *const f32,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *const f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSormtr_bufferSize") });
-        unsafe { _f(handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSormtr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                tau: *const f32,
-                C: *const f32,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSormtr_bufferSize(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSormtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -25315,7 +19643,7 @@ pub unsafe fn hipsolverDnSormtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -25336,7 +19664,7 @@ pub unsafe fn hipsolverDnSormtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSormtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -25357,61 +19685,8 @@ pub unsafe fn hipsolverDnSormtr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotrf") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -25423,7 +19698,7 @@ pub unsafe fn hipsolverDnSpotrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -25440,7 +19715,7 @@ pub unsafe fn hipsolverDnSpotrf(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -25453,58 +19728,8 @@ pub unsafe fn hipsolverDnSpotrf(
         unsafe { hipsolverDnSpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotrfBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut *mut f32,
-    lda: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotrfBatched") });
-        unsafe { _f(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotrfBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut *mut f32,
-                lda: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotrfBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut *mut f32,
@@ -25515,7 +19740,7 @@ pub unsafe fn hipsolverDnSpotrfBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut f32,
@@ -25531,7 +19756,7 @@ pub unsafe fn hipsolverDnSpotrfBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotrfBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut *mut f32,
@@ -25543,55 +19768,8 @@ pub unsafe fn hipsolverDnSpotrfBatched(
         unsafe { hipsolverDnSpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotrf_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotrf_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotrf_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -25601,7 +19779,7 @@ pub unsafe fn hipsolverDnSpotrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -25616,7 +19794,7 @@ pub unsafe fn hipsolverDnSpotrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -25627,61 +19805,8 @@ pub unsafe fn hipsolverDnSpotrf_bufferSize(
         unsafe { hipsolverDnSpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotri(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotri") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotri(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotri(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -25693,7 +19818,7 @@ pub unsafe fn hipsolverDnSpotri(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -25710,7 +19835,7 @@ pub unsafe fn hipsolverDnSpotri(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotri(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -25723,55 +19848,8 @@ pub unsafe fn hipsolverDnSpotri(
         unsafe { hipsolverDnSpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotri_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotri_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotri_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotri_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -25781,7 +19859,7 @@ pub unsafe fn hipsolverDnSpotri_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -25796,7 +19874,7 @@ pub unsafe fn hipsolverDnSpotri_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotri_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -25807,64 +19885,8 @@ pub unsafe fn hipsolverDnSpotri_bufferSize(
         unsafe { hipsolverDnSpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotrs(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotrs(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -25877,7 +19899,7 @@ pub unsafe fn hipsolverDnSpotrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -25895,7 +19917,7 @@ pub unsafe fn hipsolverDnSpotrs(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -25909,69 +19931,8 @@ pub unsafe fn hipsolverDnSpotrs(
         unsafe { hipsolverDnSpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSpotrsBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *mut *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut *mut f32,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut *mut f32,
-            ::std::os::raw::c_int,
-            *mut *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSpotrsBatched") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSpotrsBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *mut *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut *mut f32,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSpotrsBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -25985,7 +19946,7 @@ pub unsafe fn hipsolverDnSpotrsBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -26004,7 +19965,7 @@ pub unsafe fn hipsolverDnSpotrsBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnSpotrsBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -26021,677 +19982,10 @@ pub unsafe fn hipsolverDnSpotrsBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSsyevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsyevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsyevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnSsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsyevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnSsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -26699,14 +19993,13 @@ pub unsafe fn hipsolverDnSsyevj(
     work: *mut f32,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
             ::std::os::raw::c_int,
@@ -26714,23 +20007,18 @@ pub unsafe fn hipsolverDnSsyevj(
             *mut f32,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevj") });
-        unsafe {
-            _f(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
-            )
-        }
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnSsyevj(
+            fn hipsolverDnSsyevd(
                 handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
                 lda: ::std::os::raw::c_int,
@@ -26738,17 +20026,198 @@ pub unsafe fn hipsolverDnSsyevj(
                 work: *mut f32,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnSsyevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+    }
+}
+pub unsafe fn hipsolverDnSsyevd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevd_bufferSize") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsyevd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f32,
+                lda: ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnSsyevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+}
+pub unsafe fn hipsolverDnSsyevdx(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut f32,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f32,
+            *mut f32,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsyevdx(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut f32,
+                lda: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f32,
+                work: *mut f32,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnSsyevj(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+            hipsolverDnSsyevdx(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnSsyevdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsyevdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f32,
+                lda: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnSsyevdx_bufferSize(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnSsyevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -26809,101 +20278,6 @@ pub unsafe fn hipsolverDnSsyevj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevjBatched(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevjBatched") });
-        unsafe {
-            _f(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevjBatched(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevjBatched(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSsyevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -26989,78 +20363,6 @@ pub unsafe fn hipsolverDnSsyevjBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevjBatched_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevjBatched_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsyevjBatched_bufferSize(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                lwork,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -27123,62 +20425,6 @@ pub unsafe fn hipsolverDnSsyevjBatched_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsyevj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsyevj_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsyevj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSsyevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -27225,794 +20471,11 @@ pub unsafe fn hipsolverDnSsyevj_bufferSize(
         unsafe { hipsolverDnSsyevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSsygvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsygvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsygvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsygvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnSsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsygvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    B: *mut f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                B: *mut f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnSsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsygvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    vl: f32,
-    vu: f32,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            f32,
-            f32,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                vl: f32,
-                vu: f32,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -28022,7 +20485,6 @@ pub unsafe fn hipsolverDnSsygvj(
     work: *mut f32,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -28030,7 +20492,7 @@ pub unsafe fn hipsolverDnSsygvj(
             hipsolverDnHandle_t,
             hipsolverEigType_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
             ::std::os::raw::c_int,
@@ -28040,24 +20502,23 @@ pub unsafe fn hipsolverDnSsygvj(
             *mut f32,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvj") });
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd") });
         unsafe {
             _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnSsygvj(
+            fn hipsolverDnSsygvd(
                 handle: hipsolverDnHandle_t,
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
                 lda: ::std::os::raw::c_int,
@@ -28067,17 +20528,233 @@ pub unsafe fn hipsolverDnSsygvj(
                 work: *mut f32,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnSsygvj(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+            hipsolverDnSsygvd(
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnSsygvd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvd_bufferSize") });
+        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsygvd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f32,
+                lda: ::std::os::raw::c_int,
+                B: *const f32,
+                ldb: ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnSsygvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+        }
+    }
+}
+pub unsafe fn hipsolverDnSsygvdx(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut f32,
+    lda: ::std::os::raw::c_int,
+    B: *mut f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f32,
+    work: *mut f32,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut f32,
+            ::std::os::raw::c_int,
+            *mut f32,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f32,
+            *mut f32,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsygvdx(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut f32,
+                lda: ::std::os::raw::c_int,
+                B: *mut f32,
+                ldb: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f32,
+                work: *mut f32,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnSsygvdx(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+}
+pub unsafe fn hipsolverDnSsygvdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const f32,
+    lda: ::std::os::raw::c_int,
+    B: *const f32,
+    ldb: ::std::os::raw::c_int,
+    vl: f32,
+    vu: f32,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f32,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            *const f32,
+            ::std::os::raw::c_int,
+            f32,
+            f32,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f32,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnSsygvdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const f32,
+                lda: ::std::os::raw::c_int,
+                B: *const f32,
+                ldb: ::std::os::raw::c_int,
+                vl: f32,
+                vu: f32,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f32,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnSsygvdx_bufferSize(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnSsygvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -28147,79 +20824,6 @@ pub unsafe fn hipsolverDnSsygvj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnSsygvj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    B: *const f32,
-    ldb: ::std::os::raw::c_int,
-    W: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsygvj_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsygvj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                B: *const f32,
-                ldb: ::std::os::raw::c_int,
-                W: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnSsygvj_bufferSize(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnSsygvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -28283,70 +20887,8 @@ pub unsafe fn hipsolverDnSsygvj_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSsytrd(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    D: *mut f32,
-    E: *mut f32,
-    tau: *mut f32,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut f32,
-            *mut f32,
-            *mut f32,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsytrd") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsytrd(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                D: *mut f32,
-                E: *mut f32,
-                tau: *mut f32,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsytrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -28361,7 +20903,7 @@ pub unsafe fn hipsolverDnSsytrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -28381,7 +20923,7 @@ pub unsafe fn hipsolverDnSsytrd(
     {
         unsafe extern "C" {
             fn hipsolverDnSsytrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -28397,64 +20939,8 @@ pub unsafe fn hipsolverDnSsytrd(
         unsafe { hipsolverDnSsytrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSsytrd_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const f32,
-    lda: ::std::os::raw::c_int,
-    D: *const f32,
-    E: *const f32,
-    tau: *const f32,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const f32,
-            ::std::os::raw::c_int,
-            *const f32,
-            *const f32,
-            *const f32,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsytrd_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsytrd_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const f32,
-                lda: ::std::os::raw::c_int,
-                D: *const f32,
-                E: *const f32,
-                tau: *const f32,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsytrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f32,
@@ -28467,7 +20953,7 @@ pub unsafe fn hipsolverDnSsytrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f32,
@@ -28485,7 +20971,7 @@ pub unsafe fn hipsolverDnSsytrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSsytrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f32,
@@ -28499,64 +20985,8 @@ pub unsafe fn hipsolverDnSsytrd_bufferSize(
         unsafe { hipsolverDnSsytrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnSsytrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut f32,
-    lda: ::std::os::raw::c_int,
-    ipiv: *mut ::std::os::raw::c_int,
-    work: *mut f32,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f32,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnSsytrf") });
-        unsafe { _f(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnSsytrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut f32,
-                lda: ::std::os::raw::c_int,
-                ipiv: *mut ::std::os::raw::c_int,
-                work: *mut f32,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnSsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnSsytrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
@@ -28569,7 +20999,7 @@ pub unsafe fn hipsolverDnSsytrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
@@ -28587,7 +21017,7 @@ pub unsafe fn hipsolverDnSsytrf(
     {
         unsafe extern "C" {
             fn hipsolverDnSsytrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
@@ -28602,7 +21032,7 @@ pub unsafe fn hipsolverDnSsytrf(
     }
 }
 pub unsafe fn hipsolverDnSsytrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -28611,7 +21041,7 @@ pub unsafe fn hipsolverDnSsytrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             *mut f32,
             ::std::os::raw::c_int,
@@ -28625,7 +21055,7 @@ pub unsafe fn hipsolverDnSsytrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnSsytrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
                 lda: ::std::os::raw::c_int,
@@ -28639,146 +21069,13 @@ pub unsafe fn hipsolverDnSsytrf_bufferSize(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXgeev(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    jobvl: hipsolverEigMode_t,
-    jobvr: hipsolverEigMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeW: hipDataType,
-    W: *mut ::std::os::raw::c_void,
-    dataTypeVL: hipDataType,
-    VL: *mut ::std::os::raw::c_void,
-    ldvl: i64,
-    dataTypeVR: hipDataType,
-    VR: *mut ::std::os::raw::c_void,
-    ldvr: i64,
-    computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverEigMode_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeev") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobvl,
-                jobvr,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                dataTypeVL,
-                VL,
-                ldvl,
-                dataTypeVR,
-                VR,
-                ldvr,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeev(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobvl: hipsolverEigMode_t,
-                jobvr: hipsolverEigMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *mut ::std::os::raw::c_void,
-                dataTypeVL: hipDataType,
-                VL: *mut ::std::os::raw::c_void,
-                ldvl: i64,
-                dataTypeVR: hipDataType,
-                VR: *mut ::std::os::raw::c_void,
-                ldvr: i64,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeev(
-                handle,
-                params,
-                jobvl,
-                jobvr,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                dataTypeVL,
-                VL,
-                ldvl,
-                dataTypeVR,
-                VR,
-                ldvr,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgeev(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     jobvl: hipsolverEigMode_t,
     jobvr: hipsolverEigMode_t,
@@ -28804,7 +21101,7 @@ pub unsafe fn hipsolverDnXgeev(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverEigMode_t,
@@ -28860,7 +21157,7 @@ pub unsafe fn hipsolverDnXgeev(
     {
         unsafe extern "C" {
             fn hipsolverDnXgeev(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobvl: hipsolverEigMode_t,
                 jobvr: hipsolverEigMode_t,
@@ -28916,131 +21213,13 @@ pub unsafe fn hipsolverDnXgeev(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXgeev_bufferSize(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    jobvl: hipsolverEigMode_t,
-    jobvr: hipsolverEigMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeW: hipDataType,
-    W: *const ::std::os::raw::c_void,
-    dataTypeVL: hipDataType,
-    VL: *const ::std::os::raw::c_void,
-    ldvl: i64,
-    dataTypeVR: hipDataType,
-    VR: *const ::std::os::raw::c_void,
-    ldvr: i64,
-    computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverEigMode_t,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeev_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobvl,
-                jobvr,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                dataTypeVL,
-                VL,
-                ldvl,
-                dataTypeVR,
-                VR,
-                ldvr,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeev_bufferSize(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobvl: hipsolverEigMode_t,
-                jobvr: hipsolverEigMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *const ::std::os::raw::c_void,
-                dataTypeVL: hipDataType,
-                VL: *const ::std::os::raw::c_void,
-                ldvl: i64,
-                dataTypeVR: hipDataType,
-                VR: *const ::std::os::raw::c_void,
-                ldvr: i64,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeev_bufferSize(
-                handle,
-                params,
-                jobvl,
-                jobvr,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                dataTypeVL,
-                VL,
-                ldvl,
-                dataTypeVR,
-                VR,
-                ldvr,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgeev_bufferSize(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     jobvl: hipsolverEigMode_t,
     jobvr: hipsolverEigMode_t,
@@ -29063,7 +21242,7 @@ pub unsafe fn hipsolverDnXgeev_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverEigMode_t,
@@ -29113,7 +21292,7 @@ pub unsafe fn hipsolverDnXgeev_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXgeev_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobvl: hipsolverEigMode_t,
                 jobvr: hipsolverEigMode_t,
@@ -29159,15 +21338,6 @@ pub unsafe fn hipsolverDnXgeev_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnXgeqrf(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -29268,389 +21438,6 @@ pub unsafe fn hipsolverDnXgeqrf(
         }
     }
 }
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnXgeqrf(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeTau: hipDataType,
-    tau: *mut ::std::os::raw::c_void,
-    computeType: hipDataType,
-    bufferOnDevice: *mut ::std::os::raw::c_void,
-    workspaceInBytesOnDevice: usize,
-    bufferOnHost: *mut ::std::os::raw::c_void,
-    workspaceInBytesOnHost: usize,
-    info: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeqrf") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                bufferOnDevice,
-                workspaceInBytesOnDevice,
-                bufferOnHost,
-                workspaceInBytesOnHost,
-                info,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeqrf(
-                handle: hipsolverHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeTau: hipDataType,
-                tau: *mut ::std::os::raw::c_void,
-                computeType: hipDataType,
-                bufferOnDevice: *mut ::std::os::raw::c_void,
-                workspaceInBytesOnDevice: usize,
-                bufferOnHost: *mut ::std::os::raw::c_void,
-                workspaceInBytesOnHost: usize,
-                info: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeqrf(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                bufferOnDevice,
-                workspaceInBytesOnDevice,
-                bufferOnHost,
-                workspaceInBytesOnHost,
-                info,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgeqrf(
-    handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeTau: hipDataType,
-    tau: *mut ::std::os::raw::c_void,
-    computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeqrf") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeqrf(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeTau: hipDataType,
-                tau: *mut ::std::os::raw::c_void,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeqrf(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnXgeqrf_bufferSize(
-    handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeTau: hipDataType,
-    tau: *const ::std::os::raw::c_void,
-    computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeqrf_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeqrf_bufferSize(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeTau: hipDataType,
-                tau: *const ::std::os::raw::c_void,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeqrf_bufferSize(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnXgeqrf_bufferSize(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeTau: hipDataType,
-    tau: *const ::std::os::raw::c_void,
-    computeType: hipDataType,
-    workspaceInBytesOnDevice: *mut usize,
-    workspaceInBytesOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgeqrf_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                workspaceInBytesOnDevice,
-                workspaceInBytesOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgeqrf_bufferSize(
-                handle: hipsolverHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeTau: hipDataType,
-                tau: *const ::std::os::raw::c_void,
-                computeType: hipDataType,
-                workspaceInBytesOnDevice: *mut usize,
-                workspaceInBytesOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgeqrf_bufferSize(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeTau,
-                tau,
-                computeType,
-                workspaceInBytesOnDevice,
-                workspaceInBytesOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgeqrf_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -29738,7 +21525,7 @@ pub unsafe fn hipsolverDnXgeqrf_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobu: ::std::os::raw::c_schar,
     jobvt: ::std::os::raw::c_schar,
@@ -29765,7 +21552,7 @@ pub unsafe fn hipsolverDnXgesvd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
@@ -29823,7 +21610,7 @@ pub unsafe fn hipsolverDnXgesvd(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobu: ::std::os::raw::c_schar,
                 jobvt: ::std::os::raw::c_schar,
@@ -29879,7 +21666,7 @@ pub unsafe fn hipsolverDnXgesvd(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobu: ::std::os::raw::c_schar,
     jobvt: ::std::os::raw::c_schar,
@@ -29903,7 +21690,7 @@ pub unsafe fn hipsolverDnXgesvd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
@@ -29955,7 +21742,7 @@ pub unsafe fn hipsolverDnXgesvd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobu: ::std::os::raw::c_schar,
                 jobvt: ::std::os::raw::c_schar,
@@ -30129,7 +21916,7 @@ pub unsafe fn hipsolverDnXgesvdjSetTolerance(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvdp(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobz: hipsolverEigMode_t,
     econ: ::std::os::raw::c_int,
@@ -30157,7 +21944,7 @@ pub unsafe fn hipsolverDnXgesvdp(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
@@ -30217,7 +22004,7 @@ pub unsafe fn hipsolverDnXgesvdp(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvdp(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobz: hipsolverEigMode_t,
                 econ: ::std::os::raw::c_int,
@@ -30275,7 +22062,7 @@ pub unsafe fn hipsolverDnXgesvdp(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvdp_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobz: hipsolverEigMode_t,
     econ: ::std::os::raw::c_int,
@@ -30299,7 +22086,7 @@ pub unsafe fn hipsolverDnXgesvdp_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
@@ -30351,7 +22138,7 @@ pub unsafe fn hipsolverDnXgesvdp_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvdp_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobz: hipsolverEigMode_t,
                 econ: ::std::os::raw::c_int,
@@ -30401,7 +22188,7 @@ pub unsafe fn hipsolverDnXgesvdp_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvdr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
@@ -30431,7 +22218,7 @@ pub unsafe fn hipsolverDnXgesvdr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
@@ -30495,7 +22282,7 @@ pub unsafe fn hipsolverDnXgesvdr(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvdr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
@@ -30557,7 +22344,7 @@ pub unsafe fn hipsolverDnXgesvdr(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXgesvdr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
@@ -30584,7 +22371,7 @@ pub unsafe fn hipsolverDnXgesvdr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
@@ -30642,7 +22429,7 @@ pub unsafe fn hipsolverDnXgesvdr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXgesvdr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
@@ -30696,15 +22483,6 @@ pub unsafe fn hipsolverDnXgesvdr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnXgetrf(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -30800,207 +22578,6 @@ pub unsafe fn hipsolverDnXgetrf(
         }
     }
 }
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnXgetrf(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *mut i64,
-    computeType: hipDataType,
-    bufferOnDevice: *mut ::std::os::raw::c_void,
-    workspaceInBytesOnDevice: usize,
-    bufferOnHost: *mut ::std::os::raw::c_void,
-    workspaceInBytesOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrf") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                computeType,
-                bufferOnDevice,
-                workspaceInBytesOnDevice,
-                bufferOnHost,
-                workspaceInBytesOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrf(
-                handle: hipsolverHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *mut i64,
-                computeType: hipDataType,
-                bufferOnDevice: *mut ::std::os::raw::c_void,
-                workspaceInBytesOnDevice: usize,
-                bufferOnHost: *mut ::std::os::raw::c_void,
-                workspaceInBytesOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrf(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                computeType,
-                bufferOnDevice,
-                workspaceInBytesOnDevice,
-                bufferOnHost,
-                workspaceInBytesOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgetrf(
-    handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *mut i64,
-    computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrf") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrf(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *mut i64,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrf(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnXgetrf_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -31076,374 +22653,81 @@ pub unsafe fn hipsolverDnXgetrf_bufferSize(
         }
     }
 }
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnXgetrf_bufferSize(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    m: i64,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    computeType: hipDataType,
-    lwork: *mut usize,
-    workspaceInBytesOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrf_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                computeType,
-                lwork,
-                workspaceInBytesOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrf_bufferSize(
-                handle: hipsolverHandle_t,
-                params: hipsolverDnParams_t,
-                m: i64,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                computeType: hipDataType,
-                lwork: *mut usize,
-                workspaceInBytesOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrf_bufferSize(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                computeType,
-                lwork,
-                workspaceInBytesOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgetrf_bufferSize(
+pub unsafe fn hipsolverDnXgetrs(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
-    m: i64,
+    trans: hipsolverOperation_t,
     n: i64,
+    nrhs: i64,
     dataTypeA: hipDataType,
     A: *const ::std::os::raw::c_void,
     lda: i64,
-    computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
+    devIpiv: *const i64,
+    dataTypeB: hipDataType,
+    B: *mut ::std::os::raw::c_void,
+    ldb: i64,
+    devInfo: *mut ::std::os::raw::c_int,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverDnParams_t,
+            hipsolverOperation_t,
             i64,
             i64,
             hipDataType,
             *const ::std::os::raw::c_void,
             i64,
+            *const i64,
             hipDataType,
-            *mut usize,
-            *mut usize,
+            *mut ::std::os::raw::c_void,
+            i64,
+            *mut ::std::os::raw::c_int,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrf_bufferSize") });
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrs") });
         unsafe {
             _f(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
+                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
+                devInfo,
             )
         }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnXgetrf_bufferSize(
+            fn hipsolverDnXgetrs(
                 handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
-                m: i64,
+                trans: hipsolverOperation_t,
                 n: i64,
+                nrhs: i64,
                 dataTypeA: hipDataType,
                 A: *const ::std::os::raw::c_void,
                 lda: i64,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
+                devIpiv: *const i64,
+                dataTypeB: hipDataType,
+                B: *mut ::std::os::raw::c_void,
+                ldb: i64,
+                devInfo: *mut ::std::os::raw::c_int,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnXgetrf_bufferSize(
-                handle,
-                params,
-                m,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
+            hipsolverDnXgetrs(
+                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
+                devInfo,
             )
         }
     }
 }
 #[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
-pub unsafe fn hipsolverDnXgetrs(
-    handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    trans: hipsolverOperation_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *const i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverOperation_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            *const i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrs") });
-        unsafe {
-            _f(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrs(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                trans: hipsolverOperation_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *const i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrs(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnXgetrs(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    trans: hipsolverOperation_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *mut i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            hipsolverOperation_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrs") });
-        unsafe {
-            _f(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrs(
-                handle: hipsolverHandle_t,
-                params: hipsolverDnParams_t,
-                trans: hipsolverOperation_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *mut i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrs(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXgetrs(
-    handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    trans: hipsolverOperation_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *const i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverOperation_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            *const i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXgetrs") });
-        unsafe {
-            _f(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXgetrs(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                trans: hipsolverOperation_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *const i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXgetrs(
-                handle, params, trans, n, nrhs, dataTypeA, A, lda, devIpiv, dataTypeB, B, ldb,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
 pub unsafe fn hipsolverDnXlarft(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
@@ -31460,10 +22744,10 @@ pub unsafe fn hipsolverDnXlarft(
     T: *mut ::std::os::raw::c_void,
     ldt: i64,
     computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
+    work: *mut ::std::os::raw::c_void,
+    lwork: usize,
+    bufferOnHost: *mut ::std::os::raw::c_void,
+    workspaceInBytesOnHost: usize,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -31479,127 +22763,6 @@ pub unsafe fn hipsolverDnXlarft(
             i64,
             hipDataType,
             *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXlarft") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                direct,
-                storev,
-                n,
-                k,
-                dataTypeV,
-                V,
-                ldv,
-                dataTypeTau,
-                tau,
-                dataTypeT,
-                T,
-                ldt,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXlarft(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                direct: hipsolverDirectMode_t,
-                storev: hipsolverStorevMode_t,
-                n: i64,
-                k: i64,
-                dataTypeV: hipDataType,
-                V: *mut ::std::os::raw::c_void,
-                ldv: i64,
-                dataTypeTau: hipDataType,
-                tau: *mut ::std::os::raw::c_void,
-                dataTypeT: hipDataType,
-                T: *mut ::std::os::raw::c_void,
-                ldt: i64,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXlarft(
-                handle,
-                params,
-                direct,
-                storev,
-                n,
-                k,
-                dataTypeV,
-                V,
-                ldv,
-                dataTypeTau,
-                tau,
-                dataTypeT,
-                T,
-                ldt,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXlarft(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    direct: hipsolverDirectMode_t,
-    storev: hipsolverStorevMode_t,
-    n: i64,
-    k: i64,
-    dataTypeV: hipDataType,
-    V: *const ::std::os::raw::c_void,
-    ldv: i64,
-    dataTypeTau: hipDataType,
-    tau: *const ::std::os::raw::c_void,
-    dataTypeT: hipDataType,
-    T: *mut ::std::os::raw::c_void,
-    ldt: i64,
-    computeType: hipDataType,
-    work: *mut ::std::os::raw::c_void,
-    lwork: usize,
-    bufferOnHost: *mut ::std::os::raw::c_void,
-    workspaceInBytesOnHost: usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            hipsolverDirectMode_t,
-            hipsolverStorevMode_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
             hipDataType,
             *mut ::std::os::raw::c_void,
             i64,
@@ -31639,17 +22802,17 @@ pub unsafe fn hipsolverDnXlarft(
     {
         unsafe extern "C" {
             fn hipsolverDnXlarft(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 direct: hipsolverDirectMode_t,
                 storev: hipsolverStorevMode_t,
                 n: i64,
                 k: i64,
                 dataTypeV: hipDataType,
-                V: *const ::std::os::raw::c_void,
+                V: *mut ::std::os::raw::c_void,
                 ldv: i64,
                 dataTypeTau: hipDataType,
-                tau: *const ::std::os::raw::c_void,
+                tau: *mut ::std::os::raw::c_void,
                 dataTypeT: hipDataType,
                 T: *mut ::std::os::raw::c_void,
                 ldt: i64,
@@ -31685,120 +22848,15 @@ pub unsafe fn hipsolverDnXlarft(
         }
     }
 }
-#[cfg(any(feature = "rocm-10010", feature = "rocm-10020"))]
+#[cfg(any(
+    feature = "rocm-10010",
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub unsafe fn hipsolverDnXlarft_bufferSize(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    direct: hipsolverDirectMode_t,
-    storev: hipsolverStorevMode_t,
-    n: i64,
-    k: i64,
-    dataTypeV: hipDataType,
-    V: *const ::std::os::raw::c_void,
-    ldv: i64,
-    dataTypeTau: hipDataType,
-    tau: *const ::std::os::raw::c_void,
-    dataTypeT: hipDataType,
-    T: *mut ::std::os::raw::c_void,
-    ldt: i64,
-    computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverDirectMode_t,
-            hipsolverStorevMode_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXlarft_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                direct,
-                storev,
-                n,
-                k,
-                dataTypeV,
-                V,
-                ldv,
-                dataTypeTau,
-                tau,
-                dataTypeT,
-                T,
-                ldt,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXlarft_bufferSize(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                direct: hipsolverDirectMode_t,
-                storev: hipsolverStorevMode_t,
-                n: i64,
-                k: i64,
-                dataTypeV: hipDataType,
-                V: *const ::std::os::raw::c_void,
-                ldv: i64,
-                dataTypeTau: hipDataType,
-                tau: *const ::std::os::raw::c_void,
-                dataTypeT: hipDataType,
-                T: *mut ::std::os::raw::c_void,
-                ldt: i64,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXlarft_bufferSize(
-                handle,
-                params,
-                direct,
-                storev,
-                n,
-                k,
-                dataTypeV,
-                V,
-                ldv,
-                dataTypeTau,
-                tau,
-                dataTypeT,
-                T,
-                ldt,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXlarft_bufferSize(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     direct: hipsolverDirectMode_t,
     storev: hipsolverStorevMode_t,
@@ -31819,7 +22877,7 @@ pub unsafe fn hipsolverDnXlarft_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverDirectMode_t,
             hipsolverStorevMode_t,
@@ -31865,7 +22923,7 @@ pub unsafe fn hipsolverDnXlarft_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXlarft_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 direct: hipsolverDirectMode_t,
                 storev: hipsolverStorevMode_t,
@@ -32072,81 +23130,8 @@ pub unsafe fn hipsolverDnXpotrf_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnXpotrs(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    info: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverFillMode_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXpotrs") });
-        unsafe {
-            _f(
-                handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, info,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXpotrs(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                info: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXpotrs(
-                handle, params, uplo, n, nrhs, dataTypeA, A, lda, dataTypeB, B, ldb, info,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXpotrs(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     uplo: hipsolverFillMode_t,
     n: i64,
@@ -32162,7 +23147,7 @@ pub unsafe fn hipsolverDnXpotrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverFillMode_t,
             i64,
@@ -32187,7 +23172,7 @@ pub unsafe fn hipsolverDnXpotrs(
     {
         unsafe extern "C" {
             fn hipsolverDnXpotrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 uplo: hipsolverFillMode_t,
                 n: i64,
@@ -32212,121 +23197,13 @@ pub unsafe fn hipsolverDnXpotrs(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsyevBatched(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeW: hipDataType,
-    W: *mut ::std::os::raw::c_void,
-    computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-    batchSize: i64,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-            i64,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsyevBatched") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-                batchSize,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsyevBatched(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *mut ::std::os::raw::c_void,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-                batchSize: i64,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsyevBatched(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-                batchSize,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsyevBatched(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     jobz: hipsolverEigMode_t,
     uplo: hipsolverFillMode_t,
@@ -32347,7 +23224,7 @@ pub unsafe fn hipsolverDnXsyevBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverFillMode_t,
@@ -32393,7 +23270,7 @@ pub unsafe fn hipsolverDnXsyevBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobz: hipsolverEigMode_t,
                 uplo: hipsolverFillMode_t,
@@ -32439,106 +23316,13 @@ pub unsafe fn hipsolverDnXsyevBatched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *const ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeW: hipDataType,
-    W: *const ::std::os::raw::c_void,
-    computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
-    batchSize: i64,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-            i64,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsyevBatched_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-                batchSize,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsyevBatched_bufferSize(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *const ::std::os::raw::c_void,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-                batchSize: i64,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsyevBatched_bufferSize(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-                batchSize,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     jobz: hipsolverEigMode_t,
     uplo: hipsolverFillMode_t,
@@ -32556,7 +23340,7 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverFillMode_t,
@@ -32596,7 +23380,7 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevBatched_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 jobz: hipsolverEigMode_t,
                 uplo: hipsolverFillMode_t,
@@ -32636,116 +23420,13 @@ pub unsafe fn hipsolverDnXsyevBatched_bufferSize(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsyevd(
     handle: hipsolverDnHandle_t,
-    params: hipsolverDnParams_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeW: hipDataType,
-    W: *mut ::std::os::raw::c_void,
-    computeType: hipDataType,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsyevd") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsyevd(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *mut ::std::os::raw::c_void,
-                computeType: hipDataType,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsyevd(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsyevd(
-    handle: hipsolverHandle_t,
     params: hipsolverDnParams_t,
     evect: hipsolverEigMode_t,
     uplo: hipsolverFillMode_t,
@@ -32765,7 +23446,7 @@ pub unsafe fn hipsolverDnXsyevd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverFillMode_t,
@@ -32809,7 +23490,7 @@ pub unsafe fn hipsolverDnXsyevd(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 evect: hipsolverEigMode_t,
                 uplo: hipsolverFillMode_t,
@@ -32853,22 +23534,25 @@ pub unsafe fn hipsolverDnXsyevd(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsyevd_bufferSize(
     handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
-    jobz: hipsolverEigMode_t,
+    evect: hipsolverEigMode_t,
     uplo: hipsolverFillMode_t,
     n: i64,
     dataTypeA: hipDataType,
     A: *const ::std::os::raw::c_void,
     lda: i64,
-    dataTypeW: hipDataType,
-    W: *const ::std::os::raw::c_void,
+    dataTypeD: hipDataType,
+    D: *const ::std::os::raw::c_void,
     computeType: hipDataType,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
+    lwork: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -32883,97 +23567,6 @@ pub unsafe fn hipsolverDnXsyevd_bufferSize(
             i64,
             hipDataType,
             *const ::std::os::raw::c_void,
-            hipDataType,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsyevd_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsyevd_bufferSize(
-                handle: hipsolverDnHandle_t,
-                params: hipsolverDnParams_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                dataTypeW: hipDataType,
-                W: *const ::std::os::raw::c_void,
-                computeType: hipDataType,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsyevd_bufferSize(
-                handle,
-                params,
-                jobz,
-                uplo,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                dataTypeW,
-                W,
-                computeType,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsyevd_bufferSize(
-    handle: hipsolverHandle_t,
-    params: hipsolverDnParams_t,
-    evect: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    dataTypeD: hipDataType,
-    D: *mut ::std::os::raw::c_void,
-    computeType: hipDataType,
-    lwork: *mut usize,
-    workspaceInBytesOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverDnParams_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
             hipDataType,
             *mut usize,
             *mut usize,
@@ -33002,16 +23595,16 @@ pub unsafe fn hipsolverDnXsyevd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 evect: hipsolverEigMode_t,
                 uplo: hipsolverFillMode_t,
                 n: i64,
                 dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
+                A: *const ::std::os::raw::c_void,
                 lda: i64,
                 dataTypeD: hipDataType,
-                D: *mut ::std::os::raw::c_void,
+                D: *const ::std::os::raw::c_void,
                 computeType: hipDataType,
                 lwork: *mut usize,
                 workspaceInBytesOnHost: *mut usize,
@@ -33038,7 +23631,7 @@ pub unsafe fn hipsolverDnXsyevd_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXsyevdx(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     evect: hipsolverEigMode_t,
     erange: hipsolverEigRange_t,
@@ -33064,7 +23657,7 @@ pub unsafe fn hipsolverDnXsyevdx(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
@@ -33120,7 +23713,7 @@ pub unsafe fn hipsolverDnXsyevdx(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevdx(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 evect: hipsolverEigMode_t,
                 erange: hipsolverEigRange_t,
@@ -33174,7 +23767,7 @@ pub unsafe fn hipsolverDnXsyevdx(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnXsyevdx_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     params: hipsolverDnParams_t,
     evect: hipsolverEigMode_t,
     erange: hipsolverEigRange_t,
@@ -33197,7 +23790,7 @@ pub unsafe fn hipsolverDnXsyevdx_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverDnParams_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
@@ -33247,7 +23840,7 @@ pub unsafe fn hipsolverDnXsyevdx_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnXsyevdx_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 params: hipsolverDnParams_t,
                 evect: hipsolverEigMode_t,
                 erange: hipsolverEigRange_t,
@@ -33421,7 +24014,10 @@ pub unsafe fn hipsolverDnXsyevjSetTolerance(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsytrs(
     handle: hipsolverDnHandle_t,
@@ -33430,112 +24026,6 @@ pub unsafe fn hipsolverDnXsytrs(
     nrhs: i64,
     dataTypeA: hipDataType,
     A: *const ::std::os::raw::c_void,
-    lda: i64,
-    devIpiv: *const i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverFillMode_t,
-            i64,
-            i64,
-            hipDataType,
-            *const ::std::os::raw::c_void,
-            i64,
-            *const i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsytrs") });
-        unsafe {
-            _f(
-                handle,
-                uplo,
-                n,
-                nrhs,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                dataTypeB,
-                B,
-                ldb,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsytrs(
-                handle: hipsolverDnHandle_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *const i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsytrs(
-                handle,
-                uplo,
-                n,
-                nrhs,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                dataTypeB,
-                B,
-                ldb,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsytrs(
-    handle: hipsolverDnHandle_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
     lda: i64,
     ipiv: *const i64,
     dataTypeB: hipDataType,
@@ -33555,7 +24045,7 @@ pub unsafe fn hipsolverDnXsytrs(
             i64,
             i64,
             hipDataType,
-            *mut ::std::os::raw::c_void,
+            *const ::std::os::raw::c_void,
             i64,
             *const i64,
             hipDataType,
@@ -33599,7 +24089,7 @@ pub unsafe fn hipsolverDnXsytrs(
                 n: i64,
                 nrhs: i64,
                 dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
+                A: *const ::std::os::raw::c_void,
                 lda: i64,
                 ipiv: *const i64,
                 dataTypeB: hipDataType,
@@ -33638,7 +24128,10 @@ pub unsafe fn hipsolverDnXsytrs(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsolverDnXsytrs_bufferSize(
     handle: hipsolverDnHandle_t,
@@ -33648,12 +24141,12 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
     dataTypeA: hipDataType,
     A: *const ::std::os::raw::c_void,
     lda: i64,
-    devIpiv: *const i64,
+    ipiv: *const i64,
     dataTypeB: hipDataType,
     B: *mut ::std::os::raw::c_void,
     ldb: i64,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -33683,97 +24176,6 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
                 dataTypeA,
                 A,
                 lda,
-                devIpiv,
-                dataTypeB,
-                B,
-                ldb,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXsytrs_bufferSize(
-                handle: hipsolverDnHandle_t,
-                uplo: hipsolverFillMode_t,
-                n: i64,
-                nrhs: i64,
-                dataTypeA: hipDataType,
-                A: *const ::std::os::raw::c_void,
-                lda: i64,
-                devIpiv: *const i64,
-                dataTypeB: hipDataType,
-                B: *mut ::std::os::raw::c_void,
-                ldb: i64,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXsytrs_bufferSize(
-                handle,
-                uplo,
-                n,
-                nrhs,
-                dataTypeA,
-                A,
-                lda,
-                devIpiv,
-                dataTypeB,
-                B,
-                ldb,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXsytrs_bufferSize(
-    handle: hipsolverDnHandle_t,
-    uplo: hipsolverFillMode_t,
-    n: i64,
-    nrhs: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    ipiv: *const i64,
-    dataTypeB: hipDataType,
-    B: *mut ::std::os::raw::c_void,
-    ldb: i64,
-    workspaceInBytesOnDevice: *mut usize,
-    workspaceInBytesOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverFillMode_t,
-            i64,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *const i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXsytrs_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                uplo,
-                n,
-                nrhs,
-                dataTypeA,
-                A,
-                lda,
                 ipiv,
                 dataTypeB,
                 B,
@@ -33792,7 +24194,7 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
                 n: i64,
                 nrhs: i64,
                 dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
+                A: *const ::std::os::raw::c_void,
                 lda: i64,
                 ipiv: *const i64,
                 dataTypeB: hipDataType,
@@ -33821,97 +24223,16 @@ pub unsafe fn hipsolverDnXsytrs_bufferSize(
         }
     }
 }
-#[cfg(feature = "rocm-10020")]
+#[cfg(any(
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub unsafe fn hipsolverDnXtrtri(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     diag: hipsolverDiagType_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    workOnDevice: *mut ::std::os::raw::c_void,
-    lworkOnDevice: usize,
-    workOnHost: *mut ::std::os::raw::c_void,
-    lworkOnHost: usize,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverFillMode_t,
-            hipsolverDiagType_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_void,
-            usize,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXtrtri") });
-        unsafe {
-            _f(
-                handle,
-                uplo,
-                diag,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXtrtri(
-                handle: hipsolverDnHandle_t,
-                uplo: hipsolverFillMode_t,
-                diag: hipsolverDiagType_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                workOnDevice: *mut ::std::os::raw::c_void,
-                lworkOnDevice: usize,
-                workOnHost: *mut ::std::os::raw::c_void,
-                lworkOnHost: usize,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXtrtri(
-                handle,
-                uplo,
-                diag,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                workOnDevice,
-                lworkOnDevice,
-                workOnHost,
-                lworkOnHost,
-                devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXtrtri(
-    handle: hipsolverDnHandle_t,
-    uplo: hipsolverFillMode_t,
-    diag: hipblasDiagType_t,
     n: i64,
     dataTypeA: hipDataType,
     A: *mut ::std::os::raw::c_void,
@@ -33927,7 +24248,7 @@ pub unsafe fn hipsolverDnXtrtri(
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverFillMode_t,
-            hipblasDiagType_t,
+            hipsolverDiagType_t,
             i64,
             hipDataType,
             *mut ::std::os::raw::c_void,
@@ -33963,7 +24284,7 @@ pub unsafe fn hipsolverDnXtrtri(
             fn hipsolverDnXtrtri(
                 handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
-                diag: hipblasDiagType_t,
+                diag: hipsolverDiagType_t,
                 n: i64,
                 dataTypeA: hipDataType,
                 A: *mut ::std::os::raw::c_void,
@@ -33993,7 +24314,12 @@ pub unsafe fn hipsolverDnXtrtri(
         }
     }
 }
-#[cfg(feature = "rocm-10020")]
+#[cfg(any(
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
+))]
 pub unsafe fn hipsolverDnXtrtri_bufferSize(
     handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
@@ -34002,8 +24328,8 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
     dataTypeA: hipDataType,
     A: *mut ::std::os::raw::c_void,
     lda: i64,
-    lworkOnDevice: *mut usize,
-    lworkOnHost: *mut usize,
+    workspaceInBytesOnDevice: *mut usize,
+    workspaceInBytesOnHost: *mut usize,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -34029,77 +24355,6 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
                 dataTypeA,
                 A,
                 lda,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnXtrtri_bufferSize(
-                handle: hipsolverDnHandle_t,
-                uplo: hipsolverFillMode_t,
-                diag: hipsolverDiagType_t,
-                n: i64,
-                dataTypeA: hipDataType,
-                A: *mut ::std::os::raw::c_void,
-                lda: i64,
-                lworkOnDevice: *mut usize,
-                lworkOnHost: *mut usize,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnXtrtri_bufferSize(
-                handle,
-                uplo,
-                diag,
-                n,
-                dataTypeA,
-                A,
-                lda,
-                lworkOnDevice,
-                lworkOnHost,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnXtrtri_bufferSize(
-    handle: hipsolverDnHandle_t,
-    uplo: hipsolverFillMode_t,
-    diag: hipblasDiagType_t,
-    n: i64,
-    dataTypeA: hipDataType,
-    A: *mut ::std::os::raw::c_void,
-    lda: i64,
-    workspaceInBytesOnDevice: *mut usize,
-    workspaceInBytesOnHost: *mut usize,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverFillMode_t,
-            hipblasDiagType_t,
-            i64,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-            i64,
-            *mut usize,
-            *mut usize,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnXtrtri_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                uplo,
-                diag,
-                n,
-                dataTypeA,
-                A,
-                lda,
                 workspaceInBytesOnDevice,
                 workspaceInBytesOnHost,
             )
@@ -34111,7 +24366,7 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
             fn hipsolverDnXtrtri_bufferSize(
                 handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
-                diag: hipblasDiagType_t,
+                diag: hipsolverDiagType_t,
                 n: i64,
                 dataTypeA: hipDataType,
                 A: *mut ::std::os::raw::c_void,
@@ -34137,7 +24392,7 @@ pub unsafe fn hipsolverDnXtrtri_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZCgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34155,7 +24410,7 @@ pub unsafe fn hipsolverDnZCgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34182,7 +24437,7 @@ pub unsafe fn hipsolverDnZCgels(
     {
         unsafe extern "C" {
             fn hipsolverDnZCgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34207,7 +24462,7 @@ pub unsafe fn hipsolverDnZCgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZCgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34223,7 +24478,7 @@ pub unsafe fn hipsolverDnZCgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34244,7 +24499,7 @@ pub unsafe fn hipsolverDnZCgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZCgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34265,7 +24520,7 @@ pub unsafe fn hipsolverDnZCgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZCgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34283,7 +24538,7 @@ pub unsafe fn hipsolverDnZCgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34310,7 +24565,7 @@ pub unsafe fn hipsolverDnZCgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnZCgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34335,7 +24590,7 @@ pub unsafe fn hipsolverDnZCgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZCgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34351,7 +24606,7 @@ pub unsafe fn hipsolverDnZCgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34376,7 +24631,7 @@ pub unsafe fn hipsolverDnZCgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZCgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34399,7 +24654,7 @@ pub unsafe fn hipsolverDnZCgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZEgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34417,7 +24672,7 @@ pub unsafe fn hipsolverDnZEgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34444,7 +24699,7 @@ pub unsafe fn hipsolverDnZEgels(
     {
         unsafe extern "C" {
             fn hipsolverDnZEgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34469,7 +24724,7 @@ pub unsafe fn hipsolverDnZEgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZEgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34485,7 +24740,7 @@ pub unsafe fn hipsolverDnZEgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34506,7 +24761,7 @@ pub unsafe fn hipsolverDnZEgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZEgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34527,7 +24782,7 @@ pub unsafe fn hipsolverDnZEgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZEgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34545,7 +24800,7 @@ pub unsafe fn hipsolverDnZEgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34572,7 +24827,7 @@ pub unsafe fn hipsolverDnZEgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnZEgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34597,7 +24852,7 @@ pub unsafe fn hipsolverDnZEgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZEgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34613,7 +24868,7 @@ pub unsafe fn hipsolverDnZEgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34638,7 +24893,7 @@ pub unsafe fn hipsolverDnZEgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZEgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34661,7 +24916,7 @@ pub unsafe fn hipsolverDnZEgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZKgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34679,7 +24934,7 @@ pub unsafe fn hipsolverDnZKgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34706,7 +24961,7 @@ pub unsafe fn hipsolverDnZKgels(
     {
         unsafe extern "C" {
             fn hipsolverDnZKgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34731,7 +24986,7 @@ pub unsafe fn hipsolverDnZKgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZKgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34747,7 +25002,7 @@ pub unsafe fn hipsolverDnZKgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34768,7 +25023,7 @@ pub unsafe fn hipsolverDnZKgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZKgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34789,7 +25044,7 @@ pub unsafe fn hipsolverDnZKgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZKgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34807,7 +25062,7 @@ pub unsafe fn hipsolverDnZKgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34834,7 +25089,7 @@ pub unsafe fn hipsolverDnZKgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnZKgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34859,7 +25114,7 @@ pub unsafe fn hipsolverDnZKgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZKgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -34875,7 +25130,7 @@ pub unsafe fn hipsolverDnZKgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -34900,7 +25155,7 @@ pub unsafe fn hipsolverDnZKgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZKgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -34923,7 +25178,7 @@ pub unsafe fn hipsolverDnZKgesv_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZYgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -34941,7 +25196,7 @@ pub unsafe fn hipsolverDnZYgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -34968,7 +25223,7 @@ pub unsafe fn hipsolverDnZYgels(
     {
         unsafe extern "C" {
             fn hipsolverDnZYgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -34993,7 +25248,7 @@ pub unsafe fn hipsolverDnZYgels(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZYgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -35009,7 +25264,7 @@ pub unsafe fn hipsolverDnZYgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -35030,7 +25285,7 @@ pub unsafe fn hipsolverDnZYgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZYgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -35051,7 +25306,7 @@ pub unsafe fn hipsolverDnZYgels_bufferSize(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZYgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35069,7 +25324,7 @@ pub unsafe fn hipsolverDnZYgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35096,7 +25351,7 @@ pub unsafe fn hipsolverDnZYgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnZYgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35121,7 +25376,7 @@ pub unsafe fn hipsolverDnZYgesv(
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZYgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35137,7 +25392,7 @@ pub unsafe fn hipsolverDnZYgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35162,7 +25417,7 @@ pub unsafe fn hipsolverDnZYgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZYgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35184,7 +25439,7 @@ pub unsafe fn hipsolverDnZYgesv_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZZgels(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -35202,7 +25457,7 @@ pub unsafe fn hipsolverDnZZgels(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -35229,7 +25484,7 @@ pub unsafe fn hipsolverDnZZgels(
     {
         unsafe extern "C" {
             fn hipsolverDnZZgels(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -35253,7 +25508,7 @@ pub unsafe fn hipsolverDnZZgels(
     }
 }
 pub unsafe fn hipsolverDnZZgels_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -35269,7 +25524,7 @@ pub unsafe fn hipsolverDnZZgels_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -35290,7 +25545,7 @@ pub unsafe fn hipsolverDnZZgels_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZZgels_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -35310,7 +25565,7 @@ pub unsafe fn hipsolverDnZZgels_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZZgesv(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35328,7 +25583,7 @@ pub unsafe fn hipsolverDnZZgesv(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35355,7 +25610,7 @@ pub unsafe fn hipsolverDnZZgesv(
     {
         unsafe extern "C" {
             fn hipsolverDnZZgesv(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35379,7 +25634,7 @@ pub unsafe fn hipsolverDnZZgesv(
     }
 }
 pub unsafe fn hipsolverDnZZgesv_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35395,7 +25650,7 @@ pub unsafe fn hipsolverDnZZgesv_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35420,7 +25675,7 @@ pub unsafe fn hipsolverDnZZgesv_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZZgesv_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35442,7 +25697,7 @@ pub unsafe fn hipsolverDnZZgesv_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZgebrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35458,7 +25713,7 @@ pub unsafe fn hipsolverDnZgebrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35479,7 +25734,7 @@ pub unsafe fn hipsolverDnZgebrd(
     {
         unsafe extern "C" {
             fn hipsolverDnZgebrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35497,7 +25752,7 @@ pub unsafe fn hipsolverDnZgebrd(
     }
 }
 pub unsafe fn hipsolverDnZgebrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -35505,7 +25760,7 @@ pub unsafe fn hipsolverDnZgebrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -35518,7 +25773,7 @@ pub unsafe fn hipsolverDnZgebrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZgebrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -35528,7 +25783,7 @@ pub unsafe fn hipsolverDnZgebrd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZgeqrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35541,7 +25796,7 @@ pub unsafe fn hipsolverDnZgeqrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35559,7 +25814,7 @@ pub unsafe fn hipsolverDnZgeqrf(
     {
         unsafe extern "C" {
             fn hipsolverDnZgeqrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35574,7 +25829,7 @@ pub unsafe fn hipsolverDnZgeqrf(
     }
 }
 pub unsafe fn hipsolverDnZgeqrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -35584,7 +25839,7 @@ pub unsafe fn hipsolverDnZgeqrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -35599,7 +25854,7 @@ pub unsafe fn hipsolverDnZgeqrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZgeqrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -35611,7 +25866,7 @@ pub unsafe fn hipsolverDnZgeqrf_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZgesvd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobu: ::std::os::raw::c_schar,
     jobv: ::std::os::raw::c_schar,
     m: ::std::os::raw::c_int,
@@ -35631,7 +25886,7 @@ pub unsafe fn hipsolverDnZgesvd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_schar,
             ::std::os::raw::c_int,
@@ -35660,7 +25915,7 @@ pub unsafe fn hipsolverDnZgesvd(
     {
         unsafe extern "C" {
             fn hipsolverDnZgesvd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobu: ::std::os::raw::c_schar,
                 jobv: ::std::os::raw::c_schar,
                 m: ::std::os::raw::c_int,
@@ -35686,7 +25941,7 @@ pub unsafe fn hipsolverDnZgesvd(
     }
 }
 pub unsafe fn hipsolverDnZgesvd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     lwork: *mut ::std::os::raw::c_int,
@@ -35694,7 +25949,7 @@ pub unsafe fn hipsolverDnZgesvd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
@@ -35707,7 +25962,7 @@ pub unsafe fn hipsolverDnZgesvd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZgesvd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 lwork: *mut ::std::os::raw::c_int,
@@ -35717,7 +25972,7 @@ pub unsafe fn hipsolverDnZgesvd_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZgesvdaStridedBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -35742,7 +25997,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -35796,7 +26051,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnZgesvdaStridedBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -35847,7 +26102,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched(
     }
 }
 pub unsafe fn hipsolverDnZgesvdaStridedBatched_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
     rank: ::std::os::raw::c_int,
     m: ::std::os::raw::c_int,
@@ -35869,7 +26124,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverEigMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -35918,7 +26173,7 @@ pub unsafe fn hipsolverDnZgesvdaStridedBatched_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZgesvdaStridedBatched_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
                 rank: ::std::os::raw::c_int,
                 m: ::std::os::raw::c_int,
@@ -36307,7 +26562,7 @@ pub unsafe fn hipsolverDnZgesvdj_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZgetrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -36319,7 +26574,7 @@ pub unsafe fn hipsolverDnZgetrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -36336,7 +26591,7 @@ pub unsafe fn hipsolverDnZgetrf(
     {
         unsafe extern "C" {
             fn hipsolverDnZgetrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -36350,7 +26605,7 @@ pub unsafe fn hipsolverDnZgetrf(
     }
 }
 pub unsafe fn hipsolverDnZgetrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -36360,7 +26615,7 @@ pub unsafe fn hipsolverDnZgetrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -36375,7 +26630,7 @@ pub unsafe fn hipsolverDnZgetrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZgetrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -36386,67 +26641,8 @@ pub unsafe fn hipsolverDnZgetrf_bufferSize(
         unsafe { hipsolverDnZgetrf_bufferSize(handle, m, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnZgetrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     trans: hipsolverOperation_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -36460,7 +26656,7 @@ pub unsafe fn hipsolverDnZgetrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -36479,7 +26675,7 @@ pub unsafe fn hipsolverDnZgetrs(
     {
         unsafe extern "C" {
             fn hipsolverDnZgetrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 trans: hipsolverOperation_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -36494,727 +26690,10 @@ pub unsafe fn hipsolverDnZgetrs(
         unsafe { hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
     }
 }
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZgetrs(
-    handle: hipsolverHandle_t,
-    trans: hipblasOperation_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    devIpiv: *const ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZgetrs") });
-        unsafe { _f(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZgetrs(
-                handle: hipsolverHandle_t,
-                trans: hipblasOperation_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                devIpiv: *const ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZgetrs(handle, trans, n, nrhs, A, lda, devIpiv, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZheevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZheevd(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevd(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZheevd_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevd_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnZheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZheevdx(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnZheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZheevdx_bufferSize(
-    handle: hipsolverHandle_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevdx_bufferSize(
-                handle: hipsolverHandle_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevdx_bufferSize(
-                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -37222,14 +26701,13 @@ pub unsafe fn hipsolverDnZheevj(
     work: *mut hipDoubleComplex,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
             hipsolverDnHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -37237,23 +26715,18 @@ pub unsafe fn hipsolverDnZheevj(
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevj") });
-        unsafe {
-            _f(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
-            )
-        }
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnZheevj(
+            fn hipsolverDnZheevd(
                 handle: hipsolverDnHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -37261,17 +26734,198 @@ pub unsafe fn hipsolverDnZheevj(
                 work: *mut hipDoubleComplex,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnZheevd(handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo) }
+    }
+}
+pub unsafe fn hipsolverDnZheevd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevd_bufferSize") });
+        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZheevd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe { hipsolverDnZheevd_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork) }
+    }
+}
+pub unsafe fn hipsolverDnZheevdx(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut hipDoubleComplex,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f64,
+            *mut hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZheevdx(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f64,
+                work: *mut hipDoubleComplex,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnZheevj(
-                handle, jobz, uplo, n, A, lda, W, work, lwork, devInfo, params,
+            hipsolverDnZheevdx(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnZheevdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZheevdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnZheevdx_bufferSize(
+                handle, jobz, range, uplo, n, A, lda, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnZheevj(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -37332,101 +26986,6 @@ pub unsafe fn hipsolverDnZheevj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevjBatched(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevjBatched") });
-        unsafe {
-            _f(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevjBatched(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevjBatched(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                work,
-                lwork,
-                devInfo,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZheevjBatched(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -37512,78 +27071,6 @@ pub unsafe fn hipsolverDnZheevjBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevjBatched_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevjBatched_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZheevjBatched_bufferSize(
-                handle,
-                jobz,
-                uplo,
-                n,
-                A,
-                lda,
-                W,
-                lwork,
-                params,
-                batch_count,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -37646,62 +27133,6 @@ pub unsafe fn hipsolverDnZheevjBatched_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZheevj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZheevj_bufferSize") });
-        unsafe { _f(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZheevj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZheevj_bufferSize(
     handle: hipsolverDnHandle_t,
     jobz: hipsolverEigMode_t,
@@ -37748,794 +27179,11 @@ pub unsafe fn hipsolverDnZheevj_bufferSize(
         unsafe { hipsolverDnZheevj_bufferSize(handle, jobz, uplo, n, A, lda, W, lwork, params) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZhegvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhegvd(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvd(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvd(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZhegvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhegvd_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd_bufferSize") });
-        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvd_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZhegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnZhegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhegvdx(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *mut f64,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut f64,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *mut f64,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
-                lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZhegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsolverDnZhegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipsolverFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipsolverFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipsolverFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhegvdx_bufferSize(
-    handle: hipsolverHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    vl: f64,
-    vu: f64,
-    il: ::std::os::raw::c_int,
-    iu: ::std::os::raw::c_int,
-    nev: *mut ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipsolverEigRange_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            f64,
-            f64,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvdx_bufferSize(
-                handle: hipsolverHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                vl: f64,
-                vu: f64,
-                il: ::std::os::raw::c_int,
-                iu: ::std::os::raw::c_int,
-                nev: *mut ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvdx_bufferSize(
-                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZhegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -38545,7 +27193,6 @@ pub unsafe fn hipsolverDnZhegvj(
     work: *mut hipDoubleComplex,
     lwork: ::std::os::raw::c_int,
     devInfo: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
 ) -> hipsolverStatus_t {
     #[cfg(feature = "dynamic-loading")]
     {
@@ -38553,7 +27200,7 @@ pub unsafe fn hipsolverDnZhegvj(
             hipsolverDnHandle_t,
             hipsolverEigType_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -38563,24 +27210,23 @@ pub unsafe fn hipsolverDnZhegvj(
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
             *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
         ) -> hipsolverStatus_t;
         static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvj") });
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd") });
         unsafe {
             _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipsolverDnZhegvj(
+            fn hipsolverDnZhegvd(
                 handle: hipsolverDnHandle_t,
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -38590,17 +27236,233 @@ pub unsafe fn hipsolverDnZhegvj(
                 work: *mut hipDoubleComplex,
                 lwork: ::std::os::raw::c_int,
                 devInfo: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
             ) -> hipsolverStatus_t;
         }
         unsafe {
-            hipsolverDnZhegvj(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo, params,
+            hipsolverDnZhegvd(
+                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, work, lwork, devInfo,
             )
         }
     }
 }
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub unsafe fn hipsolverDnZhegvd_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvd_bufferSize") });
+        unsafe { _f(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork) }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZhegvd_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                B: *const hipDoubleComplex,
+                ldb: ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnZhegvd_bufferSize(handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork)
+        }
+    }
+}
+pub unsafe fn hipsolverDnZhegvdx(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *mut hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *mut hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *mut f64,
+    work: *mut hipDoubleComplex,
+    lwork: ::std::os::raw::c_int,
+    devInfo: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *mut hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *mut hipDoubleComplex,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *mut f64,
+            *mut hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZhegvdx(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *mut hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                B: *mut hipDoubleComplex,
+                ldb: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *mut f64,
+                work: *mut hipDoubleComplex,
+                lwork: ::std::os::raw::c_int,
+                devInfo: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnZhegvdx(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, work,
+                lwork, devInfo,
+            )
+        }
+    }
+}
+pub unsafe fn hipsolverDnZhegvdx_bufferSize(
+    handle: hipsolverDnHandle_t,
+    itype: hipsolverEigType_t,
+    jobz: hipsolverEigMode_t,
+    range: hipsolverEigRange_t,
+    uplo: hipsolverFillMode_t,
+    n: ::std::os::raw::c_int,
+    A: *const hipDoubleComplex,
+    lda: ::std::os::raw::c_int,
+    B: *const hipDoubleComplex,
+    ldb: ::std::os::raw::c_int,
+    vl: f64,
+    vu: f64,
+    il: ::std::os::raw::c_int,
+    iu: ::std::os::raw::c_int,
+    nev: *mut ::std::os::raw::c_int,
+    W: *const f64,
+    lwork: *mut ::std::os::raw::c_int,
+) -> hipsolverStatus_t {
+    #[cfg(feature = "dynamic-loading")]
+    {
+        type _F = unsafe extern "C" fn(
+            hipsolverDnHandle_t,
+            hipsolverEigType_t,
+            hipsolverEigMode_t,
+            hipsolverEigRange_t,
+            hipsolverFillMode_t,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            *const hipDoubleComplex,
+            ::std::os::raw::c_int,
+            f64,
+            f64,
+            ::std::os::raw::c_int,
+            ::std::os::raw::c_int,
+            *mut ::std::os::raw::c_int,
+            *const f64,
+            *mut ::std::os::raw::c_int,
+        ) -> hipsolverStatus_t;
+        static _S: OnceLock<_F> = OnceLock::new();
+        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvdx_bufferSize") });
+        unsafe {
+            _f(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+    #[cfg(not(feature = "dynamic-loading"))]
+    {
+        unsafe extern "C" {
+            fn hipsolverDnZhegvdx_bufferSize(
+                handle: hipsolverDnHandle_t,
+                itype: hipsolverEigType_t,
+                jobz: hipsolverEigMode_t,
+                range: hipsolverEigRange_t,
+                uplo: hipsolverFillMode_t,
+                n: ::std::os::raw::c_int,
+                A: *const hipDoubleComplex,
+                lda: ::std::os::raw::c_int,
+                B: *const hipDoubleComplex,
+                ldb: ::std::os::raw::c_int,
+                vl: f64,
+                vu: f64,
+                il: ::std::os::raw::c_int,
+                iu: ::std::os::raw::c_int,
+                nev: *mut ::std::os::raw::c_int,
+                W: *const f64,
+                lwork: *mut ::std::os::raw::c_int,
+            ) -> hipsolverStatus_t;
+        }
+        unsafe {
+            hipsolverDnZhegvdx_bufferSize(
+                handle, itype, jobz, range, uplo, n, A, lda, B, ldb, vl, vu, il, iu, nev, W, lwork,
+            )
+        }
+    }
+}
 pub unsafe fn hipsolverDnZhegvj(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -38670,79 +27532,6 @@ pub unsafe fn hipsolverDnZhegvj(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
-pub unsafe fn hipsolverDnZhegvj_bufferSize(
-    handle: hipsolverDnHandle_t,
-    itype: hipsolverEigType_t,
-    jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *const hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    W: *const f64,
-    lwork: *mut ::std::os::raw::c_int,
-    params: hipsolverSyevjInfo_t,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverDnHandle_t,
-            hipsolverEigType_t,
-            hipsolverEigMode_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *mut ::std::os::raw::c_int,
-            hipsolverSyevjInfo_t,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhegvj_bufferSize") });
-        unsafe {
-            _f(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhegvj_bufferSize(
-                handle: hipsolverDnHandle_t,
-                itype: hipsolverEigType_t,
-                jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *const hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                W: *const f64,
-                lwork: *mut ::std::os::raw::c_int,
-                params: hipsolverSyevjInfo_t,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZhegvj_bufferSize(
-                handle, itype, jobz, uplo, n, A, lda, B, ldb, W, lwork, params,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverDnZhegvj_bufferSize(
     handle: hipsolverDnHandle_t,
     itype: hipsolverEigType_t,
@@ -38806,70 +27595,8 @@ pub unsafe fn hipsolverDnZhegvj_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZhetrd(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    D: *mut f64,
-    E: *mut f64,
-    tau: *mut hipDoubleComplex,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut f64,
-            *mut f64,
-            *mut hipDoubleComplex,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhetrd") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhetrd(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                D: *mut f64,
-                E: *mut f64,
-                tau: *mut hipDoubleComplex,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhetrd(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -38884,7 +27611,7 @@ pub unsafe fn hipsolverDnZhetrd(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -38904,7 +27631,7 @@ pub unsafe fn hipsolverDnZhetrd(
     {
         unsafe extern "C" {
             fn hipsolverDnZhetrd(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -38920,64 +27647,8 @@ pub unsafe fn hipsolverDnZhetrd(
         unsafe { hipsolverDnZhetrd(handle, uplo, n, A, lda, D, E, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZhetrd_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    D: *const f64,
-    E: *const f64,
-    tau: *const hipDoubleComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const f64,
-            *const f64,
-            *const hipDoubleComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZhetrd_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZhetrd_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                D: *const f64,
-                E: *const f64,
-                tau: *const hipDoubleComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZhetrd_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipDoubleComplex,
@@ -38990,7 +27661,7 @@ pub unsafe fn hipsolverDnZhetrd_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipDoubleComplex,
@@ -39008,7 +27679,7 @@ pub unsafe fn hipsolverDnZhetrd_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZhetrd_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipDoubleComplex,
@@ -39022,61 +27693,8 @@ pub unsafe fn hipsolverDnZhetrd_bufferSize(
         unsafe { hipsolverDnZhetrd_bufferSize(handle, uplo, n, A, lda, D, E, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotrf") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -39088,7 +27706,7 @@ pub unsafe fn hipsolverDnZpotrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -39105,7 +27723,7 @@ pub unsafe fn hipsolverDnZpotrf(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -39118,58 +27736,8 @@ pub unsafe fn hipsolverDnZpotrf(
         unsafe { hipsolverDnZpotrf(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotrfBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotrfBatched") });
-        unsafe { _f(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotrfBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotrfBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut *mut hipDoubleComplex,
@@ -39180,7 +27748,7 @@ pub unsafe fn hipsolverDnZpotrfBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut hipDoubleComplex,
@@ -39196,7 +27764,7 @@ pub unsafe fn hipsolverDnZpotrfBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotrfBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut *mut hipDoubleComplex,
@@ -39208,55 +27776,8 @@ pub unsafe fn hipsolverDnZpotrfBatched(
         unsafe { hipsolverDnZpotrfBatched(handle, uplo, n, A, lda, devInfo, batch_count) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotrf_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotrf_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotrf_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -39266,7 +27787,7 @@ pub unsafe fn hipsolverDnZpotrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -39281,7 +27802,7 @@ pub unsafe fn hipsolverDnZpotrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -39292,61 +27813,8 @@ pub unsafe fn hipsolverDnZpotrf_bufferSize(
         unsafe { hipsolverDnZpotrf_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotri(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotri") });
-        unsafe { _f(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotri(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotri(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -39358,7 +27826,7 @@ pub unsafe fn hipsolverDnZpotri(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -39375,7 +27843,7 @@ pub unsafe fn hipsolverDnZpotri(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotri(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -39388,55 +27856,8 @@ pub unsafe fn hipsolverDnZpotri(
         unsafe { hipsolverDnZpotri(handle, uplo, n, A, lda, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotri_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotri_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotri_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotri_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -39446,7 +27867,7 @@ pub unsafe fn hipsolverDnZpotri_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -39461,7 +27882,7 @@ pub unsafe fn hipsolverDnZpotri_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotri_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -39472,64 +27893,8 @@ pub unsafe fn hipsolverDnZpotri_bufferSize(
         unsafe { hipsolverDnZpotri_bufferSize(handle, uplo, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotrs(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotrs") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotrs(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotrs(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -39542,7 +27907,7 @@ pub unsafe fn hipsolverDnZpotrs(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -39560,7 +27925,7 @@ pub unsafe fn hipsolverDnZpotrs(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotrs(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -39574,69 +27939,8 @@ pub unsafe fn hipsolverDnZpotrs(
         unsafe { hipsolverDnZpotrs(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZpotrsBatched(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    nrhs: ::std::os::raw::c_int,
-    A: *mut *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    B: *mut *mut hipDoubleComplex,
-    ldb: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-    batch_count: ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZpotrsBatched") });
-        unsafe { _f(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZpotrsBatched(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                nrhs: ::std::os::raw::c_int,
-                A: *mut *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                B: *mut *mut hipDoubleComplex,
-                ldb: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-                batch_count: ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZpotrsBatched(handle, uplo, n, nrhs, A, lda, B, ldb, devInfo, batch_count)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZpotrsBatched(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
@@ -39650,7 +27954,7 @@ pub unsafe fn hipsolverDnZpotrsBatched(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -39669,7 +27973,7 @@ pub unsafe fn hipsolverDnZpotrsBatched(
     {
         unsafe extern "C" {
             fn hipsolverDnZpotrsBatched(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
@@ -39686,64 +27990,8 @@ pub unsafe fn hipsolverDnZpotrsBatched(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZsytrf(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    ipiv: *mut ::std::os::raw::c_int,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZsytrf") });
-        unsafe { _f(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZsytrf(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                ipiv: *mut ::std::os::raw::c_int,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZsytrf(handle, uplo, n, A, lda, ipiv, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZsytrf(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -39756,7 +28004,7 @@ pub unsafe fn hipsolverDnZsytrf(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -39774,7 +28022,7 @@ pub unsafe fn hipsolverDnZsytrf(
     {
         unsafe extern "C" {
             fn hipsolverDnZsytrf(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -39789,7 +28037,7 @@ pub unsafe fn hipsolverDnZsytrf(
     }
 }
 pub unsafe fn hipsolverDnZsytrf_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -39798,7 +28046,7 @@ pub unsafe fn hipsolverDnZsytrf_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -39812,7 +28060,7 @@ pub unsafe fn hipsolverDnZsytrf_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZsytrf_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -39822,70 +28070,8 @@ pub unsafe fn hipsolverDnZsytrf_bufferSize(
         unsafe { hipsolverDnZsytrf_bufferSize(handle, n, A, lda, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZungbr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZungbr") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZungbr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZungbr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -39900,7 +28086,7 @@ pub unsafe fn hipsolverDnZungbr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -39920,7 +28106,7 @@ pub unsafe fn hipsolverDnZungbr(
     {
         unsafe extern "C" {
             fn hipsolverDnZungbr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -39936,64 +28122,8 @@ pub unsafe fn hipsolverDnZungbr(
         unsafe { hipsolverDnZungbr(handle, side, m, n, k, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZungbr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZungbr_bufferSize") });
-        unsafe { _f(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZungbr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZungbr_bufferSize(handle, side, m, n, k, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZungbr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
@@ -40006,7 +28136,7 @@ pub unsafe fn hipsolverDnZungbr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -40024,7 +28154,7 @@ pub unsafe fn hipsolverDnZungbr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZungbr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
@@ -40039,7 +28169,7 @@ pub unsafe fn hipsolverDnZungbr_bufferSize(
     }
 }
 pub unsafe fn hipsolverDnZungqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -40053,7 +28183,7 @@ pub unsafe fn hipsolverDnZungqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -40072,7 +28202,7 @@ pub unsafe fn hipsolverDnZungqr(
     {
         unsafe extern "C" {
             fn hipsolverDnZungqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -40088,7 +28218,7 @@ pub unsafe fn hipsolverDnZungqr(
     }
 }
 pub unsafe fn hipsolverDnZungqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     m: ::std::os::raw::c_int,
     n: ::std::os::raw::c_int,
     k: ::std::os::raw::c_int,
@@ -40100,7 +28230,7 @@ pub unsafe fn hipsolverDnZungqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
@@ -40117,7 +28247,7 @@ pub unsafe fn hipsolverDnZungqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZungqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 m: ::std::os::raw::c_int,
                 n: ::std::os::raw::c_int,
                 k: ::std::os::raw::c_int,
@@ -40130,64 +28260,8 @@ pub unsafe fn hipsolverDnZungqr_bufferSize(
         unsafe { hipsolverDnZungqr_bufferSize(handle, m, n, k, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZungtr(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZungtr") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZungtr(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZungtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
@@ -40200,7 +28274,7 @@ pub unsafe fn hipsolverDnZungtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
@@ -40218,7 +28292,7 @@ pub unsafe fn hipsolverDnZungtr(
     {
         unsafe extern "C" {
             fn hipsolverDnZungtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
@@ -40232,58 +28306,8 @@ pub unsafe fn hipsolverDnZungtr(
         unsafe { hipsolverDnZungtr(handle, uplo, n, A, lda, tau, work, lwork, devInfo) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZungtr_bufferSize(
-    handle: hipsolverHandle_t,
-    uplo: hipblasFillMode_t,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasFillMode_t,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZungtr_bufferSize") });
-        unsafe { _f(handle, uplo, n, A, lda, tau, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZungtr_bufferSize(
-                handle: hipsolverHandle_t,
-                uplo: hipblasFillMode_t,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe { hipsolverDnZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZungtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipDoubleComplex,
@@ -40294,7 +28318,7 @@ pub unsafe fn hipsolverDnZungtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipDoubleComplex,
@@ -40310,7 +28334,7 @@ pub unsafe fn hipsolverDnZungtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZungtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipDoubleComplex,
@@ -40322,87 +28346,8 @@ pub unsafe fn hipsolverDnZungtr_bufferSize(
         unsafe { hipsolverDnZungtr_bufferSize(handle, uplo, n, A, lda, tau, lwork) }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZunmqr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    C: *mut hipDoubleComplex,
-    ldc: ::std::os::raw::c_int,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZunmqr") });
-        unsafe {
-            _f(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZunmqr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                C: *mut hipDoubleComplex,
-                ldc: ::std::os::raw::c_int,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZunmqr(
-                handle, side, trans, m, n, k, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZunmqr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -40420,7 +28365,7 @@ pub unsafe fn hipsolverDnZunmqr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -40447,7 +28392,7 @@ pub unsafe fn hipsolverDnZunmqr(
     {
         unsafe extern "C" {
             fn hipsolverDnZunmqr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -40470,75 +28415,8 @@ pub unsafe fn hipsolverDnZunmqr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZunmqr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    k: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    C: *const hipDoubleComplex,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZunmqr_bufferSize") });
-        unsafe { _f(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZunmqr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                k: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                C: *const hipDoubleComplex,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZunmqr_bufferSize(handle, side, trans, m, n, k, A, lda, tau, C, ldc, lwork)
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZunmqr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     trans: hipsolverOperation_t,
     m: ::std::os::raw::c_int,
@@ -40554,7 +28432,7 @@ pub unsafe fn hipsolverDnZunmqr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverOperation_t,
             ::std::os::raw::c_int,
@@ -40575,7 +28453,7 @@ pub unsafe fn hipsolverDnZunmqr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZunmqr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 trans: hipsolverOperation_t,
                 m: ::std::os::raw::c_int,
@@ -40594,87 +28472,8 @@ pub unsafe fn hipsolverDnZunmqr_bufferSize(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZunmtr(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *mut hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *mut hipDoubleComplex,
-    C: *mut hipDoubleComplex,
-    ldc: ::std::os::raw::c_int,
-    work: *mut hipDoubleComplex,
-    lwork: ::std::os::raw::c_int,
-    devInfo: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZunmtr") });
-        unsafe {
-            _f(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZunmtr(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *mut hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *mut hipDoubleComplex,
-                C: *mut hipDoubleComplex,
-                ldc: ::std::os::raw::c_int,
-                work: *mut hipDoubleComplex,
-                lwork: ::std::os::raw::c_int,
-                devInfo: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZunmtr(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, work, lwork, devInfo,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZunmtr(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -40692,7 +28491,7 @@ pub unsafe fn hipsolverDnZunmtr(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -40719,7 +28518,7 @@ pub unsafe fn hipsolverDnZunmtr(
     {
         unsafe extern "C" {
             fn hipsolverDnZunmtr(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -40742,77 +28541,8 @@ pub unsafe fn hipsolverDnZunmtr(
         }
     }
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "rocm-07140",
-    feature = "rocm-10000",
-    feature = "rocm-10010",
-    feature = "rocm-10020"
-))]
 pub unsafe fn hipsolverDnZunmtr_bufferSize(
-    handle: hipsolverHandle_t,
-    side: hipblasSideMode_t,
-    uplo: hipblasFillMode_t,
-    trans: hipblasOperation_t,
-    m: ::std::os::raw::c_int,
-    n: ::std::os::raw::c_int,
-    A: *const hipDoubleComplex,
-    lda: ::std::os::raw::c_int,
-    tau: *const hipDoubleComplex,
-    C: *const hipDoubleComplex,
-    ldc: ::std::os::raw::c_int,
-    lwork: *mut ::std::os::raw::c_int,
-) -> hipsolverStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
-            hipblasSideMode_t,
-            hipblasFillMode_t,
-            hipblasOperation_t,
-            ::std::os::raw::c_int,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *const hipDoubleComplex,
-            *const hipDoubleComplex,
-            ::std::os::raw::c_int,
-            *mut ::std::os::raw::c_int,
-        ) -> hipsolverStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsolverDnZunmtr_bufferSize") });
-        unsafe { _f(handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsolverDnZunmtr_bufferSize(
-                handle: hipsolverHandle_t,
-                side: hipblasSideMode_t,
-                uplo: hipblasFillMode_t,
-                trans: hipblasOperation_t,
-                m: ::std::os::raw::c_int,
-                n: ::std::os::raw::c_int,
-                A: *const hipDoubleComplex,
-                lda: ::std::os::raw::c_int,
-                tau: *const hipDoubleComplex,
-                C: *const hipDoubleComplex,
-                ldc: ::std::os::raw::c_int,
-                lwork: *mut ::std::os::raw::c_int,
-            ) -> hipsolverStatus_t;
-        }
-        unsafe {
-            hipsolverDnZunmtr_bufferSize(
-                handle, side, uplo, trans, m, n, A, lda, tau, C, ldc, lwork,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsolverDnZunmtr_bufferSize(
-    handle: hipsolverHandle_t,
+    handle: hipsolverDnHandle_t,
     side: hipsolverSideMode_t,
     uplo: hipsolverFillMode_t,
     trans: hipsolverOperation_t,
@@ -40828,7 +28558,7 @@ pub unsafe fn hipsolverDnZunmtr_bufferSize(
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipsolverHandle_t,
+            hipsolverDnHandle_t,
             hipsolverSideMode_t,
             hipsolverFillMode_t,
             hipsolverOperation_t,
@@ -40849,7 +28579,7 @@ pub unsafe fn hipsolverDnZunmtr_bufferSize(
     {
         unsafe extern "C" {
             fn hipsolverDnZunmtr_bufferSize(
-                handle: hipsolverHandle_t,
+                handle: hipsolverDnHandle_t,
                 side: hipsolverSideMode_t,
                 uplo: hipsolverFillMode_t,
                 trans: hipsolverOperation_t,
@@ -41998,7 +29728,7 @@ pub unsafe fn hipsolverDsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -42018,7 +29748,7 @@ pub unsafe fn hipsolverDsyevdx(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
             ::std::os::raw::c_int,
@@ -42047,7 +29777,7 @@ pub unsafe fn hipsolverDsyevdx(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
                 lda: ::std::os::raw::c_int,
@@ -42084,7 +29814,7 @@ pub unsafe fn hipsolverDsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f64,
     lda: ::std::os::raw::c_int,
@@ -42102,7 +29832,7 @@ pub unsafe fn hipsolverDsyevdx_bufferSize(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f64,
             ::std::os::raw::c_int,
@@ -42129,7 +29859,7 @@ pub unsafe fn hipsolverDsyevdx_bufferSize(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f64,
                 lda: ::std::os::raw::c_int,
@@ -42538,7 +30268,7 @@ pub unsafe fn hipsolverDsygvdx(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f64,
     lda: ::std::os::raw::c_int,
@@ -42561,7 +30291,7 @@ pub unsafe fn hipsolverDsygvdx(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f64,
             ::std::os::raw::c_int,
@@ -42594,7 +30324,7 @@ pub unsafe fn hipsolverDsygvdx(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f64,
                 lda: ::std::os::raw::c_int,
@@ -42635,7 +30365,7 @@ pub unsafe fn hipsolverDsygvdx_bufferSize(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f64,
     lda: ::std::os::raw::c_int,
@@ -42656,7 +30386,7 @@ pub unsafe fn hipsolverDsygvdx_bufferSize(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f64,
             ::std::os::raw::c_int,
@@ -42686,7 +30416,7 @@ pub unsafe fn hipsolverDsygvdx_bufferSize(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f64,
                 lda: ::std::os::raw::c_int,
@@ -44159,7 +31889,7 @@ pub unsafe fn hipsolverMgGetrf_bufferSize(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgGetrs(
     handle: hipsolverMgHandle_t,
-    TRANS: hipblasOperation_t,
+    TRANS: hipsolverOperation_t,
     N: ::std::os::raw::c_int,
     NRHS: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44180,7 +31910,7 @@ pub unsafe fn hipsolverMgGetrs(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasOperation_t,
+            hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
@@ -44226,7 +31956,7 @@ pub unsafe fn hipsolverMgGetrs(
         unsafe extern "C" {
             fn hipsolverMgGetrs(
                 handle: hipsolverMgHandle_t,
-                TRANS: hipblasOperation_t,
+                TRANS: hipsolverOperation_t,
                 N: ::std::os::raw::c_int,
                 NRHS: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44270,7 +32000,7 @@ pub unsafe fn hipsolverMgGetrs(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgGetrs_bufferSize(
     handle: hipsolverMgHandle_t,
-    TRANS: hipblasOperation_t,
+    TRANS: hipsolverOperation_t,
     N: ::std::os::raw::c_int,
     NRHS: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44289,7 +32019,7 @@ pub unsafe fn hipsolverMgGetrs_bufferSize(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasOperation_t,
+            hipsolverOperation_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
@@ -44331,7 +32061,7 @@ pub unsafe fn hipsolverMgGetrs_bufferSize(
         unsafe extern "C" {
             fn hipsolverMgGetrs_bufferSize(
                 handle: hipsolverMgHandle_t,
-                TRANS: hipblasOperation_t,
+                TRANS: hipsolverOperation_t,
                 N: ::std::os::raw::c_int,
                 NRHS: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44371,7 +32101,7 @@ pub unsafe fn hipsolverMgGetrs_bufferSize(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotrf(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44386,7 +32116,7 @@ pub unsafe fn hipsolverMgPotrf(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -44420,7 +32150,7 @@ pub unsafe fn hipsolverMgPotrf(
         unsafe extern "C" {
             fn hipsolverMgPotrf(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -44452,7 +32182,7 @@ pub unsafe fn hipsolverMgPotrf(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotrf_bufferSize(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44465,7 +32195,7 @@ pub unsafe fn hipsolverMgPotrf_bufferSize(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -44495,7 +32225,7 @@ pub unsafe fn hipsolverMgPotrf_bufferSize(
         unsafe extern "C" {
             fn hipsolverMgPotrf_bufferSize(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -44523,7 +32253,7 @@ pub unsafe fn hipsolverMgPotrf_bufferSize(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotri(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44538,7 +32268,7 @@ pub unsafe fn hipsolverMgPotri(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -44572,7 +32302,7 @@ pub unsafe fn hipsolverMgPotri(
         unsafe extern "C" {
             fn hipsolverMgPotri(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -44604,7 +32334,7 @@ pub unsafe fn hipsolverMgPotri(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotri_bufferSize(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44617,7 +32347,7 @@ pub unsafe fn hipsolverMgPotri_bufferSize(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -44647,7 +32377,7 @@ pub unsafe fn hipsolverMgPotri_bufferSize(
         unsafe extern "C" {
             fn hipsolverMgPotri_bufferSize(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -44675,7 +32405,7 @@ pub unsafe fn hipsolverMgPotri_bufferSize(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotrs(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44695,7 +32425,7 @@ pub unsafe fn hipsolverMgPotrs(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
@@ -44739,7 +32469,7 @@ pub unsafe fn hipsolverMgPotrs(
         unsafe extern "C" {
             fn hipsolverMgPotrs(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44781,7 +32511,7 @@ pub unsafe fn hipsolverMgPotrs(
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsolverMgPotrs_bufferSize(
     handle: hipsolverMgHandle_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     nrhs: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44799,7 +32529,7 @@ pub unsafe fn hipsolverMgPotrs_bufferSize(
     {
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
@@ -44839,7 +32569,7 @@ pub unsafe fn hipsolverMgPotrs_bufferSize(
         unsafe extern "C" {
             fn hipsolverMgPotrs_bufferSize(
                 handle: hipsolverMgHandle_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 nrhs: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
@@ -44878,7 +32608,7 @@ pub unsafe fn hipsolverMgPotrs_bufferSize(
 pub unsafe fn hipsolverMgSyevd(
     handle: hipsolverMgHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44896,7 +32626,7 @@ pub unsafe fn hipsolverMgSyevd(
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -44936,7 +32666,7 @@ pub unsafe fn hipsolverMgSyevd(
             fn hipsolverMgSyevd(
                 handle: hipsolverMgHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -44974,7 +32704,7 @@ pub unsafe fn hipsolverMgSyevd(
 pub unsafe fn hipsolverMgSyevd_bufferSize(
     handle: hipsolverMgHandle_t,
     jobz: hipsolverEigMode_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     N: ::std::os::raw::c_int,
     array_d_A: *mut *mut ::std::os::raw::c_void,
     IA: ::std::os::raw::c_int,
@@ -44990,7 +32720,7 @@ pub unsafe fn hipsolverMgSyevd_bufferSize(
         type _F = unsafe extern "C" fn(
             hipsolverMgHandle_t,
             hipsolverEigMode_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut *mut ::std::os::raw::c_void,
             ::std::os::raw::c_int,
@@ -45026,7 +32756,7 @@ pub unsafe fn hipsolverMgSyevd_bufferSize(
             fn hipsolverMgSyevd_bufferSize(
                 handle: hipsolverMgHandle_t,
                 jobz: hipsolverEigMode_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 N: ::std::os::raw::c_int,
                 array_d_A: *mut *mut ::std::os::raw::c_void,
                 IA: ::std::os::raw::c_int,
@@ -54136,7 +41866,7 @@ pub unsafe fn hipsolverSsyevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -54156,7 +41886,7 @@ pub unsafe fn hipsolverSsyevdx(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
             ::std::os::raw::c_int,
@@ -54185,7 +41915,7 @@ pub unsafe fn hipsolverSsyevdx(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
                 lda: ::std::os::raw::c_int,
@@ -54222,7 +41952,7 @@ pub unsafe fn hipsolverSsyevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f32,
     lda: ::std::os::raw::c_int,
@@ -54240,7 +41970,7 @@ pub unsafe fn hipsolverSsyevdx_bufferSize(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f32,
             ::std::os::raw::c_int,
@@ -54267,7 +41997,7 @@ pub unsafe fn hipsolverSsyevdx_bufferSize(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f32,
                 lda: ::std::os::raw::c_int,
@@ -54676,7 +42406,7 @@ pub unsafe fn hipsolverSsygvdx(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut f32,
     lda: ::std::os::raw::c_int,
@@ -54699,7 +42429,7 @@ pub unsafe fn hipsolverSsygvdx(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut f32,
             ::std::os::raw::c_int,
@@ -54732,7 +42462,7 @@ pub unsafe fn hipsolverSsygvdx(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut f32,
                 lda: ::std::os::raw::c_int,
@@ -54773,7 +42503,7 @@ pub unsafe fn hipsolverSsygvdx_bufferSize(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const f32,
     lda: ::std::os::raw::c_int,
@@ -54794,7 +42524,7 @@ pub unsafe fn hipsolverSsygvdx_bufferSize(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const f32,
             ::std::os::raw::c_int,
@@ -54824,7 +42554,7 @@ pub unsafe fn hipsolverSsygvdx_bufferSize(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const f32,
                 lda: ::std::os::raw::c_int,
@@ -58392,7 +46122,7 @@ pub unsafe fn hipsolverXsytrs_bufferSize(
 pub unsafe fn hipsolverXtrtri(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
-    diag: hipblasDiagType_t,
+    diag: hipsolverDiagType_t,
     n: i64,
     dataTypeA: hipDataType,
     A: *mut ::std::os::raw::c_void,
@@ -58408,7 +46138,7 @@ pub unsafe fn hipsolverXtrtri(
         type _F = unsafe extern "C" fn(
             hipsolverHandle_t,
             hipsolverFillMode_t,
-            hipblasDiagType_t,
+            hipsolverDiagType_t,
             i64,
             hipDataType,
             *mut ::std::os::raw::c_void,
@@ -58444,7 +46174,7 @@ pub unsafe fn hipsolverXtrtri(
             fn hipsolverXtrtri(
                 handle: hipsolverHandle_t,
                 uplo: hipsolverFillMode_t,
-                diag: hipblasDiagType_t,
+                diag: hipsolverDiagType_t,
                 n: i64,
                 dataTypeA: hipDataType,
                 A: *mut ::std::os::raw::c_void,
@@ -58478,7 +46208,7 @@ pub unsafe fn hipsolverXtrtri(
 pub unsafe fn hipsolverXtrtri_bufferSize(
     handle: hipsolverHandle_t,
     uplo: hipsolverFillMode_t,
-    diag: hipblasDiagType_t,
+    diag: hipsolverDiagType_t,
     n: i64,
     dataTypeA: hipDataType,
     A: *mut ::std::os::raw::c_void,
@@ -58491,7 +46221,7 @@ pub unsafe fn hipsolverXtrtri_bufferSize(
         type _F = unsafe extern "C" fn(
             hipsolverHandle_t,
             hipsolverFillMode_t,
-            hipblasDiagType_t,
+            hipsolverDiagType_t,
             i64,
             hipDataType,
             *mut ::std::os::raw::c_void,
@@ -58521,7 +46251,7 @@ pub unsafe fn hipsolverXtrtri_bufferSize(
             fn hipsolverXtrtri_bufferSize(
                 handle: hipsolverHandle_t,
                 uplo: hipsolverFillMode_t,
-                diag: hipblasDiagType_t,
+                diag: hipsolverDiagType_t,
                 n: i64,
                 dataTypeA: hipDataType,
                 A: *mut ::std::os::raw::c_void,
@@ -61451,7 +49181,7 @@ pub unsafe fn hipsolverZheevdx(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -61471,7 +49201,7 @@ pub unsafe fn hipsolverZheevdx(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -61500,7 +49230,7 @@ pub unsafe fn hipsolverZheevdx(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -61537,7 +49267,7 @@ pub unsafe fn hipsolverZheevdx_bufferSize(
     handle: hipsolverHandle_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -61555,7 +49285,7 @@ pub unsafe fn hipsolverZheevdx_bufferSize(
             hipsolverHandle_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -61582,7 +49312,7 @@ pub unsafe fn hipsolverZheevdx_bufferSize(
                 handle: hipsolverHandle_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -61991,7 +49721,7 @@ pub unsafe fn hipsolverZhegvdx(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *mut hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -62014,7 +49744,7 @@ pub unsafe fn hipsolverZhegvdx(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *mut hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -62047,7 +49777,7 @@ pub unsafe fn hipsolverZhegvdx(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *mut hipDoubleComplex,
                 lda: ::std::os::raw::c_int,
@@ -62088,7 +49818,7 @@ pub unsafe fn hipsolverZhegvdx_bufferSize(
     itype: hipsolverEigType_t,
     jobz: hipsolverEigMode_t,
     range: hipsolverEigRange_t,
-    uplo: hipblasFillMode_t,
+    uplo: hipsolverFillMode_t,
     n: ::std::os::raw::c_int,
     A: *const hipDoubleComplex,
     lda: ::std::os::raw::c_int,
@@ -62109,7 +49839,7 @@ pub unsafe fn hipsolverZhegvdx_bufferSize(
             hipsolverEigType_t,
             hipsolverEigMode_t,
             hipsolverEigRange_t,
-            hipblasFillMode_t,
+            hipsolverFillMode_t,
             ::std::os::raw::c_int,
             *const hipDoubleComplex,
             ::std::os::raw::c_int,
@@ -62139,7 +49869,7 @@ pub unsafe fn hipsolverZhegvdx_bufferSize(
                 itype: hipsolverEigType_t,
                 jobz: hipsolverEigMode_t,
                 range: hipsolverEigRange_t,
-                uplo: hipblasFillMode_t,
+                uplo: hipsolverFillMode_t,
                 n: ::std::os::raw::c_int,
                 A: *const hipDoubleComplex,
                 lda: ::std::os::raw::c_int,

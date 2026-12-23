@@ -10,12 +10,38 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use syn::visit_mut::{self, VisitMut};
 use syn::{Attribute, FnArg, ForeignItemFn, Item, Pat};
 
 use crate::modules::ModuleConfig;
 use crate::snapshots::Snapshot;
 
 use crate::releases::*;
+
+/// Removes trailing commas from function signatures, bare function-pointer
+/// inputs, and generic arguments so bindgen output from different headers can
+/// share one declaration.
+struct NormalizeTrailingCommas;
+
+impl VisitMut for NormalizeTrailingCommas {
+    fn visit_signature_mut(&mut self, sig: &mut syn::Signature) {
+        sig.inputs.pop_punct();
+        visit_mut::visit_signature_mut(self, sig);
+    }
+
+    fn visit_type_bare_fn_mut(&mut self, ty: &mut syn::TypeBareFn) {
+        ty.inputs.pop_punct();
+        visit_mut::visit_type_bare_fn_mut(self, ty);
+    }
+
+    fn visit_angle_bracketed_generic_arguments_mut(
+        &mut self,
+        args: &mut syn::AngleBracketedGenericArguments,
+    ) {
+        args.args.pop_punct();
+        visit_mut::visit_angle_bracketed_generic_arguments_mut(self, args);
+    }
+}
 
 /// Builds a per-symbol adapter that resolves lazily under dynamic loading and
 /// falls back to a plain `extern "C"` declaration otherwise.
@@ -348,8 +374,9 @@ fn parse_reexport(tree: &syn::UseTree) -> Option<(String, String)> {
 pub fn collect_module_items(path: &Path) -> Result<ModuleItems> {
     let content =
         fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
-    let file =
+    let mut file =
         syn::parse_file(&content).with_context(|| format!("failed to parse {}", path.display()))?;
+    NormalizeTrailingCommas.visit_file_mut(&mut file);
 
     let mut items = ModuleItems::default();
     for item in file.items {
@@ -540,8 +567,9 @@ pub fn merge_bindings(
     for (index, raw_file) in raw_files.iter().enumerate() {
         let content = fs::read_to_string(raw_file)
             .with_context(|| format!("failed to read {}", raw_file.display()))?;
-        let file = syn::parse_file(&content)
+        let mut file = syn::parse_file(&content)
             .with_context(|| format!("failed to parse {}", raw_file.display()))?;
+        NormalizeTrailingCommas.visit_file_mut(&mut file);
 
         for item in file.items {
             match item {
@@ -1032,5 +1060,32 @@ mod tests {
             versions[&1].to_token_stream().to_string()
         );
         assert!(versions[&0].to_token_stream().to_string().contains("new"));
+    }
+
+    #[test]
+    fn trailing_commas_are_removed_from_function_shapes() {
+        let mut func: syn::ForeignItemFn = syn::parse_str("fn f(x: i32,);").expect("parse");
+        NormalizeTrailingCommas.visit_foreign_item_fn_mut(&mut func);
+        assert!(!func.sig.inputs.trailing_punct());
+
+        let mut ty: syn::Type = syn::parse_str("unsafe extern \"C\" fn(x: i32,)").expect("parse");
+        NormalizeTrailingCommas.visit_type_mut(&mut ty);
+        let syn::Type::BareFn(bare_fn) = ty else {
+            panic!("expected a bare function type");
+        };
+        assert!(!bare_fn.inputs.trailing_punct());
+
+        let mut ty: syn::Type =
+            syn::parse_str("Option<unsafe extern \"C\" fn(x: i32),>").expect("parse");
+        NormalizeTrailingCommas.visit_type_mut(&mut ty);
+        let syn::Type::Path(path) = ty else {
+            panic!("expected a path type");
+        };
+        let syn::PathArguments::AngleBracketed(args) =
+            &path.path.segments.last().expect("segment").arguments
+        else {
+            panic!("expected generic arguments");
+        };
+        assert!(!args.args.trailing_punct());
     }
 }

@@ -18,6 +18,7 @@ use quote::{ToTokens, quote};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+mod canonical;
 mod compat;
 mod merge;
 mod modules;
@@ -346,6 +347,8 @@ fn run_bindgen(
     if module.name == "hiprand" {
         normalize_half_copy(output)?;
     }
+
+    canonical::normalize(module, snapshot, output)?;
 
     strip_unused_opaque_arrays(output)?;
 

@@ -2,6 +2,10 @@
 
 Status: accepted.
 
+Superseded in part by [2026-12-23 cross-family FFI canonicalization](2026-12-23-cross-family-ffi-canonicalization.md):
+ABI-equivalent spellings are now canonicalized across ROCm and DTK snapshots
+to the newest ROCm form.
+
 ## Context
 
 The complex-type fix for pre-7.0 hipBLAS showed a broader pattern: some ROCm
