@@ -43,6 +43,7 @@ struct ParamRule {
     params: usize,
     old: &'static str,
     new: &'static str,
+    /// Type that must exist in the raw file before this rewrite is applied.
     requires_type: Option<&'static str>,
 }
 
@@ -277,7 +278,7 @@ const PARAM_RULES: &[ParamRule] = &[
         new: "*mut hipsparseConstSpMatDescr_t",
         requires_type: Some("hipsparseConstSpMatDescr_t"),
     },
-    // The two ROCm/source variants differ only in the device-id spelling.
+    // ROCm spells the device id as `int`; DTK spells it as `hipDevice_t`.
     ParamRule {
         module: "hip",
         function: "hipGreenCtxCreate",
@@ -747,6 +748,24 @@ mod tests {
     }
 
     #[test]
+    fn required_canonical_type_must_be_defined() {
+        let mut params: Vec<String> = (0..9).map(|i| format!("p{i}: i64")).collect();
+        params[6] = "ipiv: *const rocblas_int".to_string();
+        let function = format!(
+            "unsafe extern \"C\" {{ pub fn rocsolver_ssytrs({}) -> (); }}",
+            params.join(", ")
+        );
+        let mut file = parse(&function);
+        let error = normalize_file("rocsolver", AbiFamily::Dtk, &mut file).unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .contains("required canonical type `rocblas_int`"),
+            "{error}"
+        );
+    }
+
+    #[test]
     fn hipsparse_const_descriptors_use_existing_const_aliases() {
         let mut params: Vec<String> = (0..10).map(|i| format!("p{i}: i64")).collect();
         params[4] = "A: hipsparseDnMatDescr_t".to_string();
@@ -770,6 +789,18 @@ mod tests {
             param_type(&file, "hipsparseConstrainedGeMM", 5),
             "hipsparseConstDnMatDescr_t"
         );
+    }
+
+    #[test]
+    fn existing_alias_is_not_duplicated() {
+        let source = r#"
+            pub enum hipblasDiagType_t { HIPBLAS_DIAG_NON_UNIT = 131 }
+            pub use self::hipblasDiagType_t as hipsolverDiagType_t;
+        "#;
+        let mut file = parse(source);
+        let items = file.items.len();
+        assert!(!normalize_file("hipsolver", AbiFamily::Dtk, &mut file).unwrap());
+        assert_eq!(file.items.len(), items);
     }
 
     #[test]

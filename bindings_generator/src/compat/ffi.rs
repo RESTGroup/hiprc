@@ -2144,7 +2144,19 @@ fn intersect_extra(defs: &[ScannedItem]) -> ExtraGates {
 }
 
 fn is_opaque_handle(surface: &CrateSurface, modpath: &str, ty: &str) -> bool {
+    is_opaque_handle_inner(surface, modpath, ty, 0)
+}
+
+fn is_opaque_handle_inner(surface: &CrateSurface, modpath: &str, ty: &str, depth: usize) -> bool {
     let toks = tokenize_type(ty);
+    if toks.len() == 1 && is_ident(&toks[0]) && depth < 8 {
+        if let Some((dm, defs)) = surface.base(modpath, &toks[0]) {
+            return defs.iter().any(|d| {
+                d.kind == ItemKind::Type && is_opaque_handle_inner(surface, &dm, &d.ty, depth + 1)
+            });
+        }
+        return false;
+    }
     if toks.len() == 3 && toks[0] == "*" && matches!(toks[1].as_str(), "mut" | "const") {
         if toks[2] == "c_void" {
             return true;
@@ -2383,6 +2395,35 @@ fn parse_uint(s: &str) -> Option<u128> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn opaque_handle_follows_type_alias_chains() {
+        let dir =
+            std::env::temp_dir().join(format!("hiprc-opaque-handle-alias-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("src")).unwrap();
+        std::fs::write(
+            dir.join("src/lib.rs"),
+            r#"
+pub mod hip {
+    pub mod sys {
+        pub struct hipDevResourceDesc_st { _unused: [u8; 0] }
+        pub type hipDevResourceDesc = *mut hipDevResourceDesc_st;
+        pub type hipDevResourceDesc_t = hipDevResourceDesc;
+    }
+}
+"#,
+        )
+        .unwrap();
+        let surface = CrateSurface::scan_hiprc(&dir.join("src")).unwrap();
+        assert!(is_opaque_handle(
+            &surface,
+            "hip::sys",
+            "hipDevResourceDesc_t"
+        ));
+        assert!(is_opaque_handle(&surface, "hip::sys", "hipDevResourceDesc"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     fn toks(s: &[&str]) -> Vec<String> {
         s.iter().map(|t| t.to_string()).collect()

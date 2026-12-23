@@ -25,6 +25,8 @@ constness-only and therefore ABI-equivalent:
   in newer headers.
 - hip's opaque device-resource and execution-context handles lack the `_t`
   suffix in DTK and carry it in ROCm.
+- `hipGreenCtxCreate` uses `int` for the device id in ROCm and `hipDevice_t` in
+  DTK.
 - Some type-level aliases are missing from DTK even though the underlying type
   is present. bindgen also emits trailing commas in some DTK function
   signatures and generic argument lists but not in ROCm.
@@ -111,6 +113,15 @@ merge.
   hipSOLVER aliases or hip opaque handles may need to update.
 - DTK exposes `hipsolverDiagType_t`, `hipDevResourceDesc_t`, and
   `hipExecutionCtx_t` under the same names as newer ROCm.
+- The generated `import-as-cuda` layer changes too. The `CUdevResourceDesc`,
+  `CUgreenCtx`, `cudaDevResourceDesc_t`, and `cudaExecutionContext_t` aliases,
+  plus `cuGreenCtxCreate`, `cuDevResourceGenerateDesc`,
+  `cudaGreenCtxCreate`, `cudaDevResourceGenerateDesc`, and
+  `cusparseCreateConstSlicedEll`, gain DTK coverage. Conversely,
+  `cusparseConstrainedGeMM` and `cusparseConstrainedGeMM_bufferSize` are no
+  longer emitted for DTK because cudarc spells their descriptors non-const
+  while the canonical hipSPARSE aliases are const; the compat comparison does
+  not resolve that alias-level constness.
 - Real enum-value, layout, symbol, and parameter-list differences remain
   visible and gated; the result wrappers continue to map legacy enum values.
 - The canonicalization rules and their negative cases are covered by generator

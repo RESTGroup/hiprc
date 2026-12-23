@@ -49,7 +49,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cutensor` | `sys` | 72 | 46 | 12 | 0 | 0 | 1 | 1 | 1 | 11 |
 | `driver` | `result` | 91 | 18 | 0 | 0 | 0 | 14 | 13 | 0 | 46 |
 | `driver` | `safe` | 220 | 184 | 0 | 0 | 2 | 3 | 20 | 0 | 11 |
-| `driver` | `sys` | 817 | 290 | 63 | 12 | 60 | 0 | 53 | 38 | 301 |
+| `driver` | `sys` | 817 | 292 | 63 | 12 | 60 | 0 | 53 | 36 | 301 |
 | `nccl` | `result` | 24 | 4 | 0 | 0 | 0 | 0 | 13 | 0 | 7 |
 | `nccl` | `safe` | 37 | 10 | 0 | 0 | 0 | 0 | 12 | 1 | 14 |
 | `nccl` | `sys` | 80 | 51 | 0 | 0 | 0 | 0 | 0 | 1 | 28 |
@@ -57,9 +57,9 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `nvrtc` | `safe` | 10 | 4 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
 | `nvrtc` | `sys` | 29 | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
 | `runtime` | `result` | 51 | 13 | 0 | 0 | 0 | 0 | 8 | 0 | 30 |
-| `runtime` | `sys` | 650 | 427 | 65 | 1 | 0 | 0 | 19 | 38 | 100 |
+| `runtime` | `sys` | 650 | 429 | 65 | 1 | 0 | 0 | 19 | 36 | 100 |
 | `types` | `types` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **total** | | 4169 | 2770 | 235 | 13 | 62 | 30 | 182 | 84 | 793 |
+| **total** | | 4169 | 2774 | 235 | 13 | 62 | 30 | 182 | 80 | 793 |
 
 ## `cublas::result`
 
@@ -2755,7 +2755,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `CUctxCreateParams` | `missing` | no HIP counterpart (`CUctxCreateParams` absent) | — |
 | `CUctx_flags` | `rebuilt-flag-type` | rebuilt `#[repr(u32)]` enum from 7/11 hiprc consts (subset) | all |
 | `CUdevResource` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResource`: f1 _internal_padding vs __bindgen_anon_1; field count cu=4 hip=2 | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `CUdevResourceDesc` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResourceDesc_t`: cu `* mut CUdevResourceDesc_st` vs hip `H:hip::sys::hipDevResourceDesc` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `CUdevResourceDesc` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevResourceType` | `renamed-variant` | `hip::sys::hipDevResourceType` (4 renamed) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevSmResource` | `shape-differs` | `hip::sys::hipDevSmResource`: cudarc struct vs hiprc type | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevSmResourceGroup_flags` | `renamed-variant` | `hip::sys::hipDevSmResourceGroup_flags` (2 renamed; 1 CUDA variants absent) | rocm-07140..rocm-10020 |
@@ -2815,7 +2815,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `CUgraphicsMapResourceFlags` | `missing` | no HIP counterpart (`CUgraphicsMapResourceFlags` absent) | — |
 | `CUgraphicsRegisterFlags` | `renamed-variant` | `hip::sys::hipGraphicsRegisterFlags` (5 renamed) | all |
 | `CUgraphicsResource` | `aliased` | `hip::sys::hipGraphicsResource_t` (opaque handle) | all |
-| `CUgreenCtx` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipExecutionCtx_t`: cu `* mut H:hip::sys::ihipExecutionCtx_t` vs hip `H:hip::sys::hipGreenCtx` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `CUgreenCtx` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUgreenCtxCreate_flags` | `missing` | no HIP counterpart (`CUgreenCtxCreate_flags` absent) | — |
 | `CUhostFn` | `aliased` | `hip::sys::hipHostFn_t` | all |
 | `CUhostTaskSyncMode` | `missing` | no HIP counterpart (`CUhostTaskSyncMode` absent) | — |
@@ -3783,7 +3783,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cudaDestroySurfaceObject` | `aliased` | `hip::sys::hipDestroySurfaceObject` | all |
 | `cudaDestroyTextureObject` | `aliased` | `hip::sys::hipDestroyTextureObject` | all |
 | `cudaDevResource` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResource`: f1 _internal_padding vs __bindgen_anon_1; field count cu=4 hip=2 | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `cudaDevResourceDesc_t` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResourceDesc_t`: cu `* mut CUdevResourceDesc_st` vs hip `H:hip::sys::hipDevResourceDesc` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cudaDevResourceDesc_t` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevResourceGenerateDesc` | `aliased` | `hip::sys::hipDevResourceGenerateDesc` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevResourceType` | `renamed-variant` | `hip::sys::hipDevResourceType` (4 renamed) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevSmResource` | `shape-differs` | `hip::sys::hipDevSmResource`: cudarc struct vs hiprc type | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
@@ -3869,7 +3869,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cudaEventWaitExternal` | `aliased` | `hip::sys::hipEventWaitExternal` | all |
 | `cudaEventWaitNodeParams` | `aliased` | `hip::sys::hipEventWaitNodeParams` | all |
 | `cudaEvent_t` | `aliased` | `hip::sys::hipEvent_t` (opaque handle) | all |
-| `cudaExecutionContext_t` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipExecutionCtx_t`: cu `* mut cudaExecutionContext_st` vs hip `H:hip::sys::hipGreenCtx` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cudaExecutionContext_t` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaExecutionCtxDestroy` | `aliased` | `hip::sys::hipExecutionCtxDestroy` | rocm-07140..rocm-10020 |
 | `cudaExecutionCtxGetDevResource` | `aliased` | `hip::sys::hipExecutionCtxGetDevResource` | rocm-07140..rocm-10020 |
 | `cudaExecutionCtxGetDevice` | `aliased` | `hip::sys::hipExecutionCtxGetDevice` | rocm-07140..rocm-10020 |
