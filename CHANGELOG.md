@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- DTK bindings now expose `hipsolverDiagType_t`, `hipDevResourceDesc_t`, and
+  `hipExecutionCtx_t`; `import-as-cuda` gains DTK coverage for
+  `CUdevResourceDesc`, `CUgreenCtx`, `cudaDevResourceDesc_t`,
+  `cudaExecutionContext_t`, `cuGreenCtxCreate`, `cuDevResourceGenerateDesc`,
+  `cudaGreenCtxCreate`, `cudaDevResourceGenerateDesc`, and
+  `cusparseCreateConstSlicedEll`.
+
+### Changed
+
+- Canonicalize ABI-equivalent FFI declarations across ROCm and DTK to the
+  newest ROCm spelling, including hipSOLVER module aliases,
+  `hipsolverDnHandle_t`, hipSPARSE const descriptors, audited pointer
+  constness, and the opaque handles `hipDevResourceDesc_t` and
+  `hipExecutionCtx_t`. DTK code that used the previous family-specific
+  spellings (for example `hipDevResourceDesc`, `hipGreenCtx`, and the
+  `hipblas*` hipSOLVER aliases) must use the canonical names.
+- In `import-as-cuda`, stop emitting `cusparseConstrainedGeMM` and
+  `cusparseConstrainedGeMM_bufferSize` for DTK because cudarc spells their
+  descriptors non-const while the canonical hipSPARSE aliases are const.
+- Add a cross-family canonicalization pass to `bindings_generator` for
+  ABI-equivalent aliases, pointer constness, and trailing commas. It runs
+  before declaration merging and fails on unexpected audited shapes.
+  Duplicated declarations drop from 152 to 2 names in hipSOLVER, 3 to 0 in
+  hipSPARSE, 4 to 0 in rocSOLVER, and 11 to 9 in hip.
+
+### Fixed
+
+- Fix the `import-as-cuda` parity report so opaque handles reached through
+  type-alias chains are classified as `aliased` rather than `shape-differs`.
+
 ## [0.2.1] - 2026-12-16
 
 ### Added

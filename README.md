@@ -14,9 +14,9 @@ let host = stream.clone_dtoh(&a)?;
 
 ## Status
 
-`0.2` release. The native API follows cudarc's shape closely so code can be
-ported by rename; opt-in cudarc-compatible names are available behind the
-`import-as-cuda` feature.
+`0.3` release. ROCm and DTK now share canonicalized FFI spellings; the native
+API follows cudarc's shape closely so code can be ported by rename, and opt-in
+cudarc-compatible names are available behind the `import-as-cuda` feature.
 
 | module | tier |
 | --- | --- |
@@ -126,12 +126,12 @@ mixes ROCm and DTK search roots: the two toolkits share library sonames.
 
 ## Installation
 
-hiprc 0.2 is published on crates.io. Add it with the `rocm-*` feature matching
+hiprc 0.3 is published on crates.io. Add it with the `rocm-*` feature matching
 your installed ROCm release:
 
 ```toml
 [dependencies]
-hiprc = { version = "0.2", features = ["rocm-10020"] }
+hiprc = { version = "0.3", features = ["rocm-10020"] }
 ```
 
 `hip`, `hiprtc`, `hipblas`, `hipblaslt`, and `hiprand` are default features;
