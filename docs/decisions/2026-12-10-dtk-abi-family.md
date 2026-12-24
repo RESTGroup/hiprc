@@ -2,6 +2,10 @@
 
 Status: accepted.
 
+Superseded in part by [2026-12-23 cross-family FFI canonicalization](2026-12-23-cross-family-ffi-canonicalization.md):
+additional ABI-equivalent spellings are canonicalized, and the remaining
+gated differences are recorded there.
+
 DTK (Hygon DCU Toolkit) is a ROCm-derived toolkit for Hygon DCUs. It packages
 HIP and the math libraries but releases on its own version axis; its patch
 releases also change the packaged HIP version:

@@ -80,14 +80,20 @@ pub use crate::hip::sys::hipDevResource as cudaDevResource;
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipDevResourceDesc_t as cudaDevResourceDesc_t;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipDevResourceGenerateDesc as cudaDevResourceGenerateDesc;
 #[cfg(any(
@@ -265,7 +271,10 @@ pub use crate::hip::sys::hipEventWaitNodeParams as cudaEventWaitNodeParams;
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipExecutionCtx_t as cudaExecutionContext_t;
 #[cfg(any(
@@ -544,7 +553,10 @@ pub use crate::hip::sys::hipGraphicsUnregisterResource as cudaGraphicsUnregister
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipGreenCtxCreate as cudaGreenCtxCreate;
 pub use crate::hip::sys::hipHostAlloc as cudaHostAlloc;

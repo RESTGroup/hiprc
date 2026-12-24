@@ -44,7 +44,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusolver` | `safe` | 23 | 5 | 0 | 0 | 0 | 1 | 0 | 0 | 17 |
 | `cusolver` | `sys` | 554 | 443 | 23 | 0 | 0 | 0 | 9 | 0 | 79 |
 | `cusparse` | `result` | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| `cusparse` | `sys` | 583 | 520 | 31 | 0 | 0 | 0 | 18 | 0 | 14 |
+| `cusparse` | `sys` | 583 | 518 | 31 | 0 | 0 | 0 | 20 | 0 | 14 |
 | `cutensor` | `result` | 16 | 10 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | `cutensor` | `sys` | 72 | 46 | 12 | 0 | 0 | 1 | 1 | 1 | 11 |
 | `driver` | `result` | 91 | 18 | 0 | 0 | 0 | 14 | 13 | 0 | 46 |
@@ -59,7 +59,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `runtime` | `result` | 51 | 13 | 0 | 0 | 0 | 0 | 8 | 0 | 30 |
 | `runtime` | `sys` | 650 | 429 | 65 | 1 | 0 | 0 | 19 | 36 | 100 |
 | `types` | `types` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **total** | | 4169 | 2776 | 235 | 13 | 62 | 30 | 180 | 80 | 793 |
+| **total** | | 4169 | 2774 | 235 | 13 | 62 | 30 | 182 | 80 | 793 |
 
 ## `cublas::result`
 
@@ -1387,7 +1387,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusolverDnXgesvdr_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXgesvdr_bufferSize` (near-identical: const) | dtk-25040..dtk-26100 |
 | `cusolverDnXgetrf` | `aliased` | `hipsolver::sys::hipsolverDnXgetrf` | all |
 | `cusolverDnXgetrf_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXgetrf_bufferSize` | all |
-| `cusolverDnXgetrs` | `aliased` | `hipsolver::sys::hipsolverDnXgetrs` (near-identical: const) | all |
+| `cusolverDnXgetrs` | `aliased` | `hipsolver::sys::hipsolverDnXgetrs` | all |
 | `cusolverDnXhetrf` | `missing` | no HIP counterpart (`hipsolverDnXhetrf` absent) | — |
 | `cusolverDnXhetrf_bufferSize` | `missing` | no HIP counterpart (`hipsolverDnXhetrf_bufferSize` absent) | — |
 | `cusolverDnXhetrs` | `missing` | no HIP counterpart (`hipsolverDnXhetrs` absent) | — |
@@ -1404,7 +1404,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusolverDnXsyevBatched` | `aliased` | `hipsolver::sys::hipsolverDnXsyevBatched` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnXsyevBatched_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsyevBatched_bufferSize` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnXsyevd` | `aliased` | `hipsolver::sys::hipsolverDnXsyevd` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `cusolverDnXsyevd_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsyevd_bufferSize` (near-identical: const) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cusolverDnXsyevd_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsyevd_bufferSize` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnXsyevdx` | `aliased` | `hipsolver::sys::hipsolverDnXsyevdx` | dtk-25040..dtk-26100 |
 | `cusolverDnXsyevdx_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsyevdx_bufferSize` (near-identical: const) | dtk-25040..dtk-26100 |
 | `cusolverDnXsyevjGetResidual` | `aliased` | `hipsolver::sys::hipsolverDnXsyevjGetResidual` | all |
@@ -1418,8 +1418,8 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusolverDnXsygvdx_bufferSize` | `missing` | no HIP counterpart (`hipsolverDnXsygvdx_bufferSize` absent) | — |
 | `cusolverDnXsytrf` | `missing` | no HIP counterpart (`hipsolverDnXsytrf` absent) | — |
 | `cusolverDnXsytrf_bufferSize` | `missing` | no HIP counterpart (`hipsolverDnXsytrf_bufferSize` absent) | — |
-| `cusolverDnXsytrs` | `aliased` | `hipsolver::sys::hipsolverDnXsytrs` (near-identical: const) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `cusolverDnXsytrs_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsytrs_bufferSize` (near-identical: const) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cusolverDnXsytrs` | `aliased` | `hipsolver::sys::hipsolverDnXsytrs` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cusolverDnXsytrs_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXsytrs_bufferSize` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnXtrtri` | `aliased` | `hipsolver::sys::hipsolverDnXtrtri` | rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnXtrtri_bufferSize` | `aliased` | `hipsolver::sys::hipsolverDnXtrtri_bufferSize` | rocm-10020, dtk-25040..dtk-26100 |
 | `cusolverDnZCgels` | `aliased` | `hipsolver::sys::hipsolverDnZCgels` | dtk-25040..dtk-26100 |
@@ -1740,8 +1740,8 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusparseConstSpVecDescr_t` | `aliased` | `hipsparse::sys::hipsparseConstSpVecDescr_t` (opaque handle) | all |
 | `cusparseConstSpVecGet` | `aliased` | `hipsparse::sys::hipsparseConstSpVecGet` | all |
 | `cusparseConstSpVecGetValues` | `aliased` | `hipsparse::sys::hipsparseConstSpVecGetValues` | all |
-| `cusparseConstrainedGeMM` | `aliased` | `hipsparse::sys::hipsparseConstrainedGeMM` | dtk-25040 |
-| `cusparseConstrainedGeMM_bufferSize` | `aliased` | `hipsparse::sys::hipsparseConstrainedGeMM_bufferSize` | dtk-25040 |
+| `cusparseConstrainedGeMM` | `signature-differs` | `hipsparse::sys::hipsparseConstrainedGeMM`: arg4 cu[H:hipsparse::sys::hipsparseDnMatDescr_t] hip[H:hipsparse::sys::hipsparseConstDnMatDescr_t]; arg5 cu[H:hipsparse::sys::hipsparseDnMatDescr_t] hip[H:hipsparse::sys::hipsparseConstDnMatDescr_t] | dtk-25040..dtk-26100 |
+| `cusparseConstrainedGeMM_bufferSize` | `signature-differs` | `hipsparse::sys::hipsparseConstrainedGeMM_bufferSize`: arg4 cu[H:hipsparse::sys::hipsparseDnMatDescr_t] hip[H:hipsparse::sys::hipsparseConstDnMatDescr_t]; arg5 cu[H:hipsparse::sys::hipsparseDnMatDescr_t] hip[H:hipsparse::sys::hipsparseConstDnMatDescr_t] | dtk-25040..dtk-26100 |
 | `cusparseCooAoSGet` | `aliased` | `hipsparse::sys::hipsparseCooAoSGet` | all |
 | `cusparseCooGet` | `aliased` | `hipsparse::sys::hipsparseCooGet` | all |
 | `cusparseCooSetPointers` | `aliased` | `hipsparse::sys::hipsparseCooSetPointers` | all |
@@ -1762,7 +1762,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cusparseCreateConstCsr` | `aliased` | `hipsparse::sys::hipsparseCreateConstCsr` | all |
 | `cusparseCreateConstDnMat` | `aliased` | `hipsparse::sys::hipsparseCreateConstDnMat` | all |
 | `cusparseCreateConstDnVec` | `aliased` | `hipsparse::sys::hipsparseCreateConstDnVec` | all |
-| `cusparseCreateConstSlicedEll` | `aliased` | `hipsparse::sys::hipsparseCreateConstSlicedEll` | rocm-07140..rocm-10020 |
+| `cusparseCreateConstSlicedEll` | `aliased` | `hipsparse::sys::hipsparseCreateConstSlicedEll` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cusparseCreateConstSpVec` | `aliased` | `hipsparse::sys::hipsparseCreateConstSpVec` | all |
 | `cusparseCreateCoo` | `aliased` | `hipsparse::sys::hipsparseCreateCoo` | all |
 | `cusparseCreateCooAoS` | `aliased` | `hipsparse::sys::hipsparseCreateCooAoS` | all |
@@ -2755,7 +2755,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `CUctxCreateParams` | `missing` | no HIP counterpart (`CUctxCreateParams` absent) | — |
 | `CUctx_flags` | `rebuilt-flag-type` | rebuilt `#[repr(u32)]` enum from 7/11 hiprc consts (subset) | all |
 | `CUdevResource` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResource`: f1 _internal_padding vs __bindgen_anon_1; field count cu=4 hip=2 | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `CUdevResourceDesc` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020 |
+| `CUdevResourceDesc` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevResourceType` | `renamed-variant` | `hip::sys::hipDevResourceType` (4 renamed) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevSmResource` | `shape-differs` | `hip::sys::hipDevSmResource`: cudarc struct vs hiprc type | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUdevSmResourceGroup_flags` | `renamed-variant` | `hip::sys::hipDevSmResourceGroup_flags` (2 renamed; 1 CUDA variants absent) | rocm-07140..rocm-10020 |
@@ -2815,7 +2815,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `CUgraphicsMapResourceFlags` | `missing` | no HIP counterpart (`CUgraphicsMapResourceFlags` absent) | — |
 | `CUgraphicsRegisterFlags` | `renamed-variant` | `hip::sys::hipGraphicsRegisterFlags` (5 renamed) | all |
 | `CUgraphicsResource` | `aliased` | `hip::sys::hipGraphicsResource_t` (opaque handle) | all |
-| `CUgreenCtx` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020 |
+| `CUgreenCtx` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `CUgreenCtxCreate_flags` | `missing` | no HIP counterpart (`CUgreenCtxCreate_flags` absent) | — |
 | `CUhostFn` | `aliased` | `hip::sys::hipHostFn_t` | all |
 | `CUhostTaskSyncMode` | `missing` | no HIP counterpart (`CUhostTaskSyncMode` absent) | — |
@@ -2984,7 +2984,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cuCtxWaitEvent` | `missing` | CUDA context APIs are a non-goal on HIP | — |
 | `cuDestroyExternalMemory` | `aliased` | `hip::sys::hipDestroyExternalMemory` | all |
 | `cuDestroyExternalSemaphore` | `aliased` | `hip::sys::hipDestroyExternalSemaphore` | all |
-| `cuDevResourceGenerateDesc` | `aliased` | `hip::sys::hipDevResourceGenerateDesc` | rocm-07140..rocm-10020 |
+| `cuDevResourceGenerateDesc` | `aliased` | `hip::sys::hipDevResourceGenerateDesc` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cuDevSmResourceSplit` | `aliased` | `hip::sys::hipDevSmResourceSplit` | rocm-07140..rocm-10020 |
 | `cuDevSmResourceSplitByCount` | `aliased` | `hip::sys::hipDevSmResourceSplitByCount` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cuDeviceCanAccessPeer` | `aliased` | `hip::sys::hipDeviceCanAccessPeer` | all |
@@ -3154,7 +3154,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cuGraphicsSubResourceGetMappedArray` | `aliased` | `hip::sys::hipGraphicsSubResourceGetMappedArray` | all |
 | `cuGraphicsUnmapResources` | `signature-differs` | `hip::sys::hipGraphicsUnmapResources`: arg0 cu[u32] hip[i32] | all |
 | `cuGraphicsUnregisterResource` | `aliased` | `hip::sys::hipGraphicsUnregisterResource` | all |
-| `cuGreenCtxCreate` | `aliased` | `hip::sys::hipGreenCtxCreate` | rocm-07140..rocm-10020 |
+| `cuGreenCtxCreate` | `aliased` | `hip::sys::hipGreenCtxCreate` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cuGreenCtxDestroy` | `aliased` | `hip::sys::hipExecutionCtxDestroy` | rocm-07140..rocm-10020 |
 | `cuGreenCtxGetDevResource` | `aliased` | `hip::sys::hipExecutionCtxGetDevResource` | rocm-07140..rocm-10020 |
 | `cuGreenCtxGetId` | `aliased` | `hip::sys::hipExecutionCtxGetId` | rocm-07140..rocm-10020 |
@@ -3783,8 +3783,8 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cudaDestroySurfaceObject` | `aliased` | `hip::sys::hipDestroySurfaceObject` | all |
 | `cudaDestroyTextureObject` | `aliased` | `hip::sys::hipDestroyTextureObject` | all |
 | `cudaDevResource` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevResource`: f1 _internal_padding vs __bindgen_anon_1; field count cu=4 hip=2 | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
-| `cudaDevResourceDesc_t` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020 |
-| `cudaDevResourceGenerateDesc` | `aliased` | `hip::sys::hipDevResourceGenerateDesc` | rocm-07140..rocm-10020 |
+| `cudaDevResourceDesc_t` | `aliased` | `hip::sys::hipDevResourceDesc_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
+| `cudaDevResourceGenerateDesc` | `aliased` | `hip::sys::hipDevResourceGenerateDesc` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevResourceType` | `renamed-variant` | `hip::sys::hipDevResourceType` (4 renamed) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevSmResource` | `shape-differs` | `hip::sys::hipDevSmResource`: cudarc struct vs hiprc type | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaDevSmResourceGroupParams` | `shape-differs` | aliased for emitted signatures; `hip::sys::hipDevSmResourceGroupParams`: f4 localityDomainId vs reserved; field count cu=6 hip=5 | rocm-07140..rocm-10020 |
@@ -3869,7 +3869,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cudaEventWaitExternal` | `aliased` | `hip::sys::hipEventWaitExternal` | all |
 | `cudaEventWaitNodeParams` | `aliased` | `hip::sys::hipEventWaitNodeParams` | all |
 | `cudaEvent_t` | `aliased` | `hip::sys::hipEvent_t` (opaque handle) | all |
-| `cudaExecutionContext_t` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020 |
+| `cudaExecutionContext_t` | `aliased` | `hip::sys::hipExecutionCtx_t` (opaque handle) | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaExecutionCtxDestroy` | `aliased` | `hip::sys::hipExecutionCtxDestroy` | rocm-07140..rocm-10020 |
 | `cudaExecutionCtxGetDevResource` | `aliased` | `hip::sys::hipExecutionCtxGetDevResource` | rocm-07140..rocm-10020 |
 | `cudaExecutionCtxGetDevice` | `aliased` | `hip::sys::hipExecutionCtxGetDevice` | rocm-07140..rocm-10020 |
@@ -4079,7 +4079,7 @@ The parity tables enumerate names and signatures, not behavioral equivalence:
 | `cudaGraphicsSubResourceGetMappedArray` | `aliased` | `hip::sys::hipGraphicsSubResourceGetMappedArray` | all |
 | `cudaGraphicsUnmapResources` | `aliased` | `hip::sys::hipGraphicsUnmapResources` | all |
 | `cudaGraphicsUnregisterResource` | `aliased` | `hip::sys::hipGraphicsUnregisterResource` | all |
-| `cudaGreenCtxCreate` | `aliased` | `hip::sys::hipGreenCtxCreate` | rocm-07140..rocm-10020 |
+| `cudaGreenCtxCreate` | `aliased` | `hip::sys::hipGreenCtxCreate` | rocm-07140..rocm-10020, dtk-25040..dtk-26100 |
 | `cudaHostAlloc` | `aliased` | `hip::sys::hipHostAlloc` | all |
 | `cudaHostAllocDefault` | `aliased` | `hip::sys::hipHostMallocDefault` | all |
 | `cudaHostAllocMapped` | `aliased` | `hip::sys::hipHostMallocMapped` | all |

@@ -6207,7 +6207,10 @@ pub unsafe fn rocsolver_csytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocsolver_csytrs`].
 pub unsafe fn rocsolver_csytrs(
@@ -6218,21 +6221,6 @@ pub unsafe fn rocsolver_csytrs(
     A: *mut rocblas_float_complex,
     lda: rocblas_int,
     ipiv: *mut rocblas_int,
-    B: *mut rocblas_float_complex,
-    ldb: rocblas_int,
-) -> RocsolverResult<()> {
-    unsafe { sys::rocsolver_csytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }.result()
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-/// Thin wrapper over [`sys::rocsolver_csytrs`].
-pub unsafe fn rocsolver_csytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut rocblas_float_complex,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
     B: *mut rocblas_float_complex,
     ldb: rocblas_int,
 ) -> RocsolverResult<()> {
@@ -13153,7 +13141,10 @@ pub unsafe fn rocsolver_dsytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocsolver_dsytrs`].
 pub unsafe fn rocsolver_dsytrs(
@@ -13164,21 +13155,6 @@ pub unsafe fn rocsolver_dsytrs(
     A: *mut f64,
     lda: rocblas_int,
     ipiv: *mut rocblas_int,
-    B: *mut f64,
-    ldb: rocblas_int,
-) -> RocsolverResult<()> {
-    unsafe { sys::rocsolver_dsytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }.result()
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-/// Thin wrapper over [`sys::rocsolver_dsytrs`].
-pub unsafe fn rocsolver_dsytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut f64,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
     B: *mut f64,
     ldb: rocblas_int,
 ) -> RocsolverResult<()> {
@@ -20062,7 +20038,10 @@ pub unsafe fn rocsolver_ssytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocsolver_ssytrs`].
 pub unsafe fn rocsolver_ssytrs(
@@ -20073,21 +20052,6 @@ pub unsafe fn rocsolver_ssytrs(
     A: *mut f32,
     lda: rocblas_int,
     ipiv: *mut rocblas_int,
-    B: *mut f32,
-    ldb: rocblas_int,
-) -> RocsolverResult<()> {
-    unsafe { sys::rocsolver_ssytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }.result()
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-/// Thin wrapper over [`sys::rocsolver_ssytrs`].
-pub unsafe fn rocsolver_ssytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut f32,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
     B: *mut f32,
     ldb: rocblas_int,
 ) -> RocsolverResult<()> {
@@ -26368,7 +26332,10 @@ pub unsafe fn rocsolver_zsytrf_strided_batched(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 /// Thin wrapper over [`sys::rocsolver_zsytrs`].
 pub unsafe fn rocsolver_zsytrs(
@@ -26379,21 +26346,6 @@ pub unsafe fn rocsolver_zsytrs(
     A: *mut rocblas_double_complex,
     lda: rocblas_int,
     ipiv: *mut rocblas_int,
-    B: *mut rocblas_double_complex,
-    ldb: rocblas_int,
-) -> RocsolverResult<()> {
-    unsafe { sys::rocsolver_zsytrs(handle, uplo, n, nrhs, A, lda, ipiv, B, ldb) }.result()
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-/// Thin wrapper over [`sys::rocsolver_zsytrs`].
-pub unsafe fn rocsolver_zsytrs(
-    handle: rocblas_handle,
-    uplo: rocblas_fill,
-    n: rocblas_int,
-    nrhs: rocblas_int,
-    A: *mut rocblas_double_complex,
-    lda: rocblas_int,
-    ipiv: *const rocblas_int,
     B: *mut rocblas_double_complex,
     ldb: rocblas_int,
 ) -> RocsolverResult<()> {

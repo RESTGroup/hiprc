@@ -7688,83 +7688,7 @@ pub unsafe fn hipsparseConstSpVecGetValues(
         unsafe { hipsparseConstSpVecGetValues(spVecDescr, values) }
     }
 }
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsparseConstrainedGeMM(
-    handle: hipsparseHandle_t,
-    opA: hipsparseOperation_t,
-    opB: hipsparseOperation_t,
-    alpha: *const ::std::os::raw::c_void,
-    A: hipsparseDnMatDescr_t,
-    B: hipsparseDnMatDescr_t,
-    beta: *const ::std::os::raw::c_void,
-    C: hipsparseSpMatDescr_t,
-    computeType: hipDataType,
-    tempBuffer: *mut ::std::os::raw::c_void,
-) -> hipsparseStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsparseHandle_t,
-            hipsparseOperation_t,
-            hipsparseOperation_t,
-            *const ::std::os::raw::c_void,
-            hipsparseDnMatDescr_t,
-            hipsparseDnMatDescr_t,
-            *const ::std::os::raw::c_void,
-            hipsparseSpMatDescr_t,
-            hipDataType,
-            *mut ::std::os::raw::c_void,
-        ) -> hipsparseStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsparseConstrainedGeMM") });
-        unsafe {
-            _f(
-                handle,
-                opA,
-                opB,
-                alpha,
-                A,
-                B,
-                beta,
-                C,
-                computeType,
-                tempBuffer,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsparseConstrainedGeMM(
-                handle: hipsparseHandle_t,
-                opA: hipsparseOperation_t,
-                opB: hipsparseOperation_t,
-                alpha: *const ::std::os::raw::c_void,
-                A: hipsparseDnMatDescr_t,
-                B: hipsparseDnMatDescr_t,
-                beta: *const ::std::os::raw::c_void,
-                C: hipsparseSpMatDescr_t,
-                computeType: hipDataType,
-                tempBuffer: *mut ::std::os::raw::c_void,
-            ) -> hipsparseStatus_t;
-        }
-        unsafe {
-            hipsparseConstrainedGeMM(
-                handle,
-                opA,
-                opB,
-                alpha,
-                A,
-                B,
-                beta,
-                C,
-                computeType,
-                tempBuffer,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsparseConstrainedGeMM(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -7840,83 +7764,7 @@ pub unsafe fn hipsparseConstrainedGeMM(
         }
     }
 }
-#[cfg(feature = "dtk-25040")]
-pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
-    handle: hipsparseHandle_t,
-    opA: hipsparseOperation_t,
-    opB: hipsparseOperation_t,
-    alpha: *const ::std::os::raw::c_void,
-    A: hipsparseDnMatDescr_t,
-    B: hipsparseDnMatDescr_t,
-    beta: *const ::std::os::raw::c_void,
-    C: hipsparseSpMatDescr_t,
-    computeType: hipDataType,
-    bufferSize: *mut usize,
-) -> hipsparseStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            hipsparseHandle_t,
-            hipsparseOperation_t,
-            hipsparseOperation_t,
-            *const ::std::os::raw::c_void,
-            hipsparseDnMatDescr_t,
-            hipsparseDnMatDescr_t,
-            *const ::std::os::raw::c_void,
-            hipsparseSpMatDescr_t,
-            hipDataType,
-            *mut usize,
-        ) -> hipsparseStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsparseConstrainedGeMM_bufferSize") });
-        unsafe {
-            _f(
-                handle,
-                opA,
-                opB,
-                alpha,
-                A,
-                B,
-                beta,
-                C,
-                computeType,
-                bufferSize,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsparseConstrainedGeMM_bufferSize(
-                handle: hipsparseHandle_t,
-                opA: hipsparseOperation_t,
-                opB: hipsparseOperation_t,
-                alpha: *const ::std::os::raw::c_void,
-                A: hipsparseDnMatDescr_t,
-                B: hipsparseDnMatDescr_t,
-                beta: *const ::std::os::raw::c_void,
-                C: hipsparseSpMatDescr_t,
-                computeType: hipDataType,
-                bufferSize: *mut usize,
-            ) -> hipsparseStatus_t;
-        }
-        unsafe {
-            hipsparseConstrainedGeMM_bufferSize(
-                handle,
-                opA,
-                opB,
-                alpha,
-                A,
-                B,
-                beta,
-                C,
-                computeType,
-                bufferSize,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipsparseConstrainedGeMM_bufferSize(
     handle: hipsparseHandle_t,
     opA: hipsparseOperation_t,
@@ -8935,7 +8783,10 @@ pub unsafe fn hipsparseCreateConstDnVec(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipsparseCreateConstSlicedEll(
     spMatDescr: *mut hipsparseConstSpMatDescr_t,
@@ -8994,97 +8845,6 @@ pub unsafe fn hipsparseCreateConstSlicedEll(
         unsafe extern "C" {
             fn hipsparseCreateConstSlicedEll(
                 spMatDescr: *mut hipsparseConstSpMatDescr_t,
-                rows: i64,
-                cols: i64,
-                nnz: i64,
-                sellValuesSize: i64,
-                sliceSize: i64,
-                sellSliceOffsets: *const ::std::os::raw::c_void,
-                sellColInd: *const ::std::os::raw::c_void,
-                sellValues: *const ::std::os::raw::c_void,
-                sellSliceOffsetsType: hipsparseIndexType_t,
-                sellColIndType: hipsparseIndexType_t,
-                idxBase: hipsparseIndexBase_t,
-                valueType: hipDataType,
-            ) -> hipsparseStatus_t;
-        }
-        unsafe {
-            hipsparseCreateConstSlicedEll(
-                spMatDescr,
-                rows,
-                cols,
-                nnz,
-                sellValuesSize,
-                sliceSize,
-                sellSliceOffsets,
-                sellColInd,
-                sellValues,
-                sellSliceOffsetsType,
-                sellColIndType,
-                idxBase,
-                valueType,
-            )
-        }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipsparseCreateConstSlicedEll(
-    spMatDescr: *mut hipsparseSpMatDescr_t,
-    rows: i64,
-    cols: i64,
-    nnz: i64,
-    sellValuesSize: i64,
-    sliceSize: i64,
-    sellSliceOffsets: *const ::std::os::raw::c_void,
-    sellColInd: *const ::std::os::raw::c_void,
-    sellValues: *const ::std::os::raw::c_void,
-    sellSliceOffsetsType: hipsparseIndexType_t,
-    sellColIndType: hipsparseIndexType_t,
-    idxBase: hipsparseIndexBase_t,
-    valueType: hipDataType,
-) -> hipsparseStatus_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            *mut hipsparseSpMatDescr_t,
-            i64,
-            i64,
-            i64,
-            i64,
-            i64,
-            *const ::std::os::raw::c_void,
-            *const ::std::os::raw::c_void,
-            *const ::std::os::raw::c_void,
-            hipsparseIndexType_t,
-            hipsparseIndexType_t,
-            hipsparseIndexBase_t,
-            hipDataType,
-        ) -> hipsparseStatus_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipsparseCreateConstSlicedEll") });
-        unsafe {
-            _f(
-                spMatDescr,
-                rows,
-                cols,
-                nnz,
-                sellValuesSize,
-                sliceSize,
-                sellSliceOffsets,
-                sellColInd,
-                sellValues,
-                sellSliceOffsetsType,
-                sellColIndType,
-                idxBase,
-                valueType,
-            )
-        }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipsparseCreateConstSlicedEll(
-                spMatDescr: *mut hipsparseSpMatDescr_t,
                 rows: i64,
                 cols: i64,
                 nnz: i64,

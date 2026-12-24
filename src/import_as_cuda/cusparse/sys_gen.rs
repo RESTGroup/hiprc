@@ -111,10 +111,6 @@ pub use crate::hipsparse::sys::hipsparseConstSpMatGetValues as cusparseConstSpMa
 pub use crate::hipsparse::sys::hipsparseConstSpVecDescr_t as cusparseConstSpVecDescr_t;
 pub use crate::hipsparse::sys::hipsparseConstSpVecGet as cusparseConstSpVecGet;
 pub use crate::hipsparse::sys::hipsparseConstSpVecGetValues as cusparseConstSpVecGetValues;
-#[cfg(feature = "dtk-25040")]
-pub use crate::hipsparse::sys::hipsparseConstrainedGeMM as cusparseConstrainedGeMM;
-#[cfg(feature = "dtk-25040")]
-pub use crate::hipsparse::sys::hipsparseConstrainedGeMM_bufferSize as cusparseConstrainedGeMM_bufferSize;
 pub use crate::hipsparse::sys::hipsparseCooAoSGet as cusparseCooAoSGet;
 pub use crate::hipsparse::sys::hipsparseCooGet as cusparseCooGet;
 pub use crate::hipsparse::sys::hipsparseCooSetPointers as cusparseCooSetPointers;
@@ -157,7 +153,10 @@ pub use crate::hipsparse::sys::hipsparseCreateConstDnVec as cusparseCreateConstD
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hipsparse::sys::hipsparseCreateConstSlicedEll as cusparseCreateConstSlicedEll;
 pub use crate::hipsparse::sys::hipsparseCreateConstSpVec as cusparseCreateConstSpVec;

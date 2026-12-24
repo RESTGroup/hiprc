@@ -33,6 +33,15 @@ then:
 - normalizes ABI-equivalent pre-7.0 shapes to their 7.0+ form: `const` source
   and option pointers in hip/hipRTC, `c_uint` for `hipCtxGetApiVersion`, and
   the `__x` field in the hipBLASLt FP8 scalar structs;
+- canonicalizes ABI-equivalent cross-snapshot spellings to the newest ROCm
+  form: module-owned hipSOLVER aliases and handles, pointer constness,
+  hipSPARSE const descriptors, and hip opaque handles; adds missing
+  `hipsolverDiagType_t` and hip opaque-handle aliases where the underlying
+  type exists; enum-value and layout changes stay family-gated (see
+  [the decision record](../docs/decisions/2026-12-23-cross-family-ffi-canonicalization.md));
+- drops trailing commas from function, bare-function-pointer, and
+  angle-bracketed generic argument lists so bindgen formatting differences
+  do not split identical declarations;
 - merges declarations across those snapshots into a union; version labels are
   ROCm releases, not HIP versions, because the two diverge at ROCm 10;
 - gates each item by the `rocm-*` features that expose it: a run of releases

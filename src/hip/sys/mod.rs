@@ -1017,6 +1017,8 @@ pub struct hipDevResourceDesc_st {
     feature = "rocm-10020"
 ))]
 pub type hipDevResourceDesc_t = *mut ihipDevResourceDesc_t;
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub type hipDevResourceDesc_t = hipDevResourceDesc;
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
@@ -3171,6 +3173,8 @@ pub enum hipExecAffinityType_enum {
     feature = "rocm-10020"
 ))]
 pub type hipExecutionCtx_t = *mut ihipExecutionCtx_t;
+#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
+pub type hipExecutionCtx_t = hipGreenCtx;
 pub const hipExtAnyOrderLaunch: u32 = 1;
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub const hipExtBarrierAfterLaunch: u32 = 134217728;
@@ -7994,13 +7998,28 @@ impl hipError_t {
 impl hipError_t {
     pub const hipErrorMemoryAllocation: hipError_t = hipError_t::hipErrorOutOfMemory;
 }
+#[cfg(any(feature = "dtk-26040", feature = "dtk-26100"))]
+impl hipMemAllocationHandleType {
+    pub const hipMemHandleTypeNone: hipMemAllocationHandleType = hipMemAllocationHandleType(0);
+    pub const hipMemHandleTypePosixFileDescriptor: hipMemAllocationHandleType =
+        hipMemAllocationHandleType(1);
+    pub const hipMemHandleTypeWin32: hipMemAllocationHandleType = hipMemAllocationHandleType(2);
+    pub const hipMemHandleTypeWin32Kmt: hipMemAllocationHandleType = hipMemAllocationHandleType(4);
+    pub const hipMemHandleTypeFabric: hipMemAllocationHandleType = hipMemAllocationHandleType(8);
+}
+#[cfg(feature = "dtk-25040")]
+impl hipMemAllocationHandleType {
+    pub const hipMemHandleTypeNone: hipMemAllocationHandleType = hipMemAllocationHandleType(0);
+    pub const hipMemHandleTypePosixFileDescriptor: hipMemAllocationHandleType =
+        hipMemAllocationHandleType(1);
+    pub const hipMemHandleTypeWin32: hipMemAllocationHandleType = hipMemAllocationHandleType(2);
+    pub const hipMemHandleTypeWin32Kmt: hipMemAllocationHandleType = hipMemAllocationHandleType(4);
+}
 #[cfg(any(
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020",
-    feature = "dtk-26040",
-    feature = "dtk-26100"
+    feature = "rocm-10020"
 ))]
 impl hipMemAllocationHandleType {
     pub const hipMemHandleTypeNone: hipMemAllocationHandleType = hipMemAllocationHandleType(0);
@@ -8010,12 +8029,7 @@ impl hipMemAllocationHandleType {
     pub const hipMemHandleTypeWin32Kmt: hipMemAllocationHandleType = hipMemAllocationHandleType(4);
     pub const hipMemHandleTypeFabric: hipMemAllocationHandleType = hipMemAllocationHandleType(8);
 }
-#[cfg(any(
-    feature = "rocm-06040",
-    feature = "rocm-07000",
-    feature = "rocm-07020",
-    feature = "dtk-25040"
-))]
+#[cfg(any(feature = "rocm-06040", feature = "rocm-07000", feature = "rocm-07020"))]
 impl hipMemAllocationHandleType {
     pub const hipMemHandleTypeNone: hipMemAllocationHandleType = hipMemAllocationHandleType(0);
     pub const hipMemHandleTypePosixFileDescriptor: hipMemAllocationHandleType =
@@ -8760,10 +8774,10 @@ pub unsafe fn hipCtxEnablePeerAccess(
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipCtxFromGreenCtx(pContext: *mut hipCtx_t, hCtx: hipGreenCtx) -> hipError_t {
+pub unsafe fn hipCtxFromGreenCtx(pContext: *mut hipCtx_t, hCtx: hipExecutionCtx_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(*mut hipCtx_t, hipGreenCtx) -> hipError_t;
+        type _F = unsafe extern "C" fn(*mut hipCtx_t, hipExecutionCtx_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipCtxFromGreenCtx") });
         unsafe { _f(pContext, hCtx) }
@@ -8771,7 +8785,7 @@ pub unsafe fn hipCtxFromGreenCtx(pContext: *mut hipCtx_t, hCtx: hipGreenCtx) -> 
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipCtxFromGreenCtx(pContext: *mut hipCtx_t, hCtx: hipGreenCtx) -> hipError_t;
+            fn hipCtxFromGreenCtx(pContext: *mut hipCtx_t, hCtx: hipExecutionCtx_t) -> hipError_t;
         }
         unsafe { hipCtxFromGreenCtx(pContext, hCtx) }
     }
@@ -9188,7 +9202,10 @@ pub unsafe fn hipDestroyTextureObject(textureObject: hipTextureObject_t) -> hipE
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipDevResourceGenerateDesc(
     phDesc: *mut hipDevResourceDesc_t,
@@ -9211,35 +9228,6 @@ pub unsafe fn hipDevResourceGenerateDesc(
         unsafe extern "C" {
             fn hipDevResourceGenerateDesc(
                 phDesc: *mut hipDevResourceDesc_t,
-                resources: *mut hipDevResource,
-                nbResources: ::std::os::raw::c_uint,
-            ) -> hipError_t;
-        }
-        unsafe { hipDevResourceGenerateDesc(phDesc, resources, nbResources) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipDevResourceGenerateDesc(
-    phDesc: *mut hipDevResourceDesc,
-    resources: *mut hipDevResource,
-    nbResources: ::std::os::raw::c_uint,
-) -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            *mut hipDevResourceDesc,
-            *mut hipDevResource,
-            ::std::os::raw::c_uint,
-        ) -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipDevResourceGenerateDesc") });
-        unsafe { _f(phDesc, resources, nbResources) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipDevResourceGenerateDesc(
-                phDesc: *mut hipDevResourceDesc,
                 resources: *mut hipDevResource,
                 nbResources: ::std::os::raw::c_uint,
             ) -> hipError_t;
@@ -16788,12 +16776,15 @@ pub unsafe fn hipGraphicsUnregisterResource(resource: hipGraphicsResource_t) -> 
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub unsafe fn hipGreenCtxCreate(
-    ctx: *mut hipExecutionCtx_t,
+    phCtx: *mut hipExecutionCtx_t,
     desc: hipDevResourceDesc_t,
-    device: ::std::os::raw::c_int,
+    dev: ::std::os::raw::c_int,
     flags: ::std::os::raw::c_uint,
 ) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
@@ -16806,47 +16797,15 @@ pub unsafe fn hipGreenCtxCreate(
         ) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipGreenCtxCreate") });
-        unsafe { _f(ctx, desc, device, flags) }
-    }
-    #[cfg(not(feature = "dynamic-loading"))]
-    {
-        unsafe extern "C" {
-            fn hipGreenCtxCreate(
-                ctx: *mut hipExecutionCtx_t,
-                desc: hipDevResourceDesc_t,
-                device: ::std::os::raw::c_int,
-                flags: ::std::os::raw::c_uint,
-            ) -> hipError_t;
-        }
-        unsafe { hipGreenCtxCreate(ctx, desc, device, flags) }
-    }
-}
-#[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipGreenCtxCreate(
-    phCtx: *mut hipGreenCtx,
-    desc: hipDevResourceDesc,
-    dev: hipDevice_t,
-    flags: ::std::os::raw::c_uint,
-) -> hipError_t {
-    #[cfg(feature = "dynamic-loading")]
-    {
-        type _F = unsafe extern "C" fn(
-            *mut hipGreenCtx,
-            hipDevResourceDesc,
-            hipDevice_t,
-            ::std::os::raw::c_uint,
-        ) -> hipError_t;
-        static _S: OnceLock<_F> = OnceLock::new();
-        let _f = _S.get_or_init(|| unsafe { load::<_F>("hipGreenCtxCreate") });
         unsafe { _f(phCtx, desc, dev, flags) }
     }
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
             fn hipGreenCtxCreate(
-                phCtx: *mut hipGreenCtx,
-                desc: hipDevResourceDesc,
-                dev: hipDevice_t,
+                phCtx: *mut hipExecutionCtx_t,
+                desc: hipDevResourceDesc_t,
+                dev: ::std::os::raw::c_int,
                 flags: ::std::os::raw::c_uint,
             ) -> hipError_t;
         }
@@ -16854,10 +16813,10 @@ pub unsafe fn hipGreenCtxCreate(
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipGreenCtxDestroy(hCtx: hipGreenCtx) -> hipError_t {
+pub unsafe fn hipGreenCtxDestroy(hCtx: hipExecutionCtx_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipGreenCtx) -> hipError_t;
+        type _F = unsafe extern "C" fn(hipExecutionCtx_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipGreenCtxDestroy") });
         unsafe { _f(hCtx) }
@@ -16865,21 +16824,21 @@ pub unsafe fn hipGreenCtxDestroy(hCtx: hipGreenCtx) -> hipError_t {
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipGreenCtxDestroy(hCtx: hipGreenCtx) -> hipError_t;
+            fn hipGreenCtxDestroy(hCtx: hipExecutionCtx_t) -> hipError_t;
         }
         unsafe { hipGreenCtxDestroy(hCtx) }
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipGreenCtxGetDevResource(
-    hCtx: hipGreenCtx,
+    hCtx: hipExecutionCtx_t,
     resources: *mut hipDevResource,
     type_: hipDevResourceType,
 ) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
         type _F = unsafe extern "C" fn(
-            hipGreenCtx,
+            hipExecutionCtx_t,
             *mut hipDevResource,
             hipDevResourceType,
         ) -> hipError_t;
@@ -16891,7 +16850,7 @@ pub unsafe fn hipGreenCtxGetDevResource(
     {
         unsafe extern "C" {
             fn hipGreenCtxGetDevResource(
-                hCtx: hipGreenCtx,
+                hCtx: hipExecutionCtx_t,
                 resources: *mut hipDevResource,
                 type_: hipDevResourceType,
             ) -> hipError_t;
@@ -16900,10 +16859,10 @@ pub unsafe fn hipGreenCtxGetDevResource(
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipGreenCtxRecordEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> hipError_t {
+pub unsafe fn hipGreenCtxRecordEvent(hCtx: hipExecutionCtx_t, hEvent: hipEvent_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipGreenCtx, hipEvent_t) -> hipError_t;
+        type _F = unsafe extern "C" fn(hipExecutionCtx_t, hipEvent_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipGreenCtxRecordEvent") });
         unsafe { _f(hCtx, hEvent) }
@@ -16911,7 +16870,7 @@ pub unsafe fn hipGreenCtxRecordEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> h
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipGreenCtxRecordEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> hipError_t;
+            fn hipGreenCtxRecordEvent(hCtx: hipExecutionCtx_t, hEvent: hipEvent_t) -> hipError_t;
         }
         unsafe { hipGreenCtxRecordEvent(hCtx, hEvent) }
     }
@@ -16919,7 +16878,7 @@ pub unsafe fn hipGreenCtxRecordEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> h
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
 pub unsafe fn hipGreenCtxStreamCreate(
     phStream: *mut hipStream_t,
-    greenCtx: hipGreenCtx,
+    greenCtx: hipExecutionCtx_t,
     flags: ::std::os::raw::c_uint,
     priority: ::std::os::raw::c_int,
 ) -> hipError_t {
@@ -16927,7 +16886,7 @@ pub unsafe fn hipGreenCtxStreamCreate(
     {
         type _F = unsafe extern "C" fn(
             *mut hipStream_t,
-            hipGreenCtx,
+            hipExecutionCtx_t,
             ::std::os::raw::c_uint,
             ::std::os::raw::c_int,
         ) -> hipError_t;
@@ -16940,7 +16899,7 @@ pub unsafe fn hipGreenCtxStreamCreate(
         unsafe extern "C" {
             fn hipGreenCtxStreamCreate(
                 phStream: *mut hipStream_t,
-                greenCtx: hipGreenCtx,
+                greenCtx: hipExecutionCtx_t,
                 flags: ::std::os::raw::c_uint,
                 priority: ::std::os::raw::c_int,
             ) -> hipError_t;
@@ -16949,10 +16908,10 @@ pub unsafe fn hipGreenCtxStreamCreate(
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipGreenCtxWaitEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> hipError_t {
+pub unsafe fn hipGreenCtxWaitEvent(hCtx: hipExecutionCtx_t, hEvent: hipEvent_t) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipGreenCtx, hipEvent_t) -> hipError_t;
+        type _F = unsafe extern "C" fn(hipExecutionCtx_t, hipEvent_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipGreenCtxWaitEvent") });
         unsafe { _f(hCtx, hEvent) }
@@ -16960,7 +16919,7 @@ pub unsafe fn hipGreenCtxWaitEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> hip
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipGreenCtxWaitEvent(hCtx: hipGreenCtx, hEvent: hipEvent_t) -> hipError_t;
+            fn hipGreenCtxWaitEvent(hCtx: hipExecutionCtx_t, hEvent: hipEvent_t) -> hipError_t;
         }
         unsafe { hipGreenCtxWaitEvent(hCtx, hEvent) }
     }
@@ -27041,11 +27000,12 @@ pub unsafe fn hipStreamGetCtx_spt(hStream: hipStream_t, pctx: *mut hipCtx_t) -> 
 pub unsafe fn hipStreamGetCtx_v2(
     hStream: hipStream_t,
     pCtx: *mut hipCtx_t,
-    pGreenCtx: *mut hipGreenCtx,
+    pGreenCtx: *mut hipExecutionCtx_t,
 ) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipStream_t, *mut hipCtx_t, *mut hipGreenCtx) -> hipError_t;
+        type _F =
+            unsafe extern "C" fn(hipStream_t, *mut hipCtx_t, *mut hipExecutionCtx_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipStreamGetCtx_v2") });
         unsafe { _f(hStream, pCtx, pGreenCtx) }
@@ -27056,7 +27016,7 @@ pub unsafe fn hipStreamGetCtx_v2(
             fn hipStreamGetCtx_v2(
                 hStream: hipStream_t,
                 pCtx: *mut hipCtx_t,
-                pGreenCtx: *mut hipGreenCtx,
+                pGreenCtx: *mut hipExecutionCtx_t,
             ) -> hipError_t;
         }
         unsafe { hipStreamGetCtx_v2(hStream, pCtx, pGreenCtx) }
@@ -27066,11 +27026,12 @@ pub unsafe fn hipStreamGetCtx_v2(
 pub unsafe fn hipStreamGetCtx_v2_spt(
     hStream: hipStream_t,
     pCtx: *mut hipCtx_t,
-    pGreenCtx: *mut hipGreenCtx,
+    pGreenCtx: *mut hipExecutionCtx_t,
 ) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipStream_t, *mut hipCtx_t, *mut hipGreenCtx) -> hipError_t;
+        type _F =
+            unsafe extern "C" fn(hipStream_t, *mut hipCtx_t, *mut hipExecutionCtx_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipStreamGetCtx_v2_spt") });
         unsafe { _f(hStream, pCtx, pGreenCtx) }
@@ -27081,7 +27042,7 @@ pub unsafe fn hipStreamGetCtx_v2_spt(
             fn hipStreamGetCtx_v2_spt(
                 hStream: hipStream_t,
                 pCtx: *mut hipCtx_t,
-                pGreenCtx: *mut hipGreenCtx,
+                pGreenCtx: *mut hipExecutionCtx_t,
             ) -> hipError_t;
         }
         unsafe { hipStreamGetCtx_v2_spt(hStream, pCtx, pGreenCtx) }
@@ -27182,10 +27143,13 @@ pub unsafe fn hipStreamGetFlags_spt(
     }
 }
 #[cfg(any(feature = "dtk-25040", feature = "dtk-26040", feature = "dtk-26100"))]
-pub unsafe fn hipStreamGetGreenCtx(hStream: hipStream_t, phCtx: *mut hipGreenCtx) -> hipError_t {
+pub unsafe fn hipStreamGetGreenCtx(
+    hStream: hipStream_t,
+    phCtx: *mut hipExecutionCtx_t,
+) -> hipError_t {
     #[cfg(feature = "dynamic-loading")]
     {
-        type _F = unsafe extern "C" fn(hipStream_t, *mut hipGreenCtx) -> hipError_t;
+        type _F = unsafe extern "C" fn(hipStream_t, *mut hipExecutionCtx_t) -> hipError_t;
         static _S: OnceLock<_F> = OnceLock::new();
         let _f = _S.get_or_init(|| unsafe { load::<_F>("hipStreamGetGreenCtx") });
         unsafe { _f(hStream, phCtx) }
@@ -27193,7 +27157,10 @@ pub unsafe fn hipStreamGetGreenCtx(hStream: hipStream_t, phCtx: *mut hipGreenCtx
     #[cfg(not(feature = "dynamic-loading"))]
     {
         unsafe extern "C" {
-            fn hipStreamGetGreenCtx(hStream: hipStream_t, phCtx: *mut hipGreenCtx) -> hipError_t;
+            fn hipStreamGetGreenCtx(
+                hStream: hipStream_t,
+                phCtx: *mut hipExecutionCtx_t,
+            ) -> hipError_t;
         }
         unsafe { hipStreamGetGreenCtx(hStream, phCtx) }
     }

@@ -113,7 +113,10 @@ pub use crate::hip::sys::hipDevResource as CUdevResource;
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipDevResourceDesc_t as CUdevResourceDesc;
 #[cfg(any(
@@ -273,7 +276,10 @@ impl ::core::ops::BitAndAssign for CUgraphInstantiate_flags {
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipExecutionCtx_t as CUgreenCtx;
 pub use crate::hip::sys::hipGraphMemAttributeType as CUgraphMem_attribute;
@@ -546,7 +552,10 @@ pub use crate::hip::sys::hipDestroyExternalSemaphore as cuDestroyExternalSemapho
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipDevResourceGenerateDesc as cuDevResourceGenerateDesc;
 #[cfg(any(
@@ -805,7 +814,10 @@ pub use crate::hip::sys::hipGraphicsUnregisterResource as cuGraphicsUnregisterRe
     feature = "rocm-07140",
     feature = "rocm-10000",
     feature = "rocm-10010",
-    feature = "rocm-10020"
+    feature = "rocm-10020",
+    feature = "dtk-25040",
+    feature = "dtk-26040",
+    feature = "dtk-26100"
 ))]
 pub use crate::hip::sys::hipGreenCtxCreate as cuGreenCtxCreate;
 pub use crate::hip::sys::hipImportExternalMemory as cuImportExternalMemory;
